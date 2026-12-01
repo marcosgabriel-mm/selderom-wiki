@@ -24,6 +24,6 @@
 
 ## Imagens
 - As imagens referenciadas por `content/*.json` usam o **nome do arquivo no vault** (ex.: `Mike reworked.png`). O pipeline converte para WebP.
-- Retratos dos jogadores: de preferência PNG com fundo transparente, 3:4, com pelo menos 1200px de altura, todos no mesmo estilo.
+- **Retratos (jogadores e Filhas):** PNG com **fundo transparente**, figura de corpo inteiro ou 3/4, cabeça no terço de cima, pelo menos 1600px de altura e todos no mesmo estilo e com a mesma luz (de cima e de trás). Coloque no vault (ex.: `Imagens/Personagens/Mike.png`) e aponte `imagem` para o nome do arquivo. O pipeline **detecta a transparência sozinho** (`MediaRef.alpha`) e usa o layout de recorte, com a figura saindo do arco e parallax pelo mouse. Não é preciso preencher `recorte`.
 - Filhas desconhecidas: pode usar a imagem real. O site pinta tudo de preto até `revelado: true`.
 - **Recorte de fundo liso:** `node scripts/recortar.mjs "vault/Imagens/Mesa/<arquivo>" public/recortes/<id>.webp` e depois `"recorte": "/recortes/<id>.webp"` no personagem. O recorte tem prioridade sobre `imagem` e faz a figura sair do arco. Só funciona com fundo liso (branco, cinza, gradiente suave).

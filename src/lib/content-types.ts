@@ -14,6 +14,8 @@ export interface MediaRef {
   h: number;
   /** nome original no vault, ex.: "Sonata.png" */
   name: string;
+  /** true se a imagem tem fundo transparente de verdade (vira recorte na landing) */
+  alpha?: boolean;
 }
 
 export interface AudioRef {

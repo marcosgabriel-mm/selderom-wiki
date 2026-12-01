@@ -153,6 +153,7 @@ function Figure({
   const cls = [
     'figure',
     `row-${slot.row}`,
+    media?.alpha ? 'is-cutout' : '',
     `kind-${kind}`,
     shown ? 'is-shown' : '',
     current ? 'is-current' : '',
