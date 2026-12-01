@@ -1,10 +1,12 @@
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CanvasData } from '../lib/content-types';
+import { useSpoiler } from '../lib/spoiler';
 import { getCanvas } from '../lib/vault-client';
 import { isNotFound, revealBlock, useIndexData, useSpoilerMarks } from './ctx';
 import { Icon } from './icons';
 import { useNav } from './nav';
 import { NotFound } from './NoteView';
+import { noteKey, useWiki } from './store';
 
 const PALETTE: Record<string, string> = {
   '1': '#fb464c',
@@ -43,7 +45,9 @@ function edgePath(a: Node, b: Node, e: Edge) {
 
 const CanvasNode = memo(function CanvasNode({ n }: { n: Node }) {
   const index = useIndexData();
-  const { openNote } = useNav();
+  const { openKey } = useNav();
+  const cutoff = useSpoiler((s) => s.cutoff);
+  const revealed = useWiki((s) => s.revealed);
   const col = colorOf(n.color);
   const style: React.CSSProperties = {
     left: n.x,
@@ -87,20 +91,26 @@ const CanvasNode = memo(function CanvasNode({ n }: { n: Node }) {
     );
   }
   const meta = n.note ? index.metaById.get(n.note) : undefined;
+  const isCanvas = meta?.kind === 'canvas';
+  const locked = !!meta && !isCanvas && cutoff !== null && meta.firstSession !== null && meta.firstSession > cutoff && !revealed[meta.id];
   return (
     <a
       className={`${cls} cv-note`}
       style={style}
-      href={meta ? `/wiki/${meta.id}` : undefined}
+      href={meta ? (isCanvas ? `/wiki/canvas/${meta.id}` : `/wiki/${meta.id}`) : undefined}
       onClick={(e) => {
         if (!meta) return;
         e.preventDefault();
-        openNote(meta.id, { newTab: e.ctrlKey || e.metaKey });
+        openKey(isCanvas ? `canvas:${meta.id}` : noteKey(meta.id), { newTab: e.ctrlKey || e.metaKey });
       }}
     >
-      <span className="cv-note-kicker"><Icon name="file" size={12} /> {meta?.folder ?? 'Nota'}</span>
-      <span className="cv-note-title">{meta?.title ?? n.label ?? n.note ?? 'Arquivo'}</span>
-      {meta && <span className="cv-note-excerpt">{meta.excerpt}</span>}
+      <span className="cv-note-kicker">
+        <Icon name={isCanvas ? 'canvas' : 'file'} size={12} /> {meta?.folder ?? 'Nota'}
+        {locked && <Icon name="lock" size={11} />}
+      </span>
+      <span className={`cv-note-title${locked ? ' blur-text' : ''}`}>{meta?.title ?? n.label ?? n.note ?? 'Arquivo'}</span>
+      {meta && !locked && <span className="cv-note-excerpt">{meta.excerpt}</span>}
+      {locked && <span className="cv-note-excerpt">Aparece na sessão {meta?.firstSession}</span>}
     </a>
   );
 });

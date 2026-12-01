@@ -4,10 +4,10 @@ import { GROUP_COLORS } from '../graph/layout';
 import type { NoteMeta } from '../lib/content-types';
 import { getNote } from '../lib/vault-client';
 import { useSpoiler } from '../lib/spoiler';
-import { useIndexData, useNoteBody } from './ctx';
+import { useIndexData, useIsLocked, useNoteBody } from './ctx';
 import { Icon } from './icons';
 import { useNav } from './nav';
-import { useWiki, type RightTab } from './store';
+import { noteKey, useWiki, type RightTab } from './store';
 
 const AiPanel = lazy(() => import('../ai/AiPanel'));
 
@@ -38,13 +38,14 @@ function contextOf(html: string, target: string): string | null {
   return txt.length > 200 ? `${txt.slice(0, 200)}…` : txt;
 }
 
-function LinkItem({ meta, ctx, onOpen }: { meta: NoteMeta; ctx?: string | null; onOpen: (id: string, newTab: boolean) => void }) {
+function LinkItem({ meta, ctx, onOpen }: { meta: NoteMeta; ctx?: string | null; onOpen: (meta: NoteMeta, newTab: boolean) => void }) {
+  const href = meta.kind === 'canvas' ? `/wiki/canvas/${meta.id}` : `/wiki/${meta.id}`;
   return (
     <li>
       <a
-        href={`/wiki/${meta.id}`}
+        href={href}
         className="link-item"
-        onClick={(e) => (e.preventDefault(), onOpen(meta.id, e.ctrlKey || e.metaKey))}
+        onClick={(e) => (e.preventDefault(), onOpen(meta, e.ctrlKey || e.metaKey))}
       >
         <span className="link-title">
           <span className="gdot" style={{ background: GROUP_COLORS[meta.group] ?? GROUP_COLORS.outro }} />
@@ -58,10 +59,11 @@ function LinkItem({ meta, ctx, onOpen }: { meta: NoteMeta; ctx?: string | null; 
 
 function Links({ id }: { id: string | null }) {
   const index = useIndexData();
-  const { openNote } = useNav();
+  const { openKey } = useNav();
   const cutoff = useSpoiler((s) => s.cutoff);
   const revealed = useWiki((s) => s.revealed);
   const meta = id ? index.metaById.get(id) : undefined;
+  const locked = useIsLocked(meta?.firstSession, id ?? '');
   const [ctxs, setCtxs] = useState<Record<string, string | null>>({});
 
   const visible = (m: NoteMeta) => cutoff === null || m.firstSession === null || m.firstSession <= cutoff || !!revealed[m.id];
@@ -70,25 +72,28 @@ function Links({ id }: { id: string | null }) {
     return { shown: all.filter(visible), hidden: all.length - all.filter(visible).length };
   };
   const back = useMemo(() => (meta ? split(meta.backlinks) : { shown: [], hidden: 0 }), [meta, cutoff, revealed]); // eslint-disable-line react-hooks/exhaustive-deps
-  const out = useMemo(() => (meta ? split(meta.links) : { shown: [], hidden: 0 }), [meta, cutoff, revealed]); // eslint-disable-line react-hooks/exhaustive-deps
+  const out = useMemo(() => (meta && !locked ? split(meta.links) : { shown: [], hidden: 0 }), [meta, locked, cutoff, revealed]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     let alive = true;
     setCtxs({});
     if (!id) return;
-    back.shown.slice(0, 40).forEach((m) =>
-      getNote(m.id).then(
-        (b) => alive && setCtxs((c) => ({ ...c, [m.id]: contextOf(b.html, id) })),
-        () => undefined,
-      ),
-    );
+    back.shown
+      .filter((m) => m.kind === 'note')
+      .slice(0, 40)
+      .forEach((m) =>
+        getNote(m.id).then(
+          (b) => alive && setCtxs((c) => ({ ...c, [m.id]: contextOf(b.html, id) })),
+          () => undefined,
+        ),
+      );
     return () => {
       alive = false;
     };
   }, [id, back]);
 
   if (!meta) return <p className="empty-note">Abra uma nota para ver seus links.</p>;
-  const open = (nid: string, nt: boolean) => openNote(nid, { newTab: nt });
+  const open = (m: NoteMeta, nt: boolean) => openKey(m.kind === 'canvas' ? `canvas:${m.id}` : noteKey(m.id), { newTab: nt });
   return (
     <div className="rp-scroll">
       <h3 className="rp-h">Links recebidos <span>{back.shown.length}</span></h3>
@@ -98,8 +103,10 @@ function Links({ id }: { id: string | null }) {
         <p className="empty-note">Nenhuma nota aponta para esta.</p>
       )}
       {back.hidden > 0 && <p className="hidden-note"><Icon name="lock" size={12} /> {back.hidden} oculto(s) pelo corte de spoiler</p>}
-      <h3 className="rp-h">Links desta nota <span>{out.shown.length}</span></h3>
-      {out.shown.length ? (
+      <h3 className="rp-h">Links desta nota <span>{locked ? '—' : out.shown.length}</span></h3>
+      {locked ? (
+        <p className="hidden-note"><Icon name="lock" size={12} /> Nota oculta pelo corte anti-spoiler</p>
+      ) : out.shown.length ? (
         <ul className="link-list">{out.shown.map((m) => <LinkItem key={m.id} meta={m} onOpen={open} />)}</ul>
       ) : (
         <p className="empty-note">Esta nota não aponta para outras.</p>
@@ -110,7 +117,10 @@ function Links({ id }: { id: string | null }) {
 }
 
 function Outline({ id }: { id: string | null }) {
-  const { data, loading } = useNoteBody(id);
+  const index = useIndexData();
+  const meta = id ? index.metaById.get(id) : undefined;
+  const locked = useIsLocked(meta?.firstSession, id ?? '');
+  const { data, loading } = useNoteBody(locked ? null : id);
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
@@ -131,6 +141,7 @@ function Outline({ id }: { id: string | null }) {
   }, [data]);
 
   if (!id) return <p className="empty-note">Abra uma nota para ver o sumário.</p>;
+  if (locked) return <p className="empty-note">Nota oculta pelo corte anti-spoiler.</p>;
   if (loading) return <p className="empty-note">Carregando…</p>;
   if (!data?.headings.length) return <p className="empty-note">Esta nota não tem títulos.</p>;
   const min = Math.min(...data.headings.map((h) => h.level));
@@ -165,18 +176,20 @@ interface SimNode {
 
 function LocalGraph({ id }: { id: string | null }) {
   const index = useIndexData();
-  const { openNote } = useNav();
+  const { openKey } = useNav();
   const depth = useWiki((s) => s.localDepth);
   const setDepth = useWiki((s) => s.setLocalDepth);
   const cutoff = useSpoiler((s) => s.cutoff);
+  const revealed = useWiki((s) => s.revealed);
   const highlight = useWiki((s) => s.highlight);
+  const locked = useIsLocked(id ? index.metaById.get(id)?.firstSession : undefined, id ?? '');
   const [hover, setHover] = useState<string | null>(null);
   const W = 300;
   const H = 280;
 
   const layout = useMemo(() => {
-    if (!id || !index.metaById.has(id)) return null;
-    const ok = (m: NoteMeta | undefined) => !!m && (cutoff === null || m.firstSession === null || m.firstSession <= cutoff);
+    if (!id || locked || !index.metaById.has(id)) return null;
+    const ok = (m: NoteMeta | undefined) => !!m && (cutoff === null || m.firstSession === null || m.firstSession <= cutoff || !!revealed[m.id]);
     const level = new Map<string, number>([[id, 0]]);
     let frontier = [id];
     for (let d = 1; d <= depth; d++) {
@@ -223,8 +236,9 @@ function LocalGraph({ id }: { id: string | null }) {
       b: pos.get(l.target as unknown as string) ?? (l.target as unknown as SimNode),
     }));
     return { nodes, edges };
-  }, [id, depth, index, cutoff]);
+  }, [id, locked, depth, index, cutoff, revealed]);
 
+  if (locked) return <p className="empty-note">Nota oculta pelo corte anti-spoiler.</p>;
   if (!layout) return <p className="empty-note">Abra uma nota para ver o grafo local.</p>;
   return (
     <div className="rp-scroll">
@@ -259,8 +273,8 @@ function LocalGraph({ id }: { id: string | null }) {
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(n.id)}
               onBlur={() => setHover(null)}
-              onClick={(e) => openNote(n.id, { newTab: e.ctrlKey || e.metaKey })}
-              onKeyDown={(e) => e.key === 'Enter' && openNote(n.id)}
+              onClick={(e) => openKey(m.kind === 'canvas' ? `canvas:${n.id}` : noteKey(n.id), { newTab: e.ctrlKey || e.metaKey })}
+              onKeyDown={(e) => e.key === 'Enter' && openKey(m.kind === 'canvas' ? `canvas:${n.id}` : noteKey(n.id))}
             >
               <circle r={r + 6} fill="transparent" />
               {(cur || hi) && <circle r={r + 4} fill="none" stroke={hi ? '#fff' : col} strokeOpacity={0.5} />}

@@ -12,6 +12,43 @@ import { Icon } from './icons';
 import { useNav } from './nav';
 import { useWiki } from './store';
 
+/** centraliza o grafo no centroide conectado e ajusta a escala (nós soltos ficam numa órbita externa) */
+function normalizeGraph(g: LaidGraph): LaidGraph {
+  const conn = g.nodes.filter((n) => n.degree > 0);
+  const ref = conn.length ? conn : g.nodes;
+  if (!ref.length) return g;
+  let cx = 0;
+  let cy = 0;
+  let cz = 0;
+  for (const n of ref) {
+    cx += n.x;
+    cy += n.y;
+    cz += n.z;
+  }
+  cx /= ref.length;
+  cy /= ref.length;
+  cz /= ref.length;
+
+  const shifted = g.nodes.map((n) => ({ ...n, x: n.x - cx, y: n.y - cy, z: n.z - cz }));
+  const dists = (conn.length ? shifted.filter((n) => n.degree > 0) : shifted).map((n) => Math.hypot(n.x, n.y, n.z)).sort((a, b) => a - b);
+  const p90 = dists[Math.floor(dists.length * 0.9)] || 1;
+  const scale = 80 / p90;
+  const maxR = 108;
+  for (const n of shifted) {
+    n.x *= scale;
+    n.y *= scale;
+    n.z *= scale;
+    const r = Math.hypot(n.x, n.y, n.z);
+    if (r > maxR) {
+      const f = maxR / r;
+      n.x *= f;
+      n.y *= f;
+      n.z *= f;
+    }
+  }
+  return { ...g, nodes: shifted, byId: new Map(shifted.map((n) => [n.id, n])) };
+}
+
 /** subgrafo só com os grupos visíveis (reindexa nós/arestas) */
 function filterGraph(g: LaidGraph, hidden: Set<string>): LaidGraph {
   if (!hidden.size) return g;
@@ -41,6 +78,7 @@ function Rig({ target, controls }: { target: { pos: Vector3; t: number } | null;
     const c = controls.current;
     if (!target || !c) return;
     const dir = target.pos.clone().normalize();
+    if (dir.lengthSq() < 1e-4) dir.set(0, 0.25, 1).normalize();
     const to = target.pos.clone().add(dir.multiplyScalar(70));
     anim.current = { from: camera.position.clone(), fromT: c.target.clone(), to, toT: target.pos.clone(), k: 0 };
   }, [target, camera, controls]);
@@ -60,7 +98,7 @@ function Rig({ target, controls }: { target: { pos: Vector3; t: number } | null;
 
 export function GraphView({ active }: { active: boolean }) {
   const index = useIndexData();
-  const { openNote } = useNav();
+  const { openKey, openNote } = useNav();
   const spoilerCut = useSpoiler((s) => s.cutoff);
   const highlight = useWiki((s) => s.highlight);
   const [graph, setGraph] = useState<LaidGraph | null>(null);
@@ -69,6 +107,7 @@ export function GraphView({ active }: { active: boolean }) {
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [q, setQ] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
   const [fly, setFly] = useState<{ pos: Vector3; t: number } | null>(null);
   const [rotate, setRotate] = useState(true);
   const [playing, setPlaying] = useState(false);
@@ -78,9 +117,10 @@ export function GraphView({ active }: { active: boolean }) {
   const labels = useRef<HTMLDivElement>(null);
   const controls = useRef<OrbitControlsImpl | null>(null);
   const pointer = useRef({ x: 0, y: 0 });
+  const initialZ = useMemo(() => (window.innerWidth < 640 ? 350 : 270), []);
 
   useEffect(() => {
-    loadGraph().then(setGraph, () => setFailed(true));
+    loadGraph().then((g) => setGraph(normalizeGraph(g)), () => setFailed(true));
   }, []);
   useEffect(() => setLocal((l) => Math.min(l, max)), [max]);
 
@@ -112,12 +152,15 @@ export function GraphView({ active }: { active: boolean }) {
   const matches = useMemo(() => {
     const nq = fold(q.trim());
     if (!nq || !view) return [];
-    return view.nodes.filter((n) => fold(n.title).includes(nq)).slice(0, 7);
-  }, [q, view]);
+    return view.nodes
+      .filter((n) => (n.firstSession === null || n.firstSession <= local) && fold(n.title).includes(nq))
+      .slice(0, 7);
+  }, [q, view, local]);
 
   const go = (n: LaidNode) => {
     setSelected(n.id);
     setQ(n.title);
+    setSearchOpen(false);
     setRotate(false);
     setFly({ pos: new Vector3(n.x, n.y, n.z), t: performance.now() });
   };
@@ -140,7 +183,7 @@ export function GraphView({ active }: { active: boolean }) {
         <div className="gv-loading"><span className="spinner" /> Montando o grafo…</div>
       ) : (
         <Canvas
-          camera={{ fov: 45, position: [0, 30, 270], near: 1, far: 4000 }}
+          camera={{ fov: 45, position: [0, 30, initialZ], near: 1, far: 4000 }}
           dpr={[1, 1.75]}
           gl={{ alpha: true, antialias: true }}
           frameloop={active ? 'always' : 'never'}
@@ -154,7 +197,8 @@ export function GraphView({ active }: { active: boolean }) {
             labelLayer={labels}
             onSelect={(id) => {
               setSelected(id);
-              openNote(id, { newTab: true });
+              if (index.metaById.get(id)?.kind === 'canvas') openKey(`canvas:${id}`, { newTab: true });
+              else openNote(id, { newTab: true });
             }}
             onHover={(id) => setHover(id ? { id, ...pointer.current } : null)}
           />
@@ -194,16 +238,22 @@ export function GraphView({ active }: { active: boolean }) {
           value={q}
           placeholder="Achar um nó…"
           aria-label="Achar um nó no grafo"
+          onFocus={() => setSearchOpen(true)}
+          onBlur={() => setSearchOpen(false)}
           onChange={(e) => {
             setQ(e.target.value);
+            setSearchOpen(true);
             if (!e.target.value) setSelected(null);
           }}
-          onKeyDown={(e) => e.key === 'Enter' && matches[0] && go(matches[0])}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && matches[0]) go(matches[0]);
+            else if (e.key === 'Escape') setSearchOpen(false);
+          }}
         />
-        {matches.length > 0 && selected !== matches[0]?.id && (
+        {searchOpen && matches.length > 0 && (
           <ul role="listbox">
             {matches.map((n) => (
-              <li key={n.id} role="option" aria-selected={false} onMouseDown={(e) => (e.preventDefault(), go(n))}>
+              <li key={n.id} role="option" aria-selected={selected === n.id} onMouseDown={(e) => (e.preventDefault(), go(n))}>
                 <i style={{ background: GROUP_COLORS[n.group] }} />
                 {n.title}
               </li>

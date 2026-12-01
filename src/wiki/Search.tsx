@@ -127,6 +127,7 @@ export function QuickSwitcher({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState('');
   const [sel, setSel] = useState(0);
   const recent = useWiki((s) => s.recent);
+  const revealed = useWiki((s) => s.revealed);
   const cutoff = useSpoiler((s) => s.cutoff);
   const { hits, ready, error } = useSearch(q, 12);
   const listRef = useRef<HTMLUListElement>(null);
@@ -142,11 +143,11 @@ export function QuickSwitcher({ onClose }: { onClose: () => void }) {
           title: m.title,
           folder: m.folder,
           snippet: null,
-          locked: cutoff !== null && m.firstSession !== null && m.firstSession > cutoff,
+          locked: cutoff !== null && m.firstSession !== null && m.firstSession > cutoff && !revealed[m.id],
           firstSession: m.firstSession,
           score: 0,
         })),
-    [recent, index, cutoff],
+    [recent, index, cutoff, revealed],
   );
   const list = q.trim() ? hits : recentHits;
 
@@ -210,6 +211,7 @@ export function QuickSwitcher({ onClose }: { onClose: () => void }) {
               {h.snippet && <div className="qs-snippet">{h.snippet}</div>}
             </li>
           ))}
+          {!q.trim() && !recentHits.length && <li className="qs-empty">Digite para buscar em títulos, apelidos, tags e texto.</li>}
           {q.trim() && ready && !list.length && <li className="qs-empty">Nada encontrado para “{q}”.</li>}
           {q.trim() && !ready && !error && <li className="qs-empty">Carregando índice…</li>}
           {error && <li className="qs-empty">Falha ao carregar a busca.</li>}
