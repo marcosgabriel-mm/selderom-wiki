@@ -24,6 +24,21 @@ export function Players({ index }: { index: SiteIndex | null }) {
   const [active, setActive] = useState(-1);
   const [inView, setInView] = useState(false);
 
+  // parallax pelo mouse: a figura anda mais que o arco (profundidade)
+  useEffect(() => {
+    const el = section.current!;
+    let raf = 0;
+    const loop = () => {
+      if (!live.reducedMotion && live.player.visible) {
+        el.style.setProperty('--mx', live.mouse.x.toFixed(3));
+        el.style.setProperty('--my', live.mouse.y.toFixed(3));
+      }
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   useEffect(() => {
     const el = section.current!;
     const st = ScrollTrigger.create({
@@ -105,9 +120,9 @@ function PlayerPortrait({
       className={`jog-portrait side-${side} st-${state} status-${p.status}`}
       style={{ ['--pc' as string]: p.cor, ['--pa' as string]: p.corAcento }}
     >
-      <div className={`arch ${p.recorte ? 'has-cutout' : ''}`}>
-        {p.recorte ? (
-          <img src={p.recorte} alt={p.nome} draggable={false} />
+      <div className={`arch ${p.recorte || media?.alpha ? 'has-cutout' : ''}`}>
+        {p.recorte || media?.alpha ? (
+          <img src={p.recorte ?? media!.src} alt={p.nome} draggable={false} />
         ) : media ? (
           <img src={media.src} alt={p.nome} draggable={false} style={p.mesclar ? { mixBlendMode: p.mesclar } : undefined} />
         ) : (

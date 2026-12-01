@@ -430,6 +430,15 @@ canvas.webgl,
 .figure.kind-unknown .figure-body img {
   filter: brightness(0);
 }
+/* filha com fundo transparente: sem máscara, contorno de osso na silhueta */
+.figure.is-cutout .figure-body img {
+  mask-image: none !important;
+  object-fit: contain;
+  object-position: bottom center;
+}
+.figure.is-cutout.kind-unknown .figure-body img {
+  filter: brightness(0) drop-shadow(0 0 1px rgba(236, 231, 220, 0.55));
+}
 .silhouette .sil-fill {
   fill: #020203;
 }
@@ -675,7 +684,7 @@ canvas.webgl,
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transform: scale(calc(1.06 - var(--local, 0) * 0.06));
+  transform: translate(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * -6px)) scale(calc(1.08 - var(--local, 0) * 0.06));
 }
 .arch-empty {
   position: absolute;
@@ -693,6 +702,7 @@ canvas.webgl,
   content: '';
   position: absolute;
   inset: 0;
+  transform: translate(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * 4px));
   border-radius: inherit;
   border: 1px solid color-mix(in oklab, var(--pa) 45%, transparent);
   background: radial-gradient(ellipse 70% 60% at 50% 40%, color-mix(in oklab, var(--pa) 22%, transparent), transparent 70%);
@@ -716,8 +726,9 @@ canvas.webgl,
   height: 116%;
   object-fit: contain;
   object-position: bottom center;
-  transform: translateX(-50%) scale(calc(1.02 - var(--local, 0) * 0.04));
+  transform: translate(calc(-50% + var(--mx, 0) * 16px), calc(var(--my, 0) * -10px)) scale(calc(1.02 - var(--local, 0) * 0.04));
   filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+  transition: transform 0.25s linear;
 }
 
 /* ausentes: desbotados, como uma lembrança que escapa */

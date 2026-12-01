@@ -63,7 +63,13 @@ async function processImage(vaultDir: string, outDir: string, rel: string, resul
     await base().resize({ width: THUMB_WIDTH, withoutEnlargement: true }).webp({ quality: 82 }).toFile(thumb);
     result.stats.imagesEncoded++;
   }
-  result.media[name] = { src: `/media/${stem}.webp`, thumb: `/media/${stem}-thumb.webp`, w, h, name };
+  // transparência real: canal alfa com pixels quase invisíveis
+  let alpha = false;
+  if (meta.hasAlpha) {
+    const st = await sharp(buf).stats();
+    alpha = (st.channels[3]?.min ?? 255) < 16;
+  }
+  result.media[name] = { src: `/media/${stem}.webp`, thumb: `/media/${stem}-thumb.webp`, w, h, name, alpha };
   result.stats.images++;
 }
 
