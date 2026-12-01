@@ -94,9 +94,10 @@ export function PagePreview() {
 
   const meta = pv ? index.metaById.get(pv.id) : undefined;
   const locked = !!meta && cutoff !== null && meta.firstSession !== null && meta.firstSession > cutoff;
+  const isCanvas = meta?.kind === 'canvas';
 
   useEffect(() => {
-    if (!pv || !meta || locked) return;
+    if (!pv || !meta || locked || isCanvas) return;
     const key = `${pv.id}#${pv.slug}@${cutoff}`;
     const hit = previewCache.get(key);
     if (hit !== undefined) {
@@ -115,7 +116,7 @@ export function PagePreview() {
     return () => {
       alive = false;
     };
-  }, [pv, meta, locked, cutoff]);
+  }, [pv, meta, locked, isCanvas, cutoff]);
 
   if (!pv || !meta) return null;
   const W = 380;
@@ -142,6 +143,8 @@ export function PagePreview() {
       <div className="preview-title">{meta.title}</div>
       {locked ? (
         <p className="preview-lock"><Icon name="lock" size={13} /> Aparece na sessão {meta.firstSession}</p>
+      ) : isCanvas ? (
+        <p className="preview-lock"><Icon name="canvas" size={13} /> Quadro no canvas · {meta.folder}</p>
       ) : err ? (
         <p className="preview-lock">Não foi possível carregar.</p>
       ) : html === null ? (

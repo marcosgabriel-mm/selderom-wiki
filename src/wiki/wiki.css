@@ -41,6 +41,7 @@
 }
 .wiki--boot {
   display: grid;
+  grid-template-columns: 1fr;
   place-items: center;
 }
 .wiki button {
@@ -50,6 +51,11 @@
   outline: 2px solid var(--soul);
   outline-offset: 1px;
   border-radius: 3px;
+}
+.wiki .qs-input input:focus-visible,
+.wiki .side-filter input:focus-visible,
+.wiki .gv-search input:focus-visible {
+  outline: none;
 }
 body.wiki-resizing {
   cursor: col-resize;
@@ -1843,6 +1849,10 @@ kbd {
   height: 54px;
   border-bottom: 1px solid var(--w-line);
   color: var(--w-accent);
+  transition: border-color 0.15s;
+}
+.qs-input:focus-within {
+  border-bottom-color: rgba(55, 248, 251, 0.45);
 }
 .qs-input input {
   flex: 1;

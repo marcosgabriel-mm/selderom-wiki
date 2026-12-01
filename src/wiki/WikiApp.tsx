@@ -167,12 +167,13 @@ function Shell({ index }: { index: VaultIndex }) {
         closeTab(keyFromPath(window.location.pathname));
       }
     };
-    window.addEventListener('keydown', k);
-    return () => window.removeEventListener('keydown', k);
+    document.addEventListener('keydown', k);
+    return () => document.removeEventListener('keydown', k);
   }, [openKey, closeTab]);
 
   /* cliques delegados: wikilinks e imagens */
   useEffect(() => {
+    const targetKey = (id: string) => (index.metaById.get(id)?.kind === 'canvas' ? `canvas:${id}` : noteKey(id));
     const click = (e: MouseEvent) => {
       const t = e.target as HTMLElement | null;
       const a = t?.closest?.<HTMLAnchorElement>('a.wl[data-note]');
@@ -181,7 +182,7 @@ function Shell({ index }: { index: VaultIndex }) {
         e.preventDefault();
         const href = a.getAttribute('href') ?? '';
         const hash = href.includes('#') ? href.slice(href.indexOf('#')) : '';
-        openKey(noteKey(a.dataset.note!), { newTab: e.ctrlKey || e.metaKey, hash });
+        openKey(targetKey(a.dataset.note!), { newTab: e.ctrlKey || e.metaKey, hash });
         return;
       }
       const img = t?.closest?.<HTMLImageElement>('.wiki img.embed');
@@ -196,7 +197,7 @@ function Shell({ index }: { index: VaultIndex }) {
       if (a && a.closest('.wiki')) {
         e.preventDefault();
         const href = a.getAttribute('href') ?? '';
-        openKey(noteKey(a.dataset.note!), { newTab: true, hash: href.includes('#') ? href.slice(href.indexOf('#')) : '' });
+        openKey(targetKey(a.dataset.note!), { newTab: true, hash: href.includes('#') ? href.slice(href.indexOf('#')) : '' });
       }
     };
     document.addEventListener('click', click);
@@ -205,7 +206,7 @@ function Shell({ index }: { index: VaultIndex }) {
       document.removeEventListener('click', click);
       document.removeEventListener('auxclick', aux);
     };
-  }, [openKey]);
+  }, [openKey, index]);
 
   const ribbon = (panel: LeftPanel) => {
     if (mobile) {
