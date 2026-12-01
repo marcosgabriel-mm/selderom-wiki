@@ -6,12 +6,26 @@ import { live } from '../../store';
 import type { Trail } from '../Trail';
 import { Arrows } from './Arrows';
 import { HUD_FOV, HUD_Z, fxWeight, type FxProps } from './common';
+import { DemonFlame } from './DemonFlame';
+import { Embers } from './Embers';
+import { Gears } from './Gears';
+import { Gold } from './Gold';
+import { HellSmoke } from './HellSmoke';
 import { Shadows } from './Shadows';
+import { Spectral } from './Spectral';
+import { Wind } from './Wind';
 
 /** Registro de efeitos. Os que faltam caem no fallback (nada) até serem feitos. */
 const registry: Partial<Record<FxId, ComponentType<FxProps>>> = {
   arrows: Arrows,
   shadows: Shadows,
+  embers: Embers,
+  spectral: Spectral,
+  wind: Wind,
+  gold: Gold,
+  hellsmoke: HellSmoke,
+  demonflame: DemonFlame,
+  gears: Gears,
 };
 
 /** Envelope de entrada/saída dentro da seção de um personagem (0..1). */
