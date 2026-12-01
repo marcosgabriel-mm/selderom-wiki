@@ -134,12 +134,14 @@ export default function Landing() {
     document.documentElement.classList.remove('landing-lock');
 
     let lenis: Lenis | null = null;
+    let lenisRaf: ((time: number) => void) | null = null;
     if (!live.reducedMotion) {
       lenis = new Lenis({ lerp: 0.085, smoothWheel: true });
       lenisRef.current = lenis;
       lenis.on('scroll', ScrollTrigger.update);
-      const raf = (time: number) => lenis!.raf(time * 1000);
-      gsap.ticker.add(raf);
+      const l = lenis;
+      lenisRaf = (time: number) => l.raf(time * 1000);
+      gsap.ticker.add(lenisRaf);
       gsap.ticker.lagSmoothing(0);
     }
 
@@ -200,6 +202,8 @@ export default function Landing() {
     return () => {
       cancelAnimationFrame(raf);
       ctx.revert();
+      // sem isso o ticker do GSAP segue rodando a 60 fps no wiki e no mapa
+      if (lenisRaf) gsap.ticker.remove(lenisRaf);
       lenis?.destroy();
       lenisRef.current = null;
     };
