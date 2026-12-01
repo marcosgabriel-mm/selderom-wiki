@@ -3,7 +3,7 @@
  * Capturas headless para validar o visual (usa o Chrome do sistema).
  * Uso:
  *   node scripts/dev/shot.mjs <url> <saida-prefixo> [--size 1440x900] [--steps "enter;wait:2500;shot;scroll:0.2;shot"]
- * Passos: enter (clica "Entrar em silêncio") · wait:ms · shot · scroll:<fração 0..1 do documento> ·
+ * Passos: enter | enter:som (clica "Entrar em silêncio" / "Entrar com som") · wait:ms · shot · scroll:<fração 0..1 do documento> ·
  *         scrollpx:<px> · move:x,y · eval:<js>
  */
 import { chromium } from 'playwright-core';
@@ -21,7 +21,7 @@ const exe = ['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/ch
 const browser = await chromium.launch({
   headless: true,
   executablePath: exe,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'],
+  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
 });
 const page = await browser.newPage({ viewport: { width: w, height: h } });
 const logs = [];
@@ -36,7 +36,7 @@ for (const s of steps) {
   else if (cmd === 'enter') {
     // na volta à landing o loader é pulado; sem botão, segue em frente
     await page
-      .getByText('Entrar em silêncio')
+      .getByText(arg === 'som' ? 'Entrar com som' : 'Entrar em silêncio')
       .click({ timeout: 20000 })
       .catch(() => console.log('enter: botão não encontrado (seguindo)'));
   } else if (cmd === 'scroll') {

@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getIndex, type VaultIndex } from '../lib/vault-client';
 import { useSpoiler } from '../lib/spoiler';
+import { sound } from '../lib/audio';
+import { SoundToggle } from '../lib/SoundToggle';
 import { CanvasView } from './CanvasView';
 import { IndexCtx, useIndexData } from './ctx';
 import { GraphView } from './GraphView';
@@ -129,6 +131,16 @@ function Shell({ index }: { index: VaultIndex }) {
   // fecha gavetas ao navegar
   useEffect(() => setDrawer(null), [pathname]);
 
+  // som ambiente continua (mais baixo); ?ia=1 abre o painel da IA (volta do login OpenRouter)
+  useEffect(() => {
+    sound.scene('wiki');
+    if (new URLSearchParams(location.search).get('ia') === '1') {
+      setRight(true, 'ai');
+      if (window.matchMedia('(max-width: 859px)').matches) setDrawer('right');
+      history.replaceState(null, '', location.pathname);
+    }
+  }, [setRight]);
+
   const noteId = key.startsWith('note:') ? key.slice(5) : null;
   const canvasId = key.startsWith('canvas:') ? key.slice(7) : null;
   const meta = noteId ? index.metaById.get(noteId) : canvasId ? index.metaById.get(canvasId) : undefined;
@@ -240,6 +252,7 @@ function Shell({ index }: { index: VaultIndex }) {
       className={`wiki${leftShown && !mobile ? ' has-left' : ''}${rightShown && !mobile ? ' has-right' : ''}${mobile ? ' is-mobile' : ''}`}
       style={wikiStyle}
     >
+      <div className="grain wiki-grain" aria-hidden />
       {/* fita de ícones */}
       <nav className="ribbon" aria-label="Navegação do wiki">
         <Link to="/" className="ribbon-mark" aria-label="Voltar à página inicial" title="Voltar à página inicial">
@@ -263,6 +276,7 @@ function Shell({ index }: { index: VaultIndex }) {
             else setRight(true, 'ai');
           }}
         />
+        <SoundToggle className="ribbon-sound" />
       </nav>
 
       {/* barra lateral esquerda */}
