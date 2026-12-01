@@ -128,3 +128,41 @@ button {
   from { transform: scaleY(0.3); }
   to { transform: scaleY(1); }
 }
+
+/* rótulo e botões compartilhados (landing, mapa) */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+  margin: 0 0 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 15px 26px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: var(--bone);
+  color: var(--ink);
+  border: 1px solid var(--bone);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn:hover {
+  background: var(--soul);
+  border-color: var(--soul);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--bone);
+  border-color: rgba(236, 231, 220, 0.35);
+}
+.btn-ghost:hover {
+  background: transparent;
+  color: var(--soul);
+}

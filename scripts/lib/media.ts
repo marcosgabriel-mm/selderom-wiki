@@ -20,6 +20,9 @@ export interface MediaResult {
 }
 
 const MAX_WIDTH = 1600;
+/** mapas precisam de resolução para o zoom do /mapa */
+const MAP_MAX_WIDTH = 4096;
+const isMap = (name: string) => /^mapa/i.test(name);
 const THUMB_WIDTH = 480;
 
 function hash8(buf: Buffer): string {
@@ -41,7 +44,8 @@ async function pool<T>(items: T[], limit: number, fn: (item: T) => Promise<void>
 async function processImage(vaultDir: string, outDir: string, rel: string, result: MediaResult): Promise<void> {
   const buf = await fs.readFile(path.join(vaultDir, rel));
   const name = path.posix.basename(rel);
-  const stem = `${slugify(baseName(rel)) || 'img'}-${hash8(buf)}`;
+  const maxW = isMap(name) ? MAP_MAX_WIDTH : MAX_WIDTH;
+  const stem = `${slugify(baseName(rel)) || 'img'}${isMap(name) ? '-hd' : ''}-${hash8(buf)}`;
   const full = path.join(outDir, `${stem}.webp`);
   const thumb = path.join(outDir, `${stem}-thumb.webp`);
 
@@ -50,12 +54,12 @@ async function processImage(vaultDir: string, outDir: string, rel: string, resul
   const srcW = (swap ? meta.height : meta.width) ?? 0;
   const srcH = (swap ? meta.width : meta.height) ?? 0;
   if (!srcW || !srcH) throw new Error('dimensões ilegíveis');
-  const w = Math.min(srcW, MAX_WIDTH);
+  const w = Math.min(srcW, maxW);
   const h = Math.round((srcH * w) / srcW);
 
   if (!(await exists(full)) || !(await exists(thumb))) {
     const base = () => sharp(buf).rotate();
-    await base().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 82 }).toFile(full);
+    await base().resize({ width: maxW, withoutEnlargement: true }).webp({ quality: isMap(name) ? 86 : 82 }).toFile(full);
     await base().resize({ width: THUMB_WIDTH, withoutEnlargement: true }).webp({ quality: 82 }).toFile(thumb);
     result.stats.imagesEncoded++;
   }
