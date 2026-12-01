@@ -17,4 +17,4 @@ Checklist:
 6. Valide: `node scripts/dev/shot.mjs http://localhost:5173/ /tmp/p --steps "wait:5500;enter;scrollpx:<y>;wait:1800;shot"` — a seção de jogadores começa depois do hero e das Filhas; calcule `y` com `document.getElementById('jogadores').offsetTop + i*innerHeight*1.1 + 300`.
 
 ## Filha do Maestro (`content/antagonistas.json`)
-`revelado` e `morto` **só com confirmação do usuário**. `imagem` pode ser a real mesmo se não revelada (o site pinta de preto). `epigrafe` = uma frase do cronista. A ordem define a nota da escala (Dó, Ré, Mi…) e a posição no retrato.
+`revelado` e `morto` **só com confirmação do usuário**. `imagem` pode ser a real mesmo se não revelada (o site pinta de preto). `recorte` (prioridade sobre `imagem`) e `brilho` vêm de `node scripts/filhas.mjs <pasta>`: acrescente a filha na tabela `FILHAS` do script com o tratamento certo (`silhueta`, `fundo` ou `luz`). O retrato fica de pé sobre um espelho d'água com reflexo; a morta dissolve em cinza, mas o reflexo dela continua inteiro. `epigrafe` = uma frase do cronista. A ordem define a nota da escala (Dó, Ré, Mi…) e a posição no retrato.

@@ -8,6 +8,14 @@ import { personagens, type Personagem } from '../data';
 import { mediaFor, noteIdFromPath } from '../media';
 import { live } from '../store';
 
+/** telas de scroll da saída: o último retrato e o texto se apagam, fica só a cor */
+const SAIDA = 0.6;
+
+function suave(a: number, b: number, x: number) {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
 const STATUS_LABEL: Record<Personagem['status'], string> = {
   ativo: '',
   ausente: 'Seguiu outro caminho',
@@ -25,13 +33,53 @@ export function Players({ index }: { index: SiteIndex | null }) {
   const [inView, setInView] = useState(false);
 
   // parallax pelo mouse: a figura anda mais que o arco (profundidade)
+  // e a noite: passada a seção, a tela do último jogador encolhe até o traço da sessão em que ele chegou
   useEffect(() => {
     const el = section.current!;
+    const ultimo = personagens[n - 1];
     let raf = 0;
+    let mAntes = 0;
+    let prog: HTMLElement | null = null;
+    let alvo: HTMLElement | null = null;
+    let nt: HTMLElement | null = null;
     const loop = () => {
       if (!live.reducedMotion && live.player.visible) {
         el.style.setProperty('--mx', live.mouse.x.toFixed(3));
         el.style.setProperty('--my', live.mouse.y.toFixed(3));
+      }
+      prog ??= document.getElementById('progresso');
+      nt ??= prog?.querySelector<HTMLElement>('.progresso-noite') ?? null;
+      alvo ??= prog?.querySelector<HTMLElement>(`.tick[data-s="${ultimo.primeiraSessao}"]`) ?? null;
+      if (nt) {
+        const vh = innerHeight;
+        const d = vh - el.getBoundingClientRect().bottom; // scroll depois que o palco se soltou
+        if (d <= 0 || d > vh * 3 || !prog) {
+          nt.style.opacity = '0';
+          el.classList.toggle('is-entregue', d > 0);
+        } else {
+          el.classList.add('is-entregue');
+          const pr = prog.getBoundingClientRect();
+          // posição do traço sem o transform da animação de entrada (offset* ignora transform)
+          const base = (alvo?.offsetParent as HTMLElement | null)?.getBoundingClientRect() ?? pr;
+          const tx = alvo ? base.left + alvo.offsetLeft : innerWidth / 2;
+          const ty = alvo ? base.top + alvo.offsetTop : pr.top + vh * 0.4;
+          const tw = alvo ? Math.max(2, alvo.offsetWidth) : 2;
+          const th = alvo ? Math.max(2, alvo.offsetHeight) : 2;
+          // termina quando o traço está a 62% da altura da tela
+          const fim = Math.max(1, ty - pr.top + vh * 0.38);
+          const m = Math.min(1, d / fim);
+          const e = m < 0.5 ? 4 * m * m * m : 1 - Math.pow(-2 * m + 2, 3) / 2;
+          // encolhe como câmera recuando (escala exponencial) e anda junto até o traço
+          const w = innerWidth * Math.pow(tw / innerWidth, e);
+          const h = vh * Math.pow(th / vh, e);
+          const fx = (innerWidth - w) / Math.max(1, innerWidth - tw);
+          const fy = (vh - h) / Math.max(1, vh - th);
+          nt.style.opacity = m >= 1 ? '0' : '1';
+          nt.style.transform = `translate(${(tx * fx).toFixed(2)}px, ${(ty * fy).toFixed(2)}px) scale(${(w / innerWidth).toFixed(5)}, ${(h / vh).toFixed(5)})`;
+          nt.style.setProperty('--acento', Math.pow(e, 3).toFixed(3));
+          if (mAntes < 0.08 && m >= 0.08) music.fios();
+          mAntes = m;
+        }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -41,12 +89,23 @@ export function Players({ index }: { index: SiteIndex | null }) {
 
   useEffect(() => {
     const el = section.current!;
+    // o scroll da seção = um trecho por jogador + a saída (os fios)
+    const fase = (s: ScrollTrigger) => {
+      const total = Math.max(1, s.end - s.start);
+      const jogo = Math.max(1, total - SAIDA * innerHeight);
+      const passo = s.progress * total;
+      return {
+        pos: Math.min(1, passo / jogo) * n,
+        saida: gsap.utils.clamp(0, 1, (passo - jogo) / (SAIDA * innerHeight)),
+      };
+    };
     const st = ScrollTrigger.create({
       trigger: el,
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (s) => {
-        const pos = s.progress * n;
+        const { pos, saida } = fase(s);
+        el.style.setProperty('--escoa', suave(0, 0.8, saida).toFixed(4));
         const i = Math.min(n - 1, Math.floor(pos));
         const local = gsap.utils.clamp(0, 1, pos - i);
         live.player.index = i;
@@ -61,7 +120,7 @@ export function Players({ index }: { index: SiteIndex | null }) {
         live.player.visible = s.isActive ? 1 : 0;
         if (s.isActive) {
           music.scene('jogadores');
-          music.player(personagens[Math.max(0, Math.min(n - 1, Math.floor(s.progress * n)))].id);
+          music.player(personagens[Math.max(0, Math.min(n - 1, Math.floor(fase(s).pos)))].id);
         }
         setInView(s.isActive);
         if (!s.isActive) live.player.index = -1;
@@ -81,13 +140,20 @@ export function Players({ index }: { index: SiteIndex | null }) {
       id="jogadores"
       className="jogadores"
       ref={section}
-      style={{ height: `${n * 110}vh`, ['--pc' as string]: cur.cor, ['--pa' as string]: cur.corAcento }}
+      style={{ height: `${n * 110 + SAIDA * 100}vh`, ['--pc' as string]: cur.cor, ['--pa' as string]: cur.corAcento }}
     >
       <div className="jog-stage">
         <div className="jog-bg" />
         {personagens.map((p, i) => (
-          <PlayerPortrait key={p.id} p={p} side={i % 2 === 0 ? 'left' : 'right'} state={stateOf(i, active)} index={index} />
+          <PlayerPortrait
+            key={p.id}
+            p={p}
+            side={i % 2 === 0 ? 'left' : 'right'}
+            state={stateOf(i, active)}
+            index={index}
+          />
         ))}
+        <div className="jog-escoa" aria-hidden />
       </div>
       {/* texto acima do canvas de efeitos */}
       <div className={`jog-copy-layer ${inView ? 'is-on' : ''}`}>
@@ -124,7 +190,12 @@ function PlayerPortrait({
         {p.recorte || media?.alpha ? (
           <img src={p.recorte ?? media!.src} alt={p.nome} draggable={false} />
         ) : media ? (
-          <img src={media.src} alt={p.nome} draggable={false} style={p.mesclar ? { mixBlendMode: p.mesclar } : undefined} />
+          <img
+            src={media.src}
+            alt={p.nome}
+            draggable={false}
+            style={p.mesclar ? { mixBlendMode: p.mesclar } : undefined}
+          />
         ) : (
           <div className="arch-empty" />
         )}

@@ -26,7 +26,19 @@ export interface GraphSceneProps {
   labels?: number;
   /** camada DOM (sobre o canvas) onde os rótulos são desenhados */
   labelLayer?: RefObject<HTMLDivElement | null>;
+  /** gira em torno do núcleo (centro dos nós mais ligados) em vez do centro de massa */
+  centrar?: boolean;
+  /**
+   * nós-âncora: visíveis antes de todos (com cutoff SESSAO_ANCORA) e com a posição na tela
+   * (px do canvas) escrita a cada quadro em `pos` (x, y por âncora; NaN se atrás da câmera).
+   * Com âncoras, as notas sem sessão aparecem em ondas a partir delas (vizinhas primeiro),
+   * entre SESSAO_ANCORA e 0; depois o cutoff segue as sessões de verdade.
+   */
+  ancoras?: { ids: string[]; pos: Float32Array };
 }
+
+/** cutoff em que só as âncoras aparecem */
+export const SESSAO_ANCORA = -20;
 
 const sessionOf = (s: number | null) => (s === null ? 0 : s);
 
@@ -41,8 +53,79 @@ export function GraphScene({
   interactive = true,
   labels = 10,
   labelLayer,
+  centrar = false,
+  ancoras,
 }: GraphSceneProps) {
   const group = useRef<Group>(null);
+  const chaveAncoras = ancoras?.ids.join('|') ?? '';
+  // "sessão" de revelação de cada nó quando há âncoras (ondas de vizinhança antes das sessões)
+  const revela = useMemo(() => {
+    if (!chaveAncoras) return null;
+    const n = graph.nodes.length;
+    const camada = new Int32Array(n).fill(-1);
+    const fila: number[] = [];
+    for (const id of chaveAncoras.split('|')) {
+      const nd = graph.byId.get(id);
+      if (nd && camada[nd.i] < 0) {
+        camada[nd.i] = 0;
+        fila.push(nd.i);
+      }
+    }
+    for (let h = 0; h < fila.length; h++) {
+      const i = fila[h];
+      for (const j of graph.neighbors[i] ?? []) {
+        if (camada[j] < 0) {
+          camada[j] = camada[i] + 1;
+          fila.push(j);
+        }
+      }
+    }
+    let fundo = 1;
+    camada.forEach((c) => (fundo = Math.max(fundo, c)));
+    // dentro de cada onda, quem está mais perto (no espaço) de uma âncora aparece antes: um anel que se abre
+    const perto = graph.nodes.map((nd) =>
+      Math.min(
+        ...fila.slice(0, chaveAncoras.split('|').length).map((a) => {
+          const q = graph.nodes[a];
+          return Math.hypot(nd.x - q.x, nd.y - q.y, nd.z - q.z);
+        }),
+      ),
+    );
+    // ordem de entrada: onda (vizinhas primeiro), depois distância; cada nota ganha a sua vez
+    const semSessao = graph.nodes
+      .filter((nd) => camada[nd.i] !== 0 && nd.firstSession === null)
+      .sort((u, w) => {
+        const cu = camada[u.i] < 0 ? fundo + 1 : camada[u.i];
+        const cw = camada[w.i] < 0 ? fundo + 1 : camada[w.i];
+        return cu - cw || perto[u.i] - perto[w.i];
+      });
+    const k = new Float32Array(n);
+    graph.nodes.forEach((nd, i) => {
+      k[i] = camada[i] === 0 ? SESSAO_ANCORA : (nd.firstSession ?? 0);
+    });
+    semSessao.forEach((nd, r) => {
+      k[nd.i] = SESSAO_ANCORA + 1 + ((r + 1) / semSessao.length) * (-SESSAO_ANCORA - 2);
+    });
+    return k;
+  }, [graph, chaveAncoras]);
+  const sessaoDe = (nd: { i: number; firstSession: number | null }) =>
+    revela ? revela[nd.i] : sessionOf(nd.firstSession);
+  // deslocamento aplicado a todas as posições (0 = centro de massa do layout)
+  const o = useMemo(() => {
+    if (!centrar) return { x: 0, y: 0, z: 0 };
+    let w = 0;
+    let x = 0;
+    let y = 0;
+    let z = 0;
+    for (const nd of graph.nodes) {
+      const k = nd.degree * nd.degree;
+      w += k;
+      x += nd.x * k;
+      y += nd.y * k;
+      z += nd.z * k;
+    }
+    return w ? { x: x / w, y: y / w, z: z / w } : { x: 0, y: 0, z: 0 };
+  }, [graph, centrar]);
   const { camera, size, gl } = useThree();
   const [hover, setHover] = useState<number | null>(null);
   const cutoffSmooth = useRef(cutoff);
@@ -55,11 +138,11 @@ export function GraphScene({
     const sess = new Float32Array(n);
     const c = new Color();
     graph.nodes.forEach((nd, i) => {
-      pos.set([nd.x, nd.y, nd.z], i * 3);
+      pos.set([nd.x - o.x, nd.y - o.y, nd.z - o.z], i * 3);
       c.set(GROUP_COLORS[nd.group] ?? GROUP_COLORS.outro);
       col.set([c.r, c.g, c.b], i * 3);
       size[i] = 6 + Math.sqrt(nd.degree) * 3.2;
-      sess[i] = sessionOf(nd.firstSession);
+      sess[i] = sessaoDe(nd);
     });
     const nodeGeo = new BufferGeometry();
     nodeGeo.setAttribute('position', new BufferAttribute(pos, 3));
@@ -76,11 +159,11 @@ export function GraphScene({
     graph.links.forEach((l, k) => {
       const a = graph.nodes[l.a];
       const b = graph.nodes[l.b];
-      lpos.set([a.x, a.y, a.z, b.x, b.y, b.z], k * 6);
+      lpos.set([a.x - o.x, a.y - o.y, a.z - o.z, b.x - o.x, b.y - o.y, b.z - o.z], k * 6);
       const ca = new Color(GROUP_COLORS[a.group] ?? '#999');
       const cb = new Color(GROUP_COLORS[b.group] ?? '#999');
       lcol.set([ca.r, ca.g, ca.b, cb.r, cb.g, cb.b], k * 6);
-      const s = Math.max(sessionOf(a.firstSession), sessionOf(b.firstSession));
+      const s = Math.max(sessaoDe(a), sessaoDe(b));
       lsess[k * 2] = lsess[k * 2 + 1] = s;
     });
     const linkGeo = new BufferGeometry();
@@ -89,7 +172,8 @@ export function GraphScene({
     linkGeo.setAttribute('aSession', new BufferAttribute(lsess, 1));
     linkGeo.setAttribute('aHi', new BufferAttribute(lhi, 1));
     return { nodeGeo, linkGeo };
-  }, [graph]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [graph, o, revela]);
 
   const nodeMat = useMemo(
     () =>
@@ -230,8 +314,10 @@ export function GraphScene({
     let best: number | null = null;
     let bestD = 18 * 18;
     for (const nd of graph.nodes) {
-      if (sessionOf(nd.firstSession) > cutoffSmooth.current + 0.01) continue;
-      v.set(nd.x, nd.y, nd.z).applyMatrix4(g.matrixWorld).project(camera);
+      if (sessaoDe(nd) > cutoffSmooth.current + 0.01) continue;
+      v.set(nd.x - o.x, nd.y - o.y, nd.z - o.z)
+        .applyMatrix4(g.matrixWorld)
+        .project(camera);
       if (v.z > 1) continue;
       const sx = (v.x * 0.5 + 0.5) * size.width;
       const sy = (-v.y * 0.5 + 0.5) * size.height;
@@ -291,13 +377,33 @@ export function GraphScene({
     return () => layer.replaceChildren();
   }, [labelNodes, labelLayer, hover]);
 
+  // posição na tela de cada âncora (quem chama faz algo voar até lá)
+  useFrame(() => {
+    const g = group.current;
+    if (!g || !ancoras) return;
+    ancoras.ids.forEach((id, k) => {
+      const nd = graph.byId.get(id);
+      if (!nd) {
+        ancoras.pos[k * 2] = ancoras.pos[k * 2 + 1] = NaN;
+        return;
+      }
+      v.set(nd.x - o.x, nd.y - o.y, nd.z - o.z)
+        .applyMatrix4(g.matrixWorld)
+        .project(camera);
+      ancoras.pos[k * 2] = v.z > 1 ? NaN : (v.x * 0.5 + 0.5) * size.width;
+      ancoras.pos[k * 2 + 1] = v.z > 1 ? NaN : (-v.y * 0.5 + 0.5) * size.height;
+    });
+  });
+
   useFrame(() => {
     const g = group.current;
     if (!g || !labelEls.current.length) return;
     const c = cutoffSmooth.current;
     for (const { el, nd } of labelEls.current) {
-      v.set(nd.x, nd.y, nd.z).applyMatrix4(g.matrixWorld).project(camera);
-      const hidden = v.z > 1 || sessionOf(nd.firstSession) > c + 0.5;
+      v.set(nd.x - o.x, nd.y - o.y, nd.z - o.z)
+        .applyMatrix4(g.matrixWorld)
+        .project(camera);
+      const hidden = v.z > 1 || sessaoDe(nd) > c + 0.5;
       if (hidden) {
         el.style.opacity = '0';
         continue;
