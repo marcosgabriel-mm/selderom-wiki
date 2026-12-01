@@ -32,6 +32,8 @@ export interface Personagem {
   rotulo?: string;
   /** 'multiply' para imagens de fundo branco (o branco some na cor do personagem) */
   mesclar?: 'multiply';
+  /** retrato com fundo transparente (public/recortes/...), tem prioridade sobre `imagem` */
+  recorte?: string;
 }
 
 export interface Filha {

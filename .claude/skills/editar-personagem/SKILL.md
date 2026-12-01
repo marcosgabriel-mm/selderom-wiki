@@ -6,7 +6,7 @@ description: Cria ou altera um personagem da landing do Selderom — jogador (se
 # Editar personagem
 
 ## Jogador (`content/personagens.json`)
-Campos: `id`, `nome`, `nota` (caminho no vault), `imagem` (nome do arquivo no vault), `cor` (fundo da seção, escuro), `corAcento`, `efeito` (`arrows|shadows|embers|spectral|wind|gold|hellsmoke|demonflame|gears`), `status` (`ativo|ausente|morto`), `rotulo` (opcional: "Ainda dorme"), `info` (pares curtos), `descricao` (voz do cronista, 2–3 frases, fatos com sessão no vault), `frase` + `fraseSessao` (fala **real** do vault, nunca inventada), `primeiraSessao`, `mesclar: "multiply"` para imagem de fundo branco.
+Campos: `id`, `nome`, `nota` (caminho no vault), `imagem` (nome do arquivo no vault), `cor` (fundo da seção, escuro), `corAcento`, `efeito` (`arrows|shadows|embers|spectral|wind|gold|hellsmoke|demonflame|gears`), `status` (`ativo|ausente|morto`), `rotulo` (opcional: "Ainda dorme"), `info` (pares curtos), `descricao` (voz do cronista, 2–3 frases, fatos com sessão no vault), `frase` + `fraseSessao` (fala **real** do vault, nunca inventada), `primeiraSessao`, `recorte` (PNG/WebP transparente em `public/recortes/`, gerado com `node scripts/recortar.mjs <img> public/recortes/<id>.webp` quando o fundo é liso; a figura sai do arco).
 
 Checklist:
 1. Fatos: confira em `vault/Resumos/` (grep pelo nome e apelidos). Cite só o que está escrito.

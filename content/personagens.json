@@ -1,5 +1,5 @@
 {
-  "$comment": "Jogadores na landing, na ordem de exibição. status: ativo | ausente | morto. efeito: arrows | shadows | embers | spectral | wind | gold | hellsmoke | demonflame | gears. imagem = nome do arquivo no vault (Imagens/...). cor = fundo da seção. frase/fraseSessao: fala real, citada com a sessão. Ordem = ordem de entrada na campanha.",
+  "$comment": "Jogadores na landing, na ordem de exibição. status: ativo | ausente | morto. efeito: arrows | shadows | embers | spectral | wind | gold | hellsmoke | demonflame | gears. imagem = nome do arquivo no vault (Imagens/...). cor = fundo da seção. frase/fraseSessao: fala real, citada com a sessão. Ordem = ordem de entrada na campanha. recorte: imagem com fundo transparente em public/recortes (gere com scripts/recortar.mjs); tem prioridade sobre imagem.",
   "personagens": [
     {
       "id": "mike",
@@ -17,7 +17,8 @@
       "descricao": "Arqueiro de Lys. Carrega no lampião a alma da própria mãe e, no bolso, uma ampulheta cuja areia ninguém sabe para onde escorre. Estas páginas foram escritas pelos olhos dele, e olhos também se enganam.",
       "frase": "Olhe para minha luva.",
       "fraseSessao": 57,
-      "primeiraSessao": 1
+      "primeiraSessao": 1,
+      "recorte": "/recortes/mike.webp"
     },
     {
       "id": "kael",
@@ -37,7 +38,7 @@
       "frase": "VAI DORMIR MIKE!",
       "fraseSessao": 23,
       "primeiraSessao": 1,
-      "mesclar": "multiply"
+      "recorte": "/recortes/kael.webp"
     },
     {
       "id": "bhalin",
@@ -99,7 +100,8 @@
       "descricao": "Tiefling de quinhentos e onze anos, terno impecável e um sorriso que nunca se explica. Em Mime dizem que ele saiu da Sombra Eterna, e ele nunca desmentiu. Seus golpes não perguntam de que lado você está. Foi ele quem juntou o grupo para invadir o Rei.",
       "frase": "",
       "fraseSessao": null,
-      "primeiraSessao": 3
+      "primeiraSessao": 3,
+      "recorte": "/recortes/paimon.webp"
     },
     {
       "id": "ophilia",
@@ -156,7 +158,8 @@
       "descricao": "Renascido do Aço: setecentos e cinquenta e dois quilos de metal e um caderno onde anota tudo, até o que os outros preferiam esquecer. Achou a passagem do beco, derrubou um telhado inteiro sobre Eris e viu o próprio braço crescer de novo, como se o corpo se recusasse a perder.",
       "frase": "",
       "fraseSessao": null,
-      "primeiraSessao": 30
+      "primeiraSessao": 30,
+      "recorte": "/recortes/corvo.webp"
     },
     {
       "id": "zadrak",
