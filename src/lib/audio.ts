@@ -20,7 +20,7 @@ interface Pattern {
 
 /** Temas dos jogadores (8 colcheias em loop). */
 const MOTIFS: Record<string, Pattern> = {
-  mike: { steps: [62, 65, 69, 74, 72, 69, 65, 69], bpm: 84, voice: 'harp', root: 38, gain: 0.9 },
+  mike: { steps: [62, 69, 74, 76, 74, 69, 65, 69], bpm: 78, voice: 'celesta', root: 38, gain: 0.8 },
   kael: { steps: [46, null, 49, null, 53, null, 52, null], bpm: 58, voice: 'pad', root: 34, gain: 0.8 },
   bhalin: { steps: [65, 69, 72, 69, 70, 67, 64, 67], bpm: 104, voice: 'marimba', root: 41, gain: 0.8 },
   annatar: { steps: [69, 67, 64, null, 62, 64, 60, null], bpm: 56, voice: 'musicbox', root: 45, gain: 0.7 },
@@ -248,6 +248,28 @@ class SoundEngine {
       const notes = m.steps.filter((x): x is number => x !== null).slice(0, 3);
       notes.forEach((n, i) => this.note(n, m.voice, t + i * 0.06, 0.7 * m.gain));
     }
+  }
+
+  // ---------------- gota d'água (efeito do Mike) ----------------
+  /** "plic" curto: seno com queda rápida de afinação, bem baixinho */
+  drop() {
+    if (!this.on || !this.ctx) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime + 0.005;
+    const f0 = 900 + Math.random() * 700;
+    const o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f0 * 2.2, t + 0.05);
+    o.frequency.exponentialRampToValueAtTime(f0 * 0.6, t + 0.16);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.05, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+    o.connect(g).connect(this.master);
+    g.connect(this.delay);
+    o.start(t);
+    o.stop(t + 0.25);
   }
 
   // ---------------- mergulho no O ----------------

@@ -13,11 +13,13 @@ import { Gold } from './Gold';
 import { HellSmoke } from './HellSmoke';
 import { Shadows } from './Shadows';
 import { Spectral } from './Spectral';
+import { Water } from './Water';
 import { Wind } from './Wind';
 
 /** Registro de efeitos. Os que faltam caem no fallback (nada) até serem feitos. */
 const registry: Partial<Record<FxId, ComponentType<FxProps>>> = {
   arrows: Arrows,
+  water: Water,
   shadows: Shadows,
   embers: Embers,
   spectral: Spectral,
