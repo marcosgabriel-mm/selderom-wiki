@@ -4,6 +4,7 @@ import progressoJson from '../../content/progresso.json';
 
 export type FxId =
   | 'arrows'
+  | 'water'
   | 'shadows'
   | 'embers'
   | 'spectral'
