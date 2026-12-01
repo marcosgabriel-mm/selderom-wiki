@@ -1,0 +1,25 @@
+{
+  "$comment": "Regras de sincronização vault -> site. Edite à vontade; rode `npm run sync` depois.",
+  "vaultPath": "~/Downloads/seldrom",
+  "exclude": [
+    ".obsidian/**",
+    ".claude/**",
+    ".trash/**",
+    "Arquivos/**",
+    "**/*.pdf",
+    "**/README.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "Teorias/Atualização de Fatos - Documentos do Jogador do Kael.md",
+    "Teorias/Atualização de Fatos - Cadernos do Corvo.md",
+    "Teorias/Revisão de Confiança *.md"
+  ],
+  "includeExtensions": [".md", ".canvas", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".wav", ".mp3", ".ogg", ".m4a"],
+  "sanitize": {
+    "$comment": "Linhas de autor do Discord (**apelido** (data):) viram só a data. Frases abaixo são removidas.",
+    "authorLine": true,
+    "removePatterns": [
+      "^> Fonte: canal #personagens-jogadores.*$"
+    ]
+  }
+}

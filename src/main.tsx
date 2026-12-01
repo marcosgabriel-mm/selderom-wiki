@@ -1,0 +1,25 @@
+import { StrictMode, Suspense, lazy } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import './styles/global.css';
+
+const Landing = lazy(() => import('./landing/Landing'));
+const WikiApp = lazy(() => import('./wiki/WikiApp'));
+const MapPage = lazy(() => import('./map/MapPage'));
+const OpenRouterCallback = lazy(() => import('./ai/OpenRouterCallback'));
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#050506' }} />}>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/wiki/*" element={<WikiApp />} />
+          <Route path="/mapa" element={<MapPage />} />
+          <Route path="/ia/callback" element={<OpenRouterCallback />} />
+          <Route path="*" element={<Landing />} />
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
+  </StrictMode>,
+);

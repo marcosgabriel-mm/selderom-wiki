@@ -1,0 +1,79 @@
+{
+  "$comment": "As Filhas do Maestro. revelado=false → silhueta preta com '???'. morto=true → efeito de dissolução. imagem = arquivo no vault (Imagens/...) ou vazio. Quem decide o que foi revelado é você.",
+  "titulo": "As Filhas do Maestro",
+  "subtitulo": "Oito filhas, uma para cada nota da escala. Ouvimos duas. As outras seis ainda não entraram na música.",
+  "filhas": [
+    {
+      "id": "sonata",
+      "nome": "Sonata",
+      "nota": "Personagens/Arautos do Desconhecido/Sonata.md",
+      "revelado": true,
+      "morto": true,
+      "imagem": "Elise.png",
+      "epigrafe": "Usava o nome de Elise. Foi a primeira nota a se calar."
+    },
+    {
+      "id": "resonance",
+      "nome": "Resonance",
+      "nota": "Personagens/Arautos do Desconhecido/Resonance.md",
+      "revelado": true,
+      "morto": false,
+      "imagem": "",
+      "epigrafe": "Chegou no último compasso do segundo arco, matou quem havia devorado o Aldebaran e talvez tenha ficado com o que restou dele."
+    },
+    {
+      "id": "filha-3",
+      "nome": "",
+      "nota": "",
+      "revelado": false,
+      "morto": false,
+      "imagem": "",
+      "epigrafe": ""
+    },
+    {
+      "id": "filha-4",
+      "nome": "",
+      "nota": "",
+      "revelado": false,
+      "morto": false,
+      "imagem": "",
+      "epigrafe": ""
+    },
+    {
+      "id": "filha-5",
+      "nome": "",
+      "nota": "",
+      "revelado": false,
+      "morto": false,
+      "imagem": "",
+      "epigrafe": ""
+    },
+    {
+      "id": "filha-6",
+      "nome": "",
+      "nota": "",
+      "revelado": false,
+      "morto": false,
+      "imagem": "",
+      "epigrafe": ""
+    },
+    {
+      "id": "filha-7",
+      "nome": "",
+      "nota": "",
+      "revelado": false,
+      "morto": false,
+      "imagem": "",
+      "epigrafe": ""
+    },
+    {
+      "id": "filha-8",
+      "nome": "",
+      "nota": "",
+      "revelado": false,
+      "morto": false,
+      "imagem": "",
+      "epigrafe": ""
+    }
+  ]
+}

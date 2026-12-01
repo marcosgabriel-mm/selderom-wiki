@@ -1,0 +1,41 @@
+{
+  "$comment": "Pinos do mapa. x/y normalizados (0..1) sobre a imagem. nota = caminho no vault (opcional). Abra /mapa?editar para clicar no mapa e copiar coordenadas.",
+  "mapas": [
+    {
+      "id": "selderom",
+      "nome": "Selderom",
+      "imagem": "mapa_selderom.jpg",
+      "pinos": [
+        { "id": "serentia", "nome": "Serentia", "sub": "Lys, a capital", "x": 0.554, "y": 0.324, "nota": "Historia/Serentia/Serentia Geral.md", "mapa": "serentia", "destaque": true },
+        { "id": "sorvine", "nome": "Sorvine", "sub": "e sua versão onírica", "x": 0.493, "y": 0.571, "nota": "Historia/Mapa/Sorvine Onírica.md", "destaque": true },
+        { "id": "mirlana", "nome": "Mirlana", "x": 0.543, "y": 0.602 },
+        { "id": "krondur", "nome": "Krondur", "sub": "onde quem dorme não acorda", "x": 0.539, "y": 0.65, "destaque": true },
+        { "id": "arindor", "nome": "Arindor", "x": 0.561, "y": 0.524 },
+        { "id": "mime", "nome": "Mime", "x": 0.371, "y": 0.49 },
+        { "id": "eterna-sombra", "nome": "Eterna Sombra", "x": 0.243, "y": 0.429 },
+        { "id": "marca", "nome": "???", "sub": "uma mancha que cresce", "x": 0.7, "y": 0.257 },
+        { "id": "arethar", "nome": "Arethar", "x": 0.85, "y": 0.657 },
+        { "id": "zhoria", "nome": "Zhöria", "x": 0.621, "y": 0.895 },
+        { "id": "shairam", "nome": "Shairam", "x": 0.129, "y": 0.081 },
+        { "id": "lotrian", "nome": "Lotrian", "sub": "terra do Annatar", "x": 0.171, "y": 0.738 },
+        { "id": "yevh", "nome": "Montanhas de Yevh", "x": 0.064, "y": 0.419 },
+        { "id": "reteria-norte", "nome": "Retéria do Norte", "x": 0.893, "y": 0.143 },
+        { "id": "reteria-sul", "nome": "Retéria do Sul", "x": 0.9, "y": 0.352 }
+      ]
+    },
+    {
+      "id": "serentia",
+      "nome": "Cidade de Lys",
+      "imagem": "mapa_serentia.png",
+      "pinos": [
+        { "id": "palacio", "nome": "Palácio da Alvorada", "x": 0.4, "y": 0.39, "nota": "Historia/Serentia/Palácio da Alvorada.md" },
+        { "id": "igreja", "nome": "Igreja de Solis", "x": 0.495, "y": 0.45, "nota": "Historia/Serentia/A Igreja de Solis.md" },
+        { "id": "biblioteca", "nome": "Biblioteca de Serentia", "x": 0.473, "y": 0.485, "nota": "Historia/Serentia/Biblioteca de Serentia.md" },
+        { "id": "centro", "nome": "Centro Comercial", "x": 0.594, "y": 0.535, "nota": "Historia/Serentia/O Centro Comercial.md" },
+        { "id": "taverna", "nome": "Taverna do Sol Nascente", "x": 0.5, "y": 0.375, "nota": "Historia/Serentia/Taverna do Sol Nascente.md" },
+        { "id": "quartel", "nome": "Quartel de Serentia", "x": 0.725, "y": 0.39, "nota": "Historia/Serentia/Quartel de Serentia.md" },
+        { "id": "melissa", "nome": "Misturas de Melissa", "x": 0.215, "y": 0.64, "nota": "Historia/Serentia/Misturas de Melissa.md" }
+      ]
+    }
+  ]
+}
