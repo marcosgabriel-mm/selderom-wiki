@@ -1822,3 +1822,85 @@ canvas.webgl,
     opacity: 0.8;
   }
 }
+
+/* ---------- cursor: o lampião das almas (só com mouse, só na landing) ---------- */
+html.cursor-custom,
+html.cursor-custom * {
+  cursor: none !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.cursor-dot[data-vivo],
+.cursor-ring[data-vivo] {
+  opacity: 1;
+}
+.cursor-dot[data-fora],
+.cursor-ring[data-fora] {
+  opacity: 0;
+}
+
+.cursor-dot i,
+.cursor-ring i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.cursor-dot i {
+  width: 6px;
+  height: 6px;
+  background: var(--bone);
+  /* contorno de tinta: o ponto não some no fundo claro do hero */
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 55%, transparent);
+  transition: scale 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+}
+.cursor-dot[data-alvo] i {
+  scale: 0.4;
+  opacity: 0.6;
+}
+
+.cursor-ring {
+  --cur: var(--soul);
+}
+.cursor-ring i {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--cur);
+  box-shadow:
+    0 0 12px color-mix(in srgb, var(--cur) 30%, transparent),
+    inset 0 0 8px color-mix(in srgb, var(--cur) 18%, transparent);
+  opacity: 0.85;
+  transition:
+    width 0.45s var(--ease-out),
+    height 0.45s var(--ease-out),
+    scale 0.2s var(--ease-out),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.cursor-ring[data-alvo] i {
+  width: 56px;
+  height: 56px;
+  background: color-mix(in srgb, var(--cur) 6%, transparent);
+}
+.cursor-ring[data-press] i {
+  scale: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot i,
+  .cursor-ring i {
+    transition: none;
+  }
+}

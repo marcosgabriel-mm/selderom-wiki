@@ -7,6 +7,7 @@ import { sound } from '../lib/audio';
 import type { SiteIndex } from '../lib/content-types';
 import { SoundToggle } from '../lib/SoundToggle';
 import { antagonistas, personagens } from './data';
+import { Cursor } from './Cursor';
 import './landing.css';
 import { loadIndex, mediaFor, preloadImage } from './media';
 import { Scene } from './scene/Scene';
@@ -215,6 +216,7 @@ export default function Landing() {
       <div className="portal" ref={portal} aria-hidden />
       {sample && <Scene sample={sample} />}
       <div className="grain" aria-hidden />
+      <Cursor />
 
       <Loader phase={phase} progress={loaded} onEnter={enter} />
 
