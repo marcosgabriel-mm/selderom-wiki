@@ -74,6 +74,9 @@ export default function Landing() {
           return (m ? preloadImage(m.src) : Promise.resolve()).then(tick);
         }),
       );
+      await Promise.all(
+        personagens.filter((p) => p.recorte).map((p) => preloadImage(p.recorte!)),
+      );
     });
 
     const onMove = (e: PointerEvent) => {

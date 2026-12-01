@@ -682,6 +682,44 @@ canvas.webgl,
   inset: 0;
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
 }
+/* recorte: a figura fica de pé na frente de um arco desenhado e sai da moldura */
+.arch.has-cutout {
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  isolation: auto;
+}
+.arch.has-cutout::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid color-mix(in oklab, var(--pa) 45%, transparent);
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, color-mix(in oklab, var(--pa) 22%, transparent), transparent 70%);
+}
+.arch.has-cutout::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -3%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
+  z-index: -1;
+}
+.arch.has-cutout img {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 118%;
+  height: 116%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: translateX(-50%) scale(calc(1.02 - var(--local, 0) * 0.04));
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
+}
+
 /* ausentes: desbotados, como uma lembrança que escapa */
 .status-ausente .arch img {
   filter: saturate(0.35) brightness(0.85) blur(0.4px);

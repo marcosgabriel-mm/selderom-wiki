@@ -105,8 +105,10 @@ function PlayerPortrait({
       className={`jog-portrait side-${side} st-${state} status-${p.status}`}
       style={{ ['--pc' as string]: p.cor, ['--pa' as string]: p.corAcento }}
     >
-      <div className="arch">
-        {media ? (
+      <div className={`arch ${p.recorte ? 'has-cutout' : ''}`}>
+        {p.recorte ? (
+          <img src={p.recorte} alt={p.nome} draggable={false} />
+        ) : media ? (
           <img src={media.src} alt={p.nome} draggable={false} style={p.mesclar ? { mixBlendMode: p.mesclar } : undefined} />
         ) : (
           <div className="arch-empty" />
