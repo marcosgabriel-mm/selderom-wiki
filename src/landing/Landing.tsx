@@ -76,7 +76,12 @@ export default function Landing() {
         }),
       );
       await Promise.all(
-        personagens.filter((p) => p.recorte).map((p) => preloadImage(p.recorte!)),
+        [
+          ...personagens.map((p) => p.recorte),
+          ...antagonistas.filhas.flatMap((f) => [f.recorte, f.brilho]),
+        ]
+          .filter((src): src is string => Boolean(src))
+          .map((src) => preloadImage(src)),
       );
     });
 

@@ -18,6 +18,8 @@ export function Dissolve({ src, progress, active }: { src: string; progress: num
   }>({ img: null, noise: null, out: null, h: 0, ash: [] });
   const prog = useRef(progress);
   prog.current = progress;
+  const ativo = useRef(active);
+  ativo.current = active;
 
   useEffect(() => {
     const img = new Image();
@@ -87,13 +89,21 @@ export function Dissolve({ src, progress, active }: { src: string; progress: num
         if (d > band) {
           dst[k + 3] = 0;
         } else if (d > 0) {
-          // borda de brasa
+          // borda de brasa (só onde há figura: num recorte o fundo vazio não queima).
+          // Fora de foco a brasa apaga e fica só a borda carbonizada.
           const e = 1 - d / band;
-          dst[k] = 255 * e + 40;
-          dst[k + 1] = 120 * e * e + 20;
-          dst[k + 2] = 70 * e * e;
-          dst[k + 3] = 255;
-          if (Math.random() < 0.0009 && s.ash.length < 500) {
+          if (ativo.current) {
+            dst[k] = 255 * e + 40;
+            dst[k + 1] = 120 * e * e + 20;
+            dst[k + 2] = 70 * e * e;
+          } else {
+            const c = 14 + 26 * e;
+            dst[k] = c;
+            dst[k + 1] = c * 0.86;
+            dst[k + 2] = c * 0.8;
+          }
+          dst[k + 3] = src[k + 3];
+          if (src[k + 3] > 60 && Math.random() < 0.0009 && s.ash.length < 500) {
             s.ash.push({ x, y, vx: (Math.random() - 0.5) * 0.6, vy: -0.4 - Math.random() * 0.9, life: 1 });
           }
         } else {

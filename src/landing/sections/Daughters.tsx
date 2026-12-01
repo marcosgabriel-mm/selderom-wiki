@@ -1,27 +1,48 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { SiteIndex } from '../../lib/content-types';
 import { music } from '../../lib/audio';
-import { antagonistas, type Filha } from '../data';
+import { antagonistas, personagens, type Filha } from '../data';
 import { mediaFor, noteIdFromPath } from '../media';
+import { live } from '../store';
 import { Dissolve } from './Dissolve';
 
-const SOLFEJO = ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si', 'Dó'];
+const SOLFEJO = ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'];
+const EXTENSO = ['nenhum', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
+
+/** título do fundo do mergulho, contado dos dados: "Nove nomes. Cinco ainda respondem." */
+function chamada() {
+  const n = personagens.length;
+  const vivos = personagens.filter((p) => p.status === 'ativo').length;
+  const num = (x: number) => EXTENSO[x] ?? String(x);
+  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+  if (vivos === n) return `${cap(num(n))} nomes. Todos ainda respondem.`;
+  if (vivos === 1) return `${cap(num(n))} nomes. Só um ainda responde.`;
+  return `${cap(num(n))} nomes. ${cap(num(vivos))} ainda respondem.`;
+}
+
+/** telas de scroll do mergulho no espelho d'água, no fim da seção (ponte para os jogadores) */
+const MERGULHO = 1.8;
+
+const suave = (a: number, b: number, x: number) => {
+  const t = gsap.utils.clamp(0, 1, (x - a) / (b - a));
+  return t * t * (3 - 2 * t);
+};
 
 /**
  * Posições do retrato de família (x em % da largura, fileira de trás/frente).
- * A ordem de entrada preenche do centro para as pontas.
+ * Sete filhas: quatro na frente e três atrás, nos vãos. A ordem de entrada
+ * preenche do centro para as pontas.
  */
 const SLOTS: { x: number; row: 'front' | 'back' }[] = [
-  { x: 40, row: 'front' },
-  { x: 60, row: 'front' },
-  { x: 43.5, row: 'back' },
-  { x: 56.5, row: 'back' },
-  { x: 20, row: 'front' },
-  { x: 80, row: 'front' },
-  { x: 30.5, row: 'back' },
-  { x: 69.5, row: 'back' },
+  { x: 38, row: 'front' },
+  { x: 62, row: 'front' },
+  { x: 50, row: 'back' },
+  { x: 26, row: 'back' },
+  { x: 74, row: 'back' },
+  { x: 14, row: 'front' },
+  { x: 86, row: 'front' },
 ];
 
 /** As Filhas do Maestro: a cada scroll uma entra no retrato, até a família ficar completa. */
@@ -34,12 +55,28 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
   const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
+    const el = section.current!;
+    const retrato = n + 1.4;
+    let antes = 0;
     const st = ScrollTrigger.create({
-      trigger: section.current,
+      trigger: el,
       start: 'top top',
       end: 'bottom bottom',
       onUpdate: (s) => {
-        const pos = s.progress * (n + 1.4) - 1;
+        // em telas: primeiro o retrato, depois o mergulho
+        const x = s.progress * (retrato + MERGULHO);
+        const m = gsap.utils.clamp(0, 1, (x - retrato) / MERGULHO);
+        // estado por frame vai direto no CSS (sem re-render)
+        // os textos saem antes de a câmera descer (senão sobem por cima do menu do topo)
+        el.style.setProperty('--textos', (1 - suave(0, 0.08, m)).toFixed(4));
+        el.style.setProperty('--desce', suave(0.06, 0.6, m).toFixed(4));
+        el.style.setProperty('--fundo', suave(0.1, 0.85, m).toFixed(4));
+        el.style.setProperty('--titulo', suave(0.55, 0.85, m).toFixed(4));
+        if (antes < 0.4 && m >= 0.4) music.mergulho();
+        else if (antes >= 0.4 && m < 0.4) music.mergulho(true);
+        antes = m;
+
+        const pos = Math.min(x, retrato) - 1;
         const i = Math.min(n - 1, Math.floor(pos));
         setLocal(gsap.utils.clamp(0, 1, pos - i));
         setActive((prev) => {
@@ -58,61 +95,86 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
   const known = filhas.filter((f) => f.revelado).length;
   const focus = active < 0 ? -1 : hover !== null && hover <= active ? hover : active;
   const focused = focus >= 0 ? filhas[focus] : null;
+  // no celular o retrato corre para deixar a filha em foco no meio da tela
+  const focoX = complete || focus < 0 ? 50 : (SLOTS[focus] ?? SLOTS[focus % SLOTS.length]).x;
 
   return (
     <section
       id="filhas"
       className={`filhas ${complete ? 'is-complete' : ''}`}
       ref={section}
-      style={{ height: `${(n + 2.4) * 100}vh` }}
+      style={{
+        height: `${(n + 2.4 + MERGULHO) * 100}vh`,
+        ['--pc' as string]: personagens[0]?.cor ?? '#050506',
+      }}
     >
       <div className="filhas-stage">
-        <header className={`filhas-head ${active < 0 ? 'is-intro' : ''}`}>
-          <p className="eyebrow">Antagonistas</p>
-          <h2>{antagonistas.titulo}</h2>
-          <p className="filhas-sub">{antagonistas.subtitulo}</p>
+        <Petalas on={active >= 0} camada="back" />
+
+        {/* o mundo do retrato: sobe e cresce quando a câmera desce para a água */}
+        <div className="filhas-mundo">
+          <header className={`filhas-head ${active < 0 ? 'is-intro' : ''}`}>
+            <p className="eyebrow">Antagonistas</p>
+            <h2>{antagonistas.titulo}</h2>
+            <p className="filhas-sub">{antagonistas.subtitulo}</p>
+          </header>
+
+          <div
+            className="portrait-frame"
+            aria-label="Retrato das Filhas do Maestro"
+            style={{ ['--foco' as string]: String(focoX) }}
+          >
+            <div className="portrait-light" />
+            <div className="portrait-water" aria-hidden />
+            {filhas.map((f, i) => (
+              <Figure
+                key={f.id}
+                filha={f}
+                order={i}
+                slot={SLOTS[i] ?? SLOTS[i % SLOTS.length]}
+                shown={i <= active}
+                current={i === active}
+                dissolve={i === active ? local * 0.42 : i < active ? 0.42 : 0}
+                index={index}
+                onHover={(on) => setHover(on ? i : null)}
+              />
+            ))}
+            <div className="portrait-flash" />
+          </div>
+
+          <div className={`filha-caption ${focused ? 'is-on' : ''}`} aria-live="polite">
+            {focused && (
+              <>
+                <span className="filha-num">
+                  {String(focus + 1).padStart(2, '0')} / {String(n).padStart(2, '0')} · {SOLFEJO[focus] ?? ''}
+                </span>
+                <h3 className={focused.revelado ? '' : 'is-unknown'}>
+                  {focused.revelado && focused.nome ? focused.nome : '???'}
+                </h3>
+                <p>
+                  {focused.morto && <span className="filha-dead">Silenciada</span>}
+                  {focused.revelado ? focused.epigrafe : 'Ainda não entrou na música.'}
+                </p>
+              </>
+            )}
+          </div>
+
+          <p className={`portrait-note ${complete ? 'is-on' : ''}`}>
+            Retrato incompleto · {known} de {n} identificadas
+          </p>
+
+          <Staff filhas={filhas} active={active} />
+        </div>
+
+        <Mergulho />
+
+        <header className="mergulho-titulo" aria-hidden>
+          <p className="eyebrow">Jogadores</p>
+          <h2>{chamada()}</h2>
         </header>
 
-        <div className="portrait-frame" aria-label="Retrato das Filhas do Maestro">
-          <div className="portrait-light" />
-          {filhas.map((f, i) => (
-            <Figure
-              key={f.id}
-              filha={f}
-              order={i}
-              slot={SLOTS[i] ?? SLOTS[i % SLOTS.length]}
-              shown={i <= active}
-              current={i === active}
-              dissolve={i === active ? local * 0.42 : i < active ? 0.42 : 0}
-              index={index}
-              onHover={(on) => setHover(on ? i : null)}
-            />
-          ))}
-          <div className="portrait-flash" />
-        </div>
-
-        <div className={`filha-caption ${focused ? 'is-on' : ''}`} aria-live="polite">
-          {focused && (
-            <>
-              <span className="filha-num">
-                {String(focus + 1).padStart(2, '0')} / {String(n).padStart(2, '0')} · {SOLFEJO[focus] ?? ''}
-              </span>
-              <h3 className={focused.revelado ? '' : 'is-unknown'}>
-                {focused.revelado && focused.nome ? focused.nome : '???'}
-              </h3>
-              <p>
-                {focused.morto && <span className="filha-dead">Silenciada</span>}
-                {focused.revelado ? focused.epigrafe : 'Ainda não entrou na música.'}
-              </p>
-            </>
-          )}
-        </div>
-
-        <p className={`portrait-note ${complete ? 'is-on' : ''}`}>
-          Retrato incompleto · {known} de {n} identificadas
-        </p>
-
-        <Staff filhas={filhas} active={active} />
+        <Petalas on={active >= 0} camada="front" />
+        <AguaFiltro />
       </div>
     </section>
   );
@@ -138,31 +200,53 @@ function Figure({
   onHover: (on: boolean) => void;
 }) {
   const media = mediaFor(index, filha.imagem);
+  const src = filha.recorte ?? media?.src ?? null;
+  const cutout = Boolean(filha.recorte || media?.alpha);
   const kind = !filha.revelado ? 'unknown' : filha.morto ? 'dead' : 'known';
   const href = filha.revelado && filha.nota ? `/wiki/${noteIdFromPath(filha.nota)}` : undefined;
+  const brilho = filha.brilho ? (
+    <img className="figure-brilho" src={filha.brilho} alt="" aria-hidden draggable={false} />
+  ) : null;
 
   const body =
-    kind === 'dead' && media ? (
-      <Dissolve src={media.src} progress={dissolve} active={current} />
-    ) : media ? (
-      <img src={media.src} alt={filha.revelado ? filha.nome : 'Filha desconhecida'} draggable={false} />
+    kind === 'dead' && src ? (
+      <Dissolve src={src} progress={dissolve} active={current} />
+    ) : src ? (
+      <>
+        <img src={src} alt={filha.revelado ? filha.nome : 'Filha desconhecida'} draggable={false} />
+        {brilho}
+      </>
     ) : (
       <Silhouette variant={order} />
     );
 
+  // reflexo na água: a morta continua inteira ali, a água ainda lembra dela
+  const reflex =
+    cutout && src ? (
+      <div className="figure-reflex" aria-hidden>
+        <img src={src} alt="" draggable={false} />
+        {brilho}
+      </div>
+    ) : null;
+
   const cls = [
     'figure',
     `row-${slot.row}`,
-    media?.alpha ? 'is-cutout' : '',
+    cutout ? 'is-cutout' : '',
+    src ? '' : 'is-vazio',
     `kind-${kind}`,
     shown ? 'is-shown' : '',
     current ? 'is-current' : '',
   ].join(' ');
 
   // --spread (CSS) afasta as figuras do centro no celular
-  const style = { left: `calc(50% + ${slot.x - 50}% * var(--spread, 1))`, ['--d' as string]: `${(order % 4) * 0.04}s` };
+  const style = {
+    left: `calc(50% + ${slot.x - 50}% * var(--spread, 1))`,
+    ['--d' as string]: `${(order % 4) * 0.04}s`,
+  };
   const inner = (
     <>
+      {reflex}
       <div className="figure-body">{body}</div>
       <span className="figure-tag">{filha.revelado && filha.nome ? filha.nome : '???'}</span>
     </>
@@ -185,6 +269,80 @@ function Figure({
     <div className={cls} style={style} onMouseEnter={() => onHover(true)} onMouseLeave={() => onHover(false)}>
       {inner}
     </div>
+  );
+}
+
+/**
+ * Pétalas cor de sangue caindo devagar pelo retrato. Duas camadas: atrás das figuras
+ * e na frente, maiores e desfocadas. Só CSS (transform), nada por frame em JS.
+ */
+function Petalas({ on, camada }: { on: boolean; camada: 'back' | 'front' }) {
+  const petalas = useMemo(() => {
+    const total = live.tier === 'high' ? 18 : 10;
+    const n = camada === 'front' ? Math.round(total * 0.35) : total;
+    let seed = camada === 'front' ? 11 : 5;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    return Array.from({ length: n }, () => ({
+      '--x': `${rnd() * 100}%`,
+      '--dx': `${(rnd() - 0.35) * 28}vw`,
+      '--dur': `${13 + rnd() * 11}s`,
+      '--delay': `${-rnd() * 24}s`,
+      '--size': `${(camada === 'front' ? 11 : 5) + rnd() * 7}px`,
+      '--spin': `${(rnd() > 0.5 ? 1 : -1) * (200 + rnd() * 420)}deg`,
+      '--flip': `${1.4 + rnd() * 2.2}s`,
+    })) as CSSProperties[];
+  }, [camada]);
+  return (
+    <div className={`petalas is-${camada} ${on ? 'is-on' : ''}`} aria-hidden>
+      {petalas.map((style, i) => (
+        <span key={i} className="petala" style={style}>
+          <i />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Passagem para os jogadores: a superfície atravessa a tela, a água assume a cor do
+ * primeiro jogador (o mesmo fundo da seção dele, para a emenda não aparecer), com
+ * raios de luz vindos de cima e bolhas subindo.
+ */
+function Mergulho() {
+  const bolhas = useMemo(() => {
+    let seed = 3;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    return Array.from({ length: live.tier === 'high' ? 16 : 9 }, () => ({
+      '--x': `${4 + rnd() * 92}%`,
+      '--size': `${3 + rnd() * 9}px`,
+      '--dur': `${5 + rnd() * 6}s`,
+      '--delay': `${-rnd() * 10}s`,
+      '--sway': `${(rnd() - 0.5) * 6}vw`,
+    })) as CSSProperties[];
+  }, []);
+  return (
+    <div className="mergulho" aria-hidden>
+      <div className="mergulho-agua" />
+      <div className="mergulho-raios" />
+      <div className="mergulho-bolhas">
+        {bolhas.map((style, i) => (
+          <span key={i} style={style} />
+        ))}
+      </div>
+      <div className="mergulho-superficie" />
+    </div>
+  );
+}
+
+/** ondulação do reflexo (turbulência parada; quem se mexe é a luz da água) */
+function AguaFiltro() {
+  return (
+    <svg className="agua-defs" width="0" height="0" aria-hidden>
+      <filter id="filhas-agua" x="-5%" y="0" width="110%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.07" numOctaves="2" seed="4" result="ruido" />
+        <feDisplacementMap in="SourceGraphic" in2="ruido" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
   );
 }
 

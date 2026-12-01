@@ -45,6 +45,10 @@ export interface Filha {
   morto: boolean;
   imagem: string;
   epigrafe: string;
+  /** retrato com fundo transparente (public/recortes/filhas/...), tem prioridade sobre `imagem` */
+  recorte?: string;
+  /** camada que pulsa por cima do recorte (ex.: os olhos da Resonance) */
+  brilho?: string;
 }
 
 export const personagens = personagensJson.personagens as unknown as Personagem[];

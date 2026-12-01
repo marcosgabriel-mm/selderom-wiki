@@ -272,6 +272,68 @@ class SoundEngine {
     o.stop(t + 0.25);
   }
 
+  // ---------------- mergulho no espelho d'água (Filhas → jogadores) ----------------
+  /**
+   * Atravessar a água do retrato: a superfície rompendo, bolhas subindo e o mundo
+   * ouvido de dentro d'água por uns segundos. back = voltando à tona (só o estalo, leve).
+   */
+  mergulho(back = false) {
+    if (!this.on || !this.ctx) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime + 0.01;
+    this.noise(t, back ? 0.35 : 0.6, 'lowpass', back ? 1800 : 2600, 220, back ? 0.1 : 0.22);
+    if (back) return;
+    // bolhas: senos curtos que sobem de afinação
+    let bt = t + 0.22;
+    for (let i = 0; i < 7; i++) {
+      bt += 0.07 + Math.random() * 0.13;
+      const f0 = 300 + Math.random() * 500;
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f0, bt);
+      o.frequency.exponentialRampToValueAtTime(f0 * 2.4, bt + 0.07);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, bt);
+      g.gain.exponentialRampToValueAtTime(0.035, bt + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, bt + 0.09);
+      o.connect(g).connect(this.master);
+      o.start(bt);
+      o.stop(bt + 0.1);
+    }
+    // ouvido de dentro d'água: o filtro geral fecha e só reabre devagar
+    const f = this.tone.frequency;
+    f.cancelScheduledValues(t);
+    f.setValueAtTime(Math.max(60, f.value), t);
+    f.exponentialRampToValueAtTime(650, t + 0.25);
+    f.setValueAtTime(650, t + 1.4);
+    f.exponentialRampToValueAtTime(20000, t + 3.8);
+  }
+
+  // ---------------- a noite da chegada (jogadores → progresso) ----------------
+  /** a câmera recua até a linha do tempo: uma corda de harpa por personagem, subindo devagar */
+  fios() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    const escala = [50, 53, 57, 60, 62, 65, 69, 72, 74, 77];
+    escala.slice(0, 9).forEach((m, i) => this.note(m, 'harp', t + i * 0.11 + Math.random() * 0.03, 0.42 - i * 0.025));
+  }
+
+  // ---------------- o mapa se abre e vira rede (progresso → mundo → registros) ----------------
+  /** pergaminho se deitando na mesa: um sopro de papel */
+  papel() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.9, 'bandpass', 900, 3400, 0.05, 0.8);
+    this.noise(t + 0.25, 0.5, 'highpass', 4200, 2600, 0.025);
+  }
+
+  /** os lugares se ligam: três sinos, cada vez mais longe */
+  constelacao() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    [69, 76, 81].forEach((m, i) => this.note(m, 'celesta', t + i * 0.28, 0.5 - i * 0.12));
+  }
+
   // ---------------- assinaturas sonoras dos efeitos ----------------
   private noiseBuf: AudioBuffer | null = null;
   private noise(t: number, dur: number, type: BiquadFilterType, f0: number, f1: number, peak: number, q = 1) {
