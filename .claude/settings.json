@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run sync)",
+      "Bash(npm run content)",
+      "Bash(npm run build)",
+      "Bash(npx tsc:*)",
+      "Bash(node scripts/dev/shot.mjs:*)",
+      "Bash(node scripts/dev/sheet.mjs:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Edit(/home/marcosgabriel-mm/Downloads/seldrom/**)",
+      "Write(/home/marcosgabriel-mm/Downloads/seldrom/**)"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+# Conteúdo: como atualizar o site
+
+## Depois de cada sessão
+1. Atualize o vault no Obsidian, como sempre (`~/Downloads/seldrom`).
+2. `npm run sync`: copia o vault para `vault/`, aplicando os filtros de `content/site.config.json` e tirando apelidos do Discord.
+3. Rode a checagem de privacidade. O resultado precisa ser vazio:
+   ```bash
+   grep -rE 'Fuyuki|Pipopirito|Yakkuni|emanuelgondim|pedro H\.|Xícara de Leite|\*\*ID\*\*' vault/ public/data/ || echo ok
+   ```
+   Se entrou alguém novo na mesa, acrescente o apelido à lista acima e confira se o sanitizador o pega.
+4. `npm run content`: gera `public/data/` e `public/media/` e mostra os links quebrados.
+5. Ajustes à mão, se necessário:
+   - **Filha revelada ou morta:** `content/antagonistas.json` (`revelado`, `morto`, `nome`, `nota`, `imagem`, `epigrafe`). Quem decide é o usuário.
+   - **Jogador saiu, morreu ou entrou:** `content/personagens.json` (ver a skill `editar-personagem`).
+   - **Novo arco ou novo palpite de progresso:** `content/progresso.json`.
+   - **Novo lugar no mapa:** `content/mapa.json` (`/mapa?editar` mostra as coordenadas ao clicar).
+6. `npm run dev` e uma olhada rápida (skill `validar-visual`).
+7. Faça o commit (`content: sessão N`) e o deploy (skill `deploy`).
+
+## O que nunca entra no site
+- `Arquivos/`, PDFs e READMEs do vault.
+- Os documentos privados de outros jogadores (lista em `exclude`).
+- Apelidos de Discord e nomes reais.
+
+## Imagens
+- As imagens referenciadas por `content/*.json` usam o **nome do arquivo no vault** (ex.: `Mike reworked.png`). O pipeline converte para WebP.
+- Retratos dos jogadores: de preferência PNG com fundo transparente, 3:4, com pelo menos 1200px de altura, todos no mesmo estilo.
+- Filhas desconhecidas: pode usar a imagem real. O site pinta tudo de preto até `revelado: true`.

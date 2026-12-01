@@ -29,13 +29,15 @@ Site da mesa de RPG **Selderom**: landing em scroll, parcialmente 3D, e um wiki 
 ## Landing (`/`)
 1. **Loader/abertura:** as letras de SELDEROM se formam uma a uma, a partir de pó preto, enquanto os assets carregam. O loader vira o hero, sem corte.
 2. **Hero:** o nome em partículas. O mouse arrasta e desfaz as letras em pó preto, como a marca sombria, e elas se recompõem. O scroll faz a câmera entrar pelo "O".
-3. **Filhas do Maestro:** fundo preto total, uma por scroll, sobre uma pauta musical. Não revelada: silhueta e "???". Morta: efeito único (dissolução).
+3. **Filhas do Maestro:** fundo preto total, num **retrato de família**. A cada scroll uma filha entra e fica: duas fileiras preenchidas do centro para fora, com uma pauta musical embaixo (uma nota para cada filha). Não revelada: silhueta e "???". Morta: a foto queima (dissolução em cinzas, que fica parada a meio caminho). Com o retrato completo, um flash de câmera e a legenda "Retrato incompleto".
 4. **Jogadores:** um por scroll, alternando esquerda e direita. Cada um tem cor de fundo e efeito próprios que reagem ao mouse. Ausentes e mortos ganham um filtro de memória, diferente do usado nos antagonistas.
 5. **Progresso da história:** linha do tempo por arco, sessões clicáveis e o palpite da IA.
 6. **Mundo:** mapa 3D parcial (plano inclinado, névoa, pinos de luz). A versão completa fica em `/mapa`.
 7. **Final:** grafo 3D do vault, com o convite "Explore os arquivos" levando a `/wiki`.
 
-Som ambiente procedural (WebAudio): começa desligado, com botão. Respeita `prefers-reduced-motion`. No celular a experiência é a mesma, com menos partículas.
+Som procedural (WebAudio, `src/lib/audio.ts`): começa desligado, e a escolha "Entrar com som" fica salva. A página compõe uma trilha com o scroll: zumbido e vento no hero, o som de atravessar a marca ao entrar no O, a caixinha de música das Filhas (uma nota por filha; desconhecida soa abafada, morta soa rachada) e o tema de cada jogador. O som **continua** no wiki e no mapa, mais baixo, porque a navegação interna é SPA. Respeita `prefers-reduced-motion`. No celular a experiência é a mesma, com menos partículas.
+
+Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 
 ## Wiki (`/wiki/*`)
 - Visual do Obsidian, com acento ciano `#37f8fb`: barra lateral, explorador de pastas, abas, painel direito (backlinks, outline, grafo local), busca com Ctrl+K, callouts, tags, canvas e grafo 3D global com controle de sessão.

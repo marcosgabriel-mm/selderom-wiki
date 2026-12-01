@@ -1,0 +1,20 @@
+---
+name: editar-personagem
+description: Cria ou altera um personagem da landing do Selderom — jogador (seção alternada esquerda/direita com cor, efeito WebGL e tema musical) ou Filha do Maestro (retrato de família, revelado/morto). Use para "adiciona o personagem X", "o fulano morreu/saiu", "troca a imagem/cor/efeito de", "revelaram a filha X".
+---
+
+# Editar personagem
+
+## Jogador (`content/personagens.json`)
+Campos: `id`, `nome`, `nota` (caminho no vault), `imagem` (nome do arquivo no vault), `cor` (fundo da seção, escuro), `corAcento`, `efeito` (`arrows|shadows|embers|spectral|wind|gold|hellsmoke|demonflame|gears`), `status` (`ativo|ausente|morto`), `rotulo` (opcional: "Ainda dorme"), `info` (pares curtos), `descricao` (voz do cronista, 2–3 frases, fatos com sessão no vault), `frase` + `fraseSessao` (fala **real** do vault, nunca inventada), `primeiraSessao`, `mesclar: "multiply"` para imagem de fundo branco.
+
+Checklist:
+1. Fatos: confira em `vault/Resumos/` (grep pelo nome e apelidos). Cite só o que está escrito.
+2. Ordem do array = ordem de exibição (entrada na campanha; Mike primeiro).
+3. Efeito: se o tipo não existe no registro (`src/landing/scene/fx/PlayerFx.tsx`), use a skill `criar-efeito`.
+4. Tema musical: adicione/ajuste `MOTIFS[id]` em `src/lib/audio.ts` (8 colcheias MIDI ou null, `voice`, `bpm`, `root`, `gain`).
+5. Texto: skill `escrever-texto`.
+6. Valide: `node scripts/dev/shot.mjs http://localhost:5173/ /tmp/p --steps "wait:5500;enter;scrollpx:<y>;wait:1800;shot"` — a seção de jogadores começa depois do hero e das Filhas; calcule `y` com `document.getElementById('jogadores').offsetTop + i*innerHeight*1.1 + 300`.
+
+## Filha do Maestro (`content/antagonistas.json`)
+`revelado` e `morto` **só com confirmação do usuário**. `imagem` pode ser a real mesmo se não revelada (o site pinta de preto). `epigrafe` = uma frase do cronista. A ordem define a nota da escala (Dó, Ré, Mi…) e a posição no retrato.
