@@ -71,8 +71,8 @@ export function Home() {
         <p className="home-kicker">Selderom · wiki da mesa</p>
         <h1 className="home-title">Registros de Selderom</h1>
         <p className="home-lead">
-          {index.noteCount} notas ligadas entre si — personagens, lugares, deuses, resumos de sessão e as teorias da mesa. Navegue pelas pastas, siga os links ou
-          abra o grafo.
+          {index.noteCount} notas, e nenhuma se explica sozinha. Aqui estão as sessões, os rostos, os lugares, os deuses e as
+          suspeitas que a mesa juntou pelo caminho. Comece por qualquer nome: ele sempre leva a outro.
         </p>
         <div className="home-actions">
           <button type="button" className="btn" onClick={() => openKey('grafo')}>
@@ -86,8 +86,8 @@ export function Home() {
 
       <div className="home-spoiler">
         <div>
-          <strong>Anti-spoiler</strong>
-          <span>Diga até onde você jogou. Notas e trechos de sessões à frente ficam borrados.</span>
+          <strong>Até onde você foi?</strong>
+          <span>O que aconteceu depois da sua última sessão fica coberto. Ninguém aqui vai estragar a surpresa.</span>
         </div>
         <SpoilerControl variant="full" />
       </div>
@@ -103,12 +103,12 @@ export function Home() {
         >
           <span className="feature-kicker">Comece por aqui</span>
           <span className="feature-title">Estado atual da mesa</span>
-          <span className="feature-text">O que é confirmado, o que é teoria e o que ainda está em aberto no fim do arco 2.</span>
+          <span className="feature-text">O que sabemos, o que suspeitamos e o que ainda não tem resposta, do jeito que as coisas ficaram no fim do segundo arco.</span>
           <span className="feature-go">Abrir <Icon name="chevron" size={14} /></span>
         </a>
       )}
 
-      <Section title="Últimas sessões" hint="resumos mais recentes">
+      <Section title="Últimas sessões" hint="o que aconteceu por último">
         {groups.sessions.map((m) => <Card key={m.id} meta={m} kind="session" />)}
       </Section>
       <Section title="Jogadores" hint={`${groups.players.length} personagens`}>
@@ -121,7 +121,7 @@ export function Home() {
         {groups.gods.map((m) => <Card key={m.id} meta={m} />)}
       </Section>
       {groups.canvases.length > 0 && (
-        <Section title="Canvas" hint="quadros de teorias">
+        <Section title="Canvas" hint="os quadros de suspeitas">
           {groups.canvases.map((m) => (
             <a key={m.id} href={`/wiki/canvas/${m.id}`} className="card card--canvas" onClick={(e) => (e.preventDefault(), openKey(`canvas:${m.id}`, { newTab: e.ctrlKey || e.metaKey }))}>
               <span className="card-body">

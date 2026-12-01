@@ -41,6 +41,7 @@ class SoundEngine {
   on = false;
   private ctx: AudioContext | null = null;
   private master!: GainNode;
+  private tone!: BiquadFilterNode; // filtro geral (mergulho abafa tudo)
   private bed!: GainNode; // zumbido + vento
   private seqBus!: GainNode; // trilha
   private delay!: DelayNode;
@@ -76,7 +77,10 @@ class SoundEngine {
     this.ctx = ctx;
     this.master = ctx.createGain();
     this.master.gain.value = 0;
-    this.master.connect(ctx.destination);
+    this.tone = ctx.createBiquadFilter();
+    this.tone.type = 'lowpass';
+    this.tone.frequency.value = 20000;
+    this.master.connect(this.tone).connect(ctx.destination);
 
     this.bed = ctx.createGain();
     this.bed.gain.value = 1;
@@ -244,6 +248,75 @@ class SoundEngine {
       const notes = m.steps.filter((x): x is number => x !== null).slice(0, 3);
       notes.forEach((n, i) => this.note(n, m.voice, t + i * 0.06, 0.7 * m.gain));
     }
+  }
+
+  // ---------------- mergulho no O ----------------
+  /**
+   * Atravessar a marca: ar sugado subindo, grave que despenca, baque abafado e
+   * o mundo inteiro afundando num filtro por um instante. back = voltando (mais leve).
+   */
+  portal(back = false) {
+    if (!this.on || !this.ctx) return;
+    const ctx = this.ctx;
+    const t = ctx.currentTime + 0.01;
+    const dur = back ? 0.9 : 1.6;
+
+    // sucção de ar: ruído num passa-banda que sobe (ou desce, na volta)
+    const src = ctx.createBufferSource();
+    const len = ctx.sampleRate * 2;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    src.buffer = buf;
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.Q.value = 1.4;
+    bp.frequency.setValueAtTime(back ? 2200 : 260, t);
+    bp.frequency.exponentialRampToValueAtTime(back ? 300 : 2600, t + dur * 0.8);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(back ? 0.12 : 0.28, t + dur * 0.75);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(bp).connect(g).connect(this.master);
+    g.connect(this.delay);
+    src.start(t);
+    src.stop(t + dur + 0.1);
+    if (back) return;
+
+    // grave que despenca
+    const sub = ctx.createOscillator();
+    sub.type = 'sine';
+    sub.frequency.setValueAtTime(110, t + 0.6);
+    sub.frequency.exponentialRampToValueAtTime(26, t + 2.4);
+    const sg = ctx.createGain();
+    sg.gain.setValueAtTime(0.0001, t + 0.6);
+    sg.gain.exponentialRampToValueAtTime(0.5, t + 0.9);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+    sub.connect(sg).connect(this.master);
+    sub.start(t + 0.6);
+    sub.stop(t + 2.7);
+
+    // baque abafado ao cruzar
+    const thud = ctx.createBufferSource();
+    thud.buffer = buf;
+    const lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.value = 180;
+    const tg = ctx.createGain();
+    tg.gain.setValueAtTime(0.0001, t + 1.2);
+    tg.gain.exponentialRampToValueAtTime(0.9, t + 1.22);
+    tg.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+    thud.connect(lp).connect(tg).connect(this.master);
+    thud.start(t + 1.2, 0.3);
+    thud.stop(t + 1.8);
+
+    // o mundo afunda: filtro geral fecha e reabre devagar
+    const f = this.tone.frequency;
+    f.cancelScheduledValues(t);
+    f.setValueAtTime(20000, t);
+    f.exponentialRampToValueAtTime(5000, t + 1.0);
+    f.exponentialRampToValueAtTime(420, t + 1.25);
+    f.exponentialRampToValueAtTime(20000, t + 3.6);
   }
 
   // ---------------- sinos ----------------

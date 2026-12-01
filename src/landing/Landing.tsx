@@ -161,8 +161,13 @@ export default function Landing() {
 
     // portal escuro: a escuridão entra pelo miolo do "O"
     let raf = 0;
+    let prevZoom = live.zoom;
     const loop = () => {
       const z = live.zoom;
+      // som de atravessar a marca (uma vez a cada cruzamento)
+      if (prevZoom < 0.55 && z >= 0.55) sound.portal();
+      else if (prevZoom > 0.45 && z <= 0.45) sound.portal(true);
+      prevZoom = z;
       const el = portal.current;
       if (el) {
         const hole = live.oScreen.r * 0.62;
