@@ -7,6 +7,7 @@ import {
   Color,
   Group,
   ShaderMaterial,
+  Vector2,
   Vector3,
 } from 'three';
 import { GROUP_COLORS, type LaidGraph } from './layout';
@@ -151,24 +152,44 @@ export function GraphScene({
     nodeGeo.setAttribute('aSession', new BufferAttribute(sess, 1));
     nodeGeo.setAttribute('aHi', new BufferAttribute(new Float32Array(n), 1));
 
+    // arestas como faixas (4 vértices por aresta) com largura em px de tela: WebGL ignora lineWidth
     const m = graph.links.length;
-    const lpos = new Float32Array(m * 6);
-    const lcol = new Float32Array(m * 6);
-    const lsess = new Float32Array(m * 2);
-    const lhi = new Float32Array(m * 2);
+    const lpos = new Float32Array(m * 12);
+    const lend = new Float32Array(m * 12);
+    const lcol = new Float32Array(m * 12);
+    const lt = new Float32Array(m * 4);
+    const lside = new Float32Array(m * 4);
+    const lsess = new Float32Array(m * 4);
+    const lhi = new Float32Array(m * 4);
+    const lidx = new Uint32Array(m * 6);
     graph.links.forEach((l, k) => {
       const a = graph.nodes[l.a];
       const b = graph.nodes[l.b];
-      lpos.set([a.x - o.x, a.y - o.y, a.z - o.z, b.x - o.x, b.y - o.y, b.z - o.z], k * 6);
+      const pa = [a.x - o.x, a.y - o.y, a.z - o.z];
+      const pb = [b.x - o.x, b.y - o.y, b.z - o.z];
       const ca = new Color(GROUP_COLORS[a.group] ?? '#999');
       const cb = new Color(GROUP_COLORS[b.group] ?? '#999');
-      lcol.set([ca.r, ca.g, ca.b, cb.r, cb.g, cb.b], k * 6);
       const s = Math.max(sessaoDe(a), sessaoDe(b));
-      lsess[k * 2] = lsess[k * 2 + 1] = s;
+      for (let v = 0; v < 4; v++) {
+        const j = k * 4 + v;
+        const t = v < 2 ? 0 : 1;
+        lpos.set(pa, j * 3);
+        lend.set(pb, j * 3);
+        lcol.set(t ? [cb.r, cb.g, cb.b] : [ca.r, ca.g, ca.b], j * 3);
+        lt[j] = t;
+        lside[j] = v % 2 ? 1 : -1;
+        lsess[j] = s;
+      }
+      // ordem anti-horária na tela (a normal é a direção girada 90°), senão o culling some com a faixa
+      lidx.set([k * 4, k * 4 + 2, k * 4 + 1, k * 4 + 2, k * 4 + 3, k * 4 + 1], k * 6);
     });
     const linkGeo = new BufferGeometry();
+    linkGeo.setIndex(new BufferAttribute(lidx, 1));
     linkGeo.setAttribute('position', new BufferAttribute(lpos, 3));
+    linkGeo.setAttribute('aB', new BufferAttribute(lend, 3));
     linkGeo.setAttribute('aColor', new BufferAttribute(lcol, 3));
+    linkGeo.setAttribute('aT', new BufferAttribute(lt, 1));
+    linkGeo.setAttribute('aSide', new BufferAttribute(lside, 1));
     linkGeo.setAttribute('aSession', new BufferAttribute(lsess, 1));
     linkGeo.setAttribute('aHi', new BufferAttribute(lhi, 1));
     return { nodeGeo, linkGeo };
@@ -217,24 +238,47 @@ export function GraphScene({
   const linkMat = useMemo(
     () =>
       new ShaderMaterial({
-        uniforms: { uCutoff: { value: cutoff }, uFocus: { value: 0 } },
+        uniforms: {
+          uCutoff: { value: cutoff },
+          uFocus: { value: 0 },
+          uRes: { value: new Vector2(1, 1) },
+          uLargura: { value: 2.4 },
+        },
         vertexShader: /* glsl */ `
-          uniform float uCutoff, uFocus;
-          attribute vec3 aColor;
-          attribute float aSession, aHi;
+          uniform float uCutoff, uFocus, uLargura;
+          uniform vec2 uRes;
+          attribute vec3 aB, aColor;
+          attribute float aT, aSide, aSession, aHi;
           varying vec3 vColor;
-          varying float vAlpha;
+          varying float vAlpha, vSide;
           void main(){
             float show = clamp(uCutoff - aSession + 1.0, 0.0, 1.0);
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec4 a = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            vec4 b = projectionMatrix * modelViewMatrix * vec4(aB, 1.0);
+            // direção da aresta na tela e a normal dela: a faixa abre para os dois lados
+            vec2 sa = a.xy / a.w * uRes;
+            vec2 sb = b.xy / b.w * uRes;
+            vec2 d = sb - sa;
+            d = length(d) < 1e-4 ? vec2(1.0, 0.0) : normalize(d);
+            vec2 n = vec2(-d.y, d.x);
+            float w = uLargura * mix(1.0, 1.7, aHi * uFocus) * show;
+            vec4 p = mix(a, b, aT);
+            p.xy += n * aSide * (w * 0.5) / uRes * p.w; // w = largura total em px
+            gl_Position = p;
             vColor = aColor;
-            vAlpha = show * mix(0.16, mix(0.04, 0.7, aHi), uFocus);
+            vSide = aSide;
+            vAlpha = show * mix(0.22, mix(0.05, 0.8, aHi), uFocus);
           }
         `,
         fragmentShader: /* glsl */ `
           varying vec3 vColor;
-          varying float vAlpha;
-          void main(){ gl_FragColor = vec4(vColor, vAlpha); }
+          varying float vAlpha, vSide;
+          void main(){
+            // borda macia (antialias) dos dois lados da faixa
+            float a = vAlpha * smoothstep(1.0, 0.3, abs(vSide));
+            if (a < 0.004) discard;
+            gl_FragColor = vec4(vColor, a);
+          }
         `,
         transparent: true,
         depthWrite: false,
@@ -266,8 +310,7 @@ export function GraphScene({
     const lhi = linkGeo.getAttribute('aHi') as BufferAttribute;
     graph.links.forEach((l, k) => {
       const on = focusSet.has(l.a) && focusSet.has(l.b) ? 1 : 0;
-      lhi.setX(k * 2, on);
-      lhi.setX(k * 2 + 1, on);
+      for (let v = 0; v < 4; v++) lhi.setX(k * 4 + v, on);
     });
     lhi.needsUpdate = true;
   }, [focusSet, graph, nodeGeo, linkGeo]);
@@ -335,6 +378,8 @@ export function GraphScene({
     const c = Number.isFinite(cutoff) ? cutoffSmooth.current : 1e6;
     nodeMat.uniforms.uCutoff.value = c;
     linkMat.uniforms.uCutoff.value = c;
+    // metade do tamanho do canvas em px (CSS): converte a largura da faixa para o clip space
+    linkMat.uniforms.uRes.value.set(size.width / 2, size.height / 2);
     const f = nodeMat.uniforms.uFocus;
     f.value += (focusTarget - f.value) * Math.min(1, dt * 6);
     linkMat.uniforms.uFocus.value = f.value;
@@ -417,7 +462,7 @@ export function GraphScene({
 
   return (
     <group ref={group}>
-      <lineSegments geometry={linkGeo} material={linkMat} frustumCulled={false} />
+      <mesh geometry={linkGeo} material={linkMat} frustumCulled={false} />
       <points geometry={nodeGeo} material={nodeMat} frustumCulled={false} />
     </group>
   );

@@ -64,23 +64,26 @@ function layout(data: GraphData): LaidGraph {
     .filter((l) => byId.has(l.source) && byId.has(l.target))
     .map((l) => ({ source: l.source, target: l.target, firstSession: l.firstSession }));
 
+  // espaço entre os nós vem do raio de colisão (grande) e não da repulsão: repulsão forte empurra
+  // as pontas para longe e, depois de normalizar, aperta o miolo. A gravidade recolhe a cauda.
+  // (medido: vizinho mais próximo 6,7 → 28 em unidades finais, sem nós colados)
   const sim = forceSimulation(nodes, 3)
     .force(
       'link',
       forceLink(links)
         .id((d: LaidNode) => d.id)
-        .distance(28)
+        .distance(40)
         .strength(0.5),
     )
-    .force('charge', forceManyBody().strength(-60).distanceMax(400))
-    .force('collide', forceCollide(4))
+    .force('charge', forceManyBody().strength(-40).distanceMax(150))
+    .force('collide', forceCollide(20))
     .force('center', forceCenter(0, 0, 0))
     .force('gravity', (alpha: number) => {
       // puxa tudo (inclusive nós soltos) para o centro
       for (const n of nodes as (LaidNode & { vx: number; vy: number; vz: number })[]) {
-        n.vx -= n.x * 0.012 * alpha;
-        n.vy -= n.y * 0.012 * alpha;
-        n.vz -= n.z * 0.012 * alpha;
+        n.vx -= n.x * 0.1 * alpha;
+        n.vy -= n.y * 0.1 * alpha;
+        n.vz -= n.z * 0.1 * alpha;
       }
     })
     .stop();
