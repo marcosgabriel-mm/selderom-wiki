@@ -21,4 +21,6 @@ Regras:
 - Interação obrigatória: o mouse empurra, atrai ou ilumina algo (é o pedido original do usuário).
 - Ideias por personagem em `content/personagens.json` (efeito) e no tema de `docs/ESTILO.md`.
 
+Som: acrescente um `case` com o nome do efeito em `fxSound` (`src/lib/audio.ts`). É um som curto e baixo, disparado pelo gesto do mouse no `PlayerFx`.
+
 Valide com a skill `validar-visual`, incluindo passos `move:x,y` para provar a interação, em 1440×900 e 390×844.

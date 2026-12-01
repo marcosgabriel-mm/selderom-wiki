@@ -1,6 +1,7 @@
 import { Hud, PerspectiveCamera } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
-import { useState, type ComponentType } from 'react';
+import { useRef, useState, type ComponentType } from 'react';
+import { sound } from '../../../lib/audio';
 import { personagens, type FxId } from '../../data';
 import { live } from '../../store';
 import type { Trail } from '../Trail';
@@ -43,12 +44,26 @@ function envelope(p: number) {
  */
 export function PlayerFx({ trail }: { trail: Trail }) {
   const [mounted, setMounted] = useState<number[]>([]);
+  // gesto do mouse -> assinatura sonora do efeito (no máximo ~2,5 por segundo)
+  const gesture = useRef({ x: 0, y: 0, energy: 0, last: 0 });
 
-  useFrame(() => {
+  useFrame((st, dt) => {
     const { index, progress, visible } = live.player;
     for (const p of personagens) fxWeight[p.id] = 0;
     if (index >= 0 && index < personagens.length) {
       fxWeight[personagens[index].id] = envelope(progress) * visible;
+    }
+    const g = gesture.current;
+    const moved = Math.hypot(live.mouse.px - g.x, live.mouse.py - g.y);
+    g.x = live.mouse.px;
+    g.y = live.mouse.py;
+    g.energy = g.energy * Math.pow(0.05, dt) + moved;
+    const cur = index >= 0 ? personagens[index] : null;
+    const t = st.clock.elapsedTime;
+    if (cur && cur.efeito !== 'water' && (fxWeight[cur.id] ?? 0) > 0.6 && g.energy > 260 && t - g.last > 0.4) {
+      sound.fxSound(cur.efeito);
+      g.last = t;
+      g.energy = 0;
     }
     const want = index < 0 ? [] : [index - 1, index, index + 1].filter((i) => i >= 0 && i < personagens.length);
     if (want.join() !== mounted.join()) setMounted(want);
