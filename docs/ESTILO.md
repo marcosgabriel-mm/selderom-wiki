@@ -34,7 +34,7 @@ Proibido: inventar cor fora dessa tabela, usar ciano em texto grande ou em fundo
 ## Som (`src/lib/audio.ts`)
 - Tudo procedural; não há arquivo de áudio. Começa desligado. "Entrar com som" liga, e a preferência fica salva.
 - **Cenas:** `hero` (zumbido e vento), `filhas` (caixinha de música que cresce a cada filha; desconhecida soa abafada, morta soa rachada), `jogadores` (tema de cada um em `MOTIFS`), `fim`, `wiki` (mais baixo), `mapa`.
-- **Efeitos:** `portal()` ao atravessar o O; `chime()` para pontuar.
+- **Efeitos:** `portal()` ao atravessar o O; `chime()` para pontuar; `drop()` nas ondas do Mike; `fxSound(efeito)` é a assinatura curta de cada jogador quando o mouse faz um gesto (no máximo cerca de 2,5 por segundo, volume baixo). Efeito novo precisa de um `case` novo em `fxSound`.
 - Novo jogador precisa de um tema novo em `MOTIFS`: 8 colcheias, timbre (`Voice`) e tônica.
 
 ## Voz do texto: o cronista

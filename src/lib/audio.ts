@@ -272,6 +272,88 @@ class SoundEngine {
     o.stop(t + 0.25);
   }
 
+  // ---------------- assinaturas sonoras dos efeitos ----------------
+  private noiseBuf: AudioBuffer | null = null;
+  private noise(t: number, dur: number, type: BiquadFilterType, f0: number, f1: number, peak: number, q = 1) {
+    const ctx = this.ctx!;
+    if (!this.noiseBuf) {
+      const len = ctx.sampleRate;
+      this.noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = this.noiseBuf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = this.noiseBuf;
+    const f = ctx.createBiquadFilter();
+    f.type = type;
+    f.Q.value = q;
+    f.frequency.setValueAtTime(f0, t);
+    f.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f).connect(g).connect(this.master);
+    g.connect(this.delay);
+    src.start(t, Math.random() * 0.5);
+    src.stop(t + dur + 0.05);
+  }
+  private blip(t: number, type: OscillatorType, f0: number, f1: number, dur: number, peak: number, dest?: AudioNode) {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    o.type = type;
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(dest ?? this.master);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  /** som curto ligado ao gesto do mouse sobre o efeito de cada jogador (bem baixo) */
+  fxSound(kind: string) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    const r = Math.random();
+    switch (kind) {
+      case 'shadows': // sussurro
+        this.noise(t, 0.55, 'bandpass', 2400 + r * 800, 1300, 0.05, 3);
+        this.blip(t, 'sine', 80, 60, 0.6, 0.03);
+        break;
+      case 'embers': // estalos
+        for (let i = 0; i < 4; i++) this.noise(t + Math.random() * 0.25, 0.03, 'highpass', 2500, 4000, 0.06);
+        break;
+      case 'wind': // lufada
+        this.noise(t, 0.8, 'bandpass', 380 + r * 200, 1300, 0.07, 0.8);
+        break;
+      case 'hellsmoke': // ronco + chiado
+        this.noise(t, 0.7, 'lowpass', 260, 120, 0.12);
+        this.noise(t + 0.15, 0.35, 'highpass', 5000, 7000, 0.025);
+        break;
+      case 'spectral': // bolha de vidro
+        this.blip(t, 'sine', 1300 + r * 500, 1900 + r * 500, 0.35, 0.035);
+        break;
+      case 'gold': // moedas
+        this.blip(t, 'sine', 2600 + r * 300, 2550, 0.25, 0.03);
+        this.blip(t + 0.07, 'sine', 3700 + r * 300, 3650, 0.2, 0.02);
+        break;
+      case 'gears': // tique + faísca
+        this.noise(t, 0.04, 'bandpass', 3200, 3000, 0.08, 4);
+        if (r < 0.35) this.blip(t + 0.05, 'square', 120, 60, 0.12, 0.02);
+        break;
+      case 'demonflame': // rosnado
+        if (this.distortion) this.blip(t, 'sawtooth', 62, 48, 0.55, 0.05, this.distortion);
+        this.noise(t, 0.5, 'bandpass', 900, 500, 0.03, 2);
+        break;
+      case 'arrows': // flecha passando
+        this.noise(t, 0.22, 'bandpass', 900, 3500, 0.05, 2);
+        break;
+    }
+  }
+
   // ---------------- mergulho no O ----------------
   /**
    * Atravessar a marca: ar sugado subindo, grave que despenca, baque abafado e
