@@ -4,7 +4,7 @@
  * Uso:
  *   node scripts/dev/shot.mjs <url> <saida-prefixo> [--size 1440x900] [--steps "enter;wait:2500;shot;scroll:0.2;shot"]
  * Passos: enter | enter:som (clica "Entrar em silêncio" / "Entrar com som") · wait:ms · shot · scroll:<fração 0..1 do documento> ·
- *         scrollpx:<px> · move:x,y · eval:<js>
+ *         scrollpx:<px> · move:x,y · click:x,y · eval:<js>
  */
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
@@ -46,6 +46,9 @@ for (const s of steps) {
   } else if (cmd === 'move') {
     const [x, y] = arg.split(',').map(Number);
     await page.mouse.move(x, y, { steps: 12 });
+  } else if (cmd === 'click') {
+    const [x, y] = arg.split(',').map(Number);
+    await page.mouse.click(x, y);
   } else if (cmd === 'eval') {
     console.log('eval →', await page.evaluate(arg));
   } else if (cmd === 'shot') {
