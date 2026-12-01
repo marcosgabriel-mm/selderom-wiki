@@ -33,6 +33,7 @@ export default function Landing() {
   const [phase, setPhase] = useState<'loading' | 'ready' | 'entered'>(returning ? 'entered' : 'loading');
   const lenisRef = useRef<Lenis | null>(null);
   const portal = useRef<HTMLDivElement>(null);
+  const heroBg = useRef<HTMLDivElement>(null);
   const heroCopy = useRef<HTMLDivElement>(null);
   const loadedRef = useRef(0);
   loadedRef.current = loaded;
@@ -181,6 +182,9 @@ export default function Landing() {
         el.style.setProperty('--py', `${live.oScreen.y.toFixed(1)}px`);
         el.style.opacity = z > 0.001 && z < 0.999 ? '1' : '0';
       }
+      // atravessado o O, o fundo cinza do hero sai junto com o portal: sem isso ele reaparece
+      // entre a escuridão e as Filhas subindo (visibility não tem transição, então não pisca)
+      if (heroBg.current) heroBg.current.style.visibility = z >= 0.999 ? 'hidden' : '';
       if (heroCopy.current) {
         heroCopy.current.style.opacity = String(1 - gsap.utils.clamp(0, 1, z / 0.12));
       }
@@ -198,7 +202,7 @@ export default function Landing() {
 
   return (
     <div className={`landing phase-${phase}`}>
-      <div className="hero-bg" aria-hidden />
+      <div className="hero-bg" ref={heroBg} aria-hidden />
       <div className="portal" ref={portal} aria-hidden />
       {sample && <Scene sample={sample} />}
       <div className="grain" aria-hidden />
