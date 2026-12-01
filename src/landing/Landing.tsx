@@ -176,7 +176,7 @@ export default function Landing() {
         el.style.setProperty('--pr', `${(r * 1.28).toFixed(1)}px`);
         el.style.setProperty('--px', `${live.oScreen.x.toFixed(1)}px`);
         el.style.setProperty('--py', `${live.oScreen.y.toFixed(1)}px`);
-        el.style.opacity = z > 0.001 ? '1' : '0';
+        el.style.opacity = z > 0.001 && z < 0.999 ? '1' : '0';
       }
       if (heroCopy.current) {
         heroCopy.current.style.opacity = String(1 - gsap.utils.clamp(0, 1, z / 0.12));

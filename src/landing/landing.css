@@ -617,8 +617,8 @@ canvas.webgl,
 
 /* ============ Jogadores ============ */
 .jogadores {
+  /* sem z-index: o texto (camada fixa z 10) precisa ficar acima do canvas de efeitos (z 5) */
   position: relative;
-  z-index: 3;
 }
 .jog-stage {
   position: sticky;
@@ -748,6 +748,15 @@ canvas.webgl,
 }
 .jog-copy.st-on a {
   pointer-events: auto;
+}
+/* véu na cor do personagem atrás do texto: os efeitos passam por baixo sem brigar com a leitura */
+.jog-copy::before {
+  content: '';
+  position: absolute;
+  inset: -90px -110px;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 55% at 50% 50%, color-mix(in oklab, var(--pc) 88%, transparent) 30%, transparent 75%);
+  pointer-events: none;
 }
 .jog-num {
   font-family: var(--font-mono);
@@ -1171,8 +1180,43 @@ canvas.webgl,
 /* ============ Responsivo ============ */
 @media (max-width: 860px) {
   .portrait-frame {
-    top: 18vh;
-    height: 38vh;
+    top: 19vh;
+    width: 100vw;
+    height: 36vh;
+  }
+  .portrait-frame {
+    --spread: 1.75;
+  }
+  .figure {
+    height: 56%;
+  }
+  .figure.row-back {
+    height: 48%;
+    bottom: 26%;
+  }
+  .figure-tag {
+    display: none;
+  }
+  .hero-kicker {
+    top: 24vh;
+    letter-spacing: 0.22em;
+    white-space: nowrap;
+    font-size: 0.62rem;
+  }
+  .hero-premise {
+    top: calc(50% + 64px);
+    font-size: 1.05rem;
+  }
+  .loader-enter {
+    top: calc(50% + 70px);
+    flex-direction: column;
+    gap: 6px;
+  }
+  .loader-sep {
+    display: none;
+  }
+  .topbar nav {
+    gap: 18px;
   }
   .filha-caption {
     top: calc(56vh + 20px);

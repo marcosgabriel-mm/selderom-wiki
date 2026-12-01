@@ -13,6 +13,7 @@ import {
   Vector3,
 } from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { personagens } from '../../data';
 import { fxWeight, mouseAt, type FxProps } from './common';
 
 const COUNT = 64;
@@ -50,29 +51,31 @@ export function Arrows({ id, accent }: FxProps) {
         roughness: 0.55,
         metalness: 0.35,
         emissive: new Color(accent),
-        emissiveIntensity: 0.35,
+        emissiveIntensity: 0.16,
         transparent: true,
       }),
     [accent],
   );
 
+  // lado do retrato (pares à esquerda): as flechas nascem desse lado e nas bordas, longe do texto
+  const side = personagens.findIndex((p) => p.id === id) % 2 === 0 ? -1 : 1;
   const sim = useMemo(() => {
     const pos = Array.from({ length: COUNT }, () => new Vector3());
     const vel = Array.from({ length: COUNT }, () => new Vector3());
     const off = Array.from({ length: COUNT }, () => new Vector3());
     const offV = Array.from({ length: COUNT }, () => new Vector3());
     const spawn = (i: number, initial: boolean) => {
-      const ang = Math.random() * Math.PI * 2;
-      const r = 0.6 + Math.random() * 3.6;
-      pos[i].set(Math.cos(ang) * r * 1.6, Math.sin(ang) * r, initial ? FAR + Math.random() * (NEAR - FAR) : FAR - Math.random() * 10);
+      const x = side * (Math.random() * 5.4 - 0.4);
+      const y = (Math.random() - 0.5) * 5.6;
+      pos[i].set(x, y, initial ? FAR + Math.random() * (NEAR - FAR) : FAR - Math.random() * 10);
       // leve divergência: as flechas abrem em leque ao se aproximar
-      vel[i].set(Math.cos(ang) * 0.35, Math.sin(ang) * 0.22, 15 + Math.random() * 9);
+      vel[i].set(x * 0.07 + side * 0.15, y * 0.06, 15 + Math.random() * 9);
       off[i].set(0, 0, 0);
       offV[i].set(0, 0, 0);
     };
     for (let i = 0; i < COUNT; i++) spawn(i, true);
     return { pos, vel, off, offV, spawn };
-  }, []);
+  }, [side]);
 
   const o = useMemo(() => new Object3D(), []);
   const q = useMemo(() => new Quaternion(), []);
@@ -118,7 +121,7 @@ export function Arrows({ id, accent }: FxProps) {
     if (light.current) {
       const m = mouseAt(2, aspect);
       light.current.position.set(m.x, m.y, 2);
-      light.current.intensity = 60 * w;
+      light.current.intensity = 34 * w;
     }
   });
 
