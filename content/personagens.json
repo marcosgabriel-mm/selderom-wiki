@@ -1,0 +1,182 @@
+{
+  "$comment": "Jogadores na landing, na ordem de exibição. status: ativo | ausente | morto. efeito: arrows | shadows | embers | spectral | wind | gold | hellsmoke | demonflame | gears. imagem = nome do arquivo no vault (Imagens/...). cor = fundo da seção. frase/fraseSessao: fala real, citada com a sessão. Ordem = ordem de entrada na campanha.",
+  "personagens": [
+    {
+      "id": "mike",
+      "nome": "Mike Bluefin",
+      "nota": "Personagens/Mike/Mike Bluefin (NV 5 - 8013).md",
+      "imagem": "Mike reworked.png",
+      "cor": "#0d2240",
+      "corAcento": "#7fb4ff",
+      "efeito": "arrows",
+      "status": "ativo",
+      "info": {
+        "Raça": "Humano",
+        "Arma": "Arco composto"
+      },
+      "descricao": "Arqueiro de Lys. Carrega no lampião a alma da própria mãe e, no bolso, uma ampulheta cuja areia ninguém sabe para onde escorre. Estas páginas foram escritas pelos olhos dele, e olhos também se enganam.",
+      "frase": "Olhe para minha luva.",
+      "fraseSessao": 57,
+      "primeiraSessao": 1
+    },
+    {
+      "id": "kael",
+      "nome": "Kael'Tharis",
+      "nota": "Personagens/Kael'Tharis.md",
+      "imagem": "kael Capuz serio.png",
+      "cor": "#141318",
+      "corAcento": "#9b7bff",
+      "efeito": "shadows",
+      "status": "ativo",
+      "info": {
+        "Raça": "Elfo negro",
+        "Idade": "250 anos",
+        "Armas": "Foices e corrente"
+      },
+      "descricao": "Elfo negro, duzentos e cinquenta anos de paciência e nenhuma sobrando. Luta com foices e corrente. Derrubou Kromo Kraus, caiu junto com Eris Blair e, nas ruínas de Alaria, enterrou a lâmina nas costas de Paimon. Por um tempo, depois disso, a razão foi embora sem avisar.",
+      "frase": "VAI DORMIR MIKE!",
+      "fraseSessao": 23,
+      "primeiraSessao": 1,
+      "mesclar": "multiply"
+    },
+    {
+      "id": "bhalin",
+      "nome": "Bhalin",
+      "nota": "Personagens/Bhalin.md",
+      "imagem": "Bhalin.jpeg",
+      "cor": "#3a2210",
+      "corAcento": "#ffb15c",
+      "efeito": "embers",
+      "status": "ausente",
+      "info": {
+        "Raça": "Anão",
+        "Altura": "1,35 m",
+        "Ofício": "Cozinheiro"
+      },
+      "descricao": "Anão, cozinheiro, barba trançada e facas no cinto. Na noite da Sonata, foi ele quem manteve todo mundo de pé. Depois daquela noite a estrada seguiu sem ele, e o grupo nunca mais comeu tão bem.",
+      "frase": "Como sera que eu posso preparar algo gostoso com esses bixos",
+      "fraseSessao": 1,
+      "primeiraSessao": 1,
+      "rotulo": "Seguiu outro caminho"
+    },
+    {
+      "id": "annatar",
+      "nome": "Annatar Erendil",
+      "nota": "Personagens/Annatar Erendil.md",
+      "imagem": "Designer.png",
+      "cor": "#2e2a1a",
+      "corAcento": "#e8d49a",
+      "efeito": "wind",
+      "status": "morto",
+      "info": {
+        "Raça": "Alto-elfo",
+        "Idade": "100 anos",
+        "Brasão": "Drachen (Vento)",
+        "Predestinação": "Guerra",
+        "Origem": "Lotrian"
+      },
+      "descricao": "Alto-elfo de Lotrian, arqueiro do vento e da guerra. Morreu sozinho num quarto de pousada, longe de qualquer batalha que merecesse. Quem cavou a cova foi o Mike.",
+      "frase": "",
+      "fraseSessao": null,
+      "primeiraSessao": 1,
+      "ultimaSessao": 43,
+      "rotulo": "Descansa"
+    },
+    {
+      "id": "paimon",
+      "nome": "Paimon",
+      "nota": "Personagens/Paimon.md",
+      "imagem": "108 Sem Titulo 20250824211930.png",
+      "cor": "#4a0a10",
+      "corAcento": "#ff4d4d",
+      "efeito": "hellsmoke",
+      "status": "ativo",
+      "info": {
+        "Raça": "Tiefling",
+        "Idade": "511 anos",
+        "Altura": "1,90 m"
+      },
+      "descricao": "Tiefling de quinhentos e onze anos, terno impecável e um sorriso que nunca se explica. Em Mime dizem que ele saiu da Sombra Eterna, e ele nunca desmentiu. Seus golpes não perguntam de que lado você está. Foi ele quem juntou o grupo para invadir o Rei.",
+      "frase": "",
+      "fraseSessao": null,
+      "primeiraSessao": 3
+    },
+    {
+      "id": "ophilia",
+      "nome": "Ophilia",
+      "nota": "Personagens/Ophilia.md",
+      "imagem": "Ophilia.png",
+      "cor": "#183331",
+      "corAcento": "#a8fff0",
+      "efeito": "spectral",
+      "status": "ausente",
+      "info": {
+        "Papel": "Curandeira",
+        "Arma": "Arco espectral (o coelho Tito)"
+      },
+      "descricao": "Curava os feridos e atirava com um arco que, antes, era um coelho chamado Tito. Adormeceu e não acordou mais. O corpo ficou; o resto dela, ninguém sabe onde está.",
+      "frase": "Não deu certo...",
+      "fraseSessao": 13,
+      "primeiraSessao": 11,
+      "rotulo": "Ainda dorme"
+    },
+    {
+      "id": "morgana",
+      "nome": "Morgana Castellano",
+      "nota": "Personagens/Morgana Castellano.md",
+      "imagem": "67 Sem Titulo 2.png",
+      "cor": "#2a0d17",
+      "corAcento": "#e9c46a",
+      "efeito": "gold",
+      "status": "ativo",
+      "info": {
+        "Raça": "Humana",
+        "Idade": "33 anos",
+        "Casa": "Castellano"
+      },
+      "descricao": "Herdeira dos Castellano, espada na mão e dinheiro para comprar qualquer silêncio. Deixou um antebraço num combate e uma moeda no Lago de Vernace. A moeda abriu o caminho para Sorvine Onírica. O braço não voltou.",
+      "frase": "VÃO DORMIR OS DOIS!",
+      "fraseSessao": 23,
+      "primeiraSessao": 22
+    },
+    {
+      "id": "corvo",
+      "nome": "Corvo",
+      "nota": "Personagens/Corvo.md",
+      "imagem": "chatgpt-image-4-de-jul-de-2026-21-23-42.png",
+      "cor": "#1b2127",
+      "corAcento": "#d9a35b",
+      "efeito": "gears",
+      "status": "ativo",
+      "info": {
+        "Raça": "Renascido do Aço",
+        "Idade": "61 anos",
+        "Peso": "752 kg"
+      },
+      "descricao": "Renascido do Aço: setecentos e cinquenta e dois quilos de metal e um caderno onde anota tudo, até o que os outros preferiam esquecer. Achou a passagem do beco, derrubou um telhado inteiro sobre Eris e viu o próprio braço crescer de novo, como se o corpo se recusasse a perder.",
+      "frase": "",
+      "fraseSessao": null,
+      "primeiraSessao": 30
+    },
+    {
+      "id": "zadrak",
+      "nome": "Za'drak",
+      "nota": "Personagens/Za'drak.md",
+      "imagem": "Za.png",
+      "cor": "#24103a",
+      "corAcento": "#d58bff",
+      "efeito": "demonflame",
+      "status": "ausente",
+      "info": {
+        "Raça": "Sorian",
+        "Idade": "17 dias",
+        "Altura": "1,65 m"
+      },
+      "descricao": "Sorian de dezessete dias, asas nas costas e olhos que acendem no escuro. Nasceu ontem, para os padrões de qualquer um. Quebrou a guarda da assassina no esgoto e, no trem, abriu as asas e não olhou para trás.",
+      "frase": "",
+      "fraseSessao": null,
+      "primeiraSessao": 54,
+      "rotulo": "Voou para longe"
+    }
+  ]
+}

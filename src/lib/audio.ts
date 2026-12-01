@@ -1,0 +1,472 @@
+/**
+ * Som do site, 100% procedural (WebAudio): zumbido, vento, sinos e uma pequena
+ * trilha que se compõe com o scroll (caixinha de música das Filhas, tema de cada
+ * jogador). Módulo único: continua tocando ao navegar entre landing, wiki e mapa.
+ */
+type Listener = (on: boolean) => void;
+type Voice = 'musicbox' | 'harp' | 'pad' | 'marimba' | 'harpsichord' | 'brass' | 'celesta' | 'metal' | 'demon';
+
+export type Scene = 'hero' | 'filhas' | 'jogadores' | 'fim' | 'wiki' | 'mapa';
+
+interface Pattern {
+  steps: (number | null)[]; // notas MIDI por colcheia
+  bpm: number;
+  voice: Voice;
+  root: number; // nota MIDI do zumbido
+  gain: number;
+  /** por passo: 0 normal, 1 abafada (desconhecida), 2 rachada (morta) */
+  color?: number[];
+}
+
+/** Temas dos jogadores (8 colcheias em loop). */
+const MOTIFS: Record<string, Pattern> = {
+  mike: { steps: [62, 65, 69, 74, 72, 69, 65, 69], bpm: 84, voice: 'harp', root: 38, gain: 0.9 },
+  kael: { steps: [46, null, 49, null, 53, null, 52, null], bpm: 58, voice: 'pad', root: 34, gain: 0.8 },
+  bhalin: { steps: [65, 69, 72, 69, 70, 67, 64, 67], bpm: 104, voice: 'marimba', root: 41, gain: 0.8 },
+  annatar: { steps: [69, 67, 64, null, 62, 64, 60, null], bpm: 56, voice: 'musicbox', root: 45, gain: 0.7 },
+  paimon: { steps: [41, null, 44, 47, null, 50, 47, null], bpm: 70, voice: 'brass', root: 29, gain: 0.8 },
+  ophilia: { steps: [76, 80, 83, 88, 83, 80, 76, 71], bpm: 64, voice: 'celesta', root: 40, gain: 0.6 },
+  morgana: { steps: [67, 70, 74, 79, 78, 74, 70, 74], bpm: 96, voice: 'harpsichord', root: 43, gain: 0.7 },
+  corvo: { steps: [43, null, 43, 55, null, 46, null, 50], bpm: 92, voice: 'metal', root: 31, gain: 0.7 },
+  zadrak: { steps: [40, 46, null, 40, 46, 52, null, 46], bpm: 80, voice: 'demon', root: 28, gain: 0.7 },
+};
+
+const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
+const SCENE_GAIN: Record<Scene, number> = { hero: 0.9, filhas: 0.85, jogadores: 0.8, fim: 0.8, wiki: 0.45, mapa: 0.65 };
+const STORAGE = 'selderom:som';
+
+const mtof = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
+
+class SoundEngine {
+  on = false;
+  private ctx: AudioContext | null = null;
+  private master!: GainNode;
+  private bed!: GainNode; // zumbido + vento
+  private seqBus!: GainNode; // trilha
+  private delay!: DelayNode;
+  private drones: OscillatorNode[] = [];
+  private listeners = new Set<Listener>();
+  private chimeTimer = 0;
+  private schedTimer = 0;
+  private pattern: Pattern | null = null;
+  private nextPattern: Pattern | null = null;
+  private step = 0;
+  private nextTime = 0;
+  private currentScene: Scene = 'hero';
+  private distortion: WaveShaperNode | null = null;
+
+  /** o usuário deixou o som ligado da última vez? (só liga depois de um gesto) */
+  get wanted() {
+    return localStorage.getItem(STORAGE) === '1';
+  }
+
+  subscribe(fn: Listener) {
+    this.listeners.add(fn);
+    return () => {
+      this.listeners.delete(fn);
+    };
+  }
+
+  private emit() {
+    this.listeners.forEach((fn) => fn(this.on));
+  }
+
+  private build() {
+    const ctx = new AudioContext();
+    this.ctx = ctx;
+    this.master = ctx.createGain();
+    this.master.gain.value = 0;
+    this.master.connect(ctx.destination);
+
+    this.bed = ctx.createGain();
+    this.bed.gain.value = 1;
+    this.bed.connect(this.master);
+    this.seqBus = ctx.createGain();
+    this.seqBus.gain.value = 0;
+    this.seqBus.connect(this.master);
+
+    // eco escuro compartilhado
+    this.delay = ctx.createDelay(2);
+    this.delay.delayTime.value = 0.42;
+    const fb = ctx.createGain();
+    fb.gain.value = 0.36;
+    const damp = ctx.createBiquadFilter();
+    damp.type = 'lowpass';
+    damp.frequency.value = 1900;
+    this.delay.connect(damp).connect(fb).connect(this.delay);
+    damp.connect(this.master);
+
+    // zumbido grave (segue a tônica da cena)
+    const droneFilter = ctx.createBiquadFilter();
+    droneFilter.type = 'lowpass';
+    droneFilter.frequency.value = 320;
+    droneFilter.Q.value = 2;
+    const droneGain = ctx.createGain();
+    droneGain.gain.value = 0.045;
+    droneFilter.connect(droneGain).connect(this.bed);
+    for (const [ratio, det] of [
+      [1, -6],
+      [1, 7],
+      [1.5, 3],
+      [2, -4],
+    ]) {
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth';
+      o.frequency.value = mtof(33) * ratio;
+      o.detune.value = det;
+      o.connect(droneFilter);
+      o.start();
+      this.drones.push(o);
+    }
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.05;
+    const lfoAmt = ctx.createGain();
+    lfoAmt.gain.value = 140;
+    lfo.connect(lfoAmt).connect(droneFilter.frequency);
+    lfo.start();
+
+    // vento: ruído rosa num passa-banda que respira
+    const len = ctx.sampleRate * 4;
+    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    let b0 = 0,
+      b1 = 0,
+      b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + w * 0.029;
+      b1 = 0.985 * b1 + w * 0.032;
+      b2 = 0.95 * b2 + w * 0.048;
+      data[i] = (b0 + b1 + b2) * 0.6;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buf;
+    noise.loop = true;
+    const band = ctx.createBiquadFilter();
+    band.type = 'bandpass';
+    band.frequency.value = 500;
+    band.Q.value = 0.6;
+    const windGain = ctx.createGain();
+    windGain.gain.value = 0.1;
+    noise.connect(band).connect(windGain).connect(this.bed);
+    noise.start();
+    const wl = ctx.createOscillator();
+    wl.frequency.value = 0.07;
+    const wlAmt = ctx.createGain();
+    wlAmt.gain.value = 260;
+    wl.connect(wlAmt).connect(band.frequency);
+    wl.start();
+
+    // distorção do Za'drak
+    const curve = new Float32Array(1024);
+    for (let i = 0; i < curve.length; i++) {
+      const x = (i / curve.length) * 2 - 1;
+      curve[i] = Math.tanh(x * 3.2);
+    }
+    this.distortion = ctx.createWaveShaper();
+    this.distortion.curve = curve;
+    this.distortion.connect(this.seqBus);
+  }
+
+  // ---------------- liga/desliga ----------------
+  start() {
+    if (!this.ctx) this.build();
+    const ctx = this.ctx!;
+    void ctx.resume();
+    this.on = true;
+    localStorage.setItem(STORAGE, '1');
+    this.master.gain.cancelScheduledValues(ctx.currentTime);
+    this.master.gain.setTargetAtTime(SCENE_GAIN[this.currentScene], ctx.currentTime, 1.2);
+    this.scheduleChimes();
+    this.startSequencer();
+    this.emit();
+  }
+
+  stop() {
+    this.on = false;
+    localStorage.setItem(STORAGE, '0');
+    if (this.ctx) this.master.gain.setTargetAtTime(0, this.ctx.currentTime, 0.4);
+    clearTimeout(this.chimeTimer);
+    clearInterval(this.schedTimer);
+    this.emit();
+  }
+
+  toggle() {
+    if (this.on) this.stop();
+    else this.start();
+  }
+
+  // ---------------- cenas ----------------
+  scene(s: Scene) {
+    if (s === this.currentScene) return;
+    this.currentScene = s;
+    if (s === 'hero' || s === 'fim' || s === 'wiki' || s === 'mapa') this.setPattern(null);
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    if (this.on) this.master.gain.setTargetAtTime(SCENE_GAIN[s], t, 1.5);
+    if (s === 'wiki' || s === 'mapa' || s === 'hero' || s === 'fim') this.setRoot(33);
+  }
+
+  /** Filhas: toca a nota da que entrou e monta a caixinha com todas até ela. */
+  daughters(active: number, filhas: { revelado: boolean; morto: boolean }[]) {
+    if (active < 0) {
+      this.setPattern(null);
+      return;
+    }
+    const colorOf = (i: number) => (filhas[i]?.morto ? 2 : filhas[i]?.revelado ? 0 : 1);
+    this.note(SCALE[active] ?? 72, 'musicbox', this.ctx ? this.ctx.currentTime + 0.02 : 0, 1.1, colorOf(active));
+    // padrão: sobe pelas notas já ouvidas e volta, em 8 colcheias
+    const pool = SCALE.slice(0, active + 1);
+    const steps: number[] = [];
+    const color: number[] = [];
+    for (let k = 0; k < 8; k++) {
+      const idx = pool.length === 1 ? 0 : k < pool.length ? k : Math.max(0, 2 * pool.length - 2 - k) % pool.length;
+      steps.push(pool[idx]);
+      color.push(colorOf(idx));
+    }
+    this.setRoot(36);
+    this.setPattern({ steps, bpm: 72, voice: 'musicbox', root: 36, gain: 0.55, color });
+  }
+
+  /** Jogadores: troca para o tema do personagem. */
+  player(id: string | null) {
+    if (!id) {
+      this.setPattern(null);
+      return;
+    }
+    const m = MOTIFS[id];
+    if (!m) return;
+    this.setRoot(m.root);
+    this.setPattern(m);
+    if (this.ctx && this.on) {
+      // acorde de entrada
+      const t = this.ctx.currentTime + 0.03;
+      const notes = m.steps.filter((x): x is number => x !== null).slice(0, 3);
+      notes.forEach((n, i) => this.note(n, m.voice, t + i * 0.06, 0.7 * m.gain));
+    }
+  }
+
+  // ---------------- sinos ----------------
+  chime(intensity = 1) {
+    if (!this.on || !this.ctx) return;
+    const notes = [57, 60, 62, 64, 67, 69, 72];
+    this.note(notes[Math.floor(Math.random() * notes.length)], 'celesta', this.ctx.currentTime + 0.01, 0.6 * intensity);
+  }
+
+  private scheduleChimes() {
+    clearTimeout(this.chimeTimer);
+    if (!this.on) return;
+    this.chimeTimer = window.setTimeout(() => {
+      if (!this.pattern) this.chime(0.6);
+      this.scheduleChimes();
+    }, 8000 + Math.random() * 10000);
+  }
+
+  // ---------------- sequenciador ----------------
+  private setPattern(p: Pattern | null) {
+    if (!this.ctx) {
+      this.pattern = p;
+      return;
+    }
+    const t = this.ctx.currentTime;
+    if (!p) {
+      this.seqBus.gain.setTargetAtTime(0, t, 0.6);
+      this.nextPattern = null;
+      window.setTimeout(() => {
+        if (!this.nextPattern) this.pattern = null;
+      }, 1800);
+      return;
+    }
+    this.seqBus.gain.setTargetAtTime(p.gain * 0.5, t, 0.5);
+    if (!this.pattern) {
+      this.pattern = p;
+      this.step = 0;
+      this.nextTime = t + 0.1;
+    } else {
+      this.nextPattern = p; // entra no próximo compasso
+    }
+  }
+
+  private setRoot(midi: number) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    const ratios = [1, 1, 1.5, 2];
+    this.drones.forEach((o, i) => o.frequency.setTargetAtTime(mtof(midi) * ratios[i], t, 0.8));
+  }
+
+  private startSequencer() {
+    clearInterval(this.schedTimer);
+    this.schedTimer = window.setInterval(() => this.tick(), 50);
+  }
+
+  private tick() {
+    if (!this.ctx || !this.on) return;
+    const ctx = this.ctx;
+    if (!this.pattern) {
+      this.nextTime = ctx.currentTime + 0.05;
+      return;
+    }
+    while (this.nextTime < ctx.currentTime + 0.25) {
+      const p = this.pattern;
+      const len = p.steps.length;
+      const n = p.steps[this.step % len];
+      if (n !== null) {
+        const swing = this.step % 2 ? 0.012 : 0;
+        this.note(n, p.voice, this.nextTime + swing, p.gain * (this.step % 4 === 0 ? 1 : 0.75), p.color?.[this.step % len] ?? 0);
+      }
+      this.nextTime += 60 / p.bpm / 2;
+      this.step++;
+      if (this.step % len === 0 && this.nextPattern) {
+        this.pattern = this.nextPattern;
+        this.nextPattern = null;
+        this.step = 0;
+      }
+    }
+  }
+
+  // ---------------- vozes ----------------
+  private note(midi: number, voice: Voice, t: number, vel = 1, color = 0) {
+    if (!this.ctx || !this.on) return;
+    const ctx = this.ctx;
+    let f = mtof(midi);
+    if (color === 2) f *= Math.pow(2, ((Math.random() - 0.5) * 70) / 1200); // rachada
+    const out = ctx.createGain();
+    out.gain.value = vel;
+    let dest: AudioNode = this.seqBus;
+    if (voice === 'demon' && this.distortion) dest = this.distortion;
+    if (color === 1) {
+      // abafada: desconhecida
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 700;
+      out.gain.value = vel * 0.55;
+      out.connect(lp).connect(dest);
+    } else {
+      out.connect(dest);
+    }
+    out.connect(this.delay);
+
+    const env = (g: GainNode, a: number, peak: number, d: number) => {
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(peak, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+    };
+    const osc = (type: OscillatorType, freq: number, peak: number, a: number, d: number, detune = 0) => {
+      const o = ctx.createOscillator();
+      o.type = type;
+      o.frequency.value = freq;
+      o.detune.value = detune;
+      const g = ctx.createGain();
+      env(g, a, peak, d);
+      o.connect(g).connect(out);
+      o.start(t);
+      o.stop(t + a + d + 0.05);
+      return o;
+    };
+
+    switch (voice) {
+      case 'musicbox':
+        osc('sine', f, 0.09, 0.004, 1.6);
+        osc('sine', f * 4, 0.02, 0.002, 0.35);
+        osc('triangle', f * 2, 0.015, 0.002, 0.6);
+        break;
+      case 'celesta':
+        osc('sine', f, 0.07, 0.01, 2.6);
+        osc('sine', f * 2, 0.025, 0.01, 1.4);
+        osc('sine', f * 3.01, 0.012, 0.005, 0.8);
+        break;
+      case 'harp': {
+        osc('triangle', f, 0.09, 0.003, 1.3);
+        osc('sine', f * 2, 0.03, 0.002, 0.7);
+        break;
+      }
+      case 'pad': {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 650;
+        const g = ctx.createGain();
+        env(g, 0.5, 0.06, 2.2);
+        lp.connect(g).connect(out);
+        for (const det of [-9, 0, 8]) {
+          const o = ctx.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          o.detune.value = det;
+          o.connect(lp);
+          o.start(t);
+          o.stop(t + 2.8);
+        }
+        break;
+      }
+      case 'marimba':
+        osc('sine', f, 0.11, 0.002, 0.45);
+        osc('sine', f * 3.93, 0.025, 0.001, 0.08);
+        break;
+      case 'harpsichord': {
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 300;
+        hp.connect(out);
+        for (const det of [-4, 5]) {
+          const o = ctx.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          o.detune.value = det;
+          const g = ctx.createGain();
+          env(g, 0.002, 0.03, 0.5);
+          o.connect(g).connect(hp);
+          o.start(t);
+          o.stop(t + 0.6);
+        }
+        break;
+      }
+      case 'brass': {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(200, t);
+        lp.frequency.linearRampToValueAtTime(1100, t + 0.12);
+        lp.frequency.exponentialRampToValueAtTime(300, t + 0.9);
+        const g = ctx.createGain();
+        env(g, 0.05, 0.08, 1.0);
+        lp.connect(g).connect(out);
+        const o = ctx.createOscillator();
+        o.type = 'square';
+        o.frequency.value = f;
+        o.connect(lp);
+        o.start(t);
+        o.stop(t + 1.2);
+        break;
+      }
+      case 'metal': {
+        // FM inarmônico: clangor de aço
+        const car = ctx.createOscillator();
+        car.frequency.value = f * 2;
+        const mod = ctx.createOscillator();
+        mod.frequency.value = f * 2 * 1.41;
+        const idx = ctx.createGain();
+        idx.gain.setValueAtTime(f * 6, t);
+        idx.gain.exponentialRampToValueAtTime(1, t + 0.6);
+        mod.connect(idx).connect(car.frequency);
+        const g = ctx.createGain();
+        env(g, 0.001, 0.05, 0.7);
+        car.connect(g).connect(out);
+        car.start(t);
+        mod.start(t);
+        car.stop(t + 0.8);
+        mod.stop(t + 0.8);
+        break;
+      }
+      case 'demon': {
+        osc('sawtooth', f, 0.05, 0.02, 0.9);
+        osc('sawtooth', f * 1.414, 0.03, 0.02, 0.9); // trítono
+        osc('sine', f / 2, 0.08, 0.01, 1.0);
+        break;
+      }
+    }
+  }
+}
+
+export const sound = new SoundEngine();
+/** alias usado pela landing */
+export const music = sound;
+export const ambient = sound;
