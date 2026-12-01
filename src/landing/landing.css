@@ -1541,6 +1541,8 @@ canvas.webgl,
   opacity: var(--grafo, 0);
   transform: translateY(calc(var(--fim, 0) * var(--sobe)));
   pointer-events: none;
+  /* o grafo transborda o palco de propósito; as bordas esfumam em vez de cortar em linha reta */
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
 }
 /* os pontos do mapa em voo (posições em px do palco, escritas pelo World.tsx) */
 .mundo-voo {

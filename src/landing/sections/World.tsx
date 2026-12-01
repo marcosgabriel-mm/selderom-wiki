@@ -303,7 +303,7 @@ export function World({ index }: { index: SiteIndex | null }) {
               <GraphTeaser
                 crescimento={crescimento}
                 centrar
-                distancia={innerWidth < 700 ? 290 : 190}
+                distancia={innerWidth < 700 ? 330 : 225}
                 ancoras={ancoras ?? undefined}
               />
             </Suspense>
