@@ -158,7 +158,8 @@ function Figure({
     current ? 'is-current' : '',
   ].join(' ');
 
-  const style = { left: `${slot.x}%`, ['--d' as string]: `${(order % 4) * 0.04}s` };
+  // --spread (CSS) afasta as figuras do centro no celular
+  const style = { left: `calc(50% + ${slot.x - 50}% * var(--spread, 1))`, ['--d' as string]: `${(order % 4) * 0.04}s` };
   const inner = (
     <>
       <div className="figure-body">{body}</div>
