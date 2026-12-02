@@ -8,6 +8,7 @@ export type FxId =
   | 'shadows'
   | 'embers'
   | 'spectral'
+  | 'spirits'
   | 'wind'
   | 'gold'
   | 'hellsmoke'

@@ -14,6 +14,7 @@ import { Gold } from './Gold';
 import { HellSmoke } from './HellSmoke';
 import { Shadows } from './Shadows';
 import { Spectral } from './Spectral';
+import { Spirits } from './Spirits';
 import { Water } from './Water';
 import { Wind } from './Wind';
 
@@ -24,6 +25,7 @@ const registry: Partial<Record<FxId, ComponentType<FxProps>>> = {
   shadows: Shadows,
   embers: Embers,
   spectral: Spectral,
+  spirits: Spirits,
   wind: Wind,
   gold: Gold,
   hellsmoke: HellSmoke,
