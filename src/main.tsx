@@ -2,11 +2,14 @@ import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './styles/global.css';
+import { startFpsMeter } from './lib/fps';
 
 const Landing = lazy(() => import('./landing/Landing'));
 const WikiApp = lazy(() => import('./wiki/WikiApp'));
 const MapPage = lazy(() => import('./map/MapPage'));
 const OpenRouterCallback = lazy(() => import('./ai/OpenRouterCallback'));
+
+startFpsMeter();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

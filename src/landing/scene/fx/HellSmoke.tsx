@@ -50,6 +50,8 @@ export function HellSmoke({ id, accent, trail }: FxProps) {
             for (int i = 0; i < 4; i++){ s += a * snoise(p); p *= 2.05; a *= 0.5; }
             return s;
           }
+          // versão de 2 oitavas: só para torcer o domínio (o detalhe fino vem do fbm final)
+          float fbm2(vec3 p){ return 0.5 * snoise(p) + 0.25 * snoise(p * 2.05); }
           void main(){
             vec2 uv = vUv;
             vec2 pn = (uv - 0.5) * vec2(uAspect, 1.0);
@@ -59,8 +61,9 @@ export function HellSmoke({ id, accent, trail }: FxProps) {
             // a fumaça sobe; o gesto do mouse a empurra
             vec3 q = vec3(pn * 1.5 - tr.gb * 0.5, t * 0.07);
             q.y -= t * 0.14;
-            float w1 = fbm(q + 2.7);
-            float n = fbm(q + vec3(w1 * 0.9, fbm(q * 1.3 - 4.1) * 0.7, 0.0));
+            // 8 ruídos por pixel em vez de 12: a fumaça cobre a tela toda e pesava no Paimon
+            float w1 = fbm2(q + 2.7);
+            float n = fbm(q + vec3(w1 * 0.9, fbm2(q * 1.3 - 4.1) * 0.7, 0.0));
             float bottom = pow(clamp(1.0 - uv.y, 0.0, 1.0), 1.5);
             float edge = smoothstep(0.2, 0.95, length(pn * vec2(0.8, 1.05)));
             float dens = clamp(n * 0.55 + 0.5 + bottom * 1.0 + edge * 0.5 - 0.62, 0.0, 1.0);

@@ -79,13 +79,24 @@ export default function GraphTeaser({
     };
   }, [graph, crescimento]);
 
+  // o canvas fica montado desde o topo da landing: fora da tela, não desenha (frameloop 'never')
+  const [perto, setPerto] = useState(false);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setPerto(e.isIntersecting), { rootMargin: '300px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className="graph-teaser" ref={wrap}>
       {graph && (
         <Canvas
           camera={{ fov: 40, position: [0, 0, distancia], near: 1, far: 3000 }}
-          dpr={[1, 1.75]}
+          dpr={[1, 1.5]}
           gl={{ alpha: true }}
+          frameloop={perto ? 'always' : 'never'}
         >
           <GraphScene
             graph={graph}
