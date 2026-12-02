@@ -1,13 +1,18 @@
 #!/usr/bin/env node
 /**
  * Remove fundo liso (branco, cinza, gradiente suave) de um retrato, a partir das bordas.
- * Uso: node scripts/recortar.mjs <imagem> <saida.webp> [tolerancia=34]
+ * Uso: node scripts/recortar.mjs <imagem> <saida.webp> [tolerancia=34] [--ilhas]
+ * --ilhas: remove também o fundo preso dentro da figura (vãos de corrente, entre capa e braço).
+ *          --ilhas=0.005 só remove manchas com 0,5% da imagem ou mais (use quando a roupa é clara).
+ * --suave: chave suave para camadas de brilho/desfoque (brasas, fumaça): a transparência cresce
+ *          com a distância até a cor do fundo, e a cor é separada do cinza que ficou misturado.
+ * --claro: como --suave, mas só o que é mais claro que o fundo (espíritos, luz): corpo translúcido por igual.
  * Ex.:  node scripts/recortar.mjs "vault/Imagens/Mesa/kael Capuz serio.png" public/recortes/kael.webp
  * Serve para fundos lisos; para fundos complexos, gere a imagem já com transparência.
  */
 import sharp from 'sharp';
 
-const [, , input, output, tolArg] = process.argv;
+const [input, output, tolArg] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 if (!input || !output) {
   console.error('uso: node scripts/recortar.mjs <imagem> <saida.webp> [tolerancia]');
   process.exit(1);
@@ -25,6 +30,36 @@ const border = [];
 for (let x = 0; x < w; x += 2) border.push(px(x), px((h - 1) * w + x));
 for (let y = 0; y < h; y += 2) border.push(px(y * w), px(y * w + w - 1));
 const med = [0, 1, 2].map((c) => border.map((p) => p[c]).sort((a, b) => a - b)[border.length >> 1]);
+
+const claro = process.argv.includes('--claro');
+if (process.argv.includes('--suave') || claro) {
+  const lo = TOL * 0.35;
+  const hi = TOL * 2.2;
+  const out = Buffer.from(data);
+  for (let i = 0; i < w * h; i++) {
+    const p = px(i);
+    let a;
+    if (claro) {
+      // só o que é mais claro que o fundo conta (luz, espírito): rampa linear, sem buracos no miolo
+      const d = Math.max(p[0] - med[0], p[1] - med[1], p[2] - med[2]);
+      a = Math.min(1, Math.max(0, (d - 2) / (TOL * 2)));
+    } else {
+      const t = Math.min(1, Math.max(0, (dist(p, med) - lo) / (hi - lo)));
+      a = t * t * (3 - 2 * t);
+    }
+    for (let c = 0; c < 3; c++) {
+      // tira o fundo que ficou misturado: p = a*cor + (1-a)*fundo
+      out[i * 4 + c] = a > 0.02 ? Math.min(255, Math.max(0, Math.round((p[c] - (1 - a) * med[c]) / a))) : 0;
+    }
+    out[i * 4 + 3] = Math.round(a * 255);
+  }
+  await sharp(out, { raw: { width: w, height: h, channels: 4 } })
+    .resize({ height: Math.min(h, 1600), withoutEnlargement: true })
+    .webp({ quality: 88, alphaQuality: 90 })
+    .toFile(output);
+  console.log(`recorte suave → ${output} (fundo ${med.join(',')})`);
+  process.exit(0);
+}
 
 const bg = new Uint8Array(w * h);
 const queue = new Int32Array(w * h);
@@ -54,6 +89,41 @@ while (qh < qt) {
       bg[j] = 1;
       queue[qt++] = j;
     }
+  }
+}
+
+// --ilhas: fundo preso dentro da figura (vão de corrente, entre capa e braço). Remove manchas
+// grandes da cor do fundo que não encostam na borda; manchas pequenas ficam (podem ser da figura).
+const ilhas = process.argv.find((a) => a.startsWith('--ilhas'));
+if (ilhas) {
+  // --ilhas=0.005: só remove manchas com pelo menos 0,5% da imagem (protege tecido claro, parecido com o fundo)
+  const MIN = Math.round(w * h * (Number(ilhas.split('=')[1]) || 0.0004));
+  const visto = new Uint8Array(w * h);
+  const comp = [];
+  for (let s = 0; s < w * h; s++) {
+    if (bg[s] || visto[s] || dist(px(s), med) >= TOL * 0.35) continue;
+    comp.length = 0;
+    visto[s] = 1;
+    comp.push(s);
+    for (let k = 0; k < comp.length; k++) {
+      const i = comp[k];
+      const x = i % w;
+      const y = (i / w) | 0;
+      const c = px(i);
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = x + dx;
+        const ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
+        const j = ny * w + nx;
+        if (bg[j] || visto[j]) continue;
+        const p = px(j);
+        if (dist(p, c) < STEP && dist(p, med) < TOL * 0.6) {
+          visto[j] = 1;
+          comp.push(j);
+        }
+      }
+    }
+    if (comp.length >= MIN) for (const i of comp) bg[i] = 1;
   }
 }
 
