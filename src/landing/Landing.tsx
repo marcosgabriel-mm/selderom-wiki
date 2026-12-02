@@ -221,7 +221,18 @@ export default function Landing() {
       <Loader phase={phase} progress={loaded} onEnter={enter} />
 
       <header className="topbar">
-        <Link to="/" className="mark" aria-label="Selderom">
+        <Link
+          to="/"
+          className="mark"
+          aria-label="Voltar ao início"
+          onClick={(e) => {
+            // já na landing: volta ao topo rolando, em vez de recarregar a rota
+            e.preventDefault();
+            const l = lenisRef.current;
+            if (l) l.scrollTo(0, { duration: 1.8 });
+            else window.scrollTo({ top: 0, behavior: live.reducedMotion ? 'auto' : 'smooth' });
+          }}
+        >
           <img src="/favicon.svg" alt="" width={28} height={28} />
         </Link>
         <nav>
