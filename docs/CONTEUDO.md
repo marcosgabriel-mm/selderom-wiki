@@ -12,7 +12,7 @@
 5. Ajustes à mão, se necessário:
    - **Filha revelada ou morta:** `content/antagonistas.json` (`revelado`, `morto`, `nome`, `nota`, `imagem`, `epigrafe`). Quem decide é o usuário.
    - **Jogador saiu, morreu ou entrou:** `content/personagens.json` (ver a skill `editar-personagem`).
-   - **Novo arco ou novo palpite de progresso:** `content/progresso.json`.
+   - **Novo arco ou novo palpite de progresso:** `content/progresso.json`. Sessão avulsa entre dois arcos (ex.: a 72, de praia, entre o II e o III) vai em `interludios` (`sessao`, `nome` curto, `depois` = id do arco anterior) e vira um traço sozinho no vão. O título da seção ("Setenta e duas noites...") é texto fixo em `Progress.tsx`: atualize ao contar uma sessão nova.
    - **Novo lugar no mapa:** `content/mapa.json` (`/mapa?editar` mostra as coordenadas ao clicar).
 6. `npm run dev` e uma olhada rápida (skill `validar-visual`).
 7. Faça o commit (`content: sessão N`) e o deploy (skill `deploy`).

@@ -70,6 +70,7 @@ Siga as regras globais do usuário em `~/.claude/CLAUDE.md`. Na prática:
 | `atualizar-conteudo` | Depois de uma sessão nova: sync, content, checagens, progresso e deploy |
 | `editar-personagem` | Criar ou alterar um jogador ou uma Filha do Maestro (dados, imagem, efeito, tema musical, texto) |
 | `criar-efeito` | Criar um efeito WebGL de jogador ou ajustar um existente |
+| `gerar-arte` | Prompts e montagem de artes no estilo nanquim (jogadores em camadas, cenários), recorte e vault |
 | `validar-visual` | Capturas e revisão visual de landing, wiki e mapa antes de dar algo por pronto |
 | `escrever-texto` | Escrever ou revisar qualquer texto do site na voz do cronista |
 | `deploy` | Publicar na Vercel |
