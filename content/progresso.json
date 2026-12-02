@@ -1,5 +1,5 @@
 {
-  "$comment": "Arcos e o palpite da IA sobre o progresso. 'fim' null = arco em andamento.",
+  "$comment": "Arcos e o palpite da IA sobre o progresso. 'fim' null = arco em andamento. interludios = sessões avulsas entre dois arcos (depois = id do arco que vem antes).",
   "palpite": {
     "porcentagem": 38,
     "atualizado": "2026-11-30",
@@ -30,9 +30,12 @@
     {
       "id": "arco-3",
       "nome": "Arco III",
-      "inicio": 72,
+      "inicio": 73,
       "fim": null,
       "resumo": "Ainda não foi escrito."
     }
+  ],
+  "interludios": [
+    { "sessao": 72, "nome": "Praia", "depois": "arco-2" }
   ]
 }

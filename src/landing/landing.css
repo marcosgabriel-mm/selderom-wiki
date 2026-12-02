@@ -990,13 +990,51 @@ canvas.webgl,
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 118%;
-  height: 116%;
+  width: calc(118% * var(--escala, 1));
+  height: calc(116% * var(--escala, 1));
   object-fit: contain;
   object-position: bottom center;
   transform: translate(calc(-50% + var(--mx, 0) * 16px), calc(var(--my, 0) * -10px)) scale(calc(1.02 - var(--local, 0) * 0.04));
   filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
   transition: transform 0.25s linear;
+  /* camada própria: o filtro é desenhado uma vez e o parallax só move a textura */
+  will-change: transform;
+}
+
+/* recorte cortado na borda da imagem: some aos poucos em vez de terminar numa linha reta */
+.arch.is-esfumado img:not(.camada) {
+  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 86%, transparent), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+.arch img.camada.is-esfumado {
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+/* camadas de parallax (ex.: as flechas do Mike): andam mais que a figura e viajam com o scroll */
+.arch.has-cutout img.camada {
+  bottom: auto;
+  height: auto;
+  object-fit: fill;
+  transform:
+    translate(calc(var(--mx, 0) * 16px * var(--prof, 1)), calc(var(--my, 0) * -10px * var(--prof, 1)))
+    translate(calc((var(--local, 0.5) - 0.5) * var(--vx, 0)), calc((var(--local, 0.5) - 0.5) * var(--vy, 0)))
+    rotate(var(--giro, 0deg));
+  filter: blur(var(--desfoque, 0)) drop-shadow(0 24px 30px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+  will-change: transform;
+}
+/* lembrança: a camada da frente desbota junto com a figura, mas guarda um pouco da cor */
+.status-ausente .arch.has-cutout img.camada {
+  filter: blur(var(--desfoque, 0)) saturate(0.55) brightness(0.9);
+  opacity: 0.85;
+}
+.status-morto .arch.has-cutout img.camada {
+  filter: blur(var(--desfoque, 0)) sepia(0.6) saturate(0.7) brightness(0.85);
+}
+@media (prefers-reduced-motion: reduce) {
+  .arch.has-cutout img.camada {
+    transform: rotate(var(--giro, 0deg));
+  }
 }
 
 /* ausentes: desbotados, como uma lembrança que escapa */
@@ -1022,6 +1060,14 @@ canvas.webgl,
     radial-gradient(ellipse at 50% 100%, rgba(255, 180, 90, 0.35), transparent 55%),
     radial-gradient(ellipse at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.55) 100%);
   animation: candle 3.2s ease-in-out infinite;
+}
+/* com recorte a figura sai da moldura: o véu segue o arco e só deixa a luz de vela, sem vinheta */
+.arch.has-cutout .memory-veil {
+  border-radius: inherit;
+  z-index: -1;
+}
+.status-morto .arch.has-cutout .memory-veil {
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 180, 90, 0.3), transparent 60%);
 }
 @keyframes breathe {
   50% { opacity: 0.5; }
@@ -1284,6 +1330,33 @@ canvas.webgl,
 .tick:hover {
   height: 100%;
   background: var(--soul);
+}
+/* interlúdio: sessão avulsa entre dois arcos, um traço sozinho no vão */
+.interludio {
+  flex: 0 0 auto;
+  width: 54px;
+  margin: 0 -1.5vw;
+  text-align: center;
+}
+.interludio .arc-ticks {
+  justify-content: center;
+}
+.interludio .tick {
+  flex: 0 0 4px;
+}
+.interludio-sep {
+  display: block;
+  height: 0;
+  overflow: hidden;
+}
+.interludio-nome {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--bone-dim);
+  margin: 0;
 }
 .arc h3 {
   font-family: var(--font-display);
@@ -1774,6 +1847,22 @@ canvas.webgl,
   }
   .timeline {
     flex-direction: column;
+  }
+  .interludio {
+    width: auto;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .interludio .arc-ticks {
+    margin: 0;
+    height: 40px;
+  }
+  .interludio-sep {
+    display: inline;
+    height: auto;
   }
   .guess {
     grid-template-columns: 1fr;

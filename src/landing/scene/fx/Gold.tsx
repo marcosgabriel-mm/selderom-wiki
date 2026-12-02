@@ -22,8 +22,8 @@ function coinGeometry() {
 }
 
 /**
- * Morgana: poeira de ouro caindo e algumas moedas girando devagar. O mouse é um
- * ímã: puxa a poeira e faz as moedas por perto girarem mais rápido.
+ * Morgana: poeira de ouro caindo. O mouse é um ímã: puxa a poeira. (As moedas 3D
+ * ficaram desligadas com NC = 0; as moedas agora são a camada pintada do retrato.)
  */
 export function Gold({ id, accent }: FxProps) {
   const { size } = useThree();
@@ -37,7 +37,8 @@ export function Gold({ id, accent }: FxProps) {
   const motion = useMemo(() => new MouseMotion(), []);
 
   const ND = Math.round(1300 * tierScale());
-  const NC = Math.round(14 * tierScale());
+  // moedas 3D desligadas: a camada pintada da Morgana (public/recortes/morgana/moedas.webp) faz esse papel
+  const NC = 0;
 
   const dust = useMemo(() => createField(ND, { color: accent, hot: '#fff3cf', additive: true, frame }), [ND, accent, frame]);
   const geom = useMemo(coinGeometry, []);

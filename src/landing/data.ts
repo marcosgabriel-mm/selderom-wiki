@@ -35,6 +35,29 @@ export interface Personagem {
   mesclar?: 'multiply';
   /** retrato com fundo transparente (public/recortes/...), tem prioridade sobre `imagem` */
   recorte?: string;
+  /** aumenta o recorte dentro do arco (figuras deitadas, em paisagem, ficam pequenas) */
+  escala?: number;
+  /** esfuma as bordas do recorte (para imagens cortadas no topo, embaixo ou nos lados) */
+  esfumar?: boolean;
+  /** camadas extras por cima do recorte, cada uma numa profundidade (parallax) */
+  camadas?: Camada[];
+}
+
+/** uma camada de parallax: posição e largura em % do arco, prof = quanto anda com o mouse (1 = igual à figura) */
+export interface Camada {
+  src: string;
+  x: number;
+  y: number;
+  largura: number;
+  prof: number;
+  /** rotação em graus */
+  giro?: number;
+  /** deslocamento ao longo do trecho de scroll do jogador, em vw e vh */
+  voo?: [number, number];
+  /** desfoque em px (camada mais perto da câmera) */
+  desfoque?: number;
+  /** esfuma as bordas da camada (imagem cortada na borda) */
+  esfumar?: boolean;
 }
 
 export interface Filha {
@@ -66,7 +89,16 @@ export interface Arco {
   resumo: string;
 }
 
+/** sessão avulsa entre dois arcos (ex.: a noite de praia entre o II e o III) */
+export interface Interludio {
+  sessao: number;
+  nome: string;
+  /** id do arco que vem antes */
+  depois: string;
+}
+
 export const progresso = progressoJson as unknown as {
   palpite: { porcentagem: number; atualizado: string; resumo: string; motivos: string[] };
   arcos: Arco[];
+  interludios?: Interludio[];
 };
