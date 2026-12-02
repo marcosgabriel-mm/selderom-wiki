@@ -400,6 +400,12 @@ class SoundEngine {
       case 'spectral': // bolha de vidro
         this.blip(t, 'sine', 1300 + r * 500, 1900 + r * 500, 0.35, 0.035);
         break;
+      case 'spirits': { // bandolim: uma nota da pentatônica em trêmulo
+        const f = [392, 440, 523, 587, 659][Math.floor(r * 5)];
+        this.blip(t, 'triangle', f, f, 0.16, 0.03);
+        this.blip(t + 0.07, 'triangle', f, f, 0.16, 0.022);
+        break;
+      }
       case 'gold': // moedas
         this.blip(t, 'sine', 2600 + r * 300, 2550, 0.25, 0.03);
         this.blip(t + 0.07, 'sine', 3700 + r * 300, 3650, 0.2, 0.02);

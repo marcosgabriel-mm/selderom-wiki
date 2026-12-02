@@ -1,5 +1,5 @@
 {
-  "$comment": "Jogadores na landing, na ordem de exibição. status: ativo | ausente | morto. efeito: water | arrows | shadows | embers | spectral | wind | gold | hellsmoke | demonflame | gears. imagem = nome do arquivo no vault (Imagens/...). cor = fundo da seção. frase/fraseSessao: fala real, citada com a sessão. Ordem = ordem de entrada na campanha. recorte: imagem com fundo transparente em public/recortes (gere com scripts/recortar.mjs); tem prioridade sobre imagem. esfumar: esfuma as bordas do recorte cortado. camadas: imagens extras de parallax por cima do recorte ({src, x, y, largura em % do arco, prof = quanto anda com o mouse, giro em graus, voo [vw, vh] ao longo do scroll, desfoque em px}); prompts em docs/PROMPTS-PERSONAGENS.md.",
+  "$comment": "Jogadores na landing, na ordem de exibição. status: ativo | ausente | morto. efeito: water | arrows | shadows | embers | spectral | spirits | wind | gold | hellsmoke | demonflame | gears. imagem = nome do arquivo no vault (Imagens/...). cor = fundo da seção. frase/fraseSessao: fala real, citada com a sessão. Ordem = ordem de entrada na campanha. recorte: imagem com fundo transparente em public/recortes (gere com scripts/recortar.mjs); tem prioridade sobre imagem. esfumar: esfuma as bordas do recorte cortado. camadas: imagens extras de parallax por cima do recorte ({src, x, y, largura em % do arco, prof = quanto anda com o mouse, giro em graus, voo [vw, vh] ao longo do scroll, desfoque em px}); prompts em docs/PROMPTS-PERSONAGENS.md.",
   "personagens": [
     {
       "id": "mike",
@@ -224,7 +224,7 @@
       "imagem": "",
       "cor": "#10231c",
       "corAcento": "#5fd69a",
-      "efeito": "spectral",
+      "efeito": "spirits",
       "status": "ativo",
       "rotulo": "Recém-chegado",
       "info": {
