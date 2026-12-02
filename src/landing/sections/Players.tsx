@@ -184,9 +184,9 @@ function PlayerPortrait({
   return (
     <figure
       className={`jog-portrait side-${side} st-${state} status-${p.status}`}
-      style={{ ['--pc' as string]: p.cor, ['--pa' as string]: p.corAcento }}
+      style={{ ['--pc' as string]: p.cor, ['--pa' as string]: p.corAcento, ['--escala' as string]: p.escala ?? 1 }}
     >
-      <div className={`arch ${p.recorte || media?.alpha ? 'has-cutout' : ''}`}>
+      <div className={`arch ${p.recorte || media?.alpha ? 'has-cutout' : ''} ${p.esfumar ? 'is-esfumado' : ''}`}>
         {p.recorte || media?.alpha ? (
           <img src={p.recorte ?? media!.src} alt={p.nome} draggable={false} />
         ) : media ? (
@@ -199,6 +199,26 @@ function PlayerPortrait({
         ) : (
           <div className="arch-empty" />
         )}
+        {p.camadas?.map((c) => (
+          <img
+            key={c.src}
+            className={`camada ${c.esfumar ? 'is-esfumado' : ''}`}
+            src={c.src}
+            alt=""
+            aria-hidden
+            draggable={false}
+            style={{
+              left: `${c.x}%`,
+              top: `${c.y}%`,
+              width: `${c.largura}%`,
+              ['--prof' as string]: c.prof,
+              ['--giro' as string]: `${c.giro ?? 0}deg`,
+              ['--vx' as string]: `${c.voo?.[0] ?? 0}vw`,
+              ['--vy' as string]: `${c.voo?.[1] ?? 0}vh`,
+              ['--desfoque' as string]: `${c.desfoque ?? 0}px`,
+            }}
+          />
+        ))}
         {p.status !== 'ativo' && <div className="memory-veil" />}
       </div>
     </figure>
@@ -239,9 +259,12 @@ function PlayerCopy({
           {p.fraseSessao && <cite>sessão {p.fraseSessao}</cite>}
         </blockquote>
       )}
-      <Link className="jog-link" to={`/wiki/${noteIdFromPath(p.nota)}`} tabIndex={state === 'on' ? 0 : -1}>
-        Ler a ficha <span aria-hidden>→</span>
-      </Link>
+      {/* recém-chegado ainda sem nota no vault: sem ficha para ler */}
+      {p.nota && (
+        <Link className="jog-link" to={`/wiki/${noteIdFromPath(p.nota)}`} tabIndex={state === 'on' ? 0 : -1}>
+          Ler a ficha <span aria-hidden>→</span>
+        </Link>
+      )}
     </article>
   );
 }

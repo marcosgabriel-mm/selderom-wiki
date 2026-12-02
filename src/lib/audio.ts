@@ -29,6 +29,8 @@ const MOTIFS: Record<string, Pattern> = {
   morgana: { steps: [67, 70, 74, 79, 78, 74, 70, 74], bpm: 96, voice: 'harpsichord', root: 43, gain: 0.7 },
   corvo: { steps: [43, null, 43, 55, null, 46, null, 50], bpm: 92, voice: 'metal', root: 31, gain: 0.7 },
   zadrak: { steps: [40, 46, null, 40, 46, 52, null, 46], bpm: 80, voice: 'demon', root: 28, gain: 0.7 },
+  // Nico: pentatônica dedilhada, como o bandolim que ele materializa
+  nico: { steps: [64, 67, 69, 72, 69, 67, 64, 62], bpm: 88, voice: 'harp', root: 40, gain: 0.7 },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó

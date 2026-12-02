@@ -1,5 +1,5 @@
 {
-  "$comment": "Jogadores na landing, na ordem de exibição. status: ativo | ausente | morto. efeito: water | arrows | shadows | embers | spectral | wind | gold | hellsmoke | demonflame | gears. imagem = nome do arquivo no vault (Imagens/...). cor = fundo da seção. frase/fraseSessao: fala real, citada com a sessão. Ordem = ordem de entrada na campanha. recorte: imagem com fundo transparente em public/recortes (gere com scripts/recortar.mjs); tem prioridade sobre imagem.",
+  "$comment": "Jogadores na landing, na ordem de exibição. status: ativo | ausente | morto. efeito: water | arrows | shadows | embers | spectral | wind | gold | hellsmoke | demonflame | gears. imagem = nome do arquivo no vault (Imagens/...). cor = fundo da seção. frase/fraseSessao: fala real, citada com a sessão. Ordem = ordem de entrada na campanha. recorte: imagem com fundo transparente em public/recortes (gere com scripts/recortar.mjs); tem prioridade sobre imagem. esfumar: esfuma as bordas do recorte cortado. camadas: imagens extras de parallax por cima do recorte ({src, x, y, largura em % do arco, prof = quanto anda com o mouse, giro em graus, voo [vw, vh] ao longo do scroll, desfoque em px}); prompts em docs/PROMPTS-PERSONAGENS.md.",
   "personagens": [
     {
       "id": "mike",
@@ -19,7 +19,11 @@
       "frase": "Olhe para minha luva.",
       "fraseSessao": 57,
       "primeiraSessao": 1,
-      "recorte": "/recortes/mike.webp"
+      "recorte": "/recortes/mike/figura.webp",
+      "esfumar": true,
+      "camadas": [
+        { "src": "/recortes/mike/flechas.webp", "x": 56, "y": 36, "largura": 56, "prof": 2.2, "giro": -22, "voo": [7, 4], "desfoque": 0.6 }
+      ]
     },
     {
       "id": "kael",
@@ -39,7 +43,11 @@
       "frase": "VAI DORMIR MIKE!",
       "fraseSessao": 23,
       "primeiraSessao": 1,
-      "recorte": "/recortes/kael.webp"
+      "recorte": "/recortes/kael/figura.webp",
+      "escala": 1.45,
+      "camadas": [
+        { "src": "/recortes/kael/corrente.webp", "x": -62, "y": 50, "largura": 82, "prof": 2, "voo": [-6, 2], "desfoque": 0.5, "esfumar": true }
+      ]
     },
     {
       "id": "bhalin",
@@ -50,6 +58,11 @@
       "corAcento": "#ffb15c",
       "efeito": "embers",
       "status": "ausente",
+      "recorte": "/recortes/bhalin/figura.webp",
+      "esfumar": true,
+      "camadas": [
+        { "src": "/recortes/bhalin/brasas.webp", "x": 66, "y": 10, "largura": 70, "prof": 2.2, "giro": 6, "voo": [7, 3], "desfoque": 0.4, "esfumar": true }
+      ],
       "info": {
         "Raça": "Anão",
         "Altura": "1,35 m",
@@ -70,6 +83,10 @@
       "corAcento": "#e8d49a",
       "efeito": "wind",
       "status": "morto",
+      "recorte": "/recortes/annatar/figura.webp",
+      "camadas": [
+        { "src": "/recortes/annatar/vento.webp", "x": -42, "y": 4, "largura": 92, "prof": 1.8, "giro": 0, "voo": [-8, 2], "desfoque": 0.3, "esfumar": true }
+      ],
       "info": {
         "Raça": "Alto-elfo",
         "Idade": "100 anos",
@@ -102,7 +119,10 @@
       "frase": "",
       "fraseSessao": null,
       "primeiraSessao": 3,
-      "recorte": "/recortes/paimon.webp"
+      "recorte": "/recortes/paimon/figura.webp",
+      "camadas": [
+        { "src": "/recortes/paimon/fumaca.webp", "x": 66, "y": 26, "largura": 66, "prof": 2, "giro": 0, "voo": [7, 2], "desfoque": 0.3, "esfumar": true }
+      ]
     },
     {
       "id": "ophilia",
@@ -113,6 +133,10 @@
       "corAcento": "#a8fff0",
       "efeito": "spectral",
       "status": "ausente",
+      "recorte": "/recortes/ophilia/figura.webp",
+      "camadas": [
+        { "src": "/recortes/ophilia/tito.webp", "x": -50, "y": 30, "largura": 80, "prof": 2, "giro": 0, "voo": [-7, -2], "desfoque": 0.3, "esfumar": true }
+      ],
       "info": {
         "Papel": "Curandeira",
         "Arma": "Arco espectral (o coelho Tito)"
@@ -132,6 +156,10 @@
       "corAcento": "#e9c46a",
       "efeito": "gold",
       "status": "ativo",
+      "recorte": "/recortes/morgana/figura.webp",
+      "camadas": [
+        { "src": "/recortes/morgana/moedas.webp", "x": 62, "y": 22, "largura": 58, "prof": 2.2, "giro": 0, "voo": [7, 3], "desfoque": 0.3, "esfumar": true }
+      ],
       "info": {
         "Raça": "Humana",
         "Idade": "33 anos",
@@ -160,7 +188,10 @@
       "frase": "",
       "fraseSessao": null,
       "primeiraSessao": 30,
-      "recorte": "/recortes/corvo.webp"
+      "recorte": "/recortes/corvo/figura.webp",
+      "camadas": [
+        { "src": "/recortes/corvo/engrenagens.webp", "x": -46, "y": 26, "largura": 62, "prof": 2.2, "giro": 0, "voo": [-7, 3], "desfoque": 0.3, "esfumar": true }
+      ]
     },
     {
       "id": "zadrak",
@@ -171,6 +202,10 @@
       "corAcento": "#d58bff",
       "efeito": "demonflame",
       "status": "ausente",
+      "recorte": "/recortes/zadrak/figura.webp",
+      "camadas": [
+        { "src": "/recortes/zadrak/chamas.webp", "x": 62, "y": 34, "largura": 58, "prof": 2, "giro": 0, "voo": [7, -3], "desfoque": 0.3, "esfumar": true }
+      ],
       "info": {
         "Raça": "Sorian",
         "Idade": "17 dias",
@@ -181,6 +216,43 @@
       "fraseSessao": null,
       "primeiraSessao": 54,
       "rotulo": "Voou para longe"
+    },
+    {
+      "id": "nico",
+      "nome": "Nico",
+      "nota": "",
+      "imagem": "",
+      "cor": "#10231c",
+      "corAcento": "#5fd69a",
+      "efeito": "spectral",
+      "status": "ativo",
+      "rotulo": "Recém-chegado",
+      "info": {
+        "Raça": "Haurian-Ursídeo",
+        "Altura": "2,00 m",
+        "Peso": "130 kg"
+      },
+      "descricao": "Haurian-ursídeo de dois metros, simples nas vestes e leal no resto. Toca um bandolim que tira do nada, e quem fala mal da música dele descobre que até a paciência de um urso acaba. Leva no peito a medalha de uma ordem ligada a Vaetherium e anuncia os Heirs por onde passa. Da própria origem, prefere não falar.",
+      "frase": "",
+      "fraseSessao": null,
+      "primeiraSessao": 72,
+      "recorte": "/recortes/nico/figura.webp",
+      "camadas": [
+        {
+          "src": "/recortes/nico/espiritos.webp",
+          "x": -50,
+          "y": 26,
+          "largura": 66,
+          "prof": 2,
+          "giro": 0,
+          "voo": [
+            -7,
+            2
+          ],
+          "desfoque": 0.3,
+          "esfumar": true
+        }
+      ]
     }
   ]
 }

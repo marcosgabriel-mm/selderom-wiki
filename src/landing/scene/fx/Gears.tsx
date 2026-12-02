@@ -101,6 +101,9 @@ const FEATHERS = 18;
  * Corvo: engrenagens de latão girando nas quinas, encaixadas umas nas outras.
  * Perto do cursor saltam arcos elétricos; penas de metal escuro caem devagar.
  */
+/** liga as engrenagens 3D dos cantos (antes da arte em camadas do Corvo) */
+const ENGRENAGENS_3D = false;
+
 export function Gears({ id, accent }: FxProps) {
   const { size } = useThree();
   const dpr = useThree((s) => s.viewport.dpr);
@@ -216,7 +219,9 @@ export function Gears({ id, accent }: FxProps) {
     const g = groupRef.current;
     const fm = feathers.current;
     if (!g || !fm) return;
-    g.visible = fm.visible = arc.lines.visible = sparks.points.visible = w > 0.01;
+    fm.visible = arc.lines.visible = sparks.points.visible = w > 0.01;
+    // engrenagens 3D desligadas: a camada pintada do Corvo (public/recortes/corvo/engrenagens.webp) faz esse papel
+    g.visible = ENGRENAGENS_3D && w > 0.01;
     if (amb.current) amb.current.intensity = 0.55 * w;
     if (sun.current) sun.current.intensity = 2.2 * w;
     if (w <= 0.01) {
