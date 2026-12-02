@@ -14,7 +14,7 @@ Siga `docs/CONTEUDO.md`. Resumo operacional:
 4. Leia o resumo da sessão nova em `vault/Resumos/` e verifique se algo muda em:
    - `content/antagonistas.json` (filha revelada/morta) — **pergunte ao usuário antes de revelar**;
    - `content/personagens.json` (morte, saída, entrada; fala marcante nova com `fraseSessao`);
-   - `content/progresso.json` (fim de arco; revise o palpite e os motivos com a voz de `docs/ESTILO.md`).
+   - `content/progresso.json` (fim de arco; sessão avulsa entre arcos em `interludios`; revise o palpite e os motivos com a voz de `docs/ESTILO.md`). Atualize o número por extenso do título em `src/landing/sections/Progress.tsx`.
 5. Valide com a skill `validar-visual` (no mínimo landing + /wiki + a nota da sessão nova).
 6. Commit: `content: sessão N` (+ o que mudou). Deploy com a skill `deploy` se o usuário pedir.
 
