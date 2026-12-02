@@ -11,6 +11,9 @@ import { MouseMotion, createField, frameGlsl, makeFrame, sideOf, tierScale, upda
  * asas nas laterais e um par de olhos que surge no escuro perto do cursor, o segue
  * com o olhar e pisca de vez em quando.
  */
+/** liga as asas de fumaça e os olhos (feitos para o retrato antigo, um busto dentro do arco) */
+const ASAS_E_OLHOS = false;
+
 export function DemonFlame({ id, accent, trail }: FxProps) {
   const { size } = useThree();
   const dpr = useThree((s) => s.viewport.dpr);
@@ -50,11 +53,8 @@ export function DemonFlame({ id, accent, trail }: FxProps) {
           varying vec2 vUv;
           ${noise3}
           ${frameGlsl}
-          float fbm(vec3 p){
-            float a = 0.5, s = 0.0;
-            for (int i = 0; i < 4; i++){ s += a * snoise(p); p *= 2.05; a *= 0.5; }
-            return s;
-          }
+          float fbm3(vec3 p){ return 0.5 * snoise(p) + 0.25 * snoise(p * 2.05) + 0.125 * snoise(p * 4.2); }
+          float fbm2(vec3 p){ return 0.5 * snoise(p) + 0.25 * snoise(p * 2.05); }
           // uma asa de fumaça: sai da lateral (x = edge), abre em leque para cima, bordas de membrana
           float wing(vec2 pn, float s, float t, float flare, out float rim){
             float px = s * uAspect * 0.5;
@@ -68,10 +68,13 @@ export function DemonFlame({ id, accent, trail }: FxProps) {
             float rib = abs(sin(k * 3.14159 * 4.0));
             float scallop = 0.68 + 0.32 * pow(rib, 0.55);
             float R = rmax * scallop * (0.55 + 0.45 * smoothstep(0.0, 0.25, k) * (1.0 - smoothstep(0.72, 1.02, k)) + 0.0);
-            float e = fbm(vec3(l * 3.2, t * 0.18)) * 0.07;
+            // fora do leque não há asa: sai antes do ruído (a maior parte da tela)
+            rim = 0.0;
+            if (k < -0.05 || k > 1.06 || r > rmax + 0.1) return 0.0;
+            float e = fbm3(vec3(l * 3.2, t * 0.18)) * 0.07;
             float body = 1.0 - smoothstep(R * 0.55, R, r + e);
             float within = smoothstep(-0.02, 0.06, k) * (1.0 - smoothstep(0.9, 1.04, k));
-            float skin = 0.65 + 0.35 * fbm(vec3(l * 5.0 + 3.0, t * 0.1));
+            float skin = 0.65 + 0.35 * fbm2(vec3(l * 5.0 + 3.0, t * 0.1));
             // contorno da membrana e ossos dos dedos, em luz violeta fraca
             float ring = exp(-pow(((r + e) / R - 0.9) * 8.0, 2.0));
             float bone = (1.0 - smoothstep(0.0, 0.07, rib)) * smoothstep(0.1, 0.35, r) * (1.0 - smoothstep(0.8, 1.0, (r + e) / R));
@@ -191,7 +194,9 @@ export function DemonFlame({ id, accent, trail }: FxProps) {
     const l = eyeL.current;
     const r = eyeR.current;
     if (!wm || !l || !r) return;
-    wm.visible = flames.points.visible = w > 0.01;
+    flames.points.visible = w > 0.01;
+    // asas de fumaça e olhos desligados: o retrato pintado do Za'drak já tem os dois (e as asas eram a parte cara)
+    wm.visible = ASAS_E_OLHOS && w > 0.01;
     if (w <= 0.01) {
       l.visible = r.visible = false;
       return;
@@ -287,7 +292,7 @@ export function DemonFlame({ id, accent, trail }: FxProps) {
     eyeMat.uniforms.uOpen.value = open;
     eyeMat.uniforms.uAlpha.value = sim.presence * w;
     (eyeMat.uniforms.uLook.value as Vector2).set(sim.lookX, sim.lookY);
-    l.visible = r.visible = sim.presence * w > 0.01;
+    l.visible = r.visible = ASAS_E_OLHOS && sim.presence * w > 0.01;
     const sep = 0.38;
     l.position.set(sim.ex - sep, sim.ey, 0.5);
     r.position.set(sim.ex + sep, sim.ey, 0.5);
