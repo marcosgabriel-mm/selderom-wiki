@@ -17,6 +17,16 @@
 6. `npm run dev` e uma olhada rápida (skill `validar-visual`).
 7. Faça o commit (`content: sessão N`) e o deploy (skill `deploy`).
 
+## Linha do tempo (`/linha-do-tempo`)
+Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não passa pelo `npm run sync`). O contrato está em `src/lib/content-types.ts` (`LinhaDoTempo`).
+- **Eras** (`eras`): a ordem do arquivo é a ordem na linha. `arco` liga a era a um arco de `progresso.json`; `aberta: true` é o fim da linha, o que ainda não foi jogado.
+- **Acontecimentos** (`eventos`): a ordem dentro de cada era é a ordem na linha (por narrativa, não por data). `marco: true` é ponto grande, visível sem zoom; os demais aparecem com o zoom.
+- `sessoes: [de, até]` liga à mesa; sem `sessoes` é lore anterior à campanha. `revelado` é a sessão em que a mesa ficou sabendo (é o que o corte anti-spoiler usa). `paralelo`, `incerto` e `morte` mudam o desenho do ponto.
+- **Lore que o mestre ainda não lançou:** escreva o acontecimento com `"publicado": false`. Ele fica fora do site até virar `true`.
+- **Mídia** (`midia`): `{ "tipo": "imagem", "arquivo": "Lampião com almas.png" }` e `{ "tipo": "audio", "arquivo": "Meserath.wav" }` usam o nome do arquivo no vault (rode `npm run content` depois de pôr o arquivo lá). Vídeo do YouTube: `{ "tipo": "video", "url": "https://youtu.be/...", "legenda": "..." }`; o player só carrega quando alguém clica.
+- Texto na voz do cronista (skill `escrever-texto`), sem apelido de jogador e sem "segundo o relato de".
+- Sessão nova: acrescente os acontecimentos na era certa (ou crie a era do arco novo antes da `aberta`) e confira em `/linha-do-tempo`.
+
 ## O que nunca entra no site
 - `Arquivos/`, PDFs e READMEs do vault.
 - Os documentos privados de outros jogadores (lista em `exclude`).
