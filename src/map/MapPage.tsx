@@ -126,6 +126,7 @@ export default function MapPage() {
         </nav>
         <nav className="map-nav">
           <Link to="/wiki">Wiki</Link>
+          <Link to="/linha-do-tempo">Linha do tempo</Link>
           <SoundToggle />
         </nav>
       </header>
