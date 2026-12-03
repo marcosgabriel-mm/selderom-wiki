@@ -141,3 +141,64 @@ export interface CanvasData {
     color?: string;
   }[];
 }
+
+/* ---------------------------------------------------------------------------
+ * Linha do tempo (content/linha-do-tempo.json, editado à mão; não passa pelo pipeline).
+ * Imagens e áudios usam o nome do arquivo no vault e são resolvidos por SiteIndex.media / .audio.
+ * ------------------------------------------------------------------------- */
+
+export type TempoMidia =
+  /** imagem do vault, ex.: "Lampião com almas.png" */
+  | { tipo: 'imagem'; arquivo: string; legenda?: string }
+  /** áudio do vault, ex.: "Meserath.wav" (vídeos de lore do mestre narrados) */
+  | { tipo: 'audio'; arquivo: string; legenda?: string }
+  /** vídeo externo (YouTube); só carrega o player quando o visitante clica */
+  | { tipo: 'video'; url: string; legenda?: string };
+
+export interface TempoEra {
+  id: string;
+  nome: string;
+  /** rótulo curto de tempo, ex.: "Antes do tempo", "Sessões 1 a 19" */
+  quando: string;
+  /** uma ou duas frases na voz do cronista */
+  resumo: string;
+  /** id do arco em content/progresso.json, se a era pertence a um */
+  arco?: string;
+  /** era em aberto (o fim da linha, o que ainda não foi jogado) */
+  aberta?: boolean;
+}
+
+export interface TempoEvento {
+  /** slug estável; vira a âncora da URL (/linha-do-tempo#a-lua-letargica) */
+  id: string;
+  era: string;
+  /** marco = ponto grande, visível já sem zoom */
+  marco?: boolean;
+  /** rótulo curto que aparece na linha */
+  curto: string;
+  titulo: string;
+  /** quando, em texto: "533 P.D. · dia 183", "Antes do universo" */
+  quando: string;
+  onde?: string;
+  texto: string;
+  /** sessões em que aconteceu na mesa ([de, até]); ausente = lore, antes da campanha */
+  sessoes?: [number, number];
+  /** sessão em que a mesa ficou sabendo (anti-spoiler); padrão = sessoes[1], ou sempre visível */
+  revelado?: number;
+  /** aconteceu longe do grupo principal, ao mesmo tempo que outra cena */
+  paralelo?: boolean;
+  /** fato ainda incerto (aparece marcado como tal) */
+  incerto?: boolean;
+  /** alguém morreu aqui (o ponto fica cor de sangue) */
+  morte?: boolean;
+  /** false = lore ainda não lançada pelo mestre; fica fora do site até virar true */
+  publicado?: boolean;
+  /** nota do vault ligada, ex.: "Personagens/Arautos do Desconhecido/Sonata.md" */
+  nota?: string;
+  midia?: TempoMidia[];
+}
+
+export interface LinhaDoTempo {
+  eras: TempoEra[];
+  eventos: TempoEvento[];
+}

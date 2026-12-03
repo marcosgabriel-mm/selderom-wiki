@@ -1,0 +1,2064 @@
+{
+  "$comment": "Linha do tempo (/linha-do-tempo). Editado à mão. Ordem dentro de cada era = ordem na linha. marco=true é ponto grande. sessoes=[de,até] na mesa; sem sessoes = lore. revelado = sessão em que a mesa soube (anti-spoiler). publicado=false esconde lore ainda não lançada pelo mestre. midia: imagem/audio pelo nome do arquivo no vault; video pela URL do YouTube.",
+  "eras": [
+    {
+      "id": "origens",
+      "nome": "As origens",
+      "quando": "Antes do tempo",
+      "resumo": "Antes de haver anos para contar, havia quatro Pilares e quem os herdou."
+    },
+    {
+      "id": "reinos",
+      "nome": "O Desconhecido e os reinos",
+      "quando": "90 A.D. a 533 P.D.",
+      "resumo": "Uma ruptura partiu o calendário em dois. Os anos passaram a ser contados a partir dela."
+    },
+    {
+      "id": "antes",
+      "nome": "Antes da taverna",
+      "quando": "533 P.D., antes da sessão 1",
+      "resumo": "O que já estava em movimento quando a primeira mesa se formou."
+    },
+    {
+      "id": "lys",
+      "nome": "Lys e a Lua Letárgica",
+      "quando": "Sessões 1 a 19",
+      "resumo": "Gente sumindo numa cidade de luz, uma marca que poucos veem e uma noite que não acabava.",
+      "arco": "arco-1"
+    },
+    {
+      "id": "torneio",
+      "nome": "O torneio e a cratera",
+      "quando": "Sessões 19 a 22",
+      "resumo": "Um campeonato, uma mão atravessando o véu e um buraco onde antes havia chão.",
+      "arco": "arco-1"
+    },
+    {
+      "id": "mirlana",
+      "nome": "Mirlana e a estrada para Krondur",
+      "quando": "Sessões 23 a 35",
+      "resumo": "O grupo se divide entre um trem que explode e uma estrada onde dormir é perigoso.",
+      "arco": "arco-2"
+    },
+    {
+      "id": "krondur",
+      "nome": "A masmorra e o sinete",
+      "quando": "Sessões 36 a 46",
+      "resumo": "Krondur por baixo: masmorras, um cofre de rainha e um anel que ninguém devia ter.",
+      "arco": "arco-2"
+    },
+    {
+      "id": "alaria",
+      "nome": "Do lago às ruínas de Alaria",
+      "quando": "Sessões 46 a 52",
+      "resumo": "Uma moeda no lago mostra uma segunda Sorvine, e o caminho até ela passa por ruínas.",
+      "arco": "arco-2"
+    },
+    {
+      "id": "torre",
+      "nome": "A torre e o mundo dos sonhos",
+      "quando": "Sessões 53 a 59",
+      "resumo": "Uma torre roubada por dentro, um rei antigo num trem e o caminho até Velmort.",
+      "arco": "arco-2"
+    },
+    {
+      "id": "velmort",
+      "nome": "Velmort e a volta a Krondur",
+      "quando": "Sessões 60 a 68",
+      "resumo": "O portal no subsolo do manicômio, o doutor que queria curar a filha e a caça a Eris.",
+      "arco": "arco-2"
+    },
+    {
+      "id": "jardim",
+      "nome": "O Jardim Negro e a Estrela Faminta",
+      "quando": "Sessões 69 a 71",
+      "resumo": "O fim do segundo arco: um interrogatório, um jardim e alguém que devorou uma estrela.",
+      "arco": "arco-2"
+    },
+    {
+      "id": "arco-3",
+      "nome": "Arco III",
+      "quando": "Sessão 72 em diante",
+      "resumo": "Ainda não foi escrito.",
+      "arco": "arco-3",
+      "aberta": true
+    }
+  ],
+  "eventos": [
+    {
+      "id": "os-quatro-pilares",
+      "era": "origens",
+      "marco": true,
+      "curto": "Os quatro Pilares",
+      "titulo": "O Antecessor deixa quatro Pilares e se parte em três",
+      "quando": "Antes do universo",
+      "onde": "O cosmos",
+      "nota": "Historia/Lore/Os Pilares da Criação.md",
+      "texto": "Antes do universo havia um único ser. Ele ergueu os Pilares da Criação, fez com eles o cosmos e as suas leis, e depois se dividiu. Das partes nasceram os Heirs. Decarion herdou o Chronokyun, Meserath a Primeira Essência e Udron o Sol Primordial. O quarto Pilar, o Tenebriun, ficou sem dono.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Os Pilares da Criacao.jpg",
+          "legenda": "Os Pilares da Criação"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Conceito dos Heirs.wav",
+          "legenda": "O conceito dos Heirs, na voz do mestre"
+        }
+      ]
+    },
+    {
+      "id": "seigard-e-noctron",
+      "era": "origens",
+      "curto": "Seigard e Noctron",
+      "titulo": "Meserath prepara o destino das almas",
+      "quando": "Antes de Selderom",
+      "onde": "Seigard e Noctron",
+      "nota": "Historia/Lore/Os Seiren e Noctals.md",
+      "texto": "Antes de haver um único mortal, Meserath fez dois planos para recebê-los depois da morte. Em Seigard, os Seirens guardam quem respeitou as leis dos Heirs e lhe dão uma eternidade de paz. Em Noctron, os Noctals atormentam quem não respeitou."
+    },
+    {
+      "id": "os-tres-heirs",
+      "era": "origens",
+      "marco": true,
+      "curto": "Os três Heirs",
+      "titulo": "Os três Heirs dão forma ao mundo",
+      "quando": "A criação",
+      "onde": "Selderom",
+      "nota": "Historia/Lore/O Começo de Tudo.md",
+      "texto": "Decarion escreveu as leis da natureza e esculpiu montanhas e falésias. Meserath cortou a própria essência para fazer os mares e os rios, soprou os ventos e deixou o solo fértil. Udron trouxe a luz e o fogo, e com eles o mundo começou a se mover sozinho.",
+      "midia": [
+        {
+          "tipo": "audio",
+          "arquivo": "Decarion.wav",
+          "legenda": "Decarion, o Heir da Forja"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Meserath.wav",
+          "legenda": "Meserath, o Heir da Vida e da Morte"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Udron.wav",
+          "legenda": "Udron, o Heir da Guerra"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Decarion.jpg",
+          "legenda": "Decarion"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Meserath.jpg",
+          "legenda": "Meserath"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Udron.jpg",
+          "legenda": "Udron"
+        }
+      ]
+    },
+    {
+      "id": "a-origem-das-almas",
+      "era": "origens",
+      "marco": true,
+      "curto": "A origem das almas",
+      "titulo": "Do Tenebriun nascem as almas",
+      "quando": "O fim da criação",
+      "onde": "Selderom",
+      "nota": "Historia/Lore/Os Pilares da Criação.md",
+      "texto": "Os três usaram juntos o quarto Pilar. Dele vieram as almas, capazes de aprender, de mudar e de esquecer. Feito isso, os Pilares foram guardados no mundo. Muito tempo depois, uma pedra negra caída de um monstro em Lys seria um pedaço dele.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "O Tenebriun.jpg",
+          "legenda": "O Tenebriun"
+        }
+      ]
+    },
+    {
+      "id": "os-seis-dragoes",
+      "era": "origens",
+      "curto": "Os seis dragões",
+      "titulo": "Os Precursores e os seis Dragões Divinos",
+      "quando": "As primeiras eras",
+      "onde": "Selderom",
+      "nota": "Historia/Lore/Dragões Divinos.md",
+      "texto": "Para guardar a ordem, os Heirs abençoaram mortais fora do comum, os Precursores. Nas guerras contra as forças obscuras, os dragões provaram que podiam feri-las, e o mais forte de cada elemento recebeu uma fagulha divina: Sethurnax do ar, Eonax da terra, Saothrax do gelo, Elthrax do fogo, Khronax do raio e Selenzor da água. Quando morrem, voltam ao ovo."
+    },
+    {
+      "id": "a-predestinacao",
+      "era": "origens",
+      "marco": true,
+      "curto": "A Predestinação",
+      "titulo": "Nascem os deuses menores e a Predestinação",
+      "quando": "Depois dos primeiros guardiões",
+      "onde": "Selderom",
+      "nota": "Historia/Lore/A Predestinação.md",
+      "texto": "Os Heirs criaram os Heidons e os Heisirs para vigiar o mundo. Os primeiros foram Reisel, Sig, Lucile, Amser, Heligrys e Asdogan. Junto com eles veio a Predestinação, uma fagulha dos Heirs dentro de cada mortal, para que qualquer um pudesse lutar por Selderom. Na lista do mestre, o nome de Lucile está riscado. Ninguém explicou por quê.",
+      "midia": [
+        {
+          "tipo": "audio",
+          "arquivo": "Heidons.wav",
+          "legenda": "Os Heidons, na voz do mestre"
+        }
+      ]
+    },
+    {
+      "id": "os-brasoes",
+      "era": "origens",
+      "curto": "Os brasões",
+      "titulo": "Os dragões ensinam os mortais a usar o que receberam",
+      "quando": "Depois da Predestinação",
+      "onde": "Selderom",
+      "nota": "Historia/Lore/Os Brasões.md",
+      "texto": "A Predestinação era difícil de manejar, e os dragões criaram os brasões de Drachen para canalizá-la pelos elementos. Os Seirens fizeram os de luz, os Noctals os de poder necrótico. Depois os próprios deuses passaram a conceder os seus."
+    },
+    {
+      "id": "prismarine",
+      "era": "origens",
+      "curto": "Prismarine",
+      "titulo": "Prismarine toca o céu",
+      "quando": "Depois da Predestinação",
+      "onde": "Selderom",
+      "nota": "Historia/Lore/Deuses.md",
+      "texto": "Alguns mortais ficaram tão fortes que os Heirs os elevaram à divindade. São os Ad Caelum, aqueles que tocaram o céu. A primeira foi Prismarine, que virou a Deusa do Sol. Um Ad Caelum não renasce. Quando morre, outro nasce no seu lugar, sem lembrar de nada."
+    },
+    {
+      "id": "os-deuses-e-os-reinos",
+      "era": "origens",
+      "curto": "Os deuses e os reinos",
+      "titulo": "Cada deus fica com um pedaço do mundo",
+      "quando": "Ao longo das eras",
+      "onde": "Selderom",
+      "nota": "Historia/Heidons/Conceito dos Heidons.md",
+      "texto": "Reisel guarda as neves de Shairam. Sig é chamada de Mãe em Lotrian. Kosen escolhe quem governa Zhoria. Tissandry lidera a Reteria do Norte e diz que nunca mentiu. Auri é venerada em Sorvine, onde tudo o que brilha é ouro. Kalion, o mais novo, um dia desafiou Heligrys para um duelo e perdeu.",
+      "midia": [
+        {
+          "tipo": "audio",
+          "arquivo": "Reisel.wav",
+          "legenda": "Reisel, o Deus do Gelo"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Sig.mp3",
+          "legenda": "Sig, a Deusa do Solo"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Kosen.wav",
+          "legenda": "Kosen, o Deus dos Raios"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Tissandry.mp3",
+          "legenda": "Tissandry, a Deusa da Mentira"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Auri.mp3",
+          "legenda": "Auri, a Deusa da Fortuna"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Kalion.wav",
+          "legenda": "Kalion, o Deus do Mar"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Heligrys.wav",
+          "legenda": "Heligrys, o Deus do Fogo"
+        },
+        {
+          "tipo": "audio",
+          "arquivo": "Vaetherium.wav",
+          "legenda": "Vaetherium, o Deus da Sabedoria"
+        }
+      ]
+    },
+    {
+      "id": "as-armas-de-noctron",
+      "era": "origens",
+      "curto": "As armas de Noctron",
+      "titulo": "Demônios presos em armas",
+      "quando": "Antiguidade",
+      "onde": "Selderom e Noctron",
+      "nota": "Historia/Lore/Os Seiren e Noctals.md",
+      "texto": "Os Noctals sobem de Noctron para se alimentar do medo e da dor dos mortais. Muitos acabaram selados dentro de armas, e quem empunha uma delas precisa tomar cuidado para não alimentar o que mora lá dentro. Os Seirens só descem quando um deus os chama."
+    },
+    {
+      "id": "o-antigo-banimento",
+      "era": "origens",
+      "curto": "O antigo banimento",
+      "titulo": "Um antigo mal é banido",
+      "quando": "Passado remoto",
+      "onde": "Além do véu",
+      "revelado": 21,
+      "incerto": true,
+      "nota": "Personagens/Arautos do Desconhecido/Struude.md",
+      "texto": "No caderno do Struude há uma criatura do Desconhecido que foi banida nos primórdios. O nome dela, ele escreve, não cabe numa língua comum. Ninguém sabe quando foi o banimento, nem quem o fez. Sabe-se que ela quer voltar."
+    },
+    {
+      "id": "serentia",
+      "era": "reinos",
+      "marco": true,
+      "curto": "Serentia",
+      "titulo": "O reino que veio antes do Desconhecido",
+      "quando": "Antes da ruptura",
+      "onde": "Nordum",
+      "nota": "Historia/Serentia/Serentia Geral.md",
+      "texto": "Serentia já existia quando a ruptura veio. Virou o Reino do Sol quando a sua Deusa apareceu. A primeira Deusa escolheu a família Plena-Luz para governar nos intervalos entre uma encarnação e outra, e eles ocupam esse lugar há séculos.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "A cupula do sol.jpg",
+          "legenda": "A cúpula do sol"
+        }
+      ]
+    },
+    {
+      "id": "os-sentinelas",
+      "era": "reinos",
+      "marco": true,
+      "curto": "Os Sentinelas",
+      "titulo": "Isaac funda os Sentinelas",
+      "quando": "90 A.D.",
+      "onde": "Selderom",
+      "nota": "Personagens/Sentinelas/Os Sentinelas.md",
+      "texto": "Com a bênção da Deusa da Luz, Isaac reuniu quem quisesse enfrentar o mal. A ordem não tem sede nem regra de entrada além da vontade, e se acostumou a andar em duplas. Um sentinela sozinho é sinal de que não precisa de ninguém."
+    },
+    {
+      "id": "a-ruptura",
+      "era": "reinos",
+      "marco": true,
+      "curto": "A ruptura",
+      "titulo": "O Desconhecido parte o calendário",
+      "quando": "A ruptura",
+      "onde": "Selderom",
+      "nota": "Historia/Lore/Cronologia.md",
+      "texto": "Veio a ruptura do Desconhecido. Muita coisa se perdeu, outras foram descobertas, e o mundo passou a contar os anos a partir dela: antes do Desconhecido, A.D., e depois, P.D. O próprio marco ficou sem número."
+    },
+    {
+      "id": "os-exploradores",
+      "era": "reinos",
+      "marco": true,
+      "curto": "Os Exploradores",
+      "titulo": "O Cronista funda os Exploradores",
+      "quando": "1 P.D.",
+      "onde": "Nordum",
+      "nota": "Personagens/Exploradores/Os Exploradores.md",
+      "texto": "No primeiro ano depois da ruptura, um homem chamado o Cronista reuniu gente com Predestinação para descer ao Desconhecido e ver o que havia lá. O nome era Os Exploradores do Desconhecido, mas ficou só o começo. Com o tempo os reinos passaram a chamá-los. Nenhum dos fundadores está vivo."
+    },
+    {
+      "id": "a-academia",
+      "era": "reinos",
+      "marco": true,
+      "curto": "A Academia",
+      "titulo": "Abre a Academia dos Diversos Estudos",
+      "quando": "20 P.D.",
+      "onde": "Nordum",
+      "nota": "Personagens/ADE/A.D.E.md",
+      "texto": "A A.D.E. junta quem estuda a Predestinação, os brasões e o Desconhecido. Só os melhores se formam, e o professor formado ganha passe livre a arquivos de todo Nordum. Séculos depois, Marcus daria aula lá e Weisel sairia de lá com diploma."
+    },
+    {
+      "id": "o-poder-do-desconhecido",
+      "era": "reinos",
+      "curto": "O poder do Desconhecido",
+      "titulo": "Descobre-se que o Desconhecido pode ser usado",
+      "quando": "Por volta de 124 P.D.",
+      "onde": "Selderom",
+      "nota": "Personagens/Perseguidores/Os Perseguidores.md",
+      "texto": "Corre a notícia de que é possível tomar para si o poder do Desconhecido. Heidons e Heisirs fazem o possível para que ninguém saiba, e quase conseguem. Os poucos que tentam mesmo assim passam a ser chamados de Perseguidores."
+    },
+    {
+      "id": "os-perseguidores",
+      "era": "reinos",
+      "marco": true,
+      "curto": "Os Perseguidores",
+      "titulo": "Os Perseguidores viram um grupo",
+      "quando": "Por volta de 156 P.D.",
+      "onde": "Selderom",
+      "nota": "Personagens/Perseguidores/Os Perseguidores.md",
+      "texto": "Os que agiam sozinhos se reúnem com um propósito: usar o poder do Desconhecido para caçar o que vem dele. O mundo os odeia um pouco menos desde então. Séculos depois, Theo é um deles.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Theo.jpg",
+          "legenda": "Theo"
+        }
+      ]
+    },
+    {
+      "id": "o-cria-trilhas",
+      "era": "reinos",
+      "curto": "O Cria-Trilhas",
+      "titulo": "O Cria-Trilhas levanta voo",
+      "quando": "Séculos antes da campanha",
+      "onde": "Os céus de Nordum",
+      "nota": "Personagens/Exploradores/O Cria-Trilhas.md",
+      "texto": "Um dirigível movido a runas começa a viajar e nunca mais para. Quem o construiu deixou uma frase: ele não se curva às adversidades, porque tem ambição. O nome do construtor se perdeu.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "O cria-trilhas.jpg",
+          "legenda": "O Cria-Trilhas"
+        }
+      ]
+    },
+    {
+      "id": "reinado-de-vesirion",
+      "era": "reinos",
+      "curto": "Vesirion assume Mirlana",
+      "titulo": "Vesirion começa a reinar em Mirlana",
+      "quando": "Por volta de 333 P.D.",
+      "onde": "Mirlana",
+      "revelado": 57,
+      "incerto": true,
+      "nota": "Personagens/Rei Vesirion.md",
+      "texto": "No trem para Arindor, o rei Vesirion contou que governa Mirlana há uns duzentos anos. Para um homem, é tempo demais. Ele disse apenas que alguns poucos duram mais que os outros."
+    },
+    {
+      "id": "nasce-mike",
+      "era": "antes",
+      "marco": true,
+      "curto": "Nasce Mike",
+      "titulo": "Nasce Mike Bluefin",
+      "quando": "513 P.D.",
+      "onde": "Litoral ao norte de Lys",
+      "texto": "Filho de Jonathan, pescador, e de Seraphina, que vendia o peixe da família em Lys. Mike cresceu numa vila do litoral montando redes mais leves e flechas para a pesca com a sucata do velho Osmar. Desde cedo sonha coisas que depois acontecem. Num desses sonhos, a mãe não voltava.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Mike reworked.png",
+          "legenda": "Mike Bluefin"
+        }
+      ]
+    },
+    {
+      "id": "infancia-de-bianca",
+      "era": "antes",
+      "curto": "Infância de Bianca",
+      "titulo": "A filha do doutor adoece",
+      "quando": "Cerca de dez anos antes da campanha",
+      "onde": "Sorvine",
+      "revelado": 69,
+      "incerto": true,
+      "nota": "Personagens/Dr. Kael Mordaem.md",
+      "texto": "O doutor Kael Mordaem tinha uma filha, Bianca, doente desde pequena. Uns dez anos antes do que a mesa viveu, ela teria quatro ou cinco anos. Foi por ela que o pai começou a ultrapassar limites."
+    },
+    {
+      "id": "mia-e-weisel",
+      "era": "antes",
+      "curto": "Mia e Weisel",
+      "titulo": "Mia mantém os Exploradores vivos",
+      "quando": "Antes da campanha",
+      "onde": "Mime e o Cria-Trilhas",
+      "nota": "Personagens/Exploradores/Mia.md",
+      "texto": "Filha de um explorador, Mia entrou para o grupo quando quase não restava ninguém. Viajou sozinha no Cria-Trilhas e aprendeu mecânica para mantê-lo no ar. Numa dessas viagens conheceu Weisel, doutor formado na A.D.E. que estudava o Desconhecido, e ele subiu a bordo.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Mia a mecanica dos exploradores.jpg",
+          "legenda": "Mia"
+        }
+      ]
+    },
+    {
+      "id": "o-resgate-de-t-2",
+      "era": "antes",
+      "curto": "O resgate de T-2",
+      "titulo": "Mia tira T-2 do rio",
+      "quando": "Antes da campanha",
+      "onde": "Sorvine e Mime",
+      "nota": "Personagens/Exploradores/T-2.md",
+      "texto": "Ela achou um Renascido de Aço parado no fundo de um rio em Sorvine, com os cabos de energia rompidos, e o consertou. Ele acordou sem lembrar de nada e jurou servi-la. Mais tarde salvou Mathew de uns bandidos em Mime, e foi assim que os dois irmãos entraram na tripulação. Eddie, o mais novo, ficou com o leme.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "T-2.jpg",
+          "legenda": "T-2"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Mathew.png",
+          "legenda": "Mathew"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Eddie.jpg",
+          "legenda": "Eddie"
+        }
+      ]
+    },
+    {
+      "id": "karl-theo-e-t-2",
+      "era": "antes",
+      "curto": "Karl, Theo e T-2",
+      "titulo": "Karl compra o mundo das runas. Theo vence T-2 cinco vezes",
+      "quando": "Antes da campanha",
+      "onde": "Serentia e arredores",
+      "nota": "Personagens/Serentia/Karl Frin Certaynt.md",
+      "texto": "Ainda jovem, Karl Frin Certaynt tomou o comércio de runas e fez dele um monopólio que atende todas as nações. Em outro canto, T-2 e Theo já tinham lutado cinco vezes, e T-2 perdera as cinco. Mathew diz que a quarta foi a melhor.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Karl Frin Certaynt.jpg",
+          "legenda": "Karl Frin Certaynt"
+        }
+      ]
+    },
+    {
+      "id": "o-pacto-de-theo",
+      "era": "antes",
+      "curto": "O pacto de Theo",
+      "titulo": "Theo aceita caçar Elise",
+      "quando": "Antes da campanha",
+      "onde": "Serentia",
+      "revelado": 19,
+      "nota": "Personagens/Natasha.md",
+      "texto": "Theo responde a uma superior, Natasha. O acordo entre os dois era matar Elise. É por isso que ele aparece atrás dela desde as primeiras noites em Lys."
+    },
+    {
+      "id": "a-menina-em-coma",
+      "era": "antes",
+      "curto": "A menina em coma",
+      "titulo": "Uma menina dorme e não acorda",
+      "quando": "Por volta de 531 P.D.",
+      "onde": "Laboratório sob Velmort",
+      "revelado": 56,
+      "incerto": true,
+      "nota": "Historia/Lore/Relatório Ignotum Somnium.md",
+      "texto": "Uma garota de uns oito anos está em coma há pelo menos dois. O registro que fala dela não diz o nome. A mesa desconfia que seja Bianca, mas as idades não batem."
+    },
+    {
+      "id": "o-ignotum-somnium",
+      "era": "antes",
+      "marco": true,
+      "curto": "O ignotum somnium",
+      "titulo": "Mordaem começa o experimento",
+      "quando": "533 P.D. · dia 150",
+      "onde": "Laboratório sob Velmort",
+      "revelado": 56,
+      "nota": "Historia/Lore/Relatório Ignotum Somnium.md",
+      "texto": "O doutor anota a primeira observação de uma essência nova, que batiza de ignotum somnium, sonho desconhecido. Espera que ela tire a menina do coma. De onde a essência veio está riscado no papel, com oito quadrados pretos. Na margem, alguém escreveu que a substância reage como se estivesse viva."
+    },
+    {
+      "id": "o-sumico-de-seraphina",
+      "era": "antes",
+      "marco": true,
+      "curto": "O sumiço de Seraphina",
+      "titulo": "Seraphina não volta de Lys",
+      "quando": "Antes da sessão 1",
+      "onde": "Lys",
+      "nota": "Personagens/Serentia/Seraphina Bluefin.md",
+      "texto": "Anos depois do sonho, a mãe de Mike foi vender o peixe da família e não voltou. Nas barracas ninguém a tinha visto. Mike se mudou para Lys, passou a escrever ao pai e a encontrar na taverna um elfo chamado Kael'Tharis, que prometeu ajudar. Na cidade, outras pessoas sumiam e deixavam uma marca escura no chão.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Marca enegrecida com contornos brancos.jpeg",
+          "legenda": "A marca deixada pelos desaparecidos"
+        }
+      ]
+    },
+    {
+      "id": "regencia-de-sophie",
+      "era": "antes",
+      "curto": "Regência de Sophie",
+      "titulo": "Sophie governa na ausência da Deusa",
+      "quando": "Antes da campanha",
+      "onde": "Serentia",
+      "nota": "Historia/Serentia/Os Plena Luz.md",
+      "texto": "Edgar Plena-Luz criou os filhos para servir. Sophie, a filha, governa Serentia enquanto a Deusa está ausente. Lucien, o irmão, é quem o grupo vai conhecer ao lado de Weisel.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Edgar Plena-Luz.jpg",
+          "legenda": "Edgar Plena-Luz"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Lucien Plena-Luz.jpg",
+          "legenda": "Lucien Plena-Luz"
+        }
+      ]
+    },
+    {
+      "id": "desaparecimentos-em-lys",
+      "era": "antes",
+      "curto": "Desaparecimentos em Lys",
+      "titulo": "A cidade do brilho eterno começa a temer o escuro",
+      "quando": "533 P.D.",
+      "onde": "Lys",
+      "nota": "Historia/Lore/Prologo.md",
+      "texto": "Em Lys, as pessoas somem e não deixam nada para trás. Só uma marca que pouca gente consegue ver. As investigações não andam. Uma investigadora chamada Elise é contratada para o caso, e um taberneiro aconselha quem pergunta a procurar os Exploradores."
+    },
+    {
+      "id": "a-primeira-taverna",
+      "era": "lys",
+      "marco": true,
+      "curto": "A primeira taverna",
+      "titulo": "Uma mesa de taverna junta o primeiro grupo",
+      "quando": "533 P.D.",
+      "onde": "Lys",
+      "sessoes": [
+        1,
+        1
+      ],
+      "nota": "Historia/Serentia/Taverna do Sol Nascente.md",
+      "texto": "Bhalin chega a Lys com fome, come na taverna de Rycard e do filho Luca e, na escada, cruza com Mike e Kael. Na manhã seguinte conhece Annatar, um elfo que também cozinha. Os quatro vão à igreja perguntar por Elise, a encontram diante de uma marca e esperam a noite. Da marca saem criaturas.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "A taverna do sol nascente.jpg",
+          "legenda": "A Taverna do Sol Nascente"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Rycard o dono da taverna do sol nascente.jpg",
+          "legenda": "Rycard, o dono"
+        }
+      ]
+    },
+    {
+      "id": "elise-em-combate",
+      "era": "lys",
+      "curto": "Elise em combate",
+      "titulo": "Elise luta de mãos nuas",
+      "quando": "A mesma noite",
+      "onde": "Casa abandonada, Lys",
+      "sessoes": [
+        2,
+        2
+      ],
+      "nota": "Personagens/Serentia/Elise.md",
+      "texto": "Dentro de uma casa abandonada, Annatar enfrenta duas criaturas e vê Elise brigar corpo a corpo. Depois, Bhalin e Annatar cozinham juntos, e Bhalin conta que foram os pais que o ensinaram. Os pais já não estão vivos.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Elise.png",
+          "legenda": "Elise"
+        }
+      ]
+    },
+    {
+      "id": "a-casa-vigiada",
+      "era": "lys",
+      "curto": "A casa vigiada",
+      "titulo": "Elise some em brasas",
+      "quando": "Noite de vigília",
+      "onde": "Quartel e norte de Lys",
+      "sessoes": [
+        3,
+        3
+      ],
+      "nota": "Personagens/Serentia/Capitã Mariah.md",
+      "texto": "Um acólito diz que quem contratou Elise foi a capitã Mariah. A capitã manda o grupo à loja de Melissa, e a alquimista aponta uma casa ao norte. Elise está no telhado, vigiando. À noite ela desaparece e deixa brasas. Paimon se aproxima, convence o grupo de que vem em paz e entra junto. Na escada, Kael desmaia.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Capita Mariah.jpg",
+          "legenda": "Capitã Mariah"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Misturas de Melissa.jpg",
+          "legenda": "Misturas de Melissa"
+        }
+      ]
+    },
+    {
+      "id": "a-ameaca-a-paimon",
+      "era": "lys",
+      "curto": "A ameaça a Paimon",
+      "titulo": "Theo e Elise se reconhecem",
+      "quando": "A mesma investigação",
+      "onde": "Casa vigiada e Taverna do Sol Nascente",
+      "sessoes": [
+        4,
+        4
+      ],
+      "nota": "Personagens/Perseguidores/Theo.md",
+      "texto": "Um homem ataca Mike na casa. Paimon reconhece nele o passageiro que viajou com ele de Volks até Lys. Elise entra lutando, os dois hesitam ao se ver e trocam ofensas: ele a chama de vaca desalmada. O homem se chama Theo. Mais tarde, num beco, Elise mostra a Paimon uns olhos em chamas e avisa que acaba com ele se atrapalhar."
+    },
+    {
+      "id": "a-melodia-de-weisel",
+      "era": "lys",
+      "marco": true,
+      "curto": "A melodia de Weisel",
+      "titulo": "Há música nos desaparecimentos",
+      "quando": "Antes da Lua Letárgica",
+      "onde": "Cria-Trilhas e casas marcadas",
+      "sessoes": [
+        5,
+        5
+      ],
+      "nota": "Personagens/Exploradores/Weisel Albarich.md",
+      "texto": "Mathew leva o grupo ao Cria-Trilhas. Weisel diz que um arauto do Desconhecido está chamando as criaturas. No porão de uma das casas, Mike acha uma melodia entalhada na madeira. O doutor liga o padrão a um compositor, o Maestro, e às suas filhas, uma para cada nota da escala. São sete. Na taverna, Weisel apresenta Lucien Plena-Luz e manda o grupo ao bibliotecário Wilhen.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Weisel Albarich.jpg",
+          "legenda": "Weisel Albarich"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Wilhen o bibliotecario-mor.jpg",
+          "legenda": "Wilhen, o bibliotecário-mor"
+        }
+      ]
+    },
+    {
+      "id": "a-fuga-de-sonata",
+      "era": "lys",
+      "curto": "A fuga de Sonata",
+      "titulo": "Sonata foge e o calabouço desaba",
+      "quando": "Antes da Lua Letárgica",
+      "onde": "Calabouço",
+      "sessoes": [
+        6,
+        6
+      ],
+      "nota": "Personagens/Arautos do Desconhecido/Sonata.md",
+      "texto": "Bhalin segue o rastro de um bicho, apaga e acorda com barulho de luta. Atravessa o chão e cai no meio dos companheiros, que estão apanhando de uma mulher bonita. Ela foge. Sobem esqueletos, e o grupo corre de uma sala que começa a ruir."
+    },
+    {
+      "id": "o-desabamento",
+      "era": "lys",
+      "curto": "O desabamento",
+      "titulo": "Os escombros separam o grupo",
+      "quando": "Depois do desabamento",
+      "onde": "Calabouço e Cria-Trilhas",
+      "sessoes": [
+        7,
+        7
+      ],
+      "texto": "Uma pedra acerta Mike e ele fica preso com T-2 atrás da passagem fechada. Quando acorda, já estão a caminho do dirigível. Kael e Paimon não voltaram. T-2 presta contas a Weisel, e Bhalin cozinha para quem sobrou."
+    },
+    {
+      "id": "o-trato-com-karl",
+      "era": "lys",
+      "curto": "O trato com Karl",
+      "titulo": "Uma runa leva Kael e Paimon até Karl",
+      "quando": "Ao mesmo tempo",
+      "onde": "Túneis e casa de Karl",
+      "sessoes": [
+        8,
+        8
+      ],
+      "paralelo": true,
+      "nota": "Personagens/Serentia/Karl Frin Certaynt.md",
+      "texto": "Presos num túnel, os dois copiam inscrições e chegam a uma runa. Kael toca nela e some. Paimon vai atrás e cai numa casa nobre. O dono é Karl Frin Certaynt, que ameaça chamar os guardas, até ouvir o nome de Elise. Então propõe um trato: ele esquece a invasão se trouxerem um orbe de umas ruínas. Um orbe vermelho os leva até lá.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Runa de Teleporte.jpg",
+          "legenda": "A runa de teleporte"
+        }
+      ]
+    },
+    {
+      "id": "o-corredor-sem-fim",
+      "era": "lys",
+      "curto": "O corredor sem fim",
+      "titulo": "Uma escada atrás da parede",
+      "quando": "Depois do reencontro",
+      "onde": "A última casa marcada",
+      "sessoes": [
+        9,
+        9
+      ],
+      "texto": "Mike e Annatar revistam a última casa e não acham nada. Kael puxa uma tábua da parede e aparece uma escada. Lá embaixo há um corredor estreito que não termina. Andam até cansar, e Mike dorme no chão."
+    },
+    {
+      "id": "a-ilusao-se-desfaz",
+      "era": "lys",
+      "curto": "A ilusão se desfaz",
+      "titulo": "O corredor só cede quando se separam",
+      "quando": "No corredor",
+      "onde": "Corredor ilusório",
+      "sessoes": [
+        10,
+        10
+      ],
+      "texto": "Voltar não adianta. Fechar os olhos, tapar os ouvidos e quebrar as paredes também não. A cada tentativa Mike e Kael parecem um pouco mais perto da loucura. Até que andam em direções opostas e a ilusão desaba. Na sala que aparece, pó de metal começa a se juntar num canto."
+    },
+    {
+      "id": "o-cavaleiro-vazio",
+      "era": "lys",
+      "curto": "O cavaleiro vazio",
+      "titulo": "Ophilia derruba o cavaleiro vazio",
+      "quando": "Depois da ilusão",
+      "onde": "Ruínas",
+      "sessoes": [
+        11,
+        11
+      ],
+      "nota": "Personagens/Ophilia.md",
+      "texto": "O metal vira uma armadura sem ninguém dentro, com uma marca de fogo azul. O fogo não queima, enfraquece. Uma arqueira de orelhas de coelho aparece do nada, com um arco que não faz barulho, e ajuda a derrubar o cavaleiro. Na saída, Annatar atira flechas na direção do grupo.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Ophilia.png",
+          "legenda": "Ophilia"
+        }
+      ]
+    },
+    {
+      "id": "o-orbe-de-sonata",
+      "era": "lys",
+      "curto": "O orbe de Sonata",
+      "titulo": "Sonata chega primeiro ao orbe",
+      "quando": "Depois das ruínas",
+      "onde": "Templo sob névoa verde",
+      "sessoes": [
+        12,
+        12
+      ],
+      "nota": "Personagens/Arautos do Desconhecido/Sonata.md",
+      "texto": "Theo examina o elmo do cavaleiro. Karl cobra o trato. Nas ruínas cobertas de névoa verde, Kael e Mike correm para o orbe e batem numa parede de vidro. Do outro lado, Sonata guarda o orbe no bolso, se ofende com alguma coisa e ataca. Metade do grupo cai. Ophilia cura os caídos.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Orbe verde.png",
+          "legenda": "O orbe verde"
+        }
+      ]
+    },
+    {
+      "id": "a-constelacao-de-lys",
+      "era": "lys",
+      "curto": "A constelação de Lys",
+      "titulo": "Lys foi desenhada como uma constelação",
+      "quando": "Véspera da Lua Letárgica",
+      "onde": "Biblioteca e Cria-Trilhas",
+      "sessoes": [
+        13,
+        13
+      ],
+      "nota": "Personagens/ADE/Marcus.md",
+      "texto": "Ophilia se interessa pelo enigma do professor Marcus. Na sala de Weisel, o grupo junta leão, morcego, Sol e Lua e percebe que as ruas de Lys reproduzem uma constelação. Mike compra um relógio. Marcus, do jeito dele, manda procurar o Palácio da Alvorada antes das cinco da tarde.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Professor Marcus.jpg",
+          "legenda": "Professor Marcus"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Biblioteca publica de serentia.jpg",
+          "legenda": "A biblioteca de Serentia"
+        }
+      ]
+    },
+    {
+      "id": "a-lua-letargica",
+      "era": "lys",
+      "marco": true,
+      "curto": "A Lua Letárgica",
+      "titulo": "Começa a noite da Lua Letárgica",
+      "quando": "Uma única noite",
+      "onde": "Quartel de Lys",
+      "sessoes": [
+        14,
+        14
+      ],
+      "texto": "Perto do quartel, alguma coisa explode em Elise e Theo cai sobre ela. Weisel, Mathew e T-2 vão ajudar a cidade. Kael sai atrás de Theo e os outros correm para a igreja. É uma noite só, e ela dura várias sessões.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Marca da letargia.jpg",
+          "legenda": "A marca da letargia"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "Quartel de Serentia.jpg",
+          "legenda": "O quartel de Serentia"
+        }
+      ]
+    },
+    {
+      "id": "o-cerco-a-igreja",
+      "era": "lys",
+      "curto": "O cerco à igreja",
+      "titulo": "Theo é preso e a cidade está em ruínas",
+      "quando": "Lua Letárgica",
+      "onde": "Ruas de Lys",
+      "sessoes": [
+        15,
+        15
+      ],
+      "nota": "Historia/Serentia/A Igreja de Solis.md",
+      "texto": "Theo vai preso por tentar matar Elise. O caminho até a igreja passa por uma cidade quebrada, com criaturas que parecem de outro plano. O grupo é cercado mais de uma vez. Na igreja, uma coisa enorme os espera de pé, como uma estátua.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "A igreja de solis.jpg",
+          "legenda": "A Igreja de Solis"
+        }
+      ]
+    },
+    {
+      "id": "skrarag",
+      "era": "lys",
+      "curto": "Skrarag",
+      "titulo": "O grupo enfrenta Skrarag",
+      "quando": "Lua Letárgica",
+      "onde": "Igreja de Solis",
+      "sessoes": [
+        16,
+        16
+      ],
+      "texto": "Annatar tenta fugir pela porta, mas lá fora há monstros demais. Ophilia cai, depois Mike. Kael, Bhalin, Mathew e T-2 chegam no meio da luta, e Bhalin mantém todo mundo de pé.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Skrarag.png",
+          "legenda": "Skrarag"
+        }
+      ]
+    },
+    {
+      "id": "a-pedra-negra",
+      "era": "lys",
+      "marco": true,
+      "curto": "A pedra negra",
+      "titulo": "Skrarag cai e deixa uma pedra negra",
+      "quando": "Lua Letárgica",
+      "onde": "Igreja de Solis",
+      "sessoes": [
+        17,
+        17
+      ],
+      "texto": "Derrotado o monstro, sobra uma pedra preta no chão. Kael corre para ela e Sonata se põe no caminho. Parece vencida no fim da primeira luta, mas usa a pedra e volta mais forte.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Fragmento do Tenebriun.jpg",
+          "legenda": "O fragmento do Tenebriun"
+        }
+      ]
+    },
+    {
+      "id": "a-queda-de-sonata",
+      "era": "lys",
+      "marco": true,
+      "curto": "A queda de Sonata",
+      "titulo": "Theo mata Sonata",
+      "quando": "Lua Letárgica",
+      "onde": "Igreja de Solis",
+      "sessoes": [
+        18,
+        18
+      ],
+      "morte": true,
+      "nota": "Personagens/Arautos do Desconhecido/Sonata.md",
+      "texto": "O golpe de Paimon joga amigos e inimiga para fora da igreja. Bhalin segura os que restam e Theo, solto da prisão, dá o golpe final. O corpo de Sonata se desfaz e deixa o orbe verde, a pedra negra e um lampião. Um mascarado leva a pedra. Era o Struude, outro arauto, e a pedra era um pedaço do Tenebriun. Elise era Sonata o tempo todo.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Elise.png",
+          "legenda": "Sonata, que usava o nome de Elise"
+        }
+      ]
+    },
+    {
+      "id": "a-voz-de-seraphina",
+      "era": "lys",
+      "marco": true,
+      "curto": "A voz de Seraphina",
+      "titulo": "Uma das almas do lampião é Seraphina",
+      "quando": "Fim da noite e dia seguinte",
+      "onde": "Igreja e Palácio da Alvorada",
+      "sessoes": [
+        19,
+        19
+      ],
+      "nota": "Personagens/Serentia/Seraphina Bluefin.md",
+      "texto": "Uma mulher cura os feridos. É a própria Deusa da Luz. Ela pede o lampião a Kael, o abre e as almas presas saem girando. Uma delas vai até Mike. É a mãe dele. Diz que está viva, que ele precisa se apressar e que há pouco tempo. Não diz onde está. Paimon deixa escapar que conhece o nome de Skrarag. No banquete do dia seguinte, a Deusa convida o grupo para o campeonato.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Lampião com almas.png",
+          "legenda": "O lampião das almas"
+        },
+        {
+          "tipo": "imagem",
+          "arquivo": "O palacio da alvorada.jpg",
+          "legenda": "O Palácio da Alvorada"
+        }
+      ]
+    },
+    {
+      "id": "o-ritual-de-struude",
+      "era": "torneio",
+      "curto": "O ritual de Struude",
+      "titulo": "Struude prepara o ritual",
+      "quando": "Entre a queda de Sonata e a explosão",
+      "onde": "Arredores de Lys",
+      "sessoes": [
+        19,
+        21
+      ],
+      "nota": "Personagens/Arautos do Desconhecido/Struude.md",
+      "texto": "No caderno dele: juntou escrituras espalhadas por muitos mundos, ficou com o fragmento e começou a testar quais almas o despertam. Os primeiros sacrifícios já foram feitos. Faltam os últimos componentes para trazer de volta o antigo mal. Corvos o servem de olhos."
+    },
+    {
+      "id": "o-orbe-roubado",
+      "era": "torneio",
+      "curto": "O orbe roubado",
+      "titulo": "O orbe verde some",
+      "quando": "Entre as sessões 19 e 21",
+      "onde": "Lys",
+      "sessoes": [
+        19,
+        21
+      ],
+      "incerto": true,
+      "texto": "O orbe estava com Paimon, e estavam todos juntos. Ninguém viu quem o levou. Karl nunca recebeu o que exigiu. Talvez o orbe fosse uma peça do ritual.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Orbe verde.png",
+          "legenda": "O orbe verde"
+        }
+      ]
+    },
+    {
+      "id": "inscricoes-no-torneio",
+      "era": "torneio",
+      "curto": "Inscrições no torneio",
+      "titulo": "Annatar entra no torneio sem querer",
+      "quando": "Véspera do torneio",
+      "onde": "Cria-Trilhas e fila de inscrição",
+      "sessoes": [
+        20,
+        20
+      ],
+      "texto": "Mathew chega correndo para avisar do campeonato. Annatar o faz comer, ele dorme, e leva um balde de água para acordar. Na fila, Kael já está se inscrevendo. Annatar só queria ver Kael apanhar e acaba inscrito também."
+    },
+    {
+      "id": "silver-a-campea",
+      "era": "torneio",
+      "marco": true,
+      "curto": "Silver, a campeã",
+      "titulo": "Silver vence o campeonato de Serentia",
+      "quando": "533 P.D. · dia 183",
+      "onde": "Coliseu de Serentia",
+      "sessoes": [
+        21,
+        21
+      ],
+      "nota": "Personagens/Silver.md",
+      "texto": "Silver derrota Annatar e, contra Kael, chama um golem. Vira a Grande Campeã de Serentia. Kael fica em segundo, e a fama de vice vai chegar a Mirlana antes dele."
+    },
+    {
+      "id": "a-explosao",
+      "era": "torneio",
+      "marco": true,
+      "curto": "A explosão",
+      "titulo": "Uma mão atravessa o véu",
+      "quando": "Dia 183",
+      "onde": "Serentia",
+      "sessoes": [
+        21,
+        22
+      ],
+      "nota": "Personagens/Arautos do Desconhecido/Struude.md",
+      "texto": "Weisel tira parte do grupo da arquibancada. Ele sabia que Struude e o fragmento estavam ali. No caminho cruzam com um homem que quer algo impensável. Do véu sai uma mão, o céu muda de cor e tudo explode. Um rapaz loiro protege quem está perto dele. De quem era a mão ninguém sabe. Talvez de Aldebaran."
+    },
+    {
+      "id": "weisel-na-cratera",
+      "era": "torneio",
+      "marco": true,
+      "curto": "Weisel na cratera",
+      "titulo": "Weisel respira no fundo da cratera",
+      "quando": "Depois da explosão",
+      "onde": "Cratera e Cria-Trilhas",
+      "sessoes": [
+        22,
+        22
+      ],
+      "nota": "Personagens/Exploradores/Weisel Albarich.md",
+      "texto": "Ficam de pé Mike, Paimon e o rapaz loiro. No fundo da cratera encontram Weisel queimado e respirando mal. Mike cuida dele como pode. No dirigível, Mia grita e o fecha numa maca que vira um tubo. Morgana acorda. Weisel não. Até onde se sabe, continua em coma."
+    },
+    {
+      "id": "partida-de-serentia",
+      "era": "mirlana",
+      "curto": "Partida de Serentia",
+      "titulo": "O Cria-Trilhas parte para Sorvine",
+      "quando": "Entre os dias 183 e 189",
+      "onde": "Cria-Trilhas",
+      "sessoes": [
+        23,
+        23
+      ],
+      "texto": "Mike visita Weisel à noite e pede a Mia ajuda com o arco. Ela lhe dá livros de desenho e engenharia, e às duas da manhã ele ainda briga com eles. Kael cobra de Mathew cinquenta moedas de uma luta de besouros. O dirigível segue para Sorvine."
+    },
+    {
+      "id": "chegada-a-mirlana",
+      "era": "mirlana",
+      "marco": true,
+      "curto": "Chegada a Mirlana",
+      "titulo": "O dirigível desce em Mirlana",
+      "quando": "Dia 189",
+      "onde": "Mirlana",
+      "sessoes": [
+        24,
+        24
+      ],
+      "nota": "Historia/Mapa/Sorvine Onírica.md",
+      "texto": "Paimon avisa como Sorvine funciona. Silver manda o grupo investigar a região e sai para encontrar alguém. Morgana indica a pousada Sono Suave e a taverna Rio Fluente. Na porta da pousada, uma desafiante espera o vice-campeão. Kael luta, perde os sentidos e acorda com o totem de cura de Mike."
+    },
+    {
+      "id": "o-sonho-de-kael",
+      "era": "mirlana",
+      "curto": "O sonho de Kael",
+      "titulo": "Kael sonha com uma execução",
+      "quando": "Estadia em Mirlana",
+      "onde": "Sonho",
+      "sessoes": [
+        24,
+        26
+      ],
+      "incerto": true,
+      "texto": "Em Mirlana, Kael sonha com um reinado, uma herdeira e uma execução. Não se sabe o que causou o sonho nem se alguma parte dele aconteceu."
+    },
+    {
+      "id": "a-taverna-rio-fluente",
+      "era": "mirlana",
+      "curto": "A taverna Rio Fluente",
+      "titulo": "Theo está no Rio Fluente",
+      "quando": "Dia 189",
+      "onde": "Mirlana",
+      "sessoes": [
+        25,
+        25
+      ],
+      "texto": "A fama de Kael junta curiosos pela rua. Na taverna o grupo reencontra Theo, que não gosta de ver Kael e alegra Ophilia. Paimon e Morgana não estão: pegaram um trem."
+    },
+    {
+      "id": "o-aviso-em-sonho",
+      "era": "mirlana",
+      "curto": "O aviso em sonho",
+      "titulo": "Uma mulher avisa em sonho",
+      "quando": "Estadia em Sorvine",
+      "onde": "Sonho",
+      "sessoes": [
+        24,
+        26
+      ],
+      "incerto": true,
+      "nota": "Personagens/Dama do Lago.md",
+      "texto": "Em sonho, uma mulher diz: tenham cuidado em Sorvine, ali os corações circulam ouro antes de sangue. Não confiem neles, a cidade é amaldiçoada. Talvez fosse a Dama do Lago."
+    },
+    {
+      "id": "a-carta-cifrada",
+      "era": "mirlana",
+      "curto": "A carta cifrada",
+      "titulo": "Uma carta dizia para não pegar o trem",
+      "quando": "Dia 189",
+      "onde": "Ferrovia para Krondur",
+      "sessoes": [
+        25,
+        26
+      ],
+      "paralelo": true,
+      "nota": "Personagens/Morgana Castellano.md",
+      "texto": "Morgana, Paimon e Corvo embarcam para Krondur. No caminho decifram a carta que trouxe Morgana até ali. Ela pedia pressa e avisava para não pegar o trem."
+    },
+    {
+      "id": "o-poste-de-mirlana",
+      "era": "mirlana",
+      "curto": "O poste de Mirlana",
+      "titulo": "Mike conserta um poste",
+      "quando": "Dia 189",
+      "onde": "Mirlana",
+      "sessoes": [
+        26,
+        26
+      ],
+      "texto": "Quem ficou em Mirlana anda entre o bar e a estação sem achar notícia. Annatar arrasta Ophilia até um bêbado que não diz nada com nada. Mike ajuda os eletricistas a consertar um poste, e todos voltam para dormir."
+    },
+    {
+      "id": "o-sumico-de-tito",
+      "era": "mirlana",
+      "curto": "O sumiço de Tito",
+      "titulo": "Tito desaparece",
+      "quando": "Dia 190",
+      "onde": "Estrada para Krondur",
+      "sessoes": [
+        28,
+        28
+      ],
+      "paralelo": true,
+      "texto": "O coelho preto de Ophilia não está no quarto. O grupo aluga cavalos e parte para Krondur com Theo. Mike fica para resolver uma coisa. Na primeira noite de estrada, Annatar assa peixe. Ophilia só fala com Theo.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "ophilia-tito-coelho-espectral.png",
+          "legenda": "Ophilia e Tito"
+        }
+      ]
+    },
+    {
+      "id": "o-rastro-da-fogueira",
+      "era": "mirlana",
+      "curto": "O rastro da fogueira",
+      "titulo": "Mike segue as cinzas",
+      "quando": "Dia 191",
+      "onde": "Cria-Trilhas e estrada",
+      "sessoes": [
+        29,
+        29
+      ],
+      "paralelo": true,
+      "texto": "Antes de partir, Mike passa na ala médica, encontra o dirigível mais vazio que de costume e avisa Mia para onde vai. No dia seguinte sai a cavalo, acha as cinzas de um acampamento e para junto da água para ler."
+    },
+    {
+      "id": "o-aviso-de-mike",
+      "era": "mirlana",
+      "curto": "O aviso de Mike",
+      "titulo": "Não durmam na floresta",
+      "quando": "Dia 192, de manhã",
+      "onde": "Estrada para Krondur",
+      "sessoes": [
+        31,
+        31
+      ],
+      "paralelo": true,
+      "texto": "Mike chega com um soco na cara de Kael e um aviso: ninguém dorme em acampamento. O grupo viaja a noite toda. Em Krondur, Kael pega no sono numa manhã que não clareia e acorda na porta de uma pousada. Carregam Annatar, que dorme como pedra."
+    },
+    {
+      "id": "a-explosao-do-trem",
+      "era": "mirlana",
+      "marco": true,
+      "curto": "A explosão do trem",
+      "titulo": "O trem explode",
+      "quando": "Dia 192 · 16h",
+      "onde": "Ferrovia para Krondur",
+      "sessoes": [
+        25,
+        27
+      ],
+      "paralelo": true,
+      "texto": "Às quatro da tarde o trem de Morgana, Paimon e Corvo explode. Eles escapam, cruzam com bandidos e chegam a Krondur à noite. O grupo de Mirlana não fica sabendo."
+    },
+    {
+      "id": "o-golpe-e-o-coma",
+      "era": "mirlana",
+      "marco": true,
+      "curto": "O golpe e o coma",
+      "titulo": "Annatar e Ophilia não acordam",
+      "quando": "Dia 192, à tarde",
+      "onde": "Mercado subterrâneo",
+      "sessoes": [
+        32,
+        33
+      ],
+      "paralelo": true,
+      "nota": "Personagens/Rosas Negras/Os Rosas Negras.md",
+      "texto": "Theo leva Mike e Kael por um bueiro até o mercado subterrâneo, onde conversa com Albedo. Na estalagem, explica: os Rosas Negras querem tomar Krondur e destruíram os meios de entrar e sair depressa. Um distúrbio de magia deixa gente em coma. Annatar e Ophilia estão entre eles. Theo dá um mapa até a mansão Castellano e pede que deixem recados debaixo do travesseiro de um dos dois."
+    },
+    {
+      "id": "o-encontro-de-annatar",
+      "era": "mirlana",
+      "curto": "O encontro de Annatar",
+      "titulo": "Annatar acorda em outro lugar",
+      "quando": "Durante o coma",
+      "onde": "Sorvine Onírica",
+      "sessoes": [
+        33,
+        33
+      ],
+      "paralelo": true,
+      "nota": "Historia/Mapa/Sorvine Onírica.md",
+      "texto": "Annatar abre os olhos, encontra Ophilia perdida e feliz de vê-lo, e os dois cruzam com Theo, Mike e Kael no mercado. Na estalagem, os corpos dos dois continuam dormindo.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "olho do Annatar.png",
+          "legenda": "Annatar"
+        }
+      ]
+    },
+    {
+      "id": "a-chegada-de-morgana",
+      "era": "mirlana",
+      "curto": "A chegada de Morgana",
+      "titulo": "Morgana volta a uma cidade à beira da guerra",
+      "quando": "Dia 192 · por volta das 21h",
+      "onde": "Krondur",
+      "sessoes": [
+        27,
+        27
+      ],
+      "nota": "Personagens/Morgana Castellano.md",
+      "texto": "Na estação, o Dr. Viktor Schneider oferece companhia até a casa dos Castellano, coisa que ele não costuma fazer. No caminho Morgana vê o quanto Krondur caiu em pouco tempo. Uma guerra civil pode estourar a qualquer hora. Ela anota os nomes que precisa visitar: Albedo, Vanessa, Mirlon e a Dra. Elise Vaelmont."
+    },
+    {
+      "id": "o-aviso-de-philippe",
+      "era": "mirlana",
+      "curto": "O aviso de Philippe",
+      "titulo": "Um aliado de Morgana vai ser executado",
+      "quando": "Dia 192 · por volta das 23h30",
+      "onde": "Mansão Castellano",
+      "sessoes": [
+        28,
+        28
+      ],
+      "texto": "Quatro bandidos atacam na porta da mansão. Philippe, de cabelo branco, atira no último e conta que um conhecido de Morgana está nas mãos dos Rosas Negras e vai morrer. O mordomo diz que quem o pegou foi Albedo Hazard."
+    },
+    {
+      "id": "o-preco-de-albedo",
+      "era": "mirlana",
+      "curto": "O preço de Albedo",
+      "titulo": "Albedo vende o paradeiro",
+      "quando": "Dia 193 · 8h",
+      "onde": "Mercado Negro de Krondur",
+      "sessoes": [
+        29,
+        29
+      ],
+      "nota": "Personagens/Albedo.md",
+      "texto": "Morgana, Paimon e Corvo descem ao submundo. Albedo, que segue quem pagar mais, aceita o pagamento e diz que o ajudante está no covil das Rosas. O grupo volta para descobrir para onde foi o corpo que ficou na frente da mansão."
+    },
+    {
+      "id": "o-rastro-de-sangue",
+      "era": "mirlana",
+      "curto": "O rastro de sangue",
+      "titulo": "O sangue leva a uma porta pequena",
+      "quando": "Dia 193 · das 14h às 18h",
+      "onde": "Beco e esgotos de Krondur",
+      "sessoes": [
+        30,
+        30
+      ],
+      "texto": "O rastro termina num beco sem saída. Corvo acha o tijolo que abre uma passagem por onde Paimon não cabe. No esgoto, Morgana ouve um chefe falar do cadáver e de uma carga e é percebida. Uns quarenta homens correm atrás deles. Corvo a carrega escada acima e enfrenta um reptiliano. Lá fora, Paimon mata três encapuzados sozinho."
+    },
+    {
+      "id": "o-espadachim-de-luz",
+      "era": "mirlana",
+      "curto": "O espadachim de luz",
+      "titulo": "Um homem com lâminas de luz vence todos",
+      "quando": "Dia 193 · 18h",
+      "onde": "Caminho da mansão",
+      "sessoes": [
+        31,
+        32
+      ],
+      "texto": "No caminho de volta, uma figura bloqueia a rua. Arranca o antebraço de Morgana e quebra a espada dela. Paimon consegue desarmá-lo de uma das lâminas antes de cair. Corvo aguenta sozinho até o mordomo chegar. O homem vai embora e promete voltar."
+    },
+    {
+      "id": "o-reparo-de-corvo",
+      "era": "mirlana",
+      "curto": "Corvo sai sozinho",
+      "titulo": "Corvo sai para se consertar",
+      "quando": "Dia 194, de madrugada",
+      "onde": "Krondur",
+      "sessoes": [
+        33,
+        35
+      ],
+      "nota": "Personagens/Corvo.md",
+      "texto": "Corvo acorda, pergunta ao mordomo onde pode se reparar e arranjar uma arma melhor, e sai. O resto da madrugada, nas palavras dele, foi um passeio."
+    },
+    {
+      "id": "a-mulher-de-dourado",
+      "era": "mirlana",
+      "curto": "A mulher de dourado",
+      "titulo": "Uma mulher puxa os dois pela parede",
+      "quando": "Dia 194",
+      "onde": "Sorvine Onírica",
+      "sessoes": [
+        35,
+        35
+      ],
+      "paralelo": true,
+      "incerto": true,
+      "texto": "Uma partida de cartas acaba antes de começar. Ophilia sai correndo atrás de alguma coisa e Annatar vai atrás até um beco sem saída. A parede puxa Ophilia, depois ele. Do outro lado, uma mulher de vestes douradas e cabelo prateado os salva. Ninguém sabe quem ela é."
+    },
+    {
+      "id": "o-simbolo-na-mochila",
+      "era": "krondur",
+      "curto": "O símbolo na mochila",
+      "titulo": "Corvo vê o Desconhecido na mochila de Mike",
+      "quando": "Dia 194 · 3h",
+      "onde": "Masmorra de Krondur",
+      "sessoes": [
+        36,
+        36
+      ],
+      "nota": "Personagens/Corvo.md",
+      "texto": "Corvo desce por um buraco até uma masmorra riscada de luta. Confunde silhuetas no escuro e atordoa Kael com uma pedrada. Morgana some e deixa gotas de sangue. Na busca, Mike esvazia a mochila e Corvo vê nela um símbolo do Desconhecido. Descobre também que os dois conhecem Weisel."
+    },
+    {
+      "id": "a-fita-d4",
+      "era": "krondur",
+      "curto": "A fita D4",
+      "titulo": "Uma fita marcada D4",
+      "quando": "Dia 194 · 5h",
+      "onde": "Masmorra",
+      "sessoes": [
+        37,
+        37
+      ],
+      "texto": "Kael e Paimon pegam uma fita com a etiqueta D4 e ouvem um grito. Encontram Corvo diante de uma criatura toda negra, e Mike nos escombros embaixo dela. Corvo manda mirar na máscara. Kael diz que o golpe decisivo foi dele. Os três terminam no chão."
+    },
+    {
+      "id": "o-som-do-portal",
+      "era": "krondur",
+      "curto": "O som do portal",
+      "titulo": "Um som de portal no escuro",
+      "quando": "Dia 194, de madrugada",
+      "onde": "Masmorra",
+      "sessoes": [
+        38,
+        38
+      ],
+      "texto": "Quando todos acordam, ouvem algo parecido com um portal se abrindo e vão atrás. No caminho tentam tocar a fita no gravador. Não sai som. Até hoje ninguém sabe o que tem nela."
+    },
+    {
+      "id": "o-informante",
+      "era": "krondur",
+      "marco": true,
+      "curto": "O informante",
+      "titulo": "O informante estava atrás da parede",
+      "quando": "Dia 194, de madrugada",
+      "onde": "Masmorra e mansão Castellano",
+      "sessoes": [
+        39,
+        39
+      ],
+      "texto": "Um portal fecha na cara de Kael, que dá com a testa na parede, e deixa marcas de carvão. Morgana ouve um ruído atrás de uma alvenaria mal feita. Paimon a derruba com um chute e Corvo tira de lá o informante, desacordado e quase irreconhecível. Sem dinheiro, o grupo aceita de um vendedor de cara de corvo o serviço de buscar um anel. Paimon troca a espada por uma lâmina com runa."
+    },
+    {
+      "id": "o-cofre-da-rainha",
+      "era": "krondur",
+      "marco": true,
+      "curto": "O cofre da rainha",
+      "titulo": "Paimon senta no trono e o trono afunda",
+      "quando": "Dia 194, de madrugada",
+      "onde": "Palácio de Ardyn",
+      "sessoes": [
+        40,
+        41
+      ],
+      "texto": "O palácio está vazio. Paimon senta num trono de pedra, que afunda, e uma peça se solta. Mike aperta o botão que aparece e abre o cofre do anel. Numa estátua está escrito: aqui jaz Elicia Ardyn, uma heroína. Ouvem soldados e fogem pelo telhado. Só depois descobrem de quem era o palácio. A chegada de Morgana para uma reunião com a rainha distrai os guardas.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Sinete da autoridade da rainha (Makita).png",
+          "legenda": "O sinete da rainha"
+        }
+      ]
+    },
+    {
+      "id": "o-sinete",
+      "era": "krondur",
+      "curto": "O sinete",
+      "titulo": "O anel era a autoridade da rainha",
+      "quando": "Dia 194 · 18h",
+      "onde": "Mansão e mercado de Krondur",
+      "sessoes": [
+        41,
+        41
+      ],
+      "texto": "Morgana volta pálida, já sabendo da invasão. Quando vê o anel, fica em choque: é o sinete, a autoridade da rainha. Corvo o guarda. Depois de negociar equipamento com Mirlon, cujo chefe é um Rosa Negra, o grupo dá de novo com o homem das lâminas. Ele diz que já fizeram besteira demais por ali."
+    },
+    {
+      "id": "oros-desativado",
+      "era": "krondur",
+      "marco": true,
+      "curto": "Oros desativado",
+      "titulo": "Kael desliga Oros",
+      "quando": "Dia 195",
+      "onde": "Krondur",
+      "sessoes": [
+        42,
+        42
+      ],
+      "nota": "Personagens/Rosas Negras/Oros.md",
+      "texto": "O homem se chama Oros e luta com dois sabres roxos. Derruba Morgana e Corvo. Kael reconhece o corpo de um Renascido de Aço, como T-2, e sabe onde mirar. Corvo o lança com um impulso elétrico e Kael acerta o ponto que desliga Oros. Desligado não é morto."
+    },
+    {
+      "id": "o-sabre-de-oros",
+      "era": "krondur",
+      "curto": "O sabre de Oros",
+      "titulo": "Dois dedos de Kael escurecem",
+      "quando": "Dia 195",
+      "onde": "Krondur",
+      "sessoes": [
+        43,
+        43
+      ],
+      "texto": "A manopla de Oros machuca Mike. Kael pega um dos sabres e dois dedos ficam pretos. O sabre, depois de beber sangue, fica carmesim e mostra silhuetas a quem o segura. Soldados cercam o grupo e a fuga pelos telhados termina debaixo de tiro. Quando acordam, Albedo está lá e manda levar uma moeda de prata a um lago perto de Mirlana. Quem pagou Albedo foi uma dama de cabelos dourados."
+    },
+    {
+      "id": "o-enterro-de-annatar",
+      "era": "krondur",
+      "marco": true,
+      "curto": "O enterro de Annatar",
+      "titulo": "Mike enterra Annatar",
+      "quando": "Dia 195",
+      "onde": "Pousada e mansão Castellano",
+      "sessoes": [
+        43,
+        43
+      ],
+      "morte": true,
+      "nota": "Personagens/Annatar Erendil.md",
+      "texto": "Na pousada, Ophilia ainda respira. Annatar não. Morreu do outro lado do sono, esfaqueado e jogado num rio da Sorvine Onírica. Quem cavou a cova foi Mike. Paimon reza sozinho, coisa que não fazia havia muito tempo. Corvo leva Ophilia ao mordomo dos Castellano. Ela nunca acordou."
+    },
+    {
+      "id": "as-perolas-de-fuga",
+      "era": "krondur",
+      "curto": "As pérolas de fuga",
+      "titulo": "Krondur fecha os portões",
+      "quando": "Dia 195",
+      "onde": "Krondur em quarentena",
+      "sessoes": [
+        43,
+        43
+      ],
+      "texto": "A rainha põe a cidade em quarentena. Nada entra nem sai. O mordomo entrega uma pérola de vidro que leva uma pessoa para longe e diz quem pode ter outras. O grupo se disfarça e volta ao mercado negro."
+    },
+    {
+      "id": "a-proposta-de-kromo",
+      "era": "krondur",
+      "curto": "A proposta de Kromo",
+      "titulo": "Kromo põe preço no sinete",
+      "quando": "Dia 195 · 17h",
+      "onde": "Bar do Mercado Negro",
+      "sessoes": [
+        44,
+        44
+      ],
+      "nota": "Personagens/Kromo Kraus.md",
+      "texto": "No bar do mercado negro há três figuras: Kromo Kraus, uma ruiva ligada às Rosas e um rapaz calado de olhos azuis. Kromo oferece prata e duas pérolas pelo sinete. A ruiva oferece pérolas em troca de uma carta roubada de Albedo. Paimon briga com o dono do bar e Kromo vem tirar satisfação."
+    },
+    {
+      "id": "a-morte-de-kromo",
+      "era": "krondur",
+      "marco": true,
+      "curto": "A morte de Kromo",
+      "titulo": "Kromo Kraus morre no bar",
+      "quando": "Dia 195 · 21h30",
+      "onde": "Bar do Mercado Negro",
+      "sessoes": [
+        45,
+        45
+      ],
+      "morte": true,
+      "nota": "Personagens/Kromo Kraus.md",
+      "texto": "Kael mata Kromo, um Rosa Negra de patente baixa. O grupo pega a prata e as pérolas. A ruiva vai embora mandando um recado por um corvo. O sinete continua com eles."
+    },
+    {
+      "id": "a-fuga-de-krondur",
+      "era": "krondur",
+      "curto": "A fuga de Krondur",
+      "titulo": "Kael fica para trás",
+      "quando": "Dia 195 · perto da meia-noite",
+      "onde": "Krondur e Mirlana",
+      "sessoes": [
+        46,
+        46
+      ],
+      "texto": "Na saída, um braço direito da rainha chega com soldados. Mike distribui as pérolas. Paimon vai à mansão, pensa em dar a sua a Morgana em troca de um favor, sente fios apertarem o pescoço e desiste. Aparece na taverna de Mirlana, onde Mike já está. Corvo chega com cavalos. Kael não."
+    },
+    {
+      "id": "a-moeda-no-lago",
+      "era": "alaria",
+      "marco": true,
+      "curto": "A moeda no lago",
+      "titulo": "A moeda mostra uma segunda Sorvine",
+      "quando": "Depois da fuga",
+      "onde": "Lago de Vernace",
+      "sessoes": [
+        46,
+        46
+      ],
+      "nota": "Personagens/Dama do Lago.md",
+      "texto": "No Lago de Vernace, Morgana já espera por eles. Faz sua pergunta e joga a moeda. Sobre a água aparece uma Sorvine em miniatura, e ela conclui que precisam ir à Sorvine Onírica. Então chega o braço direito da rainha. Diz que achá-los foi fácil graças a Kael e exige o sinete. Corvo recusa. O homem luta com uma barreira de gelo. Paimon cai, vê o escuro e acorda na grama."
+    },
+    {
+      "id": "a-partida-de-corvo",
+      "era": "alaria",
+      "curto": "A partida de Corvo",
+      "titulo": "Corvo segue sozinho",
+      "quando": "Depois do lago",
+      "onde": "Sorvine Onírica",
+      "sessoes": [
+        47,
+        47
+      ],
+      "paralelo": true,
+      "nota": "Personagens/Corvo.md",
+      "texto": "Ele resume assim: estourou uma árvore, foi nadar, passeou com uma moça e depois foi passear sozinho. Daqui até Velmort, Corvo anda por outro caminho."
+    },
+    {
+      "id": "a-missao-de-natasha",
+      "era": "alaria",
+      "marco": true,
+      "curto": "A missão de Natasha",
+      "titulo": "Natasha manda Corvo descobrir quem drena o sonho",
+      "quando": "Em paralelo",
+      "onde": "Sorvine Onírica",
+      "sessoes": [
+        47,
+        50
+      ],
+      "paralelo": true,
+      "nota": "Personagens/Natasha.md",
+      "texto": "Natasha, a superior de Theo, entrou na Sorvine Onírica com o próprio corpo, por uma ponte. Theo ficou do lado de cá, organizando as coisas. Ela pede a Corvo que descubra quem está tomando o poder daquele lugar. Corvo percebe uma camada rasa do sonho e outra, mais funda, de pesadelos. O tempo ali anda depressa demais."
+    },
+    {
+      "id": "o-golpe-em-paimon",
+      "era": "alaria",
+      "curto": "O golpe em Paimon",
+      "titulo": "Kael atravessa Paimon pelas costas",
+      "quando": "Dia 197 · 8h",
+      "onde": "Ruínas de Alaria",
+      "sessoes": [
+        48,
+        48
+      ],
+      "texto": "Mike, Morgana e Paimon passam a madrugada andando até as Ruínas de Alaria. As runas do portão cedem uma a uma. Lá dentro, uma criatura enorme ignora todos os golpes e prepara um disparo que mataria os três. Sombras roxas a devoram. No fim do corredor aparece uma figura baixa. E quando Paimon parece a salvo, uma lâmina sai do peito dele. É a de Kael."
+    },
+    {
+      "id": "a-visao-de-kael",
+      "era": "alaria",
+      "curto": "A visão de Kael",
+      "titulo": "O que Kael via",
+      "quando": "Dia 197",
+      "onde": "Ruínas de Alaria",
+      "sessoes": [
+        49,
+        49
+      ],
+      "nota": "Personagens/Kael'Tharis.md",
+      "texto": "Para Kael, o alvo era um ser enegrecido. Cada ferida que abria nele o fazia se sentir melhor. Quando achou que estava terminando, o mundo apagou."
+    },
+    {
+      "id": "a-ampulheta",
+      "era": "alaria",
+      "marco": true,
+      "curto": "A ampulheta",
+      "titulo": "Uma entidade dá a Mike uma ampulheta",
+      "quando": "Dia 197",
+      "onde": "Ruínas de Alaria",
+      "sessoes": [
+        50,
+        50
+      ],
+      "incerto": true,
+      "texto": "A figura das ruínas faz perguntas estranhas e não diz o que é. Oferece três caminhos até o sonho: dormir; abrir ali mesmo uma passagem entre o sonho e o real, com um objeto que falta; ou um portal mais instável. Antes de sumir, entrega a Mike uma ampulheta. A areia ainda corre. Mike acha que ela marca o tempo que resta à mãe."
+    },
+    {
+      "id": "o-patrono",
+      "era": "alaria",
+      "curto": "O patrono",
+      "titulo": "Kael e Paimon talvez sirvam ao mesmo patrono",
+      "quando": "Dia 197, ao anoitecer",
+      "onde": "Acampamento",
+      "sessoes": [
+        51,
+        51
+      ],
+      "incerto": true,
+      "nota": "Personagens/Benfeitora e Patroa.md",
+      "texto": "Ninguém fala com Kael. Mike lhe dá um soco. Decidem roubar uma pedra ligada ao rei, numa torre, talvez com uma carta selada pelo sinete. Kael conta a Morgana que morreu uma vez, e ela fala de alguém que entra na cabeça e obriga a fazer coisas. Kael responde a um patrono, a entidade do pacto que lhe dá poder. Paimon sugere que é o mesmo patrono dele, e que é uma mulher. Talvez seja a mesma que um dia curou Kael e lhe pediu para encontrar alguém."
+    },
+    {
+      "id": "a-drenagem-do-sonho",
+      "era": "alaria",
+      "curto": "A drenagem do sonho",
+      "titulo": "Quem dorme ali afunda",
+      "quando": "Em paralelo",
+      "onde": "Torre na Sorvine Onírica",
+      "sessoes": [
+        51,
+        52
+      ],
+      "paralelo": true,
+      "nota": "Historia/Mapa/Sorvine Onírica.md",
+      "texto": "Numa torre que parece de mago, Corvo conversa com Cassios e com o Maester Arvelt, que fala de uma doença degenerativa. Corvo entende: a energia da Sorvine Onírica está sendo drenada, por isso quem dorme não acorda e afunda cada vez mais no sonho. Anota também que Annatar morreu ali."
+    },
+    {
+      "id": "o-incendio-circular",
+      "era": "alaria",
+      "curto": "O incêndio circular",
+      "titulo": "Um fogo que anda em círculo",
+      "quando": "Depois do acampamento",
+      "onde": "Floresta e cidade",
+      "sessoes": [
+        52,
+        52
+      ],
+      "texto": "Kael ainda assa o esquilo quando aponta luz entre as árvores. É um incêndio que gira em roda. Cai uma chuva repentina, de verdade, mas puxada por magia de um lago próximo. Entre as nuvens, alguém voa de capa. Na cidade, um homem de cabelo branco e roupa vermelha os leva a uma taverna e sugere roubar poções de invisibilidade. Era Theo."
+    },
+    {
+      "id": "a-pocao-roubada",
+      "era": "torre",
+      "curto": "A poção roubada",
+      "titulo": "Pegar emprestado pelo resto da vida",
+      "quando": "Depois da conversa com Theo",
+      "onde": "Cidade",
+      "sessoes": [
+        53,
+        53
+      ],
+      "texto": "O grupo espera a noite, quando há menos gente e mais guarda, e tira a poção de invisibilidade de um comerciante. Foi mais fácil do que parecia. O que mais demorou foi Paimon pensar."
+    },
+    {
+      "id": "o-caminho-de-velmort",
+      "era": "torre",
+      "curto": "O caminho de Velmort",
+      "titulo": "Natasha aponta Velmort",
+      "quando": "Em paralelo",
+      "onde": "Sorvine Onírica",
+      "sessoes": [
+        53,
+        53
+      ],
+      "paralelo": true,
+      "nota": "Historia/Mapa/Manicômio Velmort.md",
+      "texto": "Natasha dá a Corvo um endereço: o manicômio de Velmort, ao norte de Arindor. No caminho, que ele conta em semanas, Corvo lê sobre um bardo que acalmou um dragão e fugiu levando alguma coisa cujo nome foi riscado do livro em todas as páginas. Natasha avisa: reze para que ela não cace."
+    },
+    {
+      "id": "o-esgoto-da-torre",
+      "era": "torre",
+      "curto": "O esgoto da torre",
+      "titulo": "A torre se invade pelo esgoto",
+      "quando": "Depois do roubo",
+      "onde": "Torre de Mirlana",
+      "sessoes": [
+        54,
+        54
+      ],
+      "nota": "Personagens/Za'drak.md",
+      "texto": "O plano leva o grupo pelos esgotos da torre. Za'drak vai junto e se mostra bastante racista no caminho. Enquanto Kael, Mike e Morgana sobem, Paimon e Za'drak procuram uma saída segura.",
+      "midia": [
+        {
+          "tipo": "imagem",
+          "arquivo": "Za.png",
+          "legenda": "Za'drak"
+        }
+      ]
+    },
+    {
+      "id": "a-cela-033",
+      "era": "torre",
+      "marco": true,
+      "curto": "A cela 033",
+      "titulo": "Corvo acha a cela 033",
+      "quando": "Em paralelo",
+      "onde": "Catacumbas sob Velmort",
+      "sessoes": [
+        54,
+        56
+      ],
+      "paralelo": true,
+      "nota": "Historia/Lore/Relatório Ignotum Somnium.md",
+      "texto": "O chão cede e Corvo cai num laboratório enterrado, cheio de esqueletos de soldados e cientistas. Uma fita conta que os geradores falharam e as portas foram trancadas. Ele religa a energia e acha os escritórios do Dr. Flins e de Mordaem, celas, e uma cela destruída com 033 escrito e reescrito nas paredes. Ali está o registro do ignotum somnium."
+    },
+    {
+      "id": "a-partitura",
+      "era": "torre",
+      "curto": "A partitura",
+      "titulo": "Morgana toca a porta aberta",
+      "quando": "Dia 198, de madrugada",
+      "onde": "Biblioteca da torre",
+      "sessoes": [
+        55,
+        55
+      ],
+      "texto": "Saindo do banheiro, o grupo atravessa um salão até uma biblioteca com uma porta que não abre. Há partituras pelo chão. Kael tenta uma no violino e nada acontece. Morgana toca outra e a porta cede. Na sala seguinte deixam Kael pegar o objeto do centro. Ele apaga e acorda debaixo de uma pedra enorme, enxergando só de um lado."
+    },
+    {
+      "id": "a-adaga-e-o-clone",
+      "era": "torre",
+      "curto": "A adaga e o clone",
+      "titulo": "A mulher que deixa um clone",
+      "quando": "Dia 198, de madrugada",
+      "onde": "Esgotos da torre",
+      "sessoes": [
+        56,
+        56
+      ],
+      "texto": "Paimon e Za'drak descobrem que têm mais fardos em comum do que admitiam. Uma lâmina entra nas costas de Paimon. A mulher sobe nos ombros dele, some em fumaça e ataca Za'drak com uma cópia de si. Za'drak, que parece frágil, a derruba. Ela foge e deixa uma adaga e o clone. Lá fora, Morgana espera ao lado do rei de Mirlana, que manda todos o seguirem até o portal."
+    },
+    {
+      "id": "rika",
+      "era": "torre",
+      "curto": "Rika",
+      "titulo": "Corvo solta o que estava preso",
+      "quando": "Fim da exploração sozinho",
+      "onde": "Catacumbas sob Velmort",
+      "sessoes": [
+        56,
+        56
+      ],
+      "paralelo": true,
+      "incerto": true,
+      "texto": "A senha da sala de controle é 732930. Corvo abre as portas, solta um monte de bichos e é mordido. Uma criatura passa a segui-lo. O nome dela é Rika. Talvez tenha sido uma das crianças do laboratório."
+    },
+    {
+      "id": "o-rei-no-trem",
+      "era": "torre",
+      "curto": "O rei no trem",
+      "titulo": "Vesirion pergunta pela perseguidora",
+      "quando": "Dia 198",
+      "onde": "Trem para Arindor",
+      "sessoes": [
+        57,
+        57
+      ],
+      "nota": "Personagens/Rei Vesirion.md",
+      "texto": "No trem, o rei serve uma carne de sabor forte e conta que reina há duzentos anos. Sabe desde o início de que raça é Za'drak. Pergunta a Paimon da travessia, e Paimon admite que trouxe um parasita, uma perseguidora. O rei descreve uma moça de cabelo branco que passou ao lado deles. Mike volta ao vagão e a luva dele começa a apitar."
+    },
+    {
+      "id": "a-perda-do-sinete",
+      "era": "torre",
+      "marco": true,
+      "curto": "A perda do sinete",
+      "titulo": "O sinete cai do trem",
+      "quando": "Dia 199",
+      "onde": "Teto do trem",
+      "sessoes": [
+        58,
+        58
+      ],
+      "texto": "Uma mulher rouba Mike e sobe ao teto do trem. Lá em cima está com ela uma figura que Kael chama de morte. Vinhas prendem o grupo e uma prisão líquida fecha os três. Kael diz que derrubou os dois nos trilhos. O sinete se perde nessa viagem."
+    },
+    {
+      "id": "a-casa-d-orvane",
+      "era": "torre",
+      "curto": "A Casa D’Orvane",
+      "titulo": "O sanatório é o portal mais perto",
+      "quando": "Dia 199 · meio-dia",
+      "onde": "Casa D'Orvane, Arindor",
+      "sessoes": [
+        59,
+        59
+      ],
+      "nota": "Historia/Mapa/Manicômio Velmort.md",
+      "texto": "Em Arindor, o grupo vai à Casa D'Orvane, onde Paimon tem influência e o mordomo Constantine não gosta dele. Paimon manda Mike à cozinha e Kael e Za'drak atrás de armas. Na biblioteca, o rei diz que há um portão para o mundo dos sonhos no sanatório de Velmort, mais perto que Alaria."
+    },
+    {
+      "id": "o-reencontro-no-portal",
+      "era": "velmort",
+      "marco": true,
+      "curto": "O reencontro no portal",
+      "titulo": "Do outro lado do portal está Corvo",
+      "quando": "Dia 200 · meio-dia",
+      "onde": "Subsolo de Velmort",
+      "sessoes": [
+        60,
+        60
+      ],
+      "nota": "Historia/Mapa/Manicômio Velmort.md",
+      "texto": "Paimon pede a Morgana que mande vir escolta e armaduras, mesmo sabendo pelo rei que o portal fecha antes de qualquer reforço chegar. No subsolo de Velmort, Vesirion abre a passagem. Do outro lado está Corvo, sujo e vivo, diante da criatura que o perseguia."
+    },
+    {
+      "id": "vesirion-e-rika",
+      "era": "velmort",
+      "curto": "Vesirion e Rika",
+      "titulo": "As armas derretem",
+      "quando": "Do outro lado",
+      "onde": "Velmort, no sonho",
+      "sessoes": [
+        61,
+        61
+      ],
+      "texto": "O bastão de Corvo explode quando ele encaixa uma runa. A criatura engole ou derrete cada arma que a toca. Kael cai. O grupo bebe invisibilidade e cura. Quando ela vai alcançar Paimon, o rei desce de cima e as criaturas somem."
+    },
+    {
+      "id": "o-elevador",
+      "era": "velmort",
+      "curto": "O elevador",
+      "titulo": "Só há elevador para baixo",
+      "quando": "Dia 200",
+      "onde": "Laboratório de Velmort",
+      "sessoes": [
+        62,
+        62
+      ],
+      "texto": "O primeiro elevador quebra com metade do grupo dentro. O outro que o rei conhece só desce, e é o caminho que ele mesmo pretende seguir. Num laboratório, Vesirion religa um painel e sai sem explicar. Uma voz volta pelos alto-falantes. Uma criatura fere Morgana, Mike a puxa, e quando Corvo avança a criatura explode e acerta todo mundo."
+    },
+    {
+      "id": "lilith-e-mordaem",
+      "era": "velmort",
+      "marco": true,
+      "curto": "Lilith e Mordaem",
+      "titulo": "Lilith esfaqueia o doutor",
+      "quando": "Depois do elevador",
+      "onde": "Laboratório de Velmort",
+      "sessoes": [
+        63,
+        63
+      ],
+      "nota": "Personagens/Dr. Kael Mordaem.md",
+      "texto": "O grupo encontra o doutor Kael Mordaem com os Rosas Negras. Ele conta que tudo foi para curar a filha, que testou a substância em gente para ter resultado depressa e que a injetou num aliado de Morgana. O ignotum suga a energia do sonho e os Rosas a usam. A rainha sabia. Lilith Velmond, uma das que estiveram no manicômio, crava uma faca nele. Silas chega."
+    },
+    {
+      "id": "a-maquina-de-elric",
+      "era": "velmort",
+      "curto": "A máquina de Elric",
+      "titulo": "Corvo chega sem um braço",
+      "quando": "Dia 200",
+      "onde": "Mirlana, Arindor e Krondur",
+      "sessoes": [
+        64,
+        64
+      ],
+      "texto": "O grupo reaparece em Mirlana e o rei vai embora. Theo pede que voltem a Krondur por causa de uma mercadoria e deixa o endereço de Eris. Com a ferrovia em greve, procuram Elric von Strass em Arindor, que tem um teletransportador experimental movido a energia da Sorvine Onírica. Chegam a Krondur tontos. Corvo, sem o braço esquerdo. O braço volta depois."
+    },
+    {
+      "id": "a-tocaia-de-eris",
+      "era": "velmort",
+      "curto": "Silver no mercado",
+      "titulo": "Silver está no mercado noturno",
+      "quando": "Antes da tocaia",
+      "onde": "Mercado Negro de Krondur",
+      "sessoes": [
+        65,
+        65
+      ],
+      "nota": "Personagens/Silver.md",
+      "texto": "No mercado negro de Krondur o grupo fala com Mirlo e consegue uma poção da verdade. Reencontram Silver, e Corvo recebe sua arma nova. O plano é esperar Eris Blair no telhado de uma casa."
+    },
+    {
+      "id": "a-mascara-verde",
+      "era": "velmort",
+      "curto": "A máscara verde",
+      "titulo": "Eris acha Corvo primeiro",
+      "quando": "Dia de espera",
+      "onde": "Submundo de Krondur",
+      "sessoes": [
+        66,
+        66
+      ],
+      "nota": "Personagens/Rosas Negras/Eris Blair.md",
+      "texto": "Corvo e Paimon são pesados demais para o telhado. Corvo espera num beco, com uma poção que Kael jogou para ele. O dia inteiro passa. Na hora marcada, alguém chama o nome dele. Olhos carmesins e uma máscara verde: Eris Blair."
+    },
+    {
+      "id": "o-golpe-de-paimon",
+      "era": "velmort",
+      "curto": "O golpe de Paimon",
+      "titulo": "Do pé de Eris sai fumaça",
+      "quando": "Dia 201",
+      "onde": "Telhado de Krondur",
+      "sessoes": [
+        67,
+        67
+      ],
+      "texto": "Eris some e sobe fumaça do telhado. Corvo derruba parte da estrutura e Eris cai com Kael. Paimon corta o pé dela no ponto que Mike tinha indicado. Não sai sangue, sai fumaça verde. Alguém acende um isqueiro."
+    },
+    {
+      "id": "corvo-contra-albedo",
+      "era": "velmort",
+      "curto": "Corvo contra Albedo",
+      "titulo": "Corvo segura Albedo",
+      "quando": "Logo depois",
+      "onde": "Submundo de Krondur",
+      "sessoes": [
+        68,
+        68
+      ],
+      "nota": "Personagens/Albedo.md",
+      "texto": "O gás vira fogo e explode. Albedo corre para buscar Eris, como já tinha feito com Oros. Desta vez Corvo chega antes. Lutam pouco. Albedo diz que a brincadeira acabou e foge."
+    },
+    {
+      "id": "o-interrogatorio",
+      "era": "jardim",
+      "marco": true,
+      "curto": "O interrogatório",
+      "titulo": "Eris conta o plano, e Silver a mata",
+      "quando": "Dia 204 · 13h30",
+      "onde": "Krondur",
+      "sessoes": [
+        69,
+        69
+      ],
+      "morte": true,
+      "nota": "Historia/Lore/Aldebaran.md",
+      "texto": "Amarrada numa cadeira por Silver, Eris fala. O chefe dela é Silas. Os Rosas querem libertar Aldebaran, a Estrela Faminta, para governar Sorvine. Aldebaran está preso num cubo, uma dimensão aprisionada, e quem enfraquece o véu é Mordaem. O paciente número um é o 033. Quando acabam as perguntas, Silver a mata."
+    },
+    {
+      "id": "o-jardim-negro",
+      "era": "jardim",
+      "curto": "O Jardim Negro",
+      "titulo": "Lilith quer o doutor morto",
+      "quando": "Depois do interrogatório",
+      "onde": "Jardim Negro",
+      "sessoes": [
+        69,
+        69
+      ],
+      "texto": "Lilith pede para matar Mordaem. É a irmã mais velha de uma das crianças usadas no laboratório, talvez Rika. O grupo vai ao Jardim Negro, a casa do doutor. Mike tem a ampulheta e uma pergunta: e se ninguém morre no mundo dos sonhos? Uma coruja chamada Owlbert aparece."
+    },
+    {
+      "id": "o-retorno-de-oros",
+      "era": "jardim",
+      "marco": true,
+      "curto": "O retorno de Oros",
+      "titulo": "Oros sai de um tubo",
+      "quando": "Depois do dia 204",
+      "onde": "Cassino e laboratório de Mordaem",
+      "sessoes": [
+        70,
+        70
+      ],
+      "nota": "Personagens/Rosas Negras/Oros.md",
+      "texto": "Kael atravessa uma porta escura, cai num lugar com sol e reconhece uma voz atrás de si. Num cassino vazio, perde duas vezes no dado. Adiante, o rei e Silver encurralam Mordaem. Silver diz que já o matou uma vez. Ele solta o que tinha nos tubos: um lobo enorme, que explode, e Oros, de pé outra vez. Corvo cai."
+    },
+    {
+      "id": "a-morte-de-mordaem",
+      "era": "jardim",
+      "marco": true,
+      "curto": "A morte de Mordaem",
+      "titulo": "O doutor Kael Mordaem morre",
+      "quando": "Fim do Arco II",
+      "onde": "Laboratório de Mordaem",
+      "sessoes": [
+        71,
+        71
+      ],
+      "morte": true,
+      "nota": "Personagens/Dr. Kael Mordaem.md",
+      "texto": "Na última sessão do segundo arco, o doutor morre. Silver dizia já tê-lo matado antes. Desta vez ele não voltou. Queria curar a filha com um sonho que não conhecia e deixou atrás de si uma cela com 033 escrito nas paredes."
+    },
+    {
+      "id": "a-queda-da-barreira",
+      "era": "jardim",
+      "curto": "A queda da barreira",
+      "titulo": "A barreira cai",
+      "quando": "Fim do Arco II",
+      "onde": "Diante do olho negro",
+      "sessoes": [
+        71,
+        71
+      ],
+      "texto": "Corvo está desacordado e só sabe o que contaram. Theo e Natasha chegam e levantam o grupo. O inimigo é um olho negro que engoliu o poder de Aldebaran. A barreira dele absorve um frasco verde e só cai depois de uma prece de Silver e da aparição de alguém de vermelho. Ele abre uma zona sua, e uma mulher chamada Alice a desfaz."
+    },
+    {
+      "id": "resonance",
+      "era": "jardim",
+      "marco": true,
+      "curto": "Resonance",
+      "titulo": "Resonance mata quem devorou a estrela",
+      "quando": "Fim do Arco II",
+      "onde": "Sorvine",
+      "sessoes": [
+        71,
+        71
+      ],
+      "morte": true,
+      "nota": "Personagens/Arautos do Desconhecido/Resonance.md",
+      "texto": "Quem absorveu o poder de Aldebaran era Silas, com um orbe na cabeça. Uma mulher o mata. Chama-se Resonance e é outra filha do Maestro, irmã de Sonata. Talvez tenha ficado com o poder. Oros morre nessa noite. A noite acaba em conversa com a tripulação do Cria-Trilhas."
+    }
+  ]
+}

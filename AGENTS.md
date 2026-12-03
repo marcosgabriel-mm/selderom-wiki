@@ -19,6 +19,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `src/ai/` | Painel de IA com chave do visitante (provedores em `providers/`) | Agente |
 | `src/graph/` | Grafo 3D compartilhado entre a landing e o wiki | Agente |
 | `src/map/` | Mapa interativo (`/mapa`) | Agente |
+| `src/timeline/` | Linha do tempo interativa (`/linha-do-tempo`), dados em `content/linha-do-tempo.json` | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
 
 ## Comandos
