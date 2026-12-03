@@ -172,7 +172,9 @@ export interface TempoEvento {
   /** slug estável; vira a âncora da URL (/linha-do-tempo#a-lua-letargica) */
   id: string;
   era: string;
-  /** marco = ponto grande, visível já sem zoom */
+  /** impacto: 4 virada (muda o rumo), 3 marco, 2 notável, 1 detalhe. Define o tamanho do ponto e o zoom em que aparece. */
+  peso: 1 | 2 | 3 | 4;
+  /** acompanha peso >= 3 (ponto grande, visível já sem zoom) */
   marco?: boolean;
   /** rótulo curto que aparece na linha */
   curto: string;

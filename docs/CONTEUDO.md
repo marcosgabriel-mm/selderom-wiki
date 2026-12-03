@@ -20,7 +20,7 @@
 ## Linha do tempo (`/linha-do-tempo`)
 Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não passa pelo `npm run sync`). O contrato está em `src/lib/content-types.ts` (`LinhaDoTempo`).
 - **Eras** (`eras`): a ordem do arquivo é a ordem na linha. `arco` liga a era a um arco de `progresso.json`; `aberta: true` é o fim da linha, o que ainda não foi jogado.
-- **Acontecimentos** (`eventos`): a ordem dentro de cada era é a ordem na linha (por narrativa, não por data). `marco: true` é ponto grande, visível sem zoom; os demais aparecem com o zoom.
+- **Acontecimentos** (`eventos`): a ordem dentro de cada era é a ordem na linha (por narrativa, não por data). `peso` é o impacto: 4 virada (muda o rumo da história, losango grande com anel), 3 marco (losango), 2 notável (ponto médio, aparece cedo no zoom), 1 detalhe (ponto pequeno, só de perto). Com peso 3 ou 4, ponha também `marco: true`.
 - `sessoes: [de, até]` liga à mesa; sem `sessoes` é lore anterior à campanha. `revelado` é a sessão em que a mesa ficou sabendo (é o que o corte anti-spoiler usa). `paralelo`, `incerto` e `morte` mudam o desenho do ponto.
 - **Lore que o mestre ainda não lançou:** escreva o acontecimento com `"publicado": false`. Ele fica fora do site até virar `true`.
 - **Mídia** (`midia`): `{ "tipo": "imagem", "arquivo": "Lampião com almas.png" }` e `{ "tipo": "audio", "arquivo": "Meserath.wav" }` usam o nome do arquivo no vault (rode `npm run content` depois de pôr o arquivo lá). Vídeo do YouTube: `{ "tipo": "video", "url": "https://youtu.be/...", "legenda": "..." }`; o player só carrega quando alguém clica.
