@@ -11,7 +11,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `~/Downloads/seldrom` | Vault original do Obsidian | **Só leitura.** Nunca escreva lá. |
 | `vault/` | Cópia filtrada e higienizada do vault, versionada | Só pelo `npm run sync` |
 | `public/data/`, `public/media/` | JSON e mídia gerados | Só pelo `npm run content` (ficam no gitignore) |
-| `content/*.json` | Dados editáveis à mão: personagens, antagonistas, mapa, progresso, regras do sync | Humano ou agente |
+| `content/*.json` | Dados editáveis à mão: personagens, antagonistas, mapa, progresso, linha do tempo, regras do sync | Humano ou agente |
 | `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), recortes (`recortar.mjs`, `filhas.mjs`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`) | Agente |
 | `src/lib/` | Código compartilhado: contrato de dados (`content-types.ts`), som (`audio.ts`), anti-spoiler (`spoiler.ts`), slug, cliente do vault | Agente |
 | `src/landing/` | A landing: cenas WebGL em `scene/`, efeitos dos jogadores em `scene/fx/`, seções em `sections/` | Agente |
@@ -19,6 +19,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `src/ai/` | Painel de IA com chave do visitante (provedores em `providers/`) | Agente |
 | `src/graph/` | Grafo 3D compartilhado entre a landing e o wiki | Agente |
 | `src/map/` | Mapa interativo (`/mapa`) | Agente |
+| `src/timeline/` | Linha do tempo (`/linha-do-tempo`) e o layout que a vitrine da landing (`sections/Chronicle.tsx`) reaproveita | Agente |
 | `src/timeline/` | Linha do tempo interativa (`/linha-do-tempo`), dados em `content/linha-do-tempo.json` | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
 

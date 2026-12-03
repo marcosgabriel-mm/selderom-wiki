@@ -12,6 +12,7 @@ import './landing.css';
 import { loadIndex, mediaFor, preloadImage } from './media';
 import { Scene } from './scene/Scene';
 import { sampleText, type TextSample } from './scene/sampleText';
+import { Chronicle } from './sections/Chronicle';
 import { Daughters } from './sections/Daughters';
 import { Finale } from './sections/Finale';
 import { Loader } from './sections/Loader';
@@ -237,6 +238,7 @@ export default function Landing() {
         </Link>
         <nav>
           <Link to="/wiki">Wiki</Link>
+          <Link to="/linha-do-tempo">Linha do tempo</Link>
           <Link to="/mapa">Mapa</Link>
           <SoundToggle />
         </nav>
@@ -262,6 +264,7 @@ export default function Landing() {
       <Daughters index={index} />
       <Players index={index} />
       <Progress />
+      <Chronicle />
       <World index={index} />
       <Finale />
     </div>
