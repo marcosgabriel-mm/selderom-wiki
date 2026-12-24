@@ -31,6 +31,55 @@
   opacity: 1;
 }
 
+/* a granulação aqui fica parada e do tamanho da tela: animada, custava 3 ms por quadro sobre o WebGL */
+.map-page .grain {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: none;
+}
+
+/* névoa que se atravessa ao descer para uma cidade (ou subir dela): três bancos em velocidades diferentes */
+.map-nevoa {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 19;
+  opacity: 0;
+  background: #17171a;
+  visibility: hidden;
+  transition: opacity 1s var(--ease-out), visibility 0s 1s;
+}
+.map-nevoa.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease-in;
+}
+.map-nevoa i {
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(ellipse 26% 20% at 32% 38%, rgba(236, 231, 220, 0.3), transparent 70%),
+    radial-gradient(ellipse 30% 18% at 68% 30%, rgba(200, 196, 186, 0.26), transparent 70%),
+    radial-gradient(ellipse 24% 24% at 58% 66%, rgba(236, 231, 220, 0.24), transparent 70%),
+    radial-gradient(ellipse 32% 18% at 30% 70%, rgba(176, 172, 164, 0.28), transparent 70%);
+  transform: scale(2.6);
+  transition: transform 1.3s var(--ease-out);
+}
+.map-nevoa i:nth-child(2) {
+  rotate: 74deg;
+  transition-duration: 1.7s;
+}
+.map-nevoa i:nth-child(3) {
+  rotate: 160deg;
+  transition-duration: 2.1s;
+}
+.map-nevoa.is-on i {
+  transform: scale(1);
+  transition: transform 0.9s ease-in;
+}
+
 .map-top {
   position: absolute;
   top: 0;
@@ -65,8 +114,16 @@
   text-transform: inherit;
   color: var(--bone-dim);
 }
+.map-crumbs button + button::before {
+  content: '·';
+  margin-right: 12px;
+  color: var(--fog);
+}
 .map-crumbs button.is-on {
   color: var(--bone);
+}
+.map-crumbs button.is-on::before {
+  color: var(--fog);
 }
 .map-crumbs button:hover {
   color: var(--soul);
@@ -84,15 +141,47 @@
   color: var(--soul);
 }
 
-/* rótulos dos pinos (Html do drei) */
+/* rótulos dos lugares: botões levados à mão pelo Rotulador (Cena.tsx) */
+.map-rotulos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.map-rotulos {
+  transition: opacity 0.35s var(--ease-out);
+}
+.map-rotulos.is-saindo {
+  opacity: 0;
+}
+.map-rotulos.is-saindo .map-label {
+  pointer-events: none;
+}
 .map-label {
+  position: absolute;
+  left: 0;
+  top: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   align-items: center;
+  padding: 2px 4px 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
   white-space: nowrap;
-  transform: translateY(-6px);
-  transition: transform 0.3s var(--ease-out);
-  text-shadow: 0 2px 10px #000, 0 0 2px #000;
+  text-shadow: 0 2px 10px #000, 0 0 3px #000, 0 0 14px #000;
+  transition: opacity 0.35s var(--ease-out);
+  will-change: transform;
+}
+.map-label.is-off {
+  opacity: 0;
+  pointer-events: none;
+}
+.map-label:focus-visible {
+  outline: 1px solid var(--soul);
+  outline-offset: 2px;
 }
 .map-label b {
   font-family: var(--font-display);
@@ -115,8 +204,8 @@
 .map-label.is-active small {
   opacity: 1;
 }
-.map-label.is-active {
-  transform: translateY(-12px) scale(1.08);
+.map-label.is-active b {
+  color: #fff;
 }
 .map-label.is-mystery b {
   color: #ff8a7a;
@@ -136,6 +225,9 @@
   background: rgba(8, 9, 11, 0.78);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(236, 231, 220, 0.12);
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  scrollbar-width: none;
   transition: opacity 0.5s var(--ease-out), transform 0.6s var(--ease-out);
 }
 .map-card.is-on {
@@ -166,6 +258,50 @@
 .map-card-empty {
   font-style: italic;
   color: var(--bone-dim);
+}
+.map-card-feitos {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid rgba(236, 231, 220, 0.12);
+}
+.map-card-feitos .eyebrow {
+  margin-bottom: 0.6rem;
+  font-size: 0.62rem;
+}
+.map-card-feitos ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.map-card-feitos a {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 5px 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.map-card-feitos a:hover {
+  color: var(--soul);
+}
+.map-card-feitos span {
+  flex: none;
+  width: 3.4em;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--bone-dim);
+}
+.map-erro {
+  position: absolute;
+  inset: 45% 0 auto;
+  z-index: 25;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
 }
 .map-card-actions {
   display: flex;
@@ -239,8 +375,46 @@
   .map-card.is-on {
     transform: none;
   }
+  .map-card {
+    max-height: 46vh;
+    padding: 20px 20px 18px;
+  }
   .map-card h2 {
-    font-size: 2rem;
+    font-size: 1.8rem;
+  }
+  .map-top {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 16px 5vw;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+  /* duas linhas: ícone, voltar e atalhos em cima; os mapas embaixo */
+  .map-crumbs {
+    order: 3;
+    width: 100%;
+    gap: 9px;
+  }
+  /* na tela estreita os nomes dos mapas precisam da linha: fica só a seta */
+  .map-top .voltar span {
+    display: none;
+  }
+  .map-top .voltar {
+    min-width: 32px;
+    justify-content: center;
+    margin: -8px 0;
+  }
+  .map-crumbs button + button::before {
+    margin-right: 9px;
+  }
+  .map-nav {
+    gap: 14px;
+  }
+  .map-label b {
+    font-size: 0.95rem;
+  }
+  .map-label.is-big b {
+    font-size: 1.12rem;
   }
   .map-hint {
     display: none;

@@ -329,6 +329,48 @@ class SoundEngine {
     this.noise(t + 0.25, 0.5, 'highpass', 4200, 2600, 0.025);
   }
 
+  /** o papiro desenrola: fibra longa, dois rolos correndo para os lados */
+  desenrola() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 2, 'bandpass', 700, 2600, 0.06, 0.9);
+    for (let i = 0; i < 9; i++) this.noise(t + 0.1 + i * 0.19 + Math.random() * 0.05, 0.05, 'bandpass', 1500 + Math.random() * 900, 1200, 0.045, 3);
+  }
+
+  /** a maquete se ergue da folha: chão grave e madeirinhas assentando */
+  ergue() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 2.4, 'lowpass', 90, 240, 0.12);
+    for (let i = 0; i < 14; i++) this.noise(t + 0.3 + i * 0.13 + Math.random() * 0.08, 0.03, 'bandpass', 900 + Math.random() * 1500, 700, 0.05, 5);
+    this.note(57, 'celesta', t + 1.9, 0.35);
+  }
+
+  /** descer do mapa-múndi até a cidade (ou subir de volta): vento atravessando nuvem */
+  descida(volta = false) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 2.6, 'bandpass', volta ? 380 : 1500, volta ? 1700 : 320, 0.09, 0.7);
+    this.noise(t + 0.7, 1.4, 'lowpass', 300, 120, 0.09);
+    this.note(volta ? 69 : 64, 'celesta', t + 1.7, 0.3);
+  }
+
+  /** a luz corre pelas curvas do terreno quando se escolhe um lugar */
+  varredura() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.blip(t, 'sine', 880, 440, 1.1, 0.03);
+    this.noise(t, 1.3, 'bandpass', 2400, 700, 0.02, 2);
+  }
+
+  /** o trovão da luta na porta da pousada (S024) */
+  trovao() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.09, 'highpass', 1800, 900, 0.07);
+    this.noise(t + 0.06, 2.2, 'lowpass', 210, 60, 0.2);
+  }
+
   /** os lugares se ligam: três sinos, cada vez mais longe */
   constelacao() {
     if (!this.on || !this.ctx) return;
