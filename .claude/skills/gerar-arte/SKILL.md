@@ -74,6 +74,8 @@ Use a imagem atual do lugar no vault como referência de aparência. As três ca
      - Sombra de chão virou borrão claro? Suba a tolerância (ex. `52`) e/ou use `"esfumar": true`.
      - Imagem horizontal ou quadrada: `.trim()` com sharp e `"escala"` no JSON (1.4 horizontal, 1.28 quadrada).
    - Frente sólida (flechas, corrente): mesmo comando. Frente de brilho/desfoque (brasas, vento, fumaça): `--suave` (tol 18–34; menor = mais opaco). Espírito ou luz mais clara que o fundo (o Tito): `--claro` (tol ~20), que deixa o corpo translúcido por igual.
+   - Sobrou um pontinho claro num rasgo ou numa fresta? `--vaos=x:y,x:y` abre só os pontos indicados (coordenadas da imagem original).
+   - **Tom:** meça com `node scripts/tom.mjs <recorte>` e compare com os outros ativos. Preto acima de 8 ou saturação abaixo de 25% parece desbotado ao lado da série: corrija com `--preto`, `--branco` e `--cor`, olhe lado a lado e anote a dose em `docs/PROMPTS-PERSONAGENS.md`. Não use filtro CSS para isso (pesa na troca de jogador).
    - Espelhe com sharp `.flop()` se a direção estiver trocada.
    - Confira o recorte sobre a cor da seção (sharp `flatten({background: cor})`) antes de montar.
 3. `content/personagens.json`: `recorte`, `esfumar?`, `escala?`, `camadas: [{ src, x, y, largura (% do arco), prof (~2), giro, voo [vw, vh], desfoque (~0.5), esfumar }]`. Comece a frente saindo da mão/arma, sem cobrir rosto nem texto.

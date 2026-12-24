@@ -9,6 +9,7 @@
  * --claro: como --suave, mas só o que é mais claro que o fundo (espíritos, luz): corpo translúcido por igual.
  * --fino: tira o fio da cor do fundo que sobra na borda e no brilho colorido (raios, chamas finas):
  *          cada ponto da borda vira cor pura + transparência, em vez de tinta misturada com cinza.
+ * --vaos=x:y,x:y: abre o rasgo ou a fresta em cada ponto indicado, onde sobrou um pontinho claro do fundo.
  * Ex.:  node scripts/recortar.mjs "vault/Imagens/Mesa/kael Capuz serio.png" public/recortes/kael.webp
  * Serve para fundos lisos; para fundos complexos, gere a imagem já com transparência.
  */
@@ -126,6 +127,35 @@ if (ilhas) {
       }
     }
     if (comp.length >= MIN) for (const i of comp) bg[i] = 1;
+  }
+}
+
+// --vaos=x:y,x:y: abre o rasgo ou a fresta que está em cada ponto (até 8 pontos de distância). É à mão de
+// propósito: olho, raio e brilho de metal têm a mesma cor clara, e só quem olha a imagem sabe a diferença.
+const vaos = process.argv.find((a) => a.startsWith('--vaos='));
+if (vaos) {
+  const claro = (i) => {
+    const p = px(i);
+    return !bg[i] && Math.max(...p) - Math.min(...p) < 24 && p[1] > med[1] * 0.6;
+  };
+  for (const ponto of vaos.split('=')[1].split(',')) {
+    const [x0, y0] = ponto.split(':').map(Number);
+    let ini = -1;
+    let perto = 9;
+    for (let y = y0 - 8; y <= y0 + 8; y++)
+      for (let x = x0 - 8; x <= x0 + 8; x++) {
+        const d = Math.hypot(x - x0, y - y0);
+        if (d < perto && x >= 0 && y >= 0 && x < w && y < h && claro(y * w + x)) (perto = d), (ini = y * w + x);
+      }
+    if (ini < 0) {
+      console.log(`vão ${ponto}: nada claro ali`);
+      continue;
+    }
+    const pilha = [ini];
+    bg[ini] = 1;
+    for (let k = 0; k < pilha.length; k++)
+      for (const d of [1, -1, w, -w]) if (claro(pilha[k] + d)) (bg[pilha[k] + d] = 1), pilha.push(pilha[k] + d);
+    console.log(`vão ${ponto}: ${pilha.length} pontos`);
   }
 }
 
