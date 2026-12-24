@@ -189,7 +189,7 @@
       "fraseSessao": null,
       "primeiraSessao": 30,
       "recorte": "/recortes/corvo/figura.webp",
-      "escala": 1.28,
+      "escala": 1,
       "camadas": [
         { "src": "/recortes/corvo/engrenagens.webp", "x": -44, "y": 25, "largura": 40, "prof": 2.2, "giro": 0, "voo": [-7, 3], "desfoque": 0.3, "esfumar": true }
       ]
