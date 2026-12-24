@@ -4,7 +4,11 @@
  * Uso:
  *   node scripts/dev/shot.mjs <url> <saida-prefixo> [--size 1440x900] [--steps "enter;wait:2500;shot;scroll:0.2;shot"]
  * Passos: enter | enter:som (clica "Entrar em silêncio" / "Entrar com som") · wait:ms · shot · scroll:<fração 0..1 do documento> ·
- *         scrollpx:<px> · move:x,y · click:x,y · eval:<js> · evalfile:<arquivo.js>
+ *         fps:<ms> (mede quadros por segundo) · scrollpx:<px> · move:x,y · click:x,y · eval:<js> · evalfile:<arquivo.js>
+ *         wheel:x,y,delta[,vezes] (roda do mouse) · eval não aceita ponto e vírgula: use evalfile
+ * --gpu usa a placa de vídeo da máquina (rápido, bom para medir FPS); sem ele, SwiftShader (lento, roda em qualquer lugar).
+ * --gpu --vsync segura em 60 quadros, como no navegador de verdade: use para capturar e para procurar engasgo
+ *   (sem vsync a fila da placa enche e aparecem pausas que ninguém vê).
  */
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
@@ -21,7 +25,10 @@ const exe = ['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/ch
 const browser = await chromium.launch({
   headless: true,
   executablePath: exe,
-  args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'],
+  args: [
+    ...(rest.includes('--gpu') ? ['--use-gl=angle', '--use-angle=gl-egl', ...(rest.includes('--vsync') ? [] : ['--disable-frame-rate-limit', '--disable-gpu-vsync'])] : ['--enable-unsafe-swiftshader', '--use-angle=swiftshader']),
+    '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required',
+  ],
 });
 const page = await browser.newPage({ viewport: { width: w, height: h } });
 const logs = [];
@@ -46,9 +53,37 @@ for (const s of steps) {
   } else if (cmd === 'move') {
     const [x, y] = arg.split(',').map(Number);
     await page.mouse.move(x, y, { steps: 12 });
+  } else if (cmd === 'wheel') {
+    const [x, y, delta, vezes = 1] = arg.split(',').map(Number);
+    await page.mouse.move(x, y);
+    for (let i = 0; i < vezes; i++) {
+      await page.mouse.wheel(0, delta);
+      await page.waitForTimeout(60);
+    }
   } else if (cmd === 'click') {
     const [x, y] = arg.split(',').map(Number);
     await page.mouse.click(x, y);
+  } else if (cmd === 'fps') {
+    const r = await page.evaluate(
+      (ms) =>
+        new Promise((ok) => {
+          const q = [];
+          const t0 = performance.now();
+          let a = t0;
+          const f = (t) => {
+            q.push(t - a);
+            a = t;
+            if (t - t0 < ms) requestAnimationFrame(f);
+            else {
+              q.sort((x, y) => x - y);
+              ok({ fps: Math.round((q.length * 1000) / (t - t0)), mediana: +q[q.length >> 1].toFixed(1), pior5: +q[Math.floor(q.length * 0.95)].toFixed(1) });
+            }
+          };
+          requestAnimationFrame(f);
+        }),
+      Number(arg) || 2000,
+    );
+    console.log('fps →', JSON.stringify(r));
   } else if (cmd === 'evalfile') {
     console.log('eval →', await page.evaluate(fs.readFileSync(arg, 'utf8')));
   } else if (cmd === 'eval') {
