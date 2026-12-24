@@ -4,11 +4,13 @@ import Lenis from 'lenis';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { sound } from '../lib/audio';
+import { rota } from '../lib/rota';
 import type { SiteIndex } from '../lib/content-types';
 import { SoundToggle } from '../lib/SoundToggle';
 import { antagonistas, personagens } from './data';
 import { Cursor } from './Cursor';
 import './landing.css';
+import { temLugar, vigiarLugar, voltarAoLugar } from './lugar';
 import { loadIndex, mediaFor, preloadImage } from './media';
 import { Scene } from './scene/Scene';
 import { sampleText, type TextSample } from './scene/sampleText';
@@ -33,6 +35,8 @@ export default function Landing() {
   const [loaded, setLoaded] = useState(0);
   const returning = sessionStorage.getItem(VISITED) === '1';
   const [phase, setPhase] = useState<'loading' | 'ready' | 'entered'>(returning ? 'entered' : 'loading');
+  // veio de outra página do site (e não de um carregamento): volta para onde estava
+  const [voltando] = useState(() => returning && rota.trocas > 0 && temLugar());
   const lenisRef = useRef<Lenis | null>(null);
   const portal = useRef<HTMLDivElement>(null);
   const heroBg = useRef<HTMLDivElement>(null);
@@ -174,6 +178,17 @@ export default function Landing() {
       });
     });
 
+    // antes do laço do portal: assim o salto não conta como atravessar a marca
+    const soltar = voltando
+      ? voltarAoLugar((y) => {
+          lenis?.resize();
+          if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+          else window.scrollTo(0, y);
+          ScrollTrigger.update();
+        })
+      : undefined;
+    const esquecer = vigiarLugar();
+
     // portal escuro: a escuridão entra pelo miolo do "O"
     let raf = 0;
     let prevZoom = live.zoom;
@@ -205,6 +220,8 @@ export default function Landing() {
 
     return () => {
       cancelAnimationFrame(raf);
+      soltar?.();
+      esquecer();
       ctx.revert();
       // sem isso o ticker do GSAP segue rodando a 60 fps no wiki e no mapa
       if (lenisRaf) gsap.ticker.remove(lenisRaf);
@@ -222,6 +239,7 @@ export default function Landing() {
       <Cursor />
 
       <Loader phase={phase} progress={loaded} onEnter={enter} />
+      {voltando && <div className="chegada" aria-hidden />}
 
       <header className="topbar">
         <Link

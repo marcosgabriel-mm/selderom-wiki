@@ -132,6 +132,22 @@ canvas.webgl,
   to { transform: scaleY(1); }
 }
 
+/* volta de outra página para o meio da landing: a tinta cobre o salto e se abre */
+.chegada {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--ink);
+  pointer-events: none;
+  animation: chegada 0.9s var(--ease-out) 0.15s forwards;
+}
+@keyframes chegada {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* ============ Loader ============ */
 .loader {
   position: fixed;

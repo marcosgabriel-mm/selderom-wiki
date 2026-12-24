@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link } from 'react-router-dom';
 import { sound } from '../lib/audio';
 import type { SiteIndex } from '../lib/content-types';
+import { Voltar } from '../lib/rota';
 import { SoundToggle } from '../lib/SoundToggle';
 import { useSpoiler } from '../lib/spoiler';
 import { loadIndex } from '../landing/media';
@@ -107,13 +108,13 @@ export default function TimelinePage() {
       if (i === null || !points[i]) {
         setSelId(null);
         eng?.setInset(0);
-        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
         return;
       }
       const p = points[i];
       eng?.setInset(innerWidth > MOBILE ? CARD_W : 0);
       setSelId(p.ev.id);
-      history.replaceState(null, '', `#${p.ev.id}`);
+      history.replaceState(history.state, '', `#${p.ev.id}`);
       if (fly) eng?.flyTo(p.u, Math.max(eng.scale(), SELECT_AT));
       sound.chime(0.35);
     },
@@ -707,6 +708,7 @@ export default function TimelinePage() {
         <Link to="/" className="tl-mark" aria-label="Voltar à página inicial">
           <img src="/favicon.svg" alt="" width={26} height={26} />
         </Link>
+        <Voltar />
         <nav className="tl-nav">
           <Link to="/wiki">Wiki</Link>
           <Link to="/mapa">Mapa</Link>
