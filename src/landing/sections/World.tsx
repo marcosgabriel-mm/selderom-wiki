@@ -4,14 +4,19 @@ import mapaJson from '../../../content/mapa.json';
 import { loadGraph, type LaidGraph, type LaidNode } from '../../graph/layout';
 import { music } from '../../lib/audio';
 import type { SiteIndex } from '../../lib/content-types';
+import type { PassoPapiro } from '../../map/Papiro';
 import { mediaFor, noteIdFromPath } from '../media';
-import { live } from '../store';
 import { Registros } from './Finale';
 
 const GraphTeaser = lazy(() => import('../../graph/GraphTeaser'));
+const Papiro = lazy(() => import('../../map/Papiro'));
 
-const world = mapaJson.mapas[0];
-/** a rede usa as mesmas proporções do pergaminho (4:3) */
+const world = {
+  ...mapaJson.mapas[0],
+  imagem: mapaJson.mapas[0].imagem ?? '',
+  pinos: mapaJson.mapas[0].pinos.map((p) => ({ ...p, misterio: 'misterio' in p && p.misterio === true })),
+};
+/** proporções do pergaminho (4:3), só para medir quem é vizinho de quem */
 const RW = 1000;
 const RH = 750;
 
@@ -103,18 +108,23 @@ function atribuir(de: { x: number; y: number }[], para: { x: number; y: number }
 
 /**
  * Mapa e registros num palco só, preso enquanto o scroll conta a passagem:
- * o pergaminho chega de pé e se deita na mesa (--abre); o papel apaga e os lugares se ligam
- * por fios (--liga); a mesa cai e os pontos levantam voo, puxando os fios, até pousarem nos
- * nós do grafo (--solta, camada .mundo-voo); dali o resto das notas cresce sessão a sessão
+ * o papiro chega enrolado e se abre (--abre); a terra sobe do papel e os lugares acendem (--ergue);
+ * a luz apaga e os lugares se ligam por fios (--liga); a mesa cai e os pontos levantam voo, puxando
+ * os fios, até pousarem nos nós do grafo (--solta); dali o resto das notas cresce sessão a sessão
  * (--grafo); por fim entra o texto dos registros (--fim).
+ * O papiro é WebGL (map/Papiro.tsx) e publica em `tela` onde cada lugar está; nomes e rede são DOM por cima.
  */
 export function World({ index }: { index: SiteIndex | null }) {
   const media = mediaFor(index, world.imagem);
   const section = useRef<HTMLElement>(null);
   const trilho = useRef<HTMLDivElement>(null);
   const palco = useRef<HTMLDivElement>(null);
-  const plane = useRef<HTMLDivElement>(null);
-  const voo = useRef<SVGSVGElement>(null);
+  const rede2d = useRef<SVGSVGElement>(null);
+  const passo = useRef<PassoPapiro>({ abre: 0, ergue: 0, liga: 0, solta: 0 });
+  const lerPasso = useMemo(() => () => passo.current, []);
+  const tela = useMemo(() => new Float32Array(world.pinos.length * 2).fill(NaN), []);
+  /** quem desenha agora: o papiro até os pontos pousarem, o grafo dali em diante (os dois só no voo) */
+  const [vez, setVez] = useState({ perto: false, papiro: false, grafo: false });
   const cresce = useRef(0);
   const crescimento = useMemo(() => () => cresce.current, []);
   const [ancoras, setAncoras] = useState<ReturnType<typeof escolherAncoras> | null>(null);
@@ -149,108 +159,142 @@ export function World({ index }: { index: SiteIndex | null }) {
     const dist = (f: { a: number; b: number }) =>
       Math.min(Math.hypot(pts[f.a].x - o.x, pts[f.a].y - o.y), Math.hypot(pts[f.b].x - o.x, pts[f.b].y - o.y));
     fios.sort((u, v) => dist(u) - dist(v));
-    return { pts, fios };
+    return { fios };
+  }, []);
+
+  // o mapa é pesado para montar: começa cinco telas antes, para estar pronto sem pressa quando a seção chega
+  useEffect(() => {
+    const el = trilho.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && (setVez((v) => ({ ...v, perto: true })), io.disconnect()), { rootMargin: '500% 0px' });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
     let raf = 0;
-    const antes = { abre: -1, liga: -1, solta: -1, grafo: -1, fim: -1, voo: -1 };
+    const antes = { abre: -1, ergue: -1, liga: -1, solta: -1, grafo: -1, fim: -1, voo: -1 };
     let alvo: number[] | null = null;
-    let pinos: SVGCircleElement[] = [];
-    let pontos: SVGCircleElement[] = [];
-    let linhas: SVGLineElement[] = [];
+    let quem = '';
+    let tinhaMapa = true;
+    const pc = palco.current;
+    const sv = rede2d.current;
+    const sec = section.current;
+    const tr = trilho.current;
+    if (!pc || !sv || !sec || !tr) return;
+    const nomes = [...pc.querySelectorAll<HTMLElement>('.pin')];
+    const pontos = [...sv.querySelectorAll<SVGCircleElement>('circle')];
+    const linhas = [...sv.querySelectorAll<SVGPathElement>('path')];
     const xy = world.pinos.map(() => ({ x: 0, y: 0, e: 0 }));
-    const loop = () => {
-      const el = plane.current;
-      if (el && !live.reducedMotion) {
-        el.style.setProperty('--mx', live.mouse.x.toFixed(3));
-        el.style.setProperty('--my', live.mouse.y.toFixed(3));
+    // quem fica com o nome quando dois disputam o mesmo lugar: os de destaque, depois o mistério, depois a ordem do mapa
+    const letreiros = nomes.map((n) => n.querySelector('b')!);
+    const peso = (i: number) => (nomes[i].classList.contains('pin-big') ? 0 : world.pinos[i].misterio ? 1 : 2);
+    const ordem = nomes.map((_, i) => i).sort((a, b) => peso(a) - peso(b) || a - b);
+    let caixas: { w: number; h: number; alto: number }[] = [];
+    const medir = () => (caixas = nomes.map((n, i) => ({ w: letreiros[i].offsetWidth, h: letreiros[i].offsetHeight, alto: n.offsetHeight })));
+    medir();
+    document.fonts?.ready.then(medir);
+    addEventListener('resize', medir);
+    const arrumarNomes = (vw: number) => {
+      const postos: { x: number; y: number; w: number; h: number }[] = [];
+      for (const i of ordem) {
+        const px = tela[i * 2];
+        const { w, h, alto } = caixas[i];
+        // perto da borda, o nome escorrega para dentro da tela; a haste continua no lugar
+        const x = Math.min(vw - w / 2 - 10, Math.max(w / 2 + 10, px));
+        const y = tela[i * 2 + 1] - alto;
+        const cabe =
+          px > 0 && px < vw && y > 56 && !postos.some((o) => Math.abs(o.x - x) < (o.w + w) / 2 + 6 && Math.abs(o.y - y) < (o.h + h) / 2 - 2);
+        nomes[i].classList.toggle('sem-nome', !cabe);
+        if (!cabe) continue;
+        letreiros[i].style.transform = x === px ? '' : `translateX(${(x - px).toFixed(1)}px)`;
+        postos.push({ x, y, w, h });
       }
-      const sec = section.current;
-      const tr = trilho.current;
-      const pc = palco.current;
-      const sv = voo.current;
-      if (sec && tr && pc && sv) {
-        const vh = innerHeight;
-        const r = tr.getBoundingClientRect();
-        if (r.top < vh * 1.2 && r.bottom > -vh * 0.2) {
-          const preso = Math.max(1, r.height - vh);
-          const entra = clamp01((vh - r.top) / vh);
-          const fase = clamp01(-r.top / preso);
-          const v = {
-            abre: fase > 0 ? 0.4 + 0.6 * suave(0, 0.14, fase) : 0.4 * entra,
-            liga: suave(0.16, 0.34, fase),
-            solta: suave(0.4, 0.56, fase),
-            grafo: suave(0.55, 0.61, fase),
-            fim: suave(0.88, 0.96, fase),
-            voo: clamp01((fase - 0.4) / 0.18),
-          };
-          cresce.current = clamp01((fase - 0.61) / 0.29);
-          for (const k of ['abre', 'liga', 'solta', 'grafo', 'fim'] as const) {
-            if (v[k] !== antes[k]) sec.style.setProperty(`--${k}`, v[k].toFixed(4));
-          }
-          pc.classList.toggle('is-voando', v.voo > 0);
-          pc.classList.toggle('is-grafo', v.grafo > 0.6);
-          pc.classList.toggle('is-fim', v.fim > 0.6);
+    };
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      const vh = innerHeight;
+      const r = tr.getBoundingClientRect();
+      const naTela = r.top < vh * 1.2 && r.bottom > -vh * 0.2;
+      const preso = Math.max(1, r.height - vh);
+      const entra = clamp01((vh - r.top) / vh);
+      const fase = clamp01(-r.top / preso);
+      const papiro = naTela && fase < 0.66;
+      const grafo = naTela && fase > 0.42;
+      if (quem !== `${papiro}${grafo}`) {
+        quem = `${papiro}${grafo}`;
+        setVez((v) => ({ ...v, papiro, grafo }));
+      }
+      if (!naTela) return;
+      const v = {
+        abre: fase > 0 ? 0.14 + 0.86 * suave(0, 0.17, fase) : 0.14 * suave(0.45, 1, entra),
+        ergue: suave(0.12, 0.3, fase),
+        liga: suave(0.37, 0.49, fase),
+        solta: suave(0.52, 0.65, fase),
+        grafo: suave(0.64, 0.69, fase),
+        fim: suave(0.9, 0.97, fase),
+        voo: clamp01((fase - 0.52) / 0.145),
+      };
+      Object.assign(passo.current, { abre: v.abre, ergue: v.ergue, liga: v.liga, solta: v.solta });
+      cresce.current = clamp01((fase - 0.69) / 0.22);
+      for (const k of ['ergue', 'liga', 'solta', 'grafo', 'fim'] as const) {
+        if (v[k] !== antes[k]) sec.style.setProperty(`--${k}`, v[k].toFixed(4));
+      }
+      if (v.grafo > 0.6 !== antes.grafo > 0.6) pc.classList.toggle('is-grafo', v.grafo > 0.6);
+      if (v.fim > 0.6 !== antes.fim > 0.6) pc.classList.toggle('is-fim', v.fim > 0.6);
 
-          // o voo: cada ponto sai de onde está no mapa e pousa no seu nó do grafo
-          const tela = ancoras && v.voo > 0 && fase < 0.63;
-          sv.style.opacity = tela ? String(1 - suave(0.57, 0.62, fase)) : '0';
-          if (tela && ancoras) {
-            if (!pinos.length) pinos = [...pc.querySelectorAll<SVGCircleElement>('.mundo-rede circle')];
-            if (!pontos.length) pontos = [...sv.querySelectorAll<SVGCircleElement>('circle')];
-            if (!linhas.length) linhas = [...sv.querySelectorAll<SVGLineElement>('line')];
-            const pr = pc.getBoundingClientRect();
-            const cv = pc.querySelector('.mundo-grafo canvas')?.getBoundingClientRect();
-            const de = pinos.map((c) => {
-              const b = c.getBoundingClientRect();
-              return { x: b.left + b.width / 2 - pr.left, y: b.top + b.height / 2 - pr.top };
-            });
-            const para = ancoras.ids.map((_, k) => ({
-              x: cv ? cv.left - pr.left + ancoras.pos[k * 2] : NaN,
-              y: cv ? cv.top - pr.top + ancoras.pos[k * 2 + 1] : NaN,
-            }));
-            alvo ??= atribuir(de, para, ancoras.fixo);
-            de.forEach((p, i) => {
-              const q = para[alvo![i]];
-              const t = easeInOut(clamp01((v.voo - (i / de.length) * 0.3) / 0.7));
-              const ok = Number.isFinite(q.x) && Number.isFinite(q.y);
-              const tx = ok ? q.x : p.x;
-              const ty = ok ? q.y : p.y - vh * 0.3;
-              // sobe em arco: sai da mesa para cima antes de pousar
-              xy[i].x = p.x + (tx - p.x) * t;
-              xy[i].y = p.y + (ty - p.y) * t - Math.sin(Math.PI * t) * vh * 0.1;
-              xy[i].e = t;
-              pontos[i]?.setAttribute('cx', xy[i].x.toFixed(1));
-              pontos[i]?.setAttribute('cy', xy[i].y.toFixed(1));
-            });
-            rede.fios.forEach((f, k) => {
-              const l = linhas[k];
-              if (!l) return;
-              l.setAttribute('x1', xy[f.a].x.toFixed(1));
-              l.setAttribute('y1', xy[f.a].y.toFixed(1));
-              l.setAttribute('x2', xy[f.b].x.toFixed(1));
-              l.setAttribute('y2', xy[f.b].y.toFixed(1));
-              l.style.opacity = (0.55 * (1 - 0.8 * Math.max(xy[f.a].e, xy[f.b].e))).toFixed(3);
-            });
-          } else if (v.voo <= 0) {
-            alvo = null; // na volta, recalcula os destinos (o grafo terá girado)
+      // nomes, rede e voo: tudo parte de onde o papiro diz que cada lugar está
+      const temMapa = Number.isFinite(tela[0]);
+      if (temMapa !== tinhaMapa) pc.classList.toggle('sem-mapa', !(tinhaMapa = temMapa));
+      sv.style.opacity = temMapa && v.liga > 0 ? String(1 - suave(0.665, 0.7, fase)) : '0';
+      if (temMapa && papiro) {
+        const cv = v.voo > 0 ? pc.querySelector('.mundo-grafo canvas')?.getBoundingClientRect() : undefined;
+        const pr = cv ? pc.getBoundingClientRect() : undefined;
+        const de = world.pinos.map((_, i) => ({ x: tela[i * 2], y: tela[i * 2 + 1] }));
+        const para = cv && pr && ancoras ? ancoras.ids.map((_, k) => ({ x: cv.left - pr.left + ancoras.pos[k * 2], y: cv.top - pr.top + ancoras.pos[k * 2 + 1] })) : null;
+        if (para && ancoras) alvo ??= atribuir(de, para, ancoras.fixo);
+        else alvo = null; // na volta, recalcula os destinos (o grafo terá girado)
+        de.forEach((p, i) => {
+          const q = para && alvo ? para[alvo[i]] : null;
+          const t = q ? easeInOut(clamp01((v.voo - (i / de.length) * 0.3) / 0.7)) : 0;
+          const ok = q && Number.isFinite(q.x) && Number.isFinite(q.y);
+          const tx = ok ? q.x : p.x;
+          const ty = ok ? q.y : p.y - vh * 0.3;
+          // sobe em arco: sai da mesa para cima antes de pousar
+          xy[i].x = p.x + (tx - p.x) * t;
+          xy[i].y = p.y + (ty - p.y) * t - Math.sin(Math.PI * t) * vh * 0.1;
+          xy[i].e = t;
+          if (v.liga < 0.5) nomes[i].style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, -100%)`;
+          if (v.liga > 0) {
+            pontos[i].setAttribute('cx', xy[i].x.toFixed(1));
+            pontos[i].setAttribute('cy', xy[i].y.toFixed(1));
           }
-
-          if (antes.abre >= 0) {
-            if (antes.abre < 0.25 && v.abre >= 0.25) music.papel();
-            if (antes.liga < 0.15 && v.liga >= 0.15) music.constelacao();
-            if (antes.voo < 0.05 && v.voo >= 0.05) music.fios();
-            if (antes.grafo < 0.5 && v.grafo >= 0.5) music.chime(1);
-          }
-          Object.assign(antes, v);
+        });
+        if (v.ergue > 0.4 && v.liga < 0.5) arrumarNomes(innerWidth);
+        if (v.liga > 0) {
+          rede.fios.forEach((f, k) => {
+            const [a, b] = [xy[f.a], xy[f.b]];
+            linhas[k].setAttribute('d', `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`);
+            linhas[k].style.setProperty('--voa', (1 - 0.8 * Math.max(a.e, b.e)).toFixed(3));
+          });
         }
       }
-      raf = requestAnimationFrame(loop);
+
+      if (antes.abre >= 0) {
+        if (antes.abre < 0.2 && v.abre >= 0.2) music.desenrola();
+        if (antes.ergue < 0.08 && v.ergue >= 0.08) music.ergue();
+        if (antes.liga < 0.15 && v.liga >= 0.15) music.constelacao();
+        if (antes.voo < 0.05 && v.voo >= 0.05) music.fios();
+        if (antes.grafo < 0.5 && v.grafo >= 0.5) music.chime(1);
+      }
+      Object.assign(antes, v);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [ancoras, rede]);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener('resize', medir);
+    };
+  }, [ancoras, rede, tela]);
 
   const total = world.pinos.length;
 
@@ -263,39 +307,17 @@ export function World({ index }: { index: SiteIndex | null }) {
       <div className="mundo-trilho" ref={trilho}>
         <div className="mundo-palco" ref={palco}>
           <Link className="mundo-viewport" to="/mapa" aria-label="Abrir o mapa interativo">
-            <div className="mundo-plane" ref={plane}>
-              {media && <img src={media.src} alt="Mapa de Selderom" draggable={false} />}
-              <svg className="mundo-rede" viewBox={`0 0 ${RW} ${RH}`} preserveAspectRatio="none" aria-hidden>
-                {rede.fios.map((f, k) => (
-                  <path
-                    key={`${f.a}-${f.b}`}
-                    d={`M ${rede.pts[f.a].x} ${rede.pts[f.a].y} L ${rede.pts[f.b].x} ${rede.pts[f.b].y}`}
-                    pathLength={1}
-                    style={{ ['--k' as string]: (k / rede.fios.length).toFixed(3) }}
-                  />
-                ))}
-                {rede.pts.map((p, i) => (
-                  <circle
-                    key={world.pinos[i].id}
-                    cx={p.x}
-                    cy={p.y}
-                    r={world.pinos[i].nome === '???' ? 7 : 5}
-                    className={world.pinos[i].nome === '???' ? 'is-mystery' : ''}
-                  />
-                ))}
-              </svg>
-              {world.pinos.map((p, i) => (
-                <span
-                  key={p.id}
-                  className={`pin ${'destaque' in p && p.destaque ? 'pin-big' : ''} ${p.nome === '???' ? 'pin-mystery' : ''}`}
-                  style={{ left: `${p.x * 100}%`, top: `${p.y * 100}%`, ['--k' as string]: (i / total).toFixed(3) }}
-                >
-                  <i />
-                  <b>{p.nome}</b>
-                </span>
-              ))}
-              <div className="mundo-fog" />
-            </div>
+            {vez.perto && media && (
+              <Suspense fallback={null}>
+                <Papiro arte={media.src} passo={lerPasso} pinos={world.pinos} tela={tela} ativo={vez.papiro} />
+              </Suspense>
+            )}
+            {world.pinos.map((p, i) => (
+              <span key={p.id} className={`pin ${'destaque' in p && p.destaque ? 'pin-big' : ''} ${p.misterio ? 'pin-mystery' : ''}`} style={{ ['--k' as string]: (i / total).toFixed(3) }}>
+                <i />
+                <b>{p.nome}</b>
+              </span>
+            ))}
             <span className="mundo-cta">Abrir o mapa</span>
           </Link>
           <div className="mundo-grafo">
@@ -305,16 +327,17 @@ export function World({ index }: { index: SiteIndex | null }) {
                 centrar
                 distancia={innerWidth < 700 ? 330 : 225}
                 ancoras={ancoras ?? undefined}
+                ativo={vez.grafo}
               />
             </Suspense>
           </div>
-          {/* os pontos do mapa em voo até o grafo (posições escritas pelo laço acima) */}
-          <svg className="mundo-voo" ref={voo} aria-hidden>
-            {rede.fios.map((f) => (
-              <line key={`${f.a}-${f.b}`} />
+          {/* a rede entre os lugares, que depois voa até o grafo (posições em px do palco, escritas pelo laço acima) */}
+          <svg className="mundo-rede" ref={rede2d} aria-hidden>
+            {rede.fios.map((f, k) => (
+              <path key={`${f.a}-${f.b}`} pathLength={1} style={{ ['--k' as string]: (k / rede.fios.length).toFixed(3) }} />
             ))}
             {world.pinos.map((p) => (
-              <circle key={p.id} r={p.nome === '???' ? 6 : 4.5} className={p.nome === '???' ? 'is-mystery' : ''} />
+              <circle key={p.id} r={p.misterio ? 6 : 4.5} className={p.misterio ? 'is-mystery' : ''} />
             ))}
           </svg>
           <div className="mundo-registros">

@@ -13,12 +13,15 @@ export default function GraphTeaser({
   distancia = 300,
   centrar = false,
   ancoras,
+  ativo = true,
 }: {
   crescimento?: () => number;
   distancia?: number;
   centrar?: boolean;
   /** nós que aparecem antes de todos e cuja posição na tela é publicada (ver GraphScene) */
   ancoras?: { ids: string[]; pos: Float32Array };
+  /** falso: montado, mas sem desenhar (ainda escondido por quem chama) */
+  ativo?: boolean;
 } = {}) {
   const [graph, setGraph] = useState<LaidGraph | null>(null);
   const [cutoff, setCutoff] = useState(ancoras ? SESSAO_ANCORA : 0);
@@ -96,7 +99,9 @@ export default function GraphTeaser({
           camera={{ fov: 40, position: [0, 0, distancia], near: 1, far: 3000 }}
           dpr={[1, 1.5]}
           gl={{ alpha: true }}
-          frameloop={perto ? 'always' : 'never'}
+          resize={{ scroll: false, debounce: 0 }} // rolando sem parar, o padrão adia a medida e o canvas não nasce
+          onCreated={(s) => void (s.gl.debug.checkShaderErrors = import.meta.env.DEV)}
+          frameloop={perto && ativo ? 'always' : 'never'}
         >
           <GraphScene
             graph={graph}

@@ -1,5 +1,5 @@
 {
-  "$comment": "Pinos do mapa. x/y normalizados (0..1) sobre a imagem. nota = caminho no vault (opcional). Abra /mapa?editar para clicar no mapa e copiar coordenadas.",
+  "$comment": "Pinos do mapa. x/y normalizados (0..1) sobre a arte. nota = caminho no vault. eventos = ids de linha-do-tempo.json. texto some se o corte de spoiler for menor que sessao. mapa = id do mapa para onde o lugar desce. planta = arquivos em public/mapas (scripts/cidade.mjs, scripts/relevo.mjs). O id de um pino de cidade liga na construção de mesmo nome em src/map/maquete/marcos.ts. Abra /mapa?editar para clicar no mapa e copiar coordenadas.",
   "mapas": [
     {
       "id": "selderom",
@@ -8,12 +8,12 @@
       "pinos": [
         { "id": "serentia", "nome": "Serentia", "sub": "Lys, a capital", "x": 0.554, "y": 0.324, "nota": "Historia/Serentia/Serentia Geral.md", "mapa": "serentia", "destaque": true },
         { "id": "sorvine", "nome": "Sorvine", "sub": "e sua versão onírica", "x": 0.493, "y": 0.571, "nota": "Historia/Mapa/Sorvine Onírica.md", "destaque": true },
-        { "id": "mirlana", "nome": "Mirlana", "x": 0.543, "y": 0.602 },
+        { "id": "mirlana", "nome": "Mirlana", "sub": "a cidade do rei Vesirion", "x": 0.543, "y": 0.602, "nota": "Personagens/Rei Vesirion.md", "mapa": "mirlana", "destaque": true },
         { "id": "krondur", "nome": "Krondur", "sub": "onde quem dorme não acorda", "x": 0.539, "y": 0.65, "destaque": true },
         { "id": "arindor", "nome": "Arindor", "x": 0.561, "y": 0.524 },
         { "id": "mime", "nome": "Mime", "x": 0.371, "y": 0.49 },
         { "id": "eterna-sombra", "nome": "Eterna Sombra", "x": 0.243, "y": 0.429 },
-        { "id": "marca", "nome": "???", "sub": "uma mancha que cresce", "x": 0.7, "y": 0.257 },
+        { "id": "marca", "nome": "A Cratera", "sub": "a grande explosão do arco I", "misterio": true, "sessao": 22, "x": 0.699, "y": 0.268, "mapa": "cratera", "eventos": ["a-explosao", "weisel-na-cratera"], "texto": "Antes havia campo. O céu mudou de cor, uma mão atravessou o véu e sobrou isto." },
         { "id": "arethar", "nome": "Arethar", "x": 0.85, "y": 0.657 },
         { "id": "zhoria", "nome": "Zhöria", "x": 0.621, "y": 0.895 },
         { "id": "shairam", "nome": "Shairam", "x": 0.129, "y": 0.081 },
@@ -28,13 +28,42 @@
       "nome": "Cidade de Lys",
       "imagem": "mapa_serentia.png",
       "pinos": [
-        { "id": "palacio", "nome": "Palácio da Alvorada", "x": 0.4, "y": 0.39, "nota": "Historia/Serentia/Palácio da Alvorada.md" },
-        { "id": "igreja", "nome": "Igreja de Solis", "x": 0.495, "y": 0.45, "nota": "Historia/Serentia/A Igreja de Solis.md" },
-        { "id": "biblioteca", "nome": "Biblioteca de Serentia", "x": 0.473, "y": 0.485, "nota": "Historia/Serentia/Biblioteca de Serentia.md" },
+        { "id": "palacio", "nome": "Palácio da Alvorada", "x": 0.4, "y": 0.39, "nota": "Historia/Serentia/Palácio da Alvorada.md", "destaque": true, "eventos": ["a-voz-de-seraphina"] },
+        { "id": "igreja", "nome": "Igreja de Solis", "x": 0.495, "y": 0.45, "nota": "Historia/Serentia/A Igreja de Solis.md", "eventos": ["o-cerco-a-igreja", "skrarag", "a-pedra-negra", "a-queda-de-sonata"] },
+        { "id": "biblioteca", "nome": "Biblioteca de Serentia", "x": 0.473, "y": 0.485, "nota": "Historia/Serentia/Biblioteca de Serentia.md", "eventos": ["a-constelacao-de-lys"] },
         { "id": "centro", "nome": "Centro Comercial", "x": 0.594, "y": 0.535, "nota": "Historia/Serentia/O Centro Comercial.md" },
-        { "id": "taverna", "nome": "Taverna do Sol Nascente", "x": 0.5, "y": 0.375, "nota": "Historia/Serentia/Taverna do Sol Nascente.md" },
-        { "id": "quartel", "nome": "Quartel de Serentia", "x": 0.725, "y": 0.39, "nota": "Historia/Serentia/Quartel de Serentia.md" },
+        { "id": "taverna", "nome": "Taverna do Sol Nascente", "x": 0.5, "y": 0.375, "nota": "Historia/Serentia/Taverna do Sol Nascente.md", "eventos": ["a-primeira-taverna", "a-ameaca-a-paimon"] },
+        { "id": "quartel", "nome": "Quartel de Serentia", "x": 0.725, "y": 0.39, "nota": "Historia/Serentia/Quartel de Serentia.md", "eventos": ["a-casa-vigiada", "a-lua-letargica"] },
         { "id": "melissa", "nome": "Misturas de Melissa", "x": 0.215, "y": 0.64, "nota": "Historia/Serentia/Misturas de Melissa.md" }
+      ]
+    },
+    {
+      "id": "mirlana",
+      "nome": "Mirlana",
+      "pinos": [
+        { "id": "polaris", "nome": "Instituto de Polaris", "x": 0.4035, "y": 0.286, "destaque": true, "texto": "Um castelo murado no alto da mata, com jardim, fonte e uma estrada só para chegar." },
+        { "id": "vesirion", "nome": "Torre de Vesirion", "x": 0.3945, "y": 0.65, "destaque": true, "nota": "Personagens/Rei Vesirion.md", "sessao": 57, "texto": "O rei governa Mirlana há uns duzentos anos. A torre leva o nome dele e já foi invadida pelo esgoto.", "eventos": ["reinado-de-vesirion", "o-esgoto-da-torre", "a-partitura", "a-adaga-e-o-clone"] },
+        { "id": "copo", "nome": "O Copo da Meia-Noite", "x": 0.5836, "y": 0.704, "texto": "Na beira do lago de baixo, com um deque sobre a água e a placa sempre acesa." },
+        { "id": "mansao", "nome": "Mansão Serenar", "x": 0.4633, "y": 0.5444, "texto": "Três alas, uma torre e a margem do lago de cima. A fábrica, do outro lado da água, tem o mesmo sobrenome." },
+        { "id": "fabrica", "nome": "Fábrica Serenar", "x": 0.59, "y": 0.6125, "texto": "Dois galpões cercados por muro, na ponta em que o lago de cima acaba. A água passa pelo meio." },
+        { "id": "estacao", "nome": "Estação de trem", "x": 0.7234, "y": 0.275, "sessao": 27, "texto": "Daqui saíram Morgana, Paimon e Corvo com uma carta que pedia para não pegar o trem. O trem não chegou a Krondur. Eles, sim.", "eventos": ["a-carta-cifrada", "a-explosao-do-trem", "o-rei-no-trem", "a-maquina-de-elric"] },
+        { "id": "biblioteca", "nome": "Grande Biblioteca de Mirlana", "x": 0.4813, "y": 0.4528, "texto": "O maior telhado da margem oeste. As janelas de trás dão para a água." },
+        { "id": "rio-fluente", "nome": "O Rio Fluente", "sub": "taverna", "x": 0.648, "y": 0.749, "sessao": 25, "texto": "A taverna que Morgana indicou no primeiro dia. Theo já estava lá, e não gostou de ver Kael.", "eventos": ["a-taverna-rio-fluente", "o-poste-de-mirlana", "a-fuga-de-krondur"] },
+        { "id": "tribunal", "nome": "Delegacia, fórum e tribunal", "x": 0.5086, "y": 0.6347, "texto": "Três portas na mesma calçada: quem prende, quem ouve e quem decide." },
+        { "id": "pousada", "nome": "Pousada do Sono Suave", "x": 0.768, "y": 0.5764, "destaque": true, "sessao": 24, "texto": "Uma desafiante esperava na porta o vice-campeão de Serentia. A tempestade chegou junto com a luta. Kael caiu e acordou com o totem de Mike.", "eventos": ["chegada-a-mirlana", "o-sonho-de-kael", "o-sumico-de-tito"] },
+        { "id": "cria-trilhas", "nome": "O Cria-Trilhas", "sub": "o dirigível da casa", "x": 0.7, "y": 0.52, "movel": true, "sessao": 24, "nota": "Personagens/Exploradores/O Cria-Trilhas.md", "texto": "Trouxe todo mundo no dia 189 e ficou esperando.", "eventos": ["chegada-a-mirlana", "o-rastro-da-fogueira"] }
+      ]
+    },
+    {
+      "id": "cratera",
+      "nome": "A Cratera",
+      "sessao": 22,
+      "pinos": [
+        { "id": "mao", "nome": "A mão no véu", "sub": "de onde veio a explosão", "x": 0.5, "y": 0.472, "destaque": true, "misterio": true, "sessao": 21, "texto": "O véu abriu aqui. Saiu uma mão, o céu mudou de cor e tudo explodiu. De quem era a mão, ninguém sabe.", "eventos": ["o-ritual-de-struude", "a-explosao"] },
+        { "id": "weisel", "nome": "Onde Weisel respirava", "sub": "o fundo da cratera", "x": 0.442, "y": 0.628, "destaque": true, "sessao": 22, "nota": "Personagens/Exploradores/Weisel Albarich.md", "texto": "Procuravam restos dele. Acharam o professor queimado e respirando mal. Mike se ajoelhou e cuidou dele como pôde.", "eventos": ["weisel-na-cratera"] },
+        { "id": "poupado", "nome": "O chão que sobrou", "sub": "quem estava perto do loiro ficou vivo", "x": 0.634, "y": 0.417, "sessao": 22, "texto": "Um rapaz de cabelo loiro protegeu quem estava ao lado dele. Em volta, a terra desceu. Este pedaço ficou.", "eventos": ["a-explosao"] },
+        { "id": "arena", "nome": "A arquibancada", "sub": "o torneio de Serentia", "x": 0.195, "y": 0.778, "sessao": 21, "texto": "As lutas pararam no meio. Foi daqui que Weisel tirou parte do grupo, sabendo o que ia encontrar." },
+        { "id": "dirigivel", "nome": "O Cria-Trilhas", "sub": "veio buscar os vivos", "x": 0.812, "y": 0.722, "sessao": 22, "nota": "Personagens/Exploradores/O Cria-Trilhas.md", "texto": "Levou Weisel daqui. Mia gritou quando viu o estado dele e o fechou numa maca que virou um tubo.", "eventos": ["weisel-na-cratera"] }
       ]
     }
   ]

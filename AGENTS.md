@@ -12,13 +12,14 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `vault/` | Cópia filtrada e higienizada do vault, versionada | Só pelo `npm run sync` |
 | `public/data/`, `public/media/` | JSON e mídia gerados | Só pelo `npm run content` (ficam no gitignore) |
 | `content/*.json` | Dados editáveis à mão: personagens, antagonistas, mapa, progresso, linha do tempo, regras do sync | Humano ou agente |
+| `content/mapas/`, `public/mapas/` | Arte das cidades e plantas 3D geradas por `scripts/{cidade,relevo,cratera}.mjs` (versionadas) | Só pelos scripts |
 | `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), recortes (`recortar.mjs`, `filhas.mjs`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`) | Agente |
 | `src/lib/` | Código compartilhado: contrato de dados (`content-types.ts`), som (`audio.ts`), anti-spoiler (`spoiler.ts`), slug, cliente do vault | Agente |
 | `src/landing/` | A landing: cenas WebGL em `scene/`, efeitos dos jogadores em `scene/fx/`, seções em `sections/` | Agente |
 | `src/wiki/` | O wiki (abas, árvore, notas, grafo, canvas, busca) | Agente |
 | `src/ai/` | Painel de IA com chave do visitante (provedores em `providers/`) | Agente |
 | `src/graph/` | Grafo 3D compartilhado entre a landing e o wiki | Agente |
-| `src/map/` | Mapa interativo (`/mapa`) | Agente |
+| `src/map/` | Mapa 3D (`/mapa`) e o papiro da landing (`Papiro.tsx`). Leia `docs/MAPA.md` antes de mexer | Agente |
 | `src/timeline/` | Linha do tempo (`/linha-do-tempo`) e o layout que a vitrine da landing (`sections/Chronicle.tsx`) reaproveita | Agente |
 | `src/timeline/` | Linha do tempo interativa (`/linha-do-tempo`), dados em `content/linha-do-tempo.json` | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
@@ -32,6 +33,8 @@ npm run build       # content + typecheck + build de produção
 npx tsc -p tsconfig.json --noEmit         # typecheck do app
 npx tsc -p tsconfig.node.json --noEmit    # typecheck dos scripts
 node scripts/dev/shot.mjs <url> /tmp/x --size 1440x900 --steps "wait:5500;enter;scrollpx:1500;wait:1200;shot"
+node scripts/relevo.mjs    # planta do mapa-múndi; cidades: node scripts/cidade.mjs <id>; cratera: node scripts/cratera.mjs
+node scripts/dev/shot.mjs <url> /tmp/x --gpu --vsync --steps "..."   # com a placa de vídeo (WebGL pesado, engasgos)
 node scripts/dev/sheet.mjs /tmp/folha.jpg /tmp/x-01.png /tmp/x-02.png   # folha de contatos
 ```
 

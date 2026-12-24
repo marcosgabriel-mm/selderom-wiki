@@ -1501,7 +1501,7 @@ canvas.webgl,
 }
 /* o trilho dá o tempo de scroll do palco preso: mapa → rede → grafo → registros (World.tsx) */
 .mundo-trilho {
-  --preso: 300vh;
+  --preso: 420vh;
   position: relative;
   height: calc(100vh + var(--preso));
 }
@@ -1513,47 +1513,20 @@ canvas.webgl,
 .mundo-viewport {
   display: block;
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 11vh;
-  height: 78vh;
+  inset: 0;
   /* a mesa cai e apaga enquanto os pontos levantam voo */
-  opacity: calc(1 - var(--solta, 0));
-  perspective: 1400px;
-  perspective-origin: 50% 20%;
+  opacity: calc(1 - var(--solta, 0) * 1.6);
   text-decoration: none;
   color: var(--bone);
 }
-.mundo-plane {
-  --mx: 0;
-  --my: 0;
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: min(1200px, 120vw);
-  aspect-ratio: 4 / 3;
-  /* inclinação: chega quase de pé (10°), deita na mesa (52°) e, virando rede, se ergue um pouco */
-  --ergue: 16deg;
-  --encolhe: 0;
-  /* soltando os pontos, a mesa tomba para longe e desce (--solta) */
-  --ang: calc(10deg + var(--abre, 1) * 42deg - var(--liga, 0) * var(--ergue) + var(--solta, 0) * 16deg);
-  transform: translate(-50%, calc(-54% + var(--solta, 0) * 16%)) rotateX(calc(var(--ang) + var(--my) * -4deg))
-    rotateZ(calc(var(--mx) * 3deg - var(--abre, 1) * 4deg))
-    scale(calc((0.6 + var(--abre, 1) * 0.4 - var(--liga, 0) * var(--encolhe)) * (1 - var(--solta, 0) * 0.12)));
-  transform-style: preserve-3d;
-  transition: transform 0.2s linear;
-  border-radius: 6px;
-  box-shadow: 0 80px 160px rgba(0, 0, 0, calc(0.9 - var(--liga, 0) * 0.9));
+/* o papiro (WebGL, map/Papiro.tsx): as bordas do palco esfumam em vez de cortar o rolo */
+.mundo-papiro {
+  position: absolute !important;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 9%, #000 88%, transparent);
 }
-.mundo-plane img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  border-radius: 6px;
-  filter: sepia(0.25) contrast(1.05) brightness(calc(0.22 + var(--abre, 1) * 0.6));
-  opacity: calc(1 - var(--liga, 0) * 0.94);
-}
-/* a rede: fios entre os lugares, desenhados conforme --liga */
+/* a rede: fios entre os lugares, desenhados conforme --liga; em voo, --voa apaga o fio (World.tsx) */
 .mundo-rede {
   position: absolute;
   inset: 0;
@@ -1561,73 +1534,78 @@ canvas.webgl,
   height: 100%;
   overflow: visible;
   pointer-events: none;
+  opacity: 0;
 }
 .mundo-rede path {
   --d: clamp(0, calc((var(--liga, 0) - 0.08 - var(--k) * 0.45) * 3.2), 1);
   fill: none;
   stroke: var(--soul);
   stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
   stroke-dasharray: 1;
   stroke-dashoffset: calc(1 - var(--d));
-  opacity: clamp(0, calc(var(--d) * 6), 0.55);
+  opacity: calc(clamp(0, calc(var(--d) * 6), 0.55) * var(--voa, 1));
 }
 .mundo-rede circle {
   fill: var(--soul);
+  /* halo com traço, não com filter: sombra em SVG que se move custa caro */
+  stroke: rgba(55, 248, 251, 0.22);
+  stroke-width: 7;
   opacity: clamp(0, calc(var(--liga, 0) * 3), 0.95);
-  filter: drop-shadow(0 0 6px var(--soul));
 }
 .mundo-rede circle.is-mystery {
   fill: var(--blood);
-  filter: drop-shadow(0 0 8px var(--blood));
-}
-.mundo-fog {
-  position: absolute;
-  inset: -10%;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 55% 45% at 50% 55%, transparent 40%, rgba(5, 5, 6, 0.85) 100%),
-    linear-gradient(to top, rgba(5, 5, 6, 0.95), transparent 35%);
+  stroke: rgba(163, 36, 44, 0.35);
 }
 .pin {
   /* cada lugar acende um pouco depois do anterior (Serentia primeiro) */
-  --acende: clamp(0, calc((var(--abre, 1) - 0.45 - var(--k, 0) * 0.35) * 6), 1);
+  --acende: clamp(0, calc((var(--ergue, 0) - 0.5 - var(--k, 0) * 0.34) * 7), 1);
   position: absolute;
-  transform: translate(-50%, -100%) rotateX(calc(-1 * var(--ang)));
-  transform-origin: bottom center;
+  left: 0;
+  top: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   pointer-events: none;
+  opacity: calc(var(--acende) - var(--liga, 0) * 2.2);
 }
 .pin i {
   order: 2;
   width: 2px;
-  height: 46px;
-  background: linear-gradient(to top, var(--soul), transparent);
-  box-shadow: 0 0 10px var(--soul);
+  height: 34px;
+  background: linear-gradient(to top, #ffd9a0, transparent);
   opacity: 0.8;
   transform-origin: bottom;
-  /* virando rede, a coluna de luz encolhe até o ponto */
-  transform: scaleY(calc(var(--acende) * (1 - var(--liga, 0))));
+  transform: scaleY(var(--acende));
 }
 .pin-big i {
-  height: 90px;
-  width: 3px;
+  height: 62px;
 }
 .pin b {
   order: 1;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   white-space: nowrap;
-  text-shadow: 0 2px 10px #000;
-  margin-bottom: 4px;
-  opacity: calc(var(--acende) - var(--liga, 0) * 2.2);
+  text-shadow: 0 2px 10px #000, 0 0 3px #000, 0 0 14px #000;
+  margin-bottom: 3px;
+  transition: opacity 0.25s;
+}
+/* o papiro ainda não disse onde cada lugar está */
+.sem-mapa .pin {
+  visibility: hidden;
+}
+/* sem lugar para o nome (outro em cima, ou fora da tela): fica só a haste (World.tsx) */
+.pin.sem-nome b {
+  opacity: 0;
+}
+.pin-big b {
+  font-size: 1.36rem;
 }
 .pin-mystery i {
   background: linear-gradient(to top, var(--blood), transparent);
-  box-shadow: 0 0 12px var(--blood);
+}
+.pin-mystery b {
+  color: #ff8f86;
 }
 .mundo-cta {
   position: absolute;
@@ -1643,7 +1621,7 @@ canvas.webgl,
   background: rgba(5, 5, 6, 0.6);
   backdrop-filter: blur(6px);
   transition: border-color 0.3s, color 0.3s;
-  opacity: calc(var(--abre, 1) * 3 - 2 - var(--liga, 0) * 2.5);
+  opacity: calc(var(--ergue, 0) * 3 - 2 - var(--liga, 0) * 2.5);
 }
 .mundo-viewport:hover .mundo-cta {
   border-color: var(--soul);
@@ -1661,35 +1639,13 @@ canvas.webgl,
   /* o grafo transborda o palco de propósito; as bordas esfumam em vez de cortar em linha reta */
   mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 80%, transparent);
 }
-/* os pontos do mapa em voo (posições em px do palco, escritas pelo World.tsx) */
-.mundo-voo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-  opacity: 0;
-}
-.mundo-voo line {
-  stroke: var(--soul);
-  stroke-width: 1.2;
-}
-.mundo-voo circle {
-  fill: var(--soul);
-  filter: drop-shadow(0 0 6px var(--soul));
-}
-.mundo-voo circle.is-mystery {
-  fill: var(--blood);
-  filter: drop-shadow(0 0 8px var(--blood));
-}
-/* em voo, quem está no mapa é a cópia: os pontos e fios do pergaminho somem */
-.mundo-palco.is-voando .mundo-rede circle,
-.mundo-palco.is-voando .mundo-rede path {
-  opacity: 0;
-}
 .mundo-palco.is-grafo .mundo-grafo {
   pointer-events: auto;
+}
+/* o R3F escreve pointer-events: auto no próprio canvas: sem o !important, o grafo ainda
+   invisível fica por cima do mapa e engole o clique em "Abrir o mapa" */
+.mundo-palco:not(.is-grafo) .mundo-grafo * {
+  pointer-events: none !important;
 }
 .mundo-palco.is-grafo .mundo-viewport {
   pointer-events: none;
@@ -1912,16 +1868,17 @@ canvas.webgl,
     grid-template-columns: 1fr;
   }
   .mundo-trilho {
-    --preso: 280vh;
+    --preso: 360vh;
   }
-  /* no celular a rede precisa caber na largura: ergue mais e encolhe */
-  .mundo-plane {
-    --ergue: 30deg;
-    --encolhe: 0.24;
+  .pin b {
+    font-size: 0.86rem;
   }
-  .mundo-viewport {
-    top: 22vh;
-    height: 56vh;
+  .pin-big b {
+    font-size: 1rem;
+  }
+  .pin i,
+  .pin-big i {
+    height: 26px;
   }
   .mundo-grafo {
     --sobe: -16vh;
