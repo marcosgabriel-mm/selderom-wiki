@@ -12,7 +12,7 @@ Como fazer: skill `gerar-arte` (`.claude/skills/gerar-arte/SKILL.md`). Ela tem o
 | Paimon | feito | `public/recortes/paimon/` (figura e fumaça espelhadas com `.flop()`; fumaça `--suave`) |
 | Ophilia | feito | `public/recortes/ophilia/` (figura; Tito com `--claro` tol 20) |
 | Morgana | feito | `public/recortes/morgana/` (figura, moedas `--suave`; moedas 3D do efeito `gold` desligadas) |
-| Corvo | feito | `public/recortes/corvo/` (figura, engrenagens `--suave` espelhadas; engrenagens 3D do efeito `gears` desligadas) |
+| Corvo | feito (figura trocada em 24/12/2026, a pedido de quem joga) | `public/recortes/corvo/` (figura `44 --ilhas=0.00002 --fino`, engrenagens `--suave` espelhadas; engrenagens 3D do efeito `gears` desligadas) |
 | Za'drak | feito | `public/recortes/zadrak/` (figura, chamas `--suave`; asas e olhos do efeito `demonflame` desligados) |
 
 As originais ficam em `~/Downloads/seldrom/Imagens/Geradas/` (`<id>-*.png`).
