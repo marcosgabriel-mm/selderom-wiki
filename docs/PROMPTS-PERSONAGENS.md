@@ -12,8 +12,20 @@ Como fazer: skill `gerar-arte` (`.claude/skills/gerar-arte/SKILL.md`). Ela tem o
 | Paimon | feito | `public/recortes/paimon/` (figura e fumaça espelhadas com `.flop()`; fumaça `--suave`) |
 | Ophilia | feito | `public/recortes/ophilia/` (figura; Tito com `--claro` tol 20) |
 | Morgana | feito | `public/recortes/morgana/` (figura, moedas `--suave`; moedas 3D do efeito `gold` desligadas) |
-| Corvo | feito (figura trocada em 24/12/2026, a pedido de quem joga) | `public/recortes/corvo/` (figura `44 --ilhas=0.00002 --fino`, engrenagens `--suave` espelhadas; engrenagens 3D do efeito `gears` desligadas) |
+| Corvo | feito (figura trocada em 24/12/2026, a pedido de quem joga; original `corvo-braco-de-engrenagens-e-caderno.png`) | `public/recortes/corvo/` (figura `44 --ilhas=0.00002 --fino --vaos=420:893,972:1109,963:1125,913:1077,907:327,493:205` e `.trim()`, engrenagens `--suave` espelhadas; engrenagens 3D do efeito `gears` desligadas) |
 | Za'drak | feito | `public/recortes/zadrak/` (figura, chamas `--suave`; asas e olhos do efeito `demonflame` desligados) |
+
+**Tom igualado (24/12/2026).** Alguns retratos vieram da geração com o preto acinzentado e pouca cor. A correção foi feita uma vez sobre o recorte, com `scripts/tom.mjs` (refez o recorte? aplique de novo):
+
+| Jogador | Dose |
+|---|---|
+| Kael | `--preto=0.06 --branco=0.82 --cor=1.5` |
+| Morgana | `--preto=0.09 --branco=0.95 --cor=1.35` |
+| Nico | `--preto=0.08 --branco=0.95 --cor=1.05` |
+| Mike | `--preto=0.03 --branco=0.95 --cor=1.15` |
+| Paimon | `--preto=0.03 --branco=0.92 --cor=1.05` |
+
+O Corvo não precisou. Mortos e ausentes ficam como estão: o desbotado deles é de propósito.
 
 As originais ficam em `~/Downloads/seldrom/Imagens/Geradas/` (`<id>-*.png`).
 
