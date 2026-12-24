@@ -70,13 +70,14 @@ Use a imagem atual do lugar no vault como referência de aparência. As três ca
 2. Recorte em `public/recortes/<id>/`:
    - Figura: `node scripts/recortar.mjs <img> public/recortes/<id>/figura.webp [tol] --ilhas`
      - `--ilhas` limpa fundo preso (vão de corrente, dentro do arco). Se abrir buraco em roupa clara, baixe a tolerância (ex. `30`) ou use `--ilhas=0.004` (só manchas grandes).
+     - `--fino` tira o fio cinza da borda e limpa raio ou chama fina (cor pura + transparência). Use em figura com pena, pano rasgado ou brilho; com ele, `--ilhas=0.00002` limpa também os vãos pequenos.
      - Sombra de chão virou borrão claro? Suba a tolerância (ex. `52`) e/ou use `"esfumar": true`.
-     - Imagem horizontal: `.trim()` com sharp e `"escala": 1.4` no JSON.
+     - Imagem horizontal ou quadrada: `.trim()` com sharp e `"escala"` no JSON (1.4 horizontal, 1.28 quadrada).
    - Frente sólida (flechas, corrente): mesmo comando. Frente de brilho/desfoque (brasas, vento, fumaça): `--suave` (tol 18–34; menor = mais opaco). Espírito ou luz mais clara que o fundo (o Tito): `--claro` (tol ~20), que deixa o corpo translúcido por igual.
    - Espelhe com sharp `.flop()` se a direção estiver trocada.
    - Confira o recorte sobre a cor da seção (sharp `flatten({background: cor})`) antes de montar.
 3. `content/personagens.json`: `recorte`, `esfumar?`, `escala?`, `camadas: [{ src, x, y, largura (% do arco), prof (~2), giro, voo [vw, vh], desfoque (~0.5), esfumar }]`. Comece a frente saindo da mão/arma, sem cobrir rosto nem texto.
-4. Valide (skill `validar-visual`): desktop 1440×900 e celular 390×844. Rolagem do jogador `i`: `document.getElementById("jogadores").offsetTop + innerHeight*(1.1*i + 0.55)`. Olhe as capturas; ajuste x/y/largura até a frente não tapar rosto nem texto.
+4. Valide (skill `validar-visual`): desktop 1440×900 e celular 390×844. Rolagem do jogador `i`: `document.getElementById("jogadores").getBoundingClientRect().top + scrollY + innerHeight*(i + 0.5)`. Olhe as capturas; ajuste x/y/largura até a frente não tapar rosto nem texto.
 5. Mortos (sépia + vela) e ausentes (desbotado) o CSS aplica sozinho, inclusive na camada da frente. Gere sempre com cor normal.
 6. `npx tsc -p tsconfig.json --noEmit`; sem erro novo no console.
 

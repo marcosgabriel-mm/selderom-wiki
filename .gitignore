@@ -6,3 +6,4 @@ public/media
 *.local
 .DS_Store
 .playwright-mcp
+*.tsbuildinfo

@@ -7,6 +7,8 @@
  * --suave: chave suave para camadas de brilho/desfoque (brasas, fumaça): a transparência cresce
  *          com a distância até a cor do fundo, e a cor é separada do cinza que ficou misturado.
  * --claro: como --suave, mas só o que é mais claro que o fundo (espíritos, luz): corpo translúcido por igual.
+ * --fino: tira o fio da cor do fundo que sobra na borda e no brilho colorido (raios, chamas finas):
+ *          cada ponto da borda vira cor pura + transparência, em vez de tinta misturada com cinza.
  * Ex.:  node scripts/recortar.mjs "vault/Imagens/Mesa/kael Capuz serio.png" public/recortes/kael.webp
  * Serve para fundos lisos; para fundos complexos, gere a imagem já com transparência.
  */
@@ -143,6 +145,51 @@ for (let y = 0; y < h; y++) {
       if (nx >= 0 && ny >= 0 && nx < w && ny < h && bg[ny * w + nx]) n++;
     }
     if (n) out[i * 4 + 3] = Math.round(255 * (1 - n * 0.2));
+  }
+}
+// --fino: p = a*cor + (1-a)*fundo. A "cor" é o ponto vizinho mais distante do fundo (o miolo do traço ou do raio)
+if (process.argv.includes('--fino')) {
+  const LONGE = 9;
+  const prof = new Uint8Array(w * h).fill(255); // distância até o fundo, em pontos
+  let borda = [];
+  for (let i = 0; i < w * h; i++) if (bg[i]) (prof[i] = 0), borda.push(i);
+  for (let k = 1; k <= LONGE; k++) {
+    const prox = [];
+    for (const i of borda) {
+      const x = i % w;
+      if (x > 0 && prof[i - 1] === 255) (prof[i - 1] = k), prox.push(i - 1);
+      if (x < w - 1 && prof[i + 1] === 255) (prof[i + 1] = k), prox.push(i + 1);
+      if (i >= w && prof[i - w] === 255) (prof[i - w] = k), prox.push(i - w);
+      if (i < w * (h - 1) && prof[i + w] === 255) (prof[i + w] = k), prox.push(i + w);
+    }
+    borda = prox;
+  }
+  // brilho colorido: tão claro quanto o fundo ou quase, mas com cor (tinta escura e osso ficam de fora)
+  const croma = (p) => Math.max(...p) - Math.min(...p);
+  const brilho = (p) => croma(p) > 14 && Math.max(...p) > 120 && p[2] > p[1] + 12;
+  for (let i = 0; i < w * h; i++) {
+    if (!prof[i] || prof[i] === 255) continue;
+    const p = px(i);
+    const luz = brilho(p);
+    // resto de fundo preso num vão estreito: quase a cor do fundo e sem cor própria
+    const sobra = croma(p) < 14 && dist(p, med) < 75;
+    if (prof[i] > (luz ? LONGE : sobra ? 6 : 2)) continue;
+    const x = i % w;
+    const y = (i / w) | 0;
+    const r = luz ? 7 : sobra ? 5 : 3;
+    let cor = p;
+    let max = dist(p, med);
+    for (let yy = Math.max(0, y - r); yy <= Math.min(h - 1, y + r); yy++) {
+      for (let xx = Math.max(0, x - r); xx <= Math.min(w - 1, x + r); xx++) {
+        const q = px(yy * w + xx);
+        const d = dist(q, med);
+        if (d > max && (!luz || brilho(q))) (max = d), (cor = q);
+      }
+    }
+    const v = cor.map((c, k) => c - med[k]);
+    const a = Math.min(1, Math.max(0, v.reduce((t, c, k) => t + c * (p[k] - med[k]), 0) / (max * max || 1)));
+    for (let c = 0; c < 3; c++) out[i * 4 + c] = a > 0.03 ? Math.min(255, Math.max(0, Math.round((p[c] - (1 - a) * med[c]) / a))) : cor[c];
+    out[i * 4 + 3] = Math.round(255 * a);
   }
 }
 await sharp(out, { raw: { width: w, height: h, channels: 4 } })
