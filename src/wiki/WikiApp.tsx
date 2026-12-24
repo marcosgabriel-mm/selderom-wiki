@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { getIndex, type VaultIndex } from '../lib/vault-client';
 import { useSpoiler } from '../lib/spoiler';
 import { sound } from '../lib/audio';
+import { useVoltar } from '../lib/rota';
 import { SoundToggle } from '../lib/SoundToggle';
 import { CanvasView } from './CanvasView';
 import { IndexCtx, useIndexData } from './ctx';
@@ -103,6 +104,7 @@ export default function WikiApp() {
 function Shell({ index }: { index: VaultIndex }) {
   const { pathname } = useLocation();
   const { openKey, closeTab } = useNav();
+  const voltar = useVoltar();
   const key = keyFromPath(pathname);
   const tabs = useWiki((s) => s.tabs);
   const setTabs = useWiki((s) => s.setTabs);
@@ -137,7 +139,7 @@ function Shell({ index }: { index: VaultIndex }) {
     if (new URLSearchParams(location.search).get('ia') === '1') {
       setRight(true, 'ai');
       if (window.matchMedia('(max-width: 859px)').matches) setDrawer('right');
-      history.replaceState(null, '', location.pathname);
+      history.replaceState(history.state, '', location.pathname);
     }
   }, [setRight]);
 
@@ -259,6 +261,9 @@ function Shell({ index }: { index: VaultIndex }) {
         <Link to="/" className="ribbon-mark" aria-label="Voltar à página inicial" title="Voltar à página inicial">
           <img src="/favicon.svg" alt="" width={24} height={24} />
         </Link>
+        <button type="button" className="ribbon-btn" aria-label="Voltar" title="Voltar para a página anterior" onClick={voltar}>
+          <Icon name="back" size={20} />
+        </button>
         <RibbonBtn icon="home" label="Início" active={key === 'home'} onClick={() => openKey('home')} />
         <RibbonBtn icon="files" label="Arquivos" active={leftShown && leftPanel === 'files'} onClick={() => ribbon('files')} />
         <RibbonBtn icon="search" label="Buscar (Ctrl+K)" active={leftShown && leftPanel === 'search'} onClick={() => ribbon('search')} />

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './styles/global.css';
 import { startFpsMeter } from './lib/fps';
+import { Rastro } from './lib/rota';
 
 const Landing = lazy(() => import('./landing/Landing'));
 const WikiApp = lazy(() => import('./wiki/WikiApp'));
@@ -15,6 +16,7 @@ startFpsMeter();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <BrowserRouter>
+      <Rastro />
       <Suspense fallback={<div style={{ position: 'fixed', inset: 0, background: '#050506' }} />}>
         <Routes>
           <Route path="/" element={<Landing />} />

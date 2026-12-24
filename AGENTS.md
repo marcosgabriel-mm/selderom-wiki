@@ -52,6 +52,7 @@ node scripts/dev/sheet.mjs /tmp/folha.jpg /tmp/x-01.png /tmp/x-02.png   # folha 
 - Na rolagem, só `transform` e `opacity` mudam por quadro, e a variável vai no elemento que a usa, nunca na seção (recalcula o estilo de tudo dentro). Não anime `filter: blur()`, `clip-path` nem nada dentro de um filtro SVG: cada um já travou a passagem das Filhas para os jogadores. Trabalho que prende a placa (compilar, primeiro desenho) acontece na tela de entrada ou espera a rolagem parar (`src/lib/sossego.ts`).
 - CSS por área (`landing.css`, `wiki/wiki.css`, `ai/ai.css`) usando os tokens de `src/styles/global.css`. Não invente cor fora da paleta.
 - Links internos com `<Link>` do react-router: navegar sem recarregar mantém o som tocando.
+- Página fora da landing tem ícone e botão de voltar (`Voltar`, em `src/lib/rota.tsx`). A landing guarda onde a pessoa estava (`src/landing/lugar.ts`) e devolve ao mesmo ponto. Ao trocar a URL à mão, use `history.replaceState(history.state, ...)`: com `null`, o botão perde o caminho.
 - Comentários e nomes de UI em português; nomes de código podem ser em inglês.
 
 ## Identidade (resumo, detalhes em `docs/ESTILO.md`)
