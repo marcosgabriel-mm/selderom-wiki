@@ -23,4 +23,4 @@ Regras:
 
 Som: acrescente um `case` com o nome do efeito em `fxSound` (`src/lib/audio.ts`). É um som curto e baixo, disparado pelo gesto do mouse no `PlayerFx`.
 
-Valide com a skill `validar-visual`, incluindo passos `move:x,y` para provar a interação, em 1440×900 e 390×844.
+Valide com a skill `validar-visual`, incluindo passos `move:x,y` para provar a interação, em 1440×900 e 390×844. Depois meça a chegada e a troca do jogador com a skill `otimizar`: efeito novo não pode criar quadro acima de 60 ms.
