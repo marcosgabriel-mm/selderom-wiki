@@ -122,6 +122,8 @@ export function Wind({ id, accent }: FxProps) {
     const w = fxWeight[id] ?? 0;
     const im = mesh.current;
     if (!im) return;
+    // cria o atributo de cor logo no primeiro quadro: se ele surgisse só com o peso > 0, o programa mudaria (recompilação na rolagem)
+    if (!im.instanceColor) im.setColorAt(0, sim.tint);
     im.visible = streak.lines.visible = w > 0.01;
     if (w <= 0.01) return;
     const rm = live.reducedMotion;

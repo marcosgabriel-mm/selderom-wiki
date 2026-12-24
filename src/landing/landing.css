@@ -320,7 +320,9 @@ canvas.webgl,
   inset: 0;
   z-index: 2;
   transform-origin: 50% var(--linha);
-  transform: translateY(calc(var(--desce, 0) * -1 * var(--subida))) scale(calc(1 + var(--desce, 0) * 0.16));
+  /* a descida (transform) vem do scroll, em Daughters.tsx */
+  /* camada própria: o mergulho só move a textura, sem rasterizar de novo (filtros SVG e máscaras) a cada escala */
+  will-change: transform;
 }
 /* textos somem antes: a câmera olha para a água */
 .filhas-mundo > .filhas-head,
@@ -335,14 +337,30 @@ canvas.webgl,
   z-index: 3;
   pointer-events: none;
 }
-/* a água: o mesmo fundo da seção do primeiro jogador, recortado abaixo da superfície */
+/* a água: o mesmo fundo da seção do primeiro jogador, recortado abaixo da superfície. A janela sobe com
+   a superfície e o fundo desce o mesmo tanto dentro dela: só transform, sem repintar a tela a cada quadro */
 .mergulho-agua {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: var(--linha);
+  height: 104vh;
+  overflow: hidden;
+  transform: translateY(calc(var(--desce, 0) * -1 * var(--subida)));
+  will-change: transform, opacity;
+  opacity: var(--fundo, 0);
+}
+.mergulho-agua::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--linha) * -1);
+  height: 100vh;
   background:
     radial-gradient(ellipse 80% 70% at 50% 50%, color-mix(in oklab, var(--pc) 85%, #fff 6%) 0%, var(--pc) 45%, color-mix(in oklab, var(--pc) 40%, #000) 100%);
-  clip-path: inset(max(0px, calc(var(--linha) - var(--desce, 0) * var(--subida))) 0 0 0);
-  opacity: var(--fundo, 0);
+  transform: translateY(calc(var(--desce, 0) * var(--subida)));
+  will-change: transform;
 }
 .mergulho-superficie {
   position: absolute;
@@ -618,7 +636,7 @@ canvas.webgl,
   height: 100%;
   transform: scaleY(-1);
   /* no mergulho as Filhas de cabeça para baixo ficam mais nítidas (vistas de dentro d'água) */
-  opacity: calc(0.5 + var(--desce, 0) * 0.4);
+  opacity: calc(0.5 + var(--reflexo, 0) * 0.4);
   mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0.4) 22%, transparent 50%);
   filter: url(#filhas-agua) blur(0.6px);
   pointer-events: none;
@@ -635,7 +653,7 @@ canvas.webgl,
   filter: brightness(0) drop-shadow(0 0 1px rgba(236, 231, 220, 0.4));
 }
 .figure.kind-dead .figure-reflex {
-  opacity: calc(0.22 + var(--desce, 0) * 0.3);
+  opacity: calc(0.22 + var(--reflexo, 0) * 0.3);
   filter: url(#filhas-agua) grayscale(1) blur(0.8px);
 }
 /* no reflexo o brilho fica parado: animar ali refaria a ondulação (filtro SVG) a cada quadro */
@@ -680,7 +698,6 @@ canvas.webgl,
 }
 .petalas.is-front {
   z-index: 5;
-  filter: blur(1.6px);
 }
 .petala {
   position: absolute;
@@ -699,6 +716,18 @@ canvas.webgl,
   background: linear-gradient(140deg, color-mix(in srgb, var(--blood) 75%, var(--bone)), var(--blood) 45%, color-mix(in srgb, var(--blood) 45%, var(--ink)));
   opacity: 0.85;
   animation: virar var(--flip) ease-in-out infinite alternate;
+}
+/* as da frente são desfocadas uma por uma, no desenho: borrar a camada inteira custava metade do quadro */
+.petalas.is-front .petala i {
+  background: none;
+}
+.petalas.is-front .petala i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(140deg, color-mix(in srgb, var(--blood) 75%, var(--bone)), var(--blood) 45%, color-mix(in srgb, var(--blood) 45%, var(--ink)));
+  filter: blur(1.6px);
 }
 @keyframes cair {
   to { transform: translate3d(var(--dx), 112vh, 0) rotate(var(--spin)); }
@@ -919,8 +948,8 @@ canvas.webgl,
   display: grid;
   place-items: center;
   opacity: 0;
-  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out), filter 1s var(--ease-out);
-  filter: blur(8px);
+  /* sem borrão na troca: animar blur cria um shader novo a cada raio e travava a chegada de cada jogador */
+  transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out);
 }
 .jog-portrait.side-left {
   left: 0;
@@ -933,7 +962,6 @@ canvas.webgl,
 .jog-portrait.st-on {
   opacity: 1;
   transform: translateY(calc((0.5 - var(--local, 0.5)) * 6vh));
-  filter: none;
 }
 .arch {
   position: relative;

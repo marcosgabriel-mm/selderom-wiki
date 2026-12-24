@@ -49,6 +49,7 @@ node scripts/dev/sheet.mjs /tmp/folha.jpg /tmp/x-01.png /tmp/x-02.png   # folha 
 - Estado de frame (scroll, mouse, progresso) vive em objetos mutáveis (`src/landing/store.ts` → `live`), nunca em `useState` atualizado por frame.
 - WebGL: um canvas fixo e transparente na landing (`scene/Scene.tsx`). Os efeitos dos jogadores ficam num `Hud` com câmera própria (`scene/fx/`). Shaders em GLSL inline, ruído em `scene/glsl.ts`.
 - Respeite `live.tier` (`high` ou `low`) e `prefers-reduced-motion`. Orçamento de referência: 70 mil partículas no hero (high) ou 26 mil (low). Nada de pós-processamento pesado.
+- Na rolagem, só `transform` e `opacity` mudam por quadro, e a variável vai no elemento que a usa, nunca na seção (recalcula o estilo de tudo dentro). Não anime `filter: blur()`, `clip-path` nem nada dentro de um filtro SVG: cada um já travou a passagem das Filhas para os jogadores. Trabalho que prende a placa (compilar, primeiro desenho) acontece na tela de entrada ou espera a rolagem parar (`src/lib/sossego.ts`).
 - CSS por área (`landing.css`, `wiki/wiki.css`, `ai/ai.css`) usando os tokens de `src/styles/global.css`. Não invente cor fora da paleta.
 - Links internos com `<Link>` do react-router: navegar sem recarregar mantém o som tocando.
 - Comentários e nomes de UI em português; nomes de código podem ser em inglês.
