@@ -47,6 +47,7 @@ export default function Landing() {
     live.tier = detectTier();
     live.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     live.intro = returning ? 8 : 0;
+    live.dentro = returning;
     live.zoom = 0;
     live.heroVisible = 1;
     if (!returning) document.documentElement.classList.add('landing-lock');
@@ -128,6 +129,7 @@ export default function Landing() {
   const enter = (withSound: boolean) => {
     if (withSound) sound.start();
     sessionStorage.setItem(VISITED, '1');
+    live.dentro = true;
     setPhase('entered');
   };
 

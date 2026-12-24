@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { music } from '../../lib/audio';
 import type { SiteIndex } from '../../lib/content-types';
@@ -29,6 +29,8 @@ const STATUS_LABEL: Record<Personagem['status'], string> = {
 export function Players({ index }: { index: SiteIndex | null }) {
   const n = personagens.length;
   const section = useRef<HTMLElement>(null);
+  const retratos = useRef<HTMLElement[]>([]);
+  const textos = useRef<HTMLElement[]>([]);
   const [active, setActive] = useState(-1);
   const [inView, setInView] = useState(false);
 
@@ -36,6 +38,8 @@ export function Players({ index }: { index: SiteIndex | null }) {
   // e a noite: passada a seção, a tela do último jogador encolhe até o traço da sessão em que ele chegou
   useEffect(() => {
     const el = section.current!;
+    retratos.current = Array.from(el.querySelectorAll<HTMLElement>('.jog-portrait'));
+    textos.current = Array.from(el.querySelectorAll<HTMLElement>('.jog-copy'));
     const ultimo = personagens[n - 1];
     let raf = 0;
     let mAntes = 0;
@@ -43,9 +47,11 @@ export function Players({ index }: { index: SiteIndex | null }) {
     let alvo: HTMLElement | null = null;
     let nt: HTMLElement | null = null;
     const loop = () => {
-      if (!live.reducedMotion && live.player.visible) {
-        el.style.setProperty('--mx', live.mouse.x.toFixed(3));
-        el.style.setProperty('--my', live.mouse.y.toFixed(3));
+      // o parallax só muda variáveis do retrato ativo: na seção inteira, cada quadro recalculava o estilo dos dez
+      const ativo = retratos.current[live.player.index];
+      if (ativo && !live.reducedMotion && live.player.visible) {
+        ativo.style.setProperty('--mx', live.mouse.x.toFixed(3));
+        ativo.style.setProperty('--my', live.mouse.y.toFixed(3));
       }
       prog ??= document.getElementById('progresso');
       nt ??= prog?.querySelector<HTMLElement>('.progresso-noite') ?? null;
@@ -110,7 +116,9 @@ export function Players({ index }: { index: SiteIndex | null }) {
         const local = gsap.utils.clamp(0, 1, pos - i);
         live.player.index = i;
         live.player.progress = local;
-        el.style.setProperty('--local', local.toFixed(4));
+        // só o retrato e o texto do jogador atual guardam o progresso (o estilo dos outros não se recalcula)
+        retratos.current[i]?.style.setProperty('--local', local.toFixed(4));
+        textos.current[i]?.style.setProperty('--local', local.toFixed(4));
         setActive((prev) => {
           if (prev !== i) music.player(personagens[i].id);
           return i;
@@ -169,7 +177,8 @@ function stateOf(i: number, active: number): 'on' | 'past' | 'next' {
   return i === active ? 'on' : i < active ? 'past' : 'next';
 }
 
-function PlayerPortrait({
+/** memo: a troca de jogador só muda o estado de dois retratos; os outros oito não precisam renderizar de novo */
+const PlayerPortrait = memo(function PlayerPortrait({
   p,
   side,
   state,
@@ -223,9 +232,9 @@ function PlayerPortrait({
       </div>
     </figure>
   );
-}
+});
 
-function PlayerCopy({
+const PlayerCopy = memo(function PlayerCopy({
   p,
   side,
   state,
@@ -267,4 +276,4 @@ function PlayerCopy({
       )}
     </article>
   );
-}
+});

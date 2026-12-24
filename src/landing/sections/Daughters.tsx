@@ -58,6 +58,12 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
     const el = section.current!;
     const retrato = n + 1.4;
     let antes = 0;
+    // cada valor vai só em quem o usa: posto na seção, o estilo das sete Filhas era recalculado a cada quadro
+    const mundo = el.querySelector<HTMLElement>('.filhas-mundo')!;
+    const agua = el.querySelector<HTMLElement>('.mergulho')!;
+    const titulo = el.querySelector<HTMLElement>('.mergulho-titulo')!;
+    const textos = Array.from(mundo.querySelectorAll<HTMLElement>(':scope > .filhas-head, :scope > .filha-caption, :scope > .portrait-note, :scope > .staff'));
+    let reflexo = -1;
     const st = ScrollTrigger.create({
       trigger: el,
       start: 'top top',
@@ -68,10 +74,18 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
         const m = gsap.utils.clamp(0, 1, (x - retrato) / MERGULHO);
         // estado por frame vai direto no CSS (sem re-render)
         // os textos saem antes de a câmera descer (senão sobem por cima do menu do topo)
-        el.style.setProperty('--textos', (1 - suave(0, 0.08, m)).toFixed(4));
-        el.style.setProperty('--desce', suave(0.06, 0.6, m).toFixed(4));
-        el.style.setProperty('--fundo', suave(0.1, 0.85, m).toFixed(4));
-        el.style.setProperty('--titulo', suave(0.55, 0.85, m).toFixed(4));
+        const somem = (1 - suave(0, 0.08, m)).toFixed(4);
+        for (const t of textos) t.style.setProperty('--textos', somem);
+        const desce = suave(0.06, 0.6, m);
+        mundo.style.transform = desce ? `translateY(calc(var(--subida) * ${(-desce).toFixed(4)})) scale(${(1 + desce * 0.16).toFixed(4)})` : '';
+        agua.style.setProperty('--desce', desce.toFixed(4));
+        agua.style.setProperty('--fundo', suave(0.1, 0.85, m).toFixed(4));
+        const chega = suave(0.55, 0.85, m).toFixed(4);
+        agua.style.setProperty('--titulo', chega);
+        titulo.style.setProperty('--titulo', chega);
+        // o reflexo clareia em degraus: cada mudança manda refazer a ondulação (filtro SVG) das sete
+        const degrau = Math.round(desce * 5) / 5;
+        if (degrau !== reflexo) mundo.style.setProperty('--reflexo', String((reflexo = degrau)));
         if (antes < 0.4 && m >= 0.4) music.mergulho();
         else if (antes >= 0.4 && m < 0.4) music.mergulho(true);
         antes = m;

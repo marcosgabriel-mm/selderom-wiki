@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber';
-import { useMemo } from 'react';
-import { BufferAttribute, BufferGeometry, Color, ShaderMaterial } from 'three';
+import { useMemo, useRef } from 'react';
+import { BufferAttribute, BufferGeometry, Color, ShaderMaterial, type Points } from 'three';
 import { live } from '../store';
 import { noise3 } from './glsl';
 import type { Trail } from './Trail';
@@ -78,11 +78,14 @@ export function Dust({ count, trail }: { count: number; trail: Trail }) {
     [trail],
   );
 
+  const pontos = useRef<Points>(null);
   useFrame((state) => {
+    // passado o hero o pó está transparente, mas continuaria sendo desenhado floco por floco
+    if (pontos.current) pontos.current.visible = live.heroVisible > 0.001;
     material.uniforms.uTime.value = state.clock.elapsedTime;
     material.uniforms.uTrail.value = trail.texture;
     material.uniforms.uAlpha.value = Math.max(live.heroVisible, 0);
   });
 
-  return <points geometry={geometry} material={material} frustumCulled={false} renderOrder={-1} />;
+  return <points ref={pontos} geometry={geometry} material={material} frustumCulled={false} renderOrder={-1} />;
 }

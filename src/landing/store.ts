@@ -15,6 +15,8 @@ export const live = {
   player: { index: -1, progress: 0, visible: 0 },
   /** centro do "O" em coordenadas de tela (px), atualizado pelo WebGL para o portal DOM */
   oScreen: { x: 0, y: 0, r: 0 },
+  /** a pessoa já passou da tela de entrada */
+  dentro: false,
   reducedMotion: false,
   tier: 'high' as 'high' | 'low',
 };

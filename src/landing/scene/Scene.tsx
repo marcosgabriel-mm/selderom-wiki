@@ -25,6 +25,17 @@ export function Scene({ sample }: { sample: TextSample }) {
   const teto = live.tier === 'high' ? 1.75 : 1.25;
   const [nivel, setNivel] = useState(DPRS.indexOf(teto));
   const dprMax = Math.min(Math.max(devicePixelRatio || 1, 1), DPRS[nivel]);
+  // a seção do mundo é opaca e tem o próprio WebGL: com ela na frente, este canvas descansa
+  const [coberta, setCoberta] = useState(false);
+  useEffect(() => {
+    const ver = () => {
+      const r = document.getElementById('mundo')?.getBoundingClientRect();
+      setCoberta(!!r && r.top <= 0 && r.bottom >= innerHeight);
+    };
+    ver();
+    addEventListener('scroll', ver, { passive: true });
+    return () => removeEventListener('scroll', ver);
+  }, []);
   const trail = useMemo(() => new Trail(live.tier === 'high' ? 256 : 128), []);
   useEffect(() => () => trail.dispose(), [trail]);
   const dust = live.tier === 'high' ? 2600 : 1100;
@@ -36,7 +47,9 @@ export function Scene({ sample }: { sample: TextSample }) {
       gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
       camera={{ fov: 32, position: [0, 0, 16], near: 0.05, far: 120 }}
       style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 5 }}
-      frameloop="always"
+      frameloop={coberta ? 'never' : 'always'}
+      // perguntar ao driver se cada shader deu erro prende a página: só em desenvolvimento
+      onCreated={(s) => void (s.gl.debug.checkShaderErrors = import.meta.env.DEV)}
     >
       <PerformanceMonitor
         bounds={() => [45, 58]}
