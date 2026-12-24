@@ -13,7 +13,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `public/data/`, `public/media/` | JSON e mídia gerados | Só pelo `npm run content` (ficam no gitignore) |
 | `content/*.json` | Dados editáveis à mão: personagens, antagonistas, mapa, progresso, linha do tempo, regras do sync | Humano ou agente |
 | `content/mapas/`, `public/mapas/` | Arte das cidades e plantas 3D geradas por `scripts/{cidade,relevo,cratera}.mjs` (versionadas) | Só pelos scripts |
-| `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), recortes (`recortar.mjs`, `filhas.mjs`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`) | Agente |
+| `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), recortes (`recortar.mjs`, `filhas.mjs`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`, `dev/engasgo.mjs`) | Agente |
 | `src/lib/` | Código compartilhado: contrato de dados (`content-types.ts`), som (`audio.ts`), anti-spoiler (`spoiler.ts`), slug, cliente do vault | Agente |
 | `src/landing/` | A landing: cenas WebGL em `scene/`, efeitos dos jogadores em `scene/fx/`, seções em `sections/` | Agente |
 | `src/wiki/` | O wiki (abas, árvore, notas, grafo, canvas, busca) | Agente |
@@ -35,6 +35,7 @@ npx tsc -p tsconfig.node.json --noEmit    # typecheck dos scripts
 node scripts/dev/shot.mjs <url> /tmp/x --size 1440x900 --steps "wait:5500;enter;scrollpx:1500;wait:1200;shot"
 node scripts/relevo.mjs    # planta do mapa-múndi; cidades: node scripts/cidade.mjs <id>; cratera: node scripts/cratera.mjs
 node scripts/dev/shot.mjs <url> /tmp/x --gpu --vsync --steps "..."   # com a placa de vídeo (WebGL pesado, engasgos)
+node scripts/dev/engasgo.mjs rolagem <url> --rastro   # onde e por que a rolagem trava (skill otimizar)
 node scripts/dev/sheet.mjs /tmp/folha.jpg /tmp/x-01.png /tmp/x-02.png   # folha de contatos
 ```
 
@@ -79,5 +80,6 @@ Siga as regras globais do usuário em `~/.claude/CLAUDE.md`. Na prática:
 | `criar-efeito` | Criar um efeito WebGL de jogador ou ajustar um existente |
 | `gerar-arte` | Prompts e montagem de artes no estilo nanquim (jogadores em camadas, cenários), recorte e vault |
 | `validar-visual` | Capturas e revisão visual de landing, wiki e mapa antes de dar algo por pronto |
+| `otimizar` | Travada, engasgo ou queda de FPS; e antes de fechar mudança em efeito, rolagem, mapa ou imagem grande |
 | `escrever-texto` | Escrever ou revisar qualquer texto do site na voz do cronista |
 | `deploy` | Publicar na Vercel |

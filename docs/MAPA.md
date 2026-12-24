@@ -45,4 +45,4 @@ node scripts/dev/shot.mjs "http://localhost:5173/mapa?cidade=mirlana" /tmp/v/m -
 # quadros por segundo, sem limite
 node scripts/dev/shot.mjs http://localhost:5173/mapa /tmp/v/m --gpu --steps "wait:9000;fps:2000"
 ```
-`/mapa?medir` expõe `window.__cena` (`gl`, `scene`, `camera`) no build de produção. Uma medição por vez: duas disputam a placa e os números mentem. FPS caiu sem motivo? Veja antes quem mais usa a placa (`drm-engine-render` em `/proc/<pid>/fdinfo`): navegador de teste aberto em outro terminal derruba o mapa de 60 para 45.
+`/mapa?medir` expõe `window.__cena` (`gl`, `scene`, `camera`) no build de produção. Abertura, trocas e FPS parado: `node scripts/dev/engasgo.mjs mapa|parado <url>`. FPS caiu sem motivo? `engasgo.mjs placa` mostra quem mais usa a placa. O roteiro inteiro está na skill `otimizar`.
