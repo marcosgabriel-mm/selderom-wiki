@@ -52,5 +52,10 @@
   "tituloPassagens": "",
   "passagens": [],
   "tituloLacos": "",
-  "lacos": []
+  "lacos": [],
+  "pose": {
+    "src": "/recortes/nico/pose.webp",
+    "altura": 114,
+    "eixo": 48
+  }
 }

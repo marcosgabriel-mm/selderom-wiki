@@ -4,6 +4,7 @@
  * Uso: node scripts/recortar.mjs <imagem> <saida.webp> [tolerancia=34] [--ilhas]
  * --ilhas: remove também o fundo preso dentro da figura (vãos de corrente, entre capa e braço).
  *          --ilhas=0.005 só remove manchas com 0,5% da imagem ou mais (use quando a roupa é clara).
+ * --fora=x,y,l,a;...: com --ilhas, retângulos em que nada é aberto (cabelo branco, botão de prata, papel).
  * --suave: chave suave para camadas de brilho/desfoque (brasas, fumaça): a transparência cresce
  *          com a distância até a cor do fundo, e a cor é separada do cinza que ficou misturado.
  * --claro: como --suave, mas só o que é mais claro que o fundo (espíritos, luz): corpo translúcido por igual.
@@ -103,6 +104,7 @@ const ilhas = process.argv.find((a) => a.startsWith('--ilhas'));
 if (ilhas) {
   // --ilhas=0.005: só remove manchas com pelo menos 0,5% da imagem (protege tecido claro, parecido com o fundo)
   const MIN = Math.round(w * h * (Number(ilhas.split('=')[1]) || 0.0004));
+  const fora = (process.argv.find((a) => a.startsWith('--fora='))?.slice(7) ?? '').split(';').filter(Boolean).map((r) => r.split(',').map(Number));
   const visto = new Uint8Array(w * h);
   const comp = [];
   for (let s = 0; s < w * h; s++) {
@@ -128,6 +130,8 @@ if (ilhas) {
         }
       }
     }
+    const [sx, sy] = [s % w, Math.floor(s / w)];
+    if (fora.some(([x, y, l, a]) => sx >= x && sx < x + l && sy >= y && sy < y + a)) continue;
     if (comp.length >= MIN) for (const i of comp) bg[i] = 1;
   }
 }

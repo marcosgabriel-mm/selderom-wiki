@@ -115,5 +115,10 @@
       "sessao": 43,
       "texto": "Foi ele quem a levou ao mordomo dos Castellano. Ela ainda respirava."
     }
-  ]
+  ],
+  "pose": {
+    "src": "/recortes/ophilia/pose.webp",
+    "altura": 116,
+    "eixo": 52
+  }
 }

@@ -12,8 +12,8 @@
           "papel": "Investigadora",
           "texto": "Calma, séria, metódica. Contratada para descobrir por que as pessoas somem em Lys. Talvez estivesse procurando a si mesma.",
           "nota": "Personagens/Serentia/Elise.md",
-          "arte": {"src": "/recortes/elise/figura.webp", "alt": "Elise, de cabelo claro e gravata preta", "altura": 98, "alturaCel": 86, "rosto": [0.455, 0.208]},
-          "olhos": [[0.384, 0.206], [0.526, 0.206]],
+          "arte": {"src": "/recortes/elise/figura.webp", "alt": "Elise, de cabelo claro e gravata preta, com um caderno aberto na mão", "altura": 143, "alturaCel": 123, "rosto": [0.4725, 0.099]},
+          "olhos": [[0.441, 0.1], [0.504, 0.098]],
           "brasas": true
         },
         "tinta": {
@@ -21,7 +21,7 @@
           "papel": "Filha do Maestro, a nota Dó",
           "texto": "Arauto do Desconhecido. Foi a primeira das sete que a mesa encontrou, e a primeira a se calar.",
           "nota": "Personagens/Arautos do Desconhecido/Sonata.md",
-          "arte": {"src": "/recortes/filhas/sonata.webp", "alt": "Sonata, de chapéu largo, com o florete na mão", "altura": 160, "alturaCel": 138, "rosto": [0.443, 0.2]}
+          "arte": {"src": "/recortes/filhas/sonata.webp", "alt": "Sonata, de chapéu largo, com o florete numa mão e o orbe verde na outra", "altura": 165, "alturaCel": 142, "rosto": [0.505, 0.148]}
         }
       },
       "titulo": "Dois nomes, uma linha",

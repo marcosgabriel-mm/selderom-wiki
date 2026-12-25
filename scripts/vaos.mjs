@@ -26,6 +26,11 @@ const fora = areas('fora');
 const fios = areas('fios');
 const { data: rec, info } = await sharp(recorte).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 const { width: w, height: h } = info;
+const orig = await sharp(original).metadata();
+if (!op('desvio', '') && (orig.width !== w || orig.height !== h)) {
+  console.error(`tamanhos diferentes: original ${orig.width}×${orig.height}, recorte ${w}×${h}. Reduza a original antes (o recortar.mjs para em 1600 de altura) ou use --desvio.`);
+  process.exit(1);
+}
 const src = await sharp(original).removeAlpha().extract({ left: dx, top: dy, width: w, height: h }).raw().toBuffer();
 
 const borda = [];

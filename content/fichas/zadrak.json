@@ -94,5 +94,10 @@
       "sessao": 58,
       "texto": "Correu ao lado dele atrás de uma ladra, até a cozinha do trem."
     }
-  ]
+  ],
+  "pose": {
+    "src": "/recortes/zadrak/pose.webp",
+    "altura": 116,
+    "eixo": 46
+  }
 }

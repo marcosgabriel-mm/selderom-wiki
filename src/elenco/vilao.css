@@ -90,7 +90,7 @@
 }
 .vl-olhos i {
   position: absolute;
-  width: 9%;
+  width: 4%;
   aspect-ratio: 1.7;
   translate: -50% -50%;
   background: radial-gradient(ellipse at center, #ffe2b0, var(--brasa) 28%, transparent 70%);
@@ -260,8 +260,6 @@
   width: auto;
   max-width: none;
   translate: -50% 0;
-  /* a arte tem fundo próprio: some antes da borda da imagem */
-  mask-image: radial-gradient(ellipse 50% 58% at 50% 50%, #000 66%, transparent);
 }
 .vl-arte .vl-brilho {
   position: absolute;

@@ -115,5 +115,10 @@
       "sessao": 56,
       "texto": "Quando os outros saíram da torre por um banheiro, ela já esperava do lado de fora, com o rei de Mirlana."
     }
-  ]
+  ],
+  "pose": {
+    "src": "/recortes/morgana/pose.webp",
+    "altura": 116,
+    "eixo": 51
+  }
 }
