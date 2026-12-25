@@ -1,0 +1,123 @@
+{
+  "id": "annatar",
+  "epiteto": "O arqueiro de Lotrian que cozinha",
+  "nomeGrande": "Annatar",
+  "abertura": "Alto-elfo de cem anos, brasão do Vento, predestinação de Guerra. Conheceu o grupo numa taverna de Lys, onde também cozinhava, e logo estava no fogão ao lado de um anão. Entrou num torneio sem querer.",
+  "figura": {
+    "altura": 170,
+    "x": -12,
+    "y": -13
+  },
+  "celular": {
+    "altura": 95,
+    "x": -37,
+    "y": 5
+  },
+  "tituloMarcas": "O que o acompanhava",
+  "marcas": [
+    {
+      "id": "arco",
+      "nome": "O arco",
+      "foco": [
+        32,
+        27
+      ],
+      "zoom": 1.7,
+      "sessao": 21,
+      "texto": "Entrou num torneio por engano e caiu diante de Silver, que saiu dali Grande Campeã de Serentia."
+    },
+    {
+      "id": "flechas",
+      "nome": "As flechas",
+      "foco": [
+        76,
+        24
+      ],
+      "zoom": 2.2,
+      "sessao": 11,
+      "texto": "Na saída do corredor sem fim, atirou na direção do próprio grupo. A pergunta veio aos gritos: por quê?"
+    },
+    {
+      "id": "vento",
+      "nome": "O vento",
+      "foco": [
+        22,
+        56
+      ],
+      "zoom": 1.7,
+      "sessao": 28,
+      "texto": "O brasão é o do Vento, a predestinação é Guerra. Na primeira noite de estrada, o que ele fez foi assar um peixe muito bom."
+    }
+  ],
+  "tituloPassagens": "Do fogão ao beco",
+  "passagens": [
+    {
+      "evento": "a-primeira-taverna",
+      "nota": "Conhece Bhalin na manhã seguinte e sai atrás de Mike e Kael com ele."
+    },
+    {
+      "evento": "elise-em-combate",
+      "nota": "Luta com dois ao mesmo tempo numa casa abandonada e sai atingido. Depois ajuda Bhalin a fazer o jantar."
+    },
+    {
+      "evento": "o-cavaleiro-vazio",
+      "nota": "Atira flechas na direção do grupo, na saída."
+    },
+    {
+      "evento": "inscricoes-no-torneio",
+      "nota": "Só queria ver Kael apanhar e saiu inscrito. Antes, deu de comer a Mathew, que dormiu e precisou de um balde de água para acordar."
+    },
+    {
+      "evento": "silver-a-campea",
+      "nota": "Silver passa por ele a caminho do título."
+    },
+    {
+      "evento": "o-sumico-de-tito",
+      "nota": "Assa o peixe do acampamento enquanto Ophilia procura o coelho."
+    },
+    {
+      "evento": "o-golpe-e-o-coma",
+      "nota": "Cai em coma em Krondur, junto com Ophilia."
+    },
+    {
+      "evento": "a-mulher-de-dourado",
+      "nota": "Corre atrás de Ophilia até o beco, e a parede o puxa também."
+    },
+    {
+      "evento": "o-enterro-de-annatar",
+      "nota": "O corpo estava na pousada, ao lado de Ophilia. Quem o enterrou foi Mike."
+    }
+  ],
+  "tituloLacos": "Quem ficou na conta",
+  "lacos": [
+    {
+      "id": "ophilia",
+      "sessao": 33,
+      "texto": "Do outro lado do sono, a achou perdida e feliz por vê-lo. Os corpos dos dois continuaram na estalagem."
+    },
+    {
+      "id": "bhalin",
+      "sessao": 2,
+      "texto": "Dois cozinheiros no mesmo grupo. Ajudou o anão no jantar e soube dos pais dele."
+    },
+    {
+      "id": "kael",
+      "sessao": 20,
+      "texto": "Entrou no torneio de Serentia só para vê-lo apanhar."
+    },
+    {
+      "id": "silver",
+      "sessao": 21,
+      "texto": "Perdeu para ela no torneio."
+    },
+    {
+      "id": "mike",
+      "sessao": 43,
+      "texto": "Dividiram um corredor sem fim. Mike o enterrou."
+    }
+  ],
+  "pose": {
+    "src": "/recortes/annatar/pose.webp",
+    "altura": 110
+  }
+}

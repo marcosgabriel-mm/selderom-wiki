@@ -1,0 +1,119 @@
+{
+  "id": "ophilia",
+  "epiteto": "A curandeira do arco silencioso",
+  "nomeGrande": "Ophilia",
+  "abertura": "Surgiu do nada numa luta contra um cavaleiro vazio, com um arco que não faz barulho, e ficou com o grupo. Cura quem cai. Quando o professor Marcus lançou um enigma, foi ela quem se interessou.",
+  "figura": {
+    "altura": 160,
+    "x": -4,
+    "y": -5
+  },
+  "celular": {
+    "altura": 100,
+    "x": -36,
+    "y": 7
+  },
+  "tituloMarcas": "O que ela traz",
+  "marcas": [
+    {
+      "id": "arco",
+      "nome": "O arco",
+      "foco": [
+        28,
+        27
+      ],
+      "zoom": 1.7,
+      "sessao": 28,
+      "texto": "Na luta contra o cavaleiro vazio, ninguém ouviu o disparo. O arco é Tito, um coelho. Quando Tito sumiu do quarto, em Mirlana, ela passou a falar só com Theo."
+    },
+    {
+      "id": "orelhas",
+      "nome": "As orelhas",
+      "foco": [
+        58,
+        10
+      ],
+      "zoom": 2.4,
+      "sessao": 12,
+      "texto": "Foi por elas que o grupo a reconheceu antes de saber o nome. Kael a elogiou no meio da luta contra Sonata e levou um tapa."
+    },
+    {
+      "id": "frasco",
+      "nome": "A bolsa e o frasco",
+      "foco": [
+        45,
+        47
+      ],
+      "zoom": 2.1,
+      "sessao": 12,
+      "texto": "Quem cai acorda com ela por perto. Depois que Sonata derrubou o grupo, Kael abriu os olhos e viu que não era o único sendo cuidado."
+    }
+  ],
+  "tituloPassagens": "Onde ela apareceu",
+  "passagens": [
+    {
+      "evento": "o-cavaleiro-vazio",
+      "nota": "Aparece do nada, de orelhas de coelho, e ajuda a derrubar a armadura de fogo azul."
+    },
+    {
+      "evento": "o-orbe-de-sonata",
+      "nota": "Cura quem caiu e dá um biscoito a Theo, que vai embora."
+    },
+    {
+      "evento": "a-constelacao-de-lys",
+      "nota": "Interessa-se pelo enigma do professor Marcus e rabisca uma ideia que, diz ela, não deu certo."
+    },
+    {
+      "evento": "skrarag",
+      "nota": "É a primeira a cair na igreja."
+    },
+    {
+      "evento": "o-sumico-de-tito",
+      "nota": "Acorda sem o coelho. A estrada até Krondur ela faz falando só com Theo."
+    },
+    {
+      "evento": "o-golpe-e-o-coma",
+      "nota": "Fica entre os que dormem e não acordam, na estalagem de Krondur."
+    },
+    {
+      "evento": "o-encontro-de-annatar",
+      "nota": "Do outro lado do sono, perdida, fica feliz de encontrar Annatar."
+    },
+    {
+      "evento": "a-mulher-de-dourado",
+      "nota": "Corre atrás de algo até um beco sem saída. A parede a puxa."
+    },
+    {
+      "evento": "o-enterro-de-annatar",
+      "nota": "Na pousada ela ainda respira. Corvo a leva ao mordomo dos Castellano."
+    }
+  ],
+  "tituloLacos": "Com quem ela falava",
+  "lacos": [
+    {
+      "id": "theo",
+      "sessao": 12,
+      "texto": "Ficava feliz ao vê-lo. Deu-lhe um biscoito, e na estrada para Krondur só falava com ele."
+    },
+    {
+      "id": "kael",
+      "sessao": 12,
+      "texto": "Ganhou dele um elogio na pior hora possível. Devolveu um tapa."
+    },
+    {
+      "id": "marcus",
+      "sessao": 13,
+      "texto": "O enigma dele a prendeu. Ela rabiscou até concluir que a ideia não tinha dado certo."
+    },
+    {
+      "id": "annatar",
+      "sessao": 33,
+      "texto": "Ele a arrastou até um bêbado que não dizia coisa com coisa. Em Krondur, os dois dormiram e ela o achou do outro lado, feliz."
+    },
+    {
+      "id": "corvo",
+      "sessao": 43,
+      "texto": "Foi ele quem a levou ao mordomo dos Castellano. Ela ainda respirava."
+    }
+  ]
+}

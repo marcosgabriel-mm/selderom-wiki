@@ -1,0 +1,191 @@
+{
+  "$comment": "Páginas de vilão (/personagens/<id>). papel = o que a mesa viu antes de saber quem era; tinta = depois do nome. linha: evento é um id de linha-do-tempo.json (sessão, título e corte de spoiler vêm de lá) e com é quem o vault cita ali. fim = a última cena; morte pinta o losango de sangue. ficou = o que sobrou, com quem está (id) e a sessão em que se soube. abertura não passa pelo corte: nada revelado depois da sessão em que a pessoa aparece. nota = índice da nota das Filhas que toca. duasCaras = só para quem viveu com dois nomes e dois rostos (Elise e Sonata): troca o topo pela lâmina; rosto = [x, y] do rosto na arte, de 0 a 1, para os dois caírem no mesmo ponto.",
+  "viloes": [
+    {
+      "id": "sonata",
+      "acento": "#5f9470",
+      "nota": 0,
+      "desde": 18,
+      "duasCaras": {
+        "papel": {
+          "nome": "Elise",
+          "papel": "Investigadora",
+          "texto": "Calma, séria, metódica. Contratada para descobrir por que as pessoas somem em Lys. Talvez estivesse procurando a si mesma.",
+          "nota": "Personagens/Serentia/Elise.md",
+          "arte": {"src": "/recortes/elise/figura.webp", "alt": "Elise, de cabelo claro e gravata preta", "altura": 98, "alturaCel": 86, "rosto": [0.455, 0.208]},
+          "olhos": [[0.384, 0.206], [0.526, 0.206]],
+          "brasas": true
+        },
+        "tinta": {
+          "nome": "Sonata",
+          "papel": "Filha do Maestro, a nota Dó",
+          "texto": "Arauto do Desconhecido. Foi a primeira das sete que a mesa encontrou, e a primeira a se calar.",
+          "nota": "Personagens/Arautos do Desconhecido/Sonata.md",
+          "arte": {"src": "/recortes/filhas/sonata.webp", "alt": "Sonata, de chapéu largo, com o florete na mão", "altura": 160, "alturaCel": 138, "rosto": [0.443, 0.2]}
+        }
+      },
+      "titulo": "Dois nomes, uma linha",
+      "sub": "Uma deixava brasas. A outra, uma luz verde. Ninguém explicou por quê.",
+      "linha": [
+        {"lado": "papel", "evento": "a-primeira-taverna", "com": ["mike", "kael", "bhalin", "annatar"], "texto": "Os quatro a encontram de pé diante de uma marca no chão. Ela espera a noite com eles."},
+        {"lado": "papel", "evento": "a-casa-vigiada", "com": ["mariah", "melissa"], "texto": "Mariah diz que a contratou. Melissa conta que ela comprou perfumes. Do alto de um telhado ela some, e no lugar ficam brasas."},
+        {"lado": "papel", "evento": "a-ameaca-a-paimon", "com": ["theo", "paimon"], "texto": "Theo a chama de vaca desalmada. Mais tarde, num beco, ela mostra a Paimon uns olhos em chamas e manda não atrapalhar."},
+        {"lado": "tinta", "evento": "a-fuga-de-sonata", "com": ["bhalin"], "texto": "Bhalin atravessa o chão e cai no meio de uma luta. Os amigos estão apanhando de uma mulher bonita, que foge antes de o teto vir abaixo."},
+        {"lado": "papel", "evento": "o-trato-com-karl", "com": ["karl", "kael", "paimon"], "texto": "Ela nem está na sala. Karl ia chamar os guardas, ouve o nome de Elise e muda de ideia."},
+        {"lado": "tinta", "evento": "o-orbe-de-sonata", "com": ["kael", "mike", "ophilia"], "texto": "Guarda o orbe verde no bolso. Kael fala demais, ela se ofende e solta um raio da mesma cor."},
+        {"lado": "papel", "evento": "a-lua-letargica", "com": ["theo", "kael", "mike"], "texto": "Vai com o grupo até o quartel. Alguma coisa explode nela, e Theo vem logo atrás. É a última vez que alguém a vê como Elise."},
+        {"lado": "tinta", "evento": "a-pedra-negra", "com": ["kael"], "texto": "Para entre Kael e a pedra negra. Parece vencida. Usa a pedra e volta mais forte."}
+      ],
+      "fim": {"evento": "a-queda-de-sonata", "com": ["theo"], "texto": "O corpo se desfaz. Elise era Sonata o tempo todo, e a mesa só entendeu depois.", "morte": true},
+      "ficou": [
+        {"id": "paimon", "nome": "O orbe verde", "sessao": 21, "texto": "Estava com Paimon quando sumiu. Estavam todos juntos, e ninguém viu quem levou."},
+        {"id": "struude", "nome": "A pedra negra", "sessao": 18, "texto": "Um mascarado a pegou e foi embora. Era Struude, e a pedra era um pedaço do Tenebriun."},
+        {"id": "seraphina", "nome": "O lampião", "sessao": 19, "texto": "Estava cheio de almas. A Deusa da Luz o abriu, e uma delas era a mãe do Mike."}
+      ],
+      "eco": {"frase": "Sonata caiu, mas sua música não se perdeu.", "de": "Struude, no caderno"}
+    },
+    {
+      "id": "resonance",
+      "acento": "#a3242c",
+      "nota": 1,
+      "arte": {"src": "/recortes/filhas/resonance.webp", "brilho": "/recortes/filhas/resonance-brilho.webp", "alt": "Resonance de vestido escuro, cercada de olhos vermelhos", "altura": 122, "x": 69},
+      "abertura": "Irmã de Sonata. Entrou no fim da última luta do segundo arco e matou quem tinha devorado a estrela. De que lado está, ninguém sabe.",
+      "titulo": "Chegou no último compasso",
+      "sub": "Uma noite só. É tudo o que a mesa tem dela.",
+      "lados": ["Uma mulher", "Resonance"],
+      "linha": [
+        {"lado": "papel", "evento": "a-queda-de-sonata", "com": ["sonata", "theo"], "texto": "Sonata cai. Eram irmãs, e a mesa ainda não sabia que havia outra."},
+        {"lado": "papel", "evento": "a-queda-da-barreira", "com": ["corvo", "silver"], "texto": "O inimigo engoliu o poder de Aldebaran. A barreira dele cede depois de uma prece de Silver."}
+      ],
+      "fim": {"evento": "resonance", "com": ["corvo"], "texto": "Uma mulher aparece e o mata. Corvo estava desacordado e só anotou o que contaram.", "morte": false},
+      "ficou": [
+        {"id": "kael", "nome": "O poder da estrela", "sessao": 71, "texto": "Os papéis de Kael dizem que ela o tomou para si. Mais ninguém confirma."},
+        {"id": "corvo", "nome": "A grafia", "sessao": 71, "texto": "Nos papéis de Kael está Resonacia. Corvo ouviu outra coisa e anotou Ressonância."},
+        {"id": "maestro", "nome": "As outras cinco", "sessao": 71, "texto": "Duas notas já soaram. Faltam Mi, Fá, Sol, Lá e Si."}
+      ]
+    },
+    {
+      "id": "maestro",
+      "acento": "#8d8981",
+      "nota": 6,
+      "abertura": "Um compositor que ninguém da mesa viu. Tem sete filhas, uma para cada nota da escala, e elas servem ao Desconhecido. O nome verdadeiro continua em branco.",
+      "titulo": "Uma nota de cada vez",
+      "sub": "Ele não aparece. Quem aparece são as filhas.",
+      "lados": ["A melodia", "O Maestro"],
+      "linha": [
+        {"lado": "papel", "evento": "a-melodia-de-weisel", "com": ["mike", "weisel"], "texto": "Mike acha notas entalhadas na madeira de um porão. Weisel reconhece o padrão e diz que aquilo tem um autor."},
+        {"lado": "tinta", "evento": "a-queda-de-sonata", "com": ["sonata"], "texto": "Dó se cala. É a primeira das sete."}
+      ],
+      "fim": {"evento": "resonance", "com": ["resonance"], "texto": "Ré entra na última noite do segundo arco e mata quem tinha devorado a estrela.", "morte": false},
+      "tituloFicou": "O que falta",
+      "ficou": [
+        {"id": "resonance", "nome": "Cinco notas", "sessao": 71, "texto": "Mi, Fá, Sol, Lá e Si. Ninguém as ouviu ainda."},
+        {"id": "kael", "nome": "O nome", "sessao": 71, "texto": "Os papéis de Kael falam em Resonacia. Talvez esse seja o nome da filha."},
+        {"id": "corvo", "nome": "Um livro", "sessao": 40, "texto": "No palácio de Ardyn havia um, com um bardo e um dragão na capa. Talvez fale dele."}
+      ],
+      "eco": {"frase": "A sinfonia chegou ao fim.", "de": "Struude, no caderno"}
+    },
+    {
+      "id": "struude",
+      "acento": "#7a5cc0",
+      "abertura": "Chegou quando a luta já tinha acabado, com uma máscara estranha no rosto. Pegou a pedra preta e sumiu. O nome veio depois, de um caderno.",
+      "titulo": "Primeiro a máscara, depois o caderno",
+      "sub": "O que ele queria está escrito. O que conseguiu, a mesa viu de longe.",
+      "lados": ["O mascarado", "Struude"],
+      "linha": [
+        {"lado": "papel", "evento": "a-queda-de-sonata", "com": ["paimon", "annatar"], "texto": "Paimon e Annatar vão buscar a pedra que Sonata deixou. Ele chega antes."},
+        {"lado": "tinta", "evento": "o-antigo-banimento", "com": [], "texto": "Escreve sobre um mal banido nos primórdios, de nome impronunciável. Diz que ele quer voltar."},
+        {"lado": "tinta", "evento": "o-ritual-de-struude", "com": [], "texto": "Junta escrituras de muitos mundos e testa quais almas acordam o fragmento. Os primeiros sacrifícios já foram feitos."}
+      ],
+      "fim": {"evento": "a-explosao", "com": ["weisel"], "texto": "Weisel sabia onde ele estava e levou parte do grupo. De um véu sai uma mão, e tudo explode.", "morte": false},
+      "ficou": [
+        {"nome": "O caderno", "sessao": 21, "texto": "Páginas rasgadas e furos, como se corvos tivessem bicado o papel."},
+        {"nome": "O fragmento", "sessao": 22, "texto": "Era um pedaço do Tenebriun. Desde a explosão, ninguém sabe onde está. Nem ele."},
+        {"id": "weisel", "nome": "A cratera", "sessao": 22, "texto": "No fundo dela acharam Weisel, queimado e respirando."}
+      ],
+      "eco": {"frase": "Tudo retorna ao vazio.", "de": "a última página do caderno"}
+    },
+    {
+      "id": "eris",
+      "acento": "#4f8a55",
+      "abertura": "Olhos carmesins, máscara verde. Uma das cabeças dos Rosas Negras. Onde passa, fica fumaça da mesma cor.",
+      "titulo": "Da meia-noite às três",
+      "sub": "Foram procurá-la. Foi ela quem achou primeiro.",
+      "lados": ["Um endereço", "Eris Blair"],
+      "linha": [
+        {"lado": "papel", "evento": "a-maquina-de-elric", "com": ["theo"], "texto": "Theo deixa um endereço com o grupo: meia-noite e três da manhã, por três dias."},
+        {"lado": "papel", "evento": "a-tocaia-de-eris", "com": ["silver", "corvo"], "texto": "O plano é esperar por ela no telhado de uma casa."},
+        {"lado": "tinta", "evento": "a-mascara-verde", "com": ["corvo"], "texto": "Corvo passa o dia num beco. Na hora marcada, alguém chama o nome dele."},
+        {"lado": "tinta", "evento": "o-golpe-de-paimon", "com": ["kael", "paimon", "mike"], "texto": "Paimon corta o pé dela onde Mike indicou. Em vez de sangue, sai fumaça verde."},
+        {"lado": "tinta", "evento": "corvo-contra-albedo", "com": ["albedo", "corvo"], "texto": "A fumaça pega fogo e explode. Albedo corre para buscá-la, e Corvo chega antes."}
+      ],
+      "fim": {"evento": "o-interrogatorio", "com": ["silver"], "texto": "Amarrada numa cadeira, responde a tudo. Quando as perguntas acabam, Silver a mata.", "morte": true},
+      "tituloFicou": "O que ela contou",
+      "ficou": [
+        {"nome": "O nome do chefe", "sessao": 71, "texto": "Silas. Duas sessões depois, ele engoliria uma estrela."},
+        {"nome": "O plano", "sessao": 69, "texto": "Soltar Aldebaran, a Estrela Faminta, para governar Sorvine."},
+        {"id": "mordaem", "nome": "Quem enfraquecia o véu", "sessao": 69, "texto": "O doutor. Foi ela quem deu o nome."}
+      ]
+    },
+    {
+      "id": "mordaem",
+      "acento": "#a3242c",
+      "abertura": "Médico de família rica, com uma filha doente. Para curá-la, passou de um limite, depois de outro. Não confundir com Kael, o da mesa.",
+      "titulo": "Tudo pela filha",
+      "sub": "Foi o que ele disse, com os Rosas Negras ao lado.",
+      "lados": ["O pai", "O doutor"],
+      "linha": [
+        {"lado": "papel", "evento": "infancia-de-bianca", "com": [], "texto": "Bianca adoece ainda pequena. É por ela que ele começa a ultrapassar limites."},
+        {"lado": "papel", "evento": "o-ignotum-somnium", "com": [], "texto": "Anota uma essência nova e espera que ela tire a menina do coma. De onde a essência veio está riscado no papel."},
+        {"lado": "tinta", "evento": "a-cela-033", "com": ["corvo"], "texto": "Corvo cai no laboratório dele. Há celas, e numa delas alguém escreveu 033 nas paredes, muitas vezes."},
+        {"lado": "tinta", "evento": "lilith-e-mordaem", "com": ["morgana"], "texto": "Conta que testou em gente, para ter resultado depressa. Lilith crava uma faca nele."},
+        {"lado": "tinta", "evento": "o-retorno-de-oros", "com": ["vesirion", "silver", "oros"], "texto": "Encurralado, solta o que guardava nos tubos. De um deles sai Oros."}
+      ],
+      "fim": {"evento": "a-morte-de-mordaem", "com": ["silver"], "texto": "Silver dizia já tê-lo matado antes. Desta vez ele não voltou.", "morte": true},
+      "ficou": [
+        {"nome": "Bianca", "sessao": 71, "texto": "Era por ela. A mesa não sabe se acordou."},
+        {"id": "corvo", "nome": "A cela 033", "sessao": 69, "texto": "Era o paciente número um, disse Eris. Quem estava lá dentro, ninguém descobriu."},
+        {"id": "oros", "nome": "Os tubos", "sessao": 70, "texto": "Um lobo enorme, que explodiu, e um homem de aço que já tinha caído uma vez."}
+      ],
+      "eco": {"frase": "Algo nessa substância reage... como se estivesse viva.", "de": "na margem do relatório dele"}
+    },
+    {
+      "id": "oros",
+      "acento": "#7d5cc4",
+      "abertura": "Renascido de Aço a serviço dos Rosas Negras. Dois sabres roxos. Antes de ter nome, era só o homem que fechou a rua e venceu todos.",
+      "titulo": "Desligado não é morto",
+      "sub": "Ele prometeu voltar. Voltou.",
+      "lados": ["O homem das lâminas", "Oros"],
+      "linha": [
+        {"lado": "papel", "evento": "o-espadachim-de-luz", "com": ["morgana", "paimon", "corvo"], "texto": "Fecha a rua e vence todos. Arranca o antebraço de Morgana, quebra a espada dela e promete voltar."},
+        {"lado": "papel", "evento": "o-sinete", "com": ["corvo"], "texto": "O grupo dá de novo com ele. Diz que já fizeram besteira demais por ali."},
+        {"lado": "tinta", "evento": "oros-desativado", "com": ["corvo", "kael", "morgana"], "texto": "Kael reconhece o corpo de aço, igual ao de T‑2. Corvo o lança, e ele acerta o ponto que desliga Oros."},
+        {"lado": "tinta", "evento": "o-retorno-de-oros", "com": ["mordaem", "corvo"], "texto": "Sai de um tubo, de pé outra vez. Corvo cai."}
+      ],
+      "fim": {"evento": "resonance", "com": [], "texto": "Morre nessa noite. Como foi, ninguém anotou.", "morte": true},
+      "ficou": [
+        {"id": "kael", "nome": "Os sabres", "sessao": 43, "texto": "Kael pegou um, e dois dedos ficaram pretos. Com sangue, a lâmina fica carmesim e mostra silhuetas."},
+        {"id": "mike", "nome": "A manopla", "sessao": 43, "texto": "Mike experimentou. Doeu."},
+        {"id": "morgana", "nome": "Um antebraço", "sessao": 32, "texto": "O de Morgana. O novo é de ouro."}
+      ]
+    },
+    {
+      "id": "kromo",
+      "acento": "#a3242c",
+      "abertura": "Representante dos Rosas Negras, de patente baixa. Quem mandava nele preferia andar pelas sombras.",
+      "titulo": "O preço de um anel",
+      "sub": "Uma moeda de prata, duas pérolas e uma briga de bar.",
+      "lados": ["Um comprador", "Kromo Kraus"],
+      "linha": [
+        {"lado": "papel", "evento": "o-sinete", "com": ["morgana", "corvo"], "texto": "Morgana reconhece o anel que o grupo pegou no palácio: é a autoridade da rainha. Corvo o guarda."},
+        {"lado": "tinta", "evento": "a-proposta-de-kromo", "com": ["paimon", "corvo", "kael"], "texto": "Ele põe preço no sinete. Paimon briga com o dono do bar, e ele vem tirar satisfação."}
+      ],
+      "fim": {"evento": "a-morte-de-kromo", "com": ["kael"], "texto": "Kael o mata ali mesmo, no bar. O sinete continua com o grupo.", "morte": true},
+      "ficou": [
+        {"nome": "A prata e as pérolas", "sessao": 45, "texto": "O grupo levou tudo o que ele tinha oferecido."},
+        {"id": "kael", "nome": "O sinete", "sessao": 58, "texto": "Caiu de um trem, treze sessões depois."},
+        {"nome": "A ruiva", "sessao": 45, "texto": "Estava com ele. Foi embora e mandou um recado por um corvo."}
+      ]
+    }
+  ]
+}

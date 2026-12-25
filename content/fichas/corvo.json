@@ -1,0 +1,134 @@
+{
+  "id": "corvo",
+  "epiteto": "O renascido que escreve tudo no caderno",
+  "nomeGrande": "Corvo",
+  "abertura": "Chegou a Krondur no trem que explodiu, ao lado de Morgana e Paimon. Gosta de saber o que há atrás das paredes e anota o que descobre. Quando o grupo se separa, segue sozinho.",
+  "figura": {
+    "altura": 135,
+    "x": -13,
+    "y": -5
+  },
+  "celular": {
+    "altura": 92,
+    "x": -42,
+    "y": 5
+  },
+  "tituloMarcas": "O que ele carrega",
+  "marcas": [
+    {
+      "id": "raios",
+      "nome": "Os raios",
+      "foco": [
+        32,
+        30
+      ],
+      "zoom": 1.7,
+      "sessao": 42,
+      "texto": "Faíscas roxas correm pela capa. Contra Oros, ele soltou vários raios e lançou Kael com um impulso elétrico, para que Kael alcançasse o ponto que o desligava."
+    },
+    {
+      "id": "caderno",
+      "nome": "O caderno",
+      "foco": [
+        71,
+        55
+      ],
+      "zoom": 2.5,
+      "sessao": 52,
+      "texto": "Pendurado na cintura. Foi nele que anotou que ia ficar de olho em Mike e Kael, por causa do símbolo do Desconhecido na mochila. Mais tarde escreveu ali que Annatar tinha morrido na Sorvine Onírica."
+    },
+    {
+      "id": "foice",
+      "nome": "A foice",
+      "foco": [
+        26,
+        68
+      ],
+      "zoom": 1.35,
+      "sessao": 65,
+      "texto": "Antes dela houve um bastão, que explodiu na mão dele quando tentou encaixar uma runa. A arma nova veio depois, em Krondur."
+    },
+    {
+      "id": "braco",
+      "nome": "O braço de engrenagens",
+      "foco": [
+        82,
+        17
+      ],
+      "zoom": 2.4,
+      "sessao": 64,
+      "texto": "O teletransportador de Elric deixou uns tontos. Corvo chegou a Krondur sem o braço esquerdo. O braço cresceu de novo."
+    }
+  ],
+  "tituloPassagens": "Onde deixou rastro",
+  "passagens": [
+    {
+      "evento": "o-rastro-de-sangue",
+      "nota": "Achou o tijolo que abria a passagem do beco."
+    },
+    {
+      "evento": "o-simbolo-na-mochila",
+      "nota": "Confundiu silhuetas no escuro e atordoou Kael com uma pedra. Depois viu o símbolo na mochila de Mike."
+    },
+    {
+      "evento": "oros-desativado",
+      "nota": "Lançou Kael com um impulso elétrico até o ponto que desliga Oros."
+    },
+    {
+      "evento": "a-missao-de-natasha",
+      "nota": "Ficou com o encargo de descobrir quem toma o poder da Sorvine Onírica. Foi sozinho."
+    },
+    {
+      "evento": "a-cela-033",
+      "nota": "Caiu no laboratório enterrado, religou a energia e achou o registro do ignotum somnium."
+    },
+    {
+      "evento": "rika",
+      "nota": "Abriu as portas, soltou os bichos e levou uma mordida. Uma criatura passou a segui-lo."
+    },
+    {
+      "evento": "o-reencontro-no-portal",
+      "nota": "Estava do outro lado, sujo e vivo, diante da criatura que o perseguia."
+    },
+    {
+      "evento": "a-maquina-de-elric",
+      "nota": "Chegou a Krondur sem o braço esquerdo."
+    },
+    {
+      "evento": "o-golpe-de-paimon",
+      "nota": "Derrubou parte da estrutura do telhado, e Eris caiu junto com Kael."
+    }
+  ],
+  "tituloLacos": "Quem entra no caderno",
+  "lacos": [
+    {
+      "id": "morgana",
+      "sessao": 30,
+      "texto": "Foi com ela por um beco sem saída e por um túnel estreito. Depois tirou do fundo da masmorra o informante dela."
+    },
+    {
+      "id": "natasha",
+      "sessao": 53,
+      "texto": "Mandou que ele descobrisse quem drena a Sorvine Onírica e lhe deu o endereço de Velmort."
+    },
+    {
+      "id": "mike",
+      "sessao": 36,
+      "texto": "Viu o símbolo do Desconhecido na mochila dele e anotou que era melhor vigiá-lo."
+    },
+    {
+      "id": "kael",
+      "sessao": 42,
+      "texto": "Atordoou Kael com uma pedra no escuro, sem saber quem era. Na luta contra Oros, o lançou com um raio."
+    },
+    {
+      "id": "paimon",
+      "sessao": 66,
+      "texto": "Embarcaram juntos no trem que explodiu. Pesados demais para um telhado, ficaram os dois no chão."
+    }
+  ],
+  "pose": {
+    "src": "/recortes/corvo/pose.webp",
+    "altura": 120
+  }
+}

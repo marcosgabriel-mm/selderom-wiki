@@ -1,0 +1,119 @@
+{
+  "id": "kael",
+  "epiteto": "O elfo negro que põe a mão em tudo",
+  "nomeGrande": "Kael",
+  "abertura": "Toca a runa, agarra o lampião, puxa a tábua da parede. Se há algo estranho por perto, Kael já encostou nele. Na escada de uma taverna de Lys, prometeu a Mike que ajudaria a achar a mãe dele.",
+  "figura": {
+    "altura": 125,
+    "x": -56,
+    "y": -8
+  },
+  "celular": {
+    "altura": 75,
+    "x": -28,
+    "y": 6
+  },
+  "tituloMarcas": "O que ele leva consigo",
+  "marcas": [
+    {
+      "id": "foices",
+      "nome": "As foices",
+      "foco": [
+        78,
+        66
+      ],
+      "zoom": 3.0,
+      "sessao": 4,
+      "texto": "Quando os outros se distraem, bate as foices para ser ouvido. Tirado desacordado de uma luta, despertou no ombro de quem o carregava e mostrou as lâminas como garras. Não agradeceu."
+    },
+    {
+      "id": "corrente",
+      "nome": "A corrente",
+      "foco": [
+        74,
+        34
+      ],
+      "zoom": 1.95,
+      "sessao": 46,
+      "texto": "Em Krondur, teleportou-se para o topo de uma casa e jogou a corrente de lá. Mike e Corvo subiram por ela."
+    },
+    {
+      "id": "capuz",
+      "nome": "O capuz",
+      "foco": [
+        26,
+        24
+      ],
+      "zoom": 3.0,
+      "sessao": 19,
+      "texto": "Mal tinha se recuperado da luta contra Sonata e já agarrava um lampião que ninguém queria tocar. Curioso como um gato, coisa que ele vai negar até o fim."
+    }
+  ],
+  "tituloPassagens": "Onde ele pôs a mão",
+  "passagens": [
+    {
+      "evento": "o-trato-com-karl",
+      "nota": "Foi ele quem tocou a runa e sumiu. Paimon só foi atrás."
+    },
+    {
+      "evento": "a-voz-de-seraphina",
+      "nota": "Entrega o lampião à Deusa depois de discutir um pouco. Quando uma alma vai até Mike, sai atrás dele."
+    },
+    {
+      "evento": "silver-a-campea",
+      "nota": "Perde para a campeã e fica com o título de vice. A fama chega a Mirlana antes dele."
+    },
+    {
+      "evento": "oros-desativado",
+      "nota": "Conhecia o corpo de aço por causa de T-2 e sabia onde mirar. Corvo o lançou com um impulso de raio."
+    },
+    {
+      "evento": "a-morte-de-kromo",
+      "nota": "Foi ele quem derrubou o Rosa Negra. Quem viu achou majestoso."
+    },
+    {
+      "evento": "a-fuga-de-krondur",
+      "nota": "Não aparece com os cavalos de Corvo. O braço direito da rainha diz que achá-los foi fácil por causa dele."
+    },
+    {
+      "evento": "o-golpe-em-paimon",
+      "nota": "A lâmina que sai do peito de Paimon é a dele."
+    },
+    {
+      "evento": "o-patrono",
+      "nota": "Ninguém fala com ele. Admite que responde a um patrono, a entidade do pacto que lhe dá poder."
+    }
+  ],
+  "tituloLacos": "Quem convive com ele",
+  "lacos": [
+    {
+      "id": "mike",
+      "sessao": 51,
+      "texto": "Mandou Mike dormir às duas da manhã. Já levou dois socos dele."
+    },
+    {
+      "id": "paimon",
+      "sessao": 48,
+      "texto": "Foram juntos até Karl por causa de uma runa. Nas ruínas de Alaria, a lâmina de Kael atravessou Paimon."
+    },
+    {
+      "id": "silver",
+      "sessao": 21,
+      "texto": "Perdeu para ela no torneio de Serentia. Silver chamou um golem para enfrentá-lo."
+    },
+    {
+      "id": "corvo",
+      "sessao": 42,
+      "texto": "Corvo o lançou contra Oros com um impulso elétrico, e Kael acertou o ponto certo."
+    },
+    {
+      "id": "morgana",
+      "sessao": 51,
+      "texto": "A ela contou que já morreu uma vez."
+    }
+  ],
+  "pose": {
+    "src": "/recortes/kael/pose.webp",
+    "altura": 118
+  }
+}

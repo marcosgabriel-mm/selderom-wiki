@@ -1,0 +1,122 @@
+{
+  "id": "bhalin",
+  "epiteto": "O anão que cozinha para todos",
+  "nomeGrande": "Bhalin",
+  "abertura": "Chegou a Lys perdido e com fome, e comeu antes de qualquer outra coisa. Aprendeu a cozinhar com os pais, que já não vivem. Os monstros da primeira noite eram, para ele, ingredientes.",
+  "figura": {
+    "altura": 135,
+    "x": -10,
+    "y": 2
+  },
+  "celular": {
+    "altura": 92,
+    "x": -36,
+    "y": 10
+  },
+  "tituloMarcas": "O que ele carrega",
+  "marcas": [
+    {
+      "id": "cutelo",
+      "nome": "O cutelo",
+      "foco": [
+        24,
+        12
+      ],
+      "zoom": 2.2,
+      "sessao": 1,
+      "texto": "Na primeira noite, criaturas saíram de uma marca no chão de Lys. Bhalin olhou para elas e pensou em jantar."
+    },
+    {
+      "id": "frigideira",
+      "nome": "A frigideira",
+      "foco": [
+        82,
+        17
+      ],
+      "zoom": 2.0,
+      "sessao": 18,
+      "texto": "Quando Sonata mudou de forma, era o apoio dele que mantinha o grupo de pé. Sem isso, a luta teria durado pouco."
+    },
+    {
+      "id": "facas",
+      "nome": "As facas",
+      "foco": [
+        43,
+        57
+      ],
+      "zoom": 2.2,
+      "sessao": 2,
+      "texto": "Foram os pais que o ensinaram a cozinhar. Contou isso a Annatar enquanto os dois faziam o jantar numa casa abandonada."
+    },
+    {
+      "id": "gota",
+      "nome": "O pingente",
+      "foco": [
+        38,
+        34
+      ],
+      "zoom": 2.8,
+      "sessao": 3,
+      "texto": "Uma gota de água presa ao pescoço. Na noite em que ele foi embora mais cedo, a suspeita foi que a reserva de água tinha acabado."
+    }
+  ],
+  "tituloPassagens": "Onde houve panela",
+  "passagens": [
+    {
+      "evento": "a-primeira-taverna",
+      "nota": "Compra suprimentos nas barracas e só então sobe ao quarto onde estão Mike e Kael."
+    },
+    {
+      "evento": "elise-em-combate",
+      "nota": "Faz o jantar com Annatar e deixa escapar que os pais o ensinaram a cozinhar."
+    },
+    {
+      "evento": "a-fuga-de-sonata",
+      "nota": "Chega atravessando o chão, no meio da pancadaria."
+    },
+    {
+      "evento": "o-desabamento",
+      "nota": "No dirigível, toma a cozinha com Mathew. A comida sai muito boa."
+    },
+    {
+      "evento": "skrarag",
+      "nota": "Chega no meio da luta com Kael, Mathew e T-2 e mantém todo mundo de pé."
+    },
+    {
+      "evento": "a-queda-de-sonata",
+      "nota": "Segura os que sobraram depois do golpe de Paimon."
+    }
+  ],
+  "tituloLacos": "Quem sentou à mesa",
+  "lacos": [
+    {
+      "id": "annatar",
+      "sessao": 2,
+      "texto": "Também cozinha. Ajudou Bhalin a preparar o jantar e ouviu dele sobre os pais."
+    },
+    {
+      "id": "mike",
+      "sessao": 2,
+      "texto": "Cruzou com ele na escada da taverna. Na noite seguinte, jogou água nele."
+    },
+    {
+      "id": "kael",
+      "sessao": 1,
+      "texto": "Foi acordado por gritos dele na primeira manhã."
+    },
+    {
+      "id": "rycard",
+      "sessao": 1,
+      "texto": "O dono da taverna de Lys, que Bhalin achou gentil."
+    },
+    {
+      "id": "mathew",
+      "sessao": 7,
+      "texto": "Foi com ele à cozinha do Cria-Trilhas."
+    }
+  ],
+  "pose": {
+    "src": "/recortes/bhalin/pose.webp",
+    "altura": 108
+  }
+}
