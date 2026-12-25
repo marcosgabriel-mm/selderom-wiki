@@ -15,6 +15,7 @@ Estradas, lagos, vilarejos, moinhos, faróis, muros e barcos do mapa-múndi são
 
 ## Mexer nos lugares
 - **Pino, texto, acontecimentos:** `content/mapa.json`. `/mapa?editar` copia a coordenada do clique. `sessao` esconde o lugar de quem está antes dela.
+- **Lugar em que se entra:** `"lugar": "<id>"` no pino põe o botão "Entrar" na ficha e leva a `/lugares/<id>` (ver `docs/CONTEUDO.md`).
 - **Construção feita à mão:** `src/map/maquete/marcos.ts` (e `cratera.ts`). A chave é o `id` do pino; o que começa com `_` é só cenário. Medidas em pixels da arte.
 - **Cidade nova:** arte em `content/mapas/`, traçado em `scripts/lib/cidades.config.mjs`, `node scripts/cidade.mjs <id>`, mapa em `content/mapa.json`, marcos em `marcos.ts`, posição em `NO_MUNDO` (`src/map/Cena.tsx`) e `"mapa": "<id>"` no pino do mapa-múndi.
 - **Mudou o formato do relevo?** `FAIXA` e `FUNDO` são iguais em `scripts/lib/relevo.mjs` e `src/map/medidas.ts`. Suba `VERSAO` em `src/map/planta.ts`.

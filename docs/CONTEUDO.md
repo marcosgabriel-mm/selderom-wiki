@@ -40,6 +40,18 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 - **Segunda foto, em pose:** `pose` na ficha. Com ela a lente abre na pose inteira e só aproxima quando alguém clica num detalhe; sem ela, abre no primeiro detalhe. Prompts e montagem em `docs/PROMPTS-PERSONAGENS.md`.
 - **Conferir:** `node scripts/dev/ficha.mjs <id>` monta a página inteira em duas folhas (desktop e celular).
 
+## Lugares (`/lugares/:id`)
+`content/lugares.json`. Editar texto, ordem ou quem estava lá é só no JSON:
+- `cenas[].evento` é o id em `linha-do-tempo.json`, e a sessão dele decide o corte de spoiler. `com` são ids de personagem. `depois` é a frase que só vale a partir de outra sessão.
+- `clima` é uma das luzes de `src/lugares/palco/estado.ts`; o som de cada uma fica em `LUGAR`, em `src/lib/audio.ts`.
+- Nome que a mesa só ouviu depois não entra na cena anterior (o monstro da igreja não é chamado de Skrarag: Paimon só deixa escapar na S019).
+
+**Lugar novo:**
+1. A arte precisa ser de dentro, de frente e com um ponto de fuga claro. Imagem pequena serve: a de `igreja` tem 736 px.
+2. Descreva a profundidade em `LUGARES` (`scripts/lugar.mjs`): ponto de fuga, paredes, chão, fundo e as peças que saltam. `node scripts/lugar.mjs <id> --debug /tmp/x.png` mostra o mapa de profundidade.
+3. As medidas da arte em `src/lugares/palco/sala.ts`, e as figuras e velas em `Figuras.tsx` e `Brilhos.tsx`, ainda são as da igreja: no segundo lugar, passe isso para um arquivo por lugar.
+4. Cenas em `lugares.json` e `"lugar": "<id>"` no pino de `content/mapa.json` (é o que faz aparecer o "Entrar").
+
 ## O que nunca entra no site
 - `Arquivos/`, PDFs e READMEs do vault.
 - Os documentos privados de outros jogadores (lista em `exclude`).

@@ -27,6 +27,7 @@ Site da mesa de RPG **Selderom**: landing em scroll, parcialmente 3D, e um wiki 
 - `elenco.json`: grupos da página de personagens e quem não é jogador nem Filha.
 - `npcs.json`: página curta de cada NPC (abertura, cor, recorte e encontros com quem estava lá).
 - `viloes.json`: página dos vilões (O Desconhecido e os Rosas Negras): abertura, cenas em papel ou em tinta, o que ficou, frase final e, para quem viveu com dois nomes, as duas caras.
+- `lugares.json`: os lugares em que dá para entrar: abertura e, por cena, o acontecimento, o clima da sala, o texto e quem estava lá.
 - `fichas/<id>.json`: a página própria de um personagem. Existir o arquivo já liga a página.
 - `progresso.json`: arcos e o palpite da IA sobre o progresso da história.
 
@@ -47,6 +48,13 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - O mapa-múndi em 3D sobre um papiro, com descida para Lys, Mirlana e a Cratera (`?cidade=<id>` abre direto). Cada lugar tem ficha, texto do cronista e o que houve ali, ligado à linha do tempo.
 - O lampião segue o mouse. A qualidade desce sozinha se o FPS cair. Respeita o corte de spoiler: a Cratera é só "???" antes da S022.
 - Estrutura, scripts e regras de desempenho em `docs/MAPA.md`.
+
+## Lugares (`/lugares/:id`)
+- Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existe a **Igreja de Solis**.
+- A sala é a própria pintura do vault em relevo: uma malha de profundidade medida à mão, com a câmera andando por dentro. A rolagem passa pelas noites que o lugar viveu (dia, escuro, luta, a pedra, a queda, as almas), e cada uma tem luz, figuras, texto, rostos de quem estava lá e som próprios.
+- De noite, o mouse (ou o dedo) é o lampião: a coisa de pé só aparece onde a luz bate, e os olhos do lado de fora fogem dela. Sem mouse por 7 s, a luz passeia sozinha.
+- No fim, a **Cúpula do Sol**: um botão abre a chapa de metal em íris, e o feixe queima as palavras "madeira seca" do texto. O que queimou não volta.
+- O corte de spoiler tira as cenas que ainda não aconteceram. Código em `src/lugares/`; como criar outro lugar em `docs/CONTEUDO.md`.
 
 ## Personagens (`/personagens` e `/personagens/:id`)
 - **Elenco:** todos os personagens em cartas inclinadas, por grupo, com filtro (`?grupo=<id>`) e setas do teclado. Três artes: busto novo (`public/recortes/cartas/`), imagem antiga do vault, ou só a inicial. Filha não revelada é um arquivo de tinta pura: a arte real não vai para a carta.

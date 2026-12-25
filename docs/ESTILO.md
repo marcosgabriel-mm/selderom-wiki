@@ -31,6 +31,8 @@ Proibido: inventar cor fora dessa tabela, usar ciano em texto grande ou em fundo
 - **O tear:** página de NPC. Quem não joga só existe pelo que a mesa viu, então a página é a linha de vida dele com um fio na cor de cada pessoa que estava lá. Os fios são cordas de harpa: vibram e tocam quando puxados. Efeito WebGL, detalhe com zoom e frase grande são só de quem joga.
 - **Papel e tinta:** a página dos vilões, a única clara do site. Papel é o que a mesa via, tinta é quem era; um fio de sangue costura. Figura, letra e sinal em tinta chapada, com contorno, nada com brilho de metal ou de luz. Um sinal por vilão, atrás ou na frente da figura, sem passar por cima do texto nem do menu. Na grade, vilão sem retrato tem a mesma parede de papel.
 - **A lâmina:** só para quem viveu com duas caras (hoje, Elise e Sonata). Uma linha inclinada de 8 graus, da mesma família da moldura das cartas, corta entre o papel e a tinta. Vilão comum não tem lâmina. Laranja de brasa para uma e verde do orbe para a outra são cores daquela página; não use fora dela.
+- **O lampião na mão:** dentro de um lugar, a noite é escura de verdade e quem visita leva a luz. Tudo sai da mesma luz de vela (`palco/luz.ts`): parede, figura e poeira. O verde do orbe e o ciano das almas só entram nas cenas deles.
+- **Uma vela por noite:** a navegação das cenas de um lugar. A que está acesa é a noite de agora; as que já passaram ficam mais curtas.
 - **Arco de retrato:** a moldura dos jogadores. Mortos ganham sépia e luz de vela; ausentes ficam desbotados, como lembrança.
 - **Granulação de filme** (`.grain`) por cima de tudo, bem sutil.
 
@@ -42,7 +44,7 @@ Proibido: inventar cor fora dessa tabela, usar ciano em texto grande ou em fundo
 
 ## Som (`src/lib/audio.ts`)
 - Tudo procedural; não há arquivo de áudio. Começa desligado. "Entrar com som" liga, e a preferência fica salva.
-- **Cenas:** `hero` (zumbido e vento), `filhas` (caixinha de música que cresce a cada filha; desconhecida soa abafada, morta soa rachada), `jogadores` (tema de cada um em `MOTIFS`), `fim`, `wiki` (mais baixo), `mapa`.
+- **Cenas:** `hero` (zumbido e vento), `filhas` (caixinha de música que cresce a cada filha; desconhecida soa abafada, morta soa rachada), `jogadores` (tema de cada um em `MOTIFS`), `fim`, `wiki` (mais baixo), `mapa`, `lugar` (órgão de dia, só vento e zumbido no escuro, o Dó rachado de Sonata, sinos com as almas: `LUGAR`).
 - **Efeitos:** `portal()` ao atravessar o O; `mergulho()` ao atravessar o espelho d'água das Filhas (superfície rompendo, bolhas e tudo abafado por uns segundos); `fios()` quando a câmera recua dos jogadores para a linha do tempo (uma corda de harpa por personagem); `desenrola()` quando o papiro abre e `ergue()` quando a terra sobe; `varredura()` no pulso de um lugar escolhido; `descida()` ao entrar ou sair de uma cidade; `trovao()` na pousada de Mirlana; `constelacao()` quando os lugares se ligam; `fios()` de novo quando os pontos levantam voo; `chime()` quando eles pousam no grafo; `corda(n)` em cada fio do tear, uma nota por pessoa; `chime()` para pontuar; `drop()` nas ondas do Mike; `fxSound(efeito)` é a assinatura curta de cada jogador quando o mouse faz um gesto (no máximo cerca de 2,5 por segundo, volume baixo). Efeito novo precisa de um `case` novo em `fxSound`.
 - Novo jogador precisa de um tema novo em `MOTIFS`: 8 colcheias, timbre (`Voice`) e tônica.
 
