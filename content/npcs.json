@@ -1,0 +1,201 @@
+{
+  "$comment": "Página curta de quem não joga (/personagens/:id). Nome, papel, situação e arte antiga vêm de elenco.json. abertura = uma a três frases, sem nada que a pessoa só descubra depois da sessão em que o NPC aparece. cor/acento = opcional, da paleta (sem eles vale a cor do grupo em elenco.json). recorte = arte nova em corpo inteiro (altura em % da moldura, x em % a partir do meio). encontros: evento = id em linha-do-tempo.json (sessão e título vêm de lá, e o corte de spoiler também); texto = o que o NPC fez ali; com = ids de quem estava com ele e é citado no vault. Cada nome em com vira um fio até o rosto da pessoa.",
+  "npcs": [
+    {
+      "id": "seraphina",
+      "cor": "#0d2240",
+      "acento": "#7fb4ff",
+      "recorte": {"src": "/recortes/seraphina/figura.webp", "altura": 112, "x": 0},
+      "abertura": "Levava a Lys o peixe da família. De uma dessas viagens não voltou, e nas barracas ninguém a tinha visto. Depois disso, o filho só a ouviu uma vez.",
+      "encontros": [
+        {"evento": "nasce-mike", "com": ["mike"], "texto": "Filho dela e de Jonathan, o pescador. Ele puxava a rede, ela vendia."},
+        {"evento": "o-sumico-de-seraphina", "com": ["mike"], "texto": "Naquele dia não chegou a vender nada. Mike foi morar em Lys para procurar."},
+        {"evento": "a-voz-de-seraphina", "com": ["mike", "kael"], "texto": "Kael cede o lampião e a Deusa da Luz o abre. Ela diz ao filho que está viva, que há pouco tempo, e vai embora sem dizer onde."},
+        {"evento": "a-ampulheta", "com": ["mike"], "texto": "Mike ganha um relógio de areia. Acha que ele conta o tempo que resta à mãe."}
+      ]
+    },
+    {
+      "id": "theo",
+      "cor": "#2a0a0e",
+      "acento": "#a3242c",
+      "abertura": "Vinte e três anos, cabelo branco, quase nenhuma palavra. Caça o que vem do Desconhecido e, quando sobra tempo, gente com a cabeça a prêmio. Chamam-no de assassino carmesim. A ficha dele não tem um crime sequer.",
+      "encontros": [
+        {"evento": "a-ameaca-a-paimon", "com": ["elise", "mike", "paimon"], "texto": "Sai das sombras e ataca Mike. Paimon o reconhece: vieram na mesma carroça até Lys."},
+        {"evento": "a-queda-de-sonata", "com": ["sonata", "paimon", "bhalin"], "texto": "Saiu da cadeia por conta própria. Quando quase ninguém parava de pé, foi dele o último golpe."},
+        {"evento": "o-sumico-de-tito", "com": ["ophilia"], "texto": "Vai junto na estrada para Krondur. Ophilia, sem o coelho, só consegue falar com ele."},
+        {"evento": "o-golpe-e-o-coma", "com": ["mike", "kael", "albedo"], "texto": "Entra por um bueiro com Mike e Kael, fala com Albedo, conta quem quer tomar Krondur e entrega um mapa."},
+        {"evento": "a-queda-da-barreira", "com": ["natasha", "corvo"], "texto": "Chega com Natasha e levanta quem estava caído. Corvo, no chão, só soube depois."}
+      ]
+    },
+    {
+      "id": "silver",
+      "cor": "#1d1e21",
+      "acento": "#b9b3a6",
+      "abertura": "Raça, idade, terra natal: ninguém anotou. O que se sabe de Silver é o que ela fez na frente dos outros.",
+      "encontros": [
+        {"evento": "silver-a-campea", "com": ["annatar", "kael"], "texto": "Derruba Annatar. Contra Kael, chama um golem. Sai dali Grande Campeã."},
+        {"evento": "chegada-a-mirlana", "com": ["kael", "paimon"], "texto": "Manda o grupo investigar a região e vai encontrar uma pessoa. Não diz quem."},
+        {"evento": "o-interrogatorio", "com": ["eris", "corvo"], "texto": "Foi ela quem amarrou Eris na cadeira. Ouviu até a última resposta."},
+        {"evento": "o-retorno-de-oros", "com": ["vesirion", "mordaem", "kael"], "texto": "Ela e o rei, que é tio dela, encurralam Mordaem. Silver conta que já o matou uma vez."},
+        {"evento": "a-queda-da-barreira", "com": ["corvo"], "texto": "A barreira do olho negro só cai depois da prece dela. A quem ela reza, ninguém sabe."}
+      ]
+    },
+    {
+      "id": "weisel",
+      "abertura": "Doutor da A.D.E. Fuma e bebe mais do que devia e estuda o Desconhecido. Foi ele quem primeiro ouviu música nos desaparecimentos.",
+      "encontros": [
+        {"evento": "mia-e-weisel", "com": ["mia"], "texto": "Conhece Mia numa das viagens dela e sobe a bordo do Cria-Trilhas."},
+        {"evento": "a-melodia-de-weisel", "com": ["mike", "lucien"], "texto": "Liga a melodia do porão a um compositor, o Maestro. Na taverna, apresenta Lucien."},
+        {"evento": "a-lua-letargica", "com": ["mathew", "t-2"], "texto": "A noite fecha, e ele sai com Mathew e T‑2 para ajudar a cidade."},
+        {"evento": "a-explosao", "com": ["struude"], "texto": "Sabia que Struude e o fragmento estavam ali. Levou o grupo assim mesmo."},
+        {"evento": "weisel-na-cratera", "com": ["mike", "mia"], "texto": "Mike o acha queimado, respirando mal, e cuida dele como pode. Até onde se sabe, não acordou."}
+      ]
+    },
+    {
+      "id": "mia",
+      "abertura": "Filha de explorador. Quando não restava mais ninguém no grupo, ela continuou voando sozinha e aprendeu mecânica para o dirigível não cair.",
+      "encontros": [
+        {"evento": "mia-e-weisel", "com": ["weisel"], "texto": "Numa das viagens conhece o doutor, e ele sobe a bordo."},
+        {"evento": "o-resgate-de-t-2", "com": ["t-2"], "texto": "Acha um Renascido de Aço no fundo de um rio e o conserta. Ele acorda sem lembrar de nada e jura servi-la."},
+        {"evento": "weisel-na-cratera", "com": ["weisel"], "texto": "Grita quando o vê e o fecha numa maca que vira um tubo."},
+        {"evento": "partida-de-serentia", "com": ["mike"], "texto": "Mike pede ajuda com o arco. Ela lhe dá livros de desenho e engenharia."}
+      ]
+    },
+    {
+      "id": "t-2",
+      "abertura": "Dois metros e meio de aço e nenhuma lembrança. O nome é o código que estava escrito na armadura. Procura quem foi.",
+      "encontros": [
+        {"evento": "o-resgate-de-t-2", "com": ["mia", "mathew"], "texto": "Mia o tira do fundo de um rio. Depois ele salva Mathew de uns bandidos, e os irmãos entram na tripulação."},
+        {"evento": "karl-theo-e-t-2", "com": ["theo", "mathew"], "texto": "Lutaram cinco vezes, e ele perdeu as cinco. Mathew diz que a quarta foi a melhor."},
+        {"evento": "o-desabamento", "com": ["mike"], "texto": "Fica preso com Mike atrás dos escombros. Quando Mike acorda, já estão a caminho do dirigível."},
+        {"evento": "skrarag", "com": ["kael", "bhalin", "mathew"], "texto": "Chega no meio da luta, com Ophilia e Mike já caídos."},
+        {"evento": "a-queda-de-sonata", "com": ["paimon"], "texto": "Era o mais forte dali. O golpe de Paimon o joga para fora da igreja."}
+      ]
+    },
+    {
+      "id": "mathew",
+      "abertura": "Órfão das ruas de Mime, cabeça quente, capaz de comprar briga com qualquer um. É o irmão mais velho, mas o responsável é o outro.",
+      "encontros": [
+        {"evento": "o-resgate-de-t-2", "com": ["t-2", "eddie"], "texto": "T‑2 o salva de uns bandidos em Mime. É assim que ele e Eddie entram na tripulação."},
+        {"evento": "a-melodia-de-weisel", "com": ["weisel"], "texto": "Leva o grupo ao Cria-Trilhas, para falar com o doutor."},
+        {"evento": "skrarag", "com": ["kael", "bhalin", "t-2"], "texto": "Chega com os outros no meio da luta, quando Ophilia e Mike já tinham caído."},
+        {"evento": "inscricoes-no-torneio", "com": ["annatar"], "texto": "Vem correndo avisar do campeonato. Come, dorme e acorda com um balde de água."},
+        {"evento": "partida-de-serentia", "com": ["kael"], "texto": "Kael cobra dele cinquenta moedas de uma luta de besouros."}
+      ]
+    },
+    {
+      "id": "eddie",
+      "abertura": "Aprendeu a pilotar em dois meses, com um condutor que depois foi embora. O Cria-Trilhas o convenceu a sair de Mime sem mais nenhuma pergunta.",
+      "encontros": [
+        {"evento": "o-resgate-de-t-2", "com": ["mathew", "t-2", "mia"], "texto": "T‑2 salva o irmão dele em Mime, e os dois sobem a bordo. O leme fica com Eddie."},
+        {"evento": "a-melodia-de-weisel", "com": ["weisel"], "texto": "É o primeiro que o grupo encontra a bordo. Leva todos ao doutor."}
+      ]
+    },
+    {
+      "id": "mariah",
+      "abertura": "Capitã muito cedo, e ninguém percebe a idade quando ela fala de trabalho. Quem atacou uma base dela voltou para casa chamando-a de Dama de Ferro.",
+      "encontros": [
+        {"evento": "a-casa-vigiada", "com": ["mike", "elise", "melissa"], "texto": "Mike conduz a conversa. Foi ela quem contratou Elise, e é ela quem manda o grupo à loja de Melissa."}
+      ]
+    },
+    {
+      "id": "edgar",
+      "abertura": "Pai de Sophie, que governa, e de Lucien, que fala pouco. Tem um olho sempre aberto para conspiração e greve. A mesa ainda não cruzou com ele.",
+      "encontros": [
+        {"evento": "regencia-de-sophie", "com": ["lucien"], "texto": "Criou os filhos para servir. Sophie governa Serentia enquanto a Deusa está ausente."}
+      ]
+    },
+    {
+      "id": "lucien",
+      "abertura": "Apresentado como o “primogênito” dos Plena-Luz, com aspas que ninguém explica. Fala pouco, luta bem e sabe montar uma guerra.",
+      "encontros": [
+        {"evento": "regencia-de-sophie", "com": ["edgar"], "texto": "Sophie, a irmã, governa Serentia enquanto a Deusa está ausente."},
+        {"evento": "a-melodia-de-weisel", "com": ["weisel"], "texto": "Weisel o apresenta na taverna. A conversa é sobre o símbolo por trás das notas."}
+      ]
+    },
+    {
+      "id": "karl",
+      "abertura": "Dono do comércio de runas do mundo inteiro, e ainda nem fez trinta. As dele são as melhores. O preço também.",
+      "encontros": [
+        {"evento": "karl-theo-e-t-2", "com": [], "texto": "Toma o comércio de runas ainda jovem e faz dele um monopólio que atende todas as nações."},
+        {"evento": "o-trato-com-karl", "com": ["kael", "paimon", "elise"], "texto": "Kael toca numa runa e cai na casa dele. Paimon vai atrás. Karl ia chamar os guardas, ouve o nome de Elise e propõe um trato."},
+        {"evento": "o-orbe-de-sonata", "com": ["kael", "paimon", "sonata"], "texto": "Cobra o trato. Nas ruínas, Sonata chega antes ao orbe."},
+        {"evento": "o-orbe-roubado", "com": ["paimon"], "texto": "O orbe some enquanto estava com Paimon. Karl nunca recebeu o que exigiu."}
+      ]
+    },
+    {
+      "id": "marcus",
+      "abertura": "Professor da A.D.E. Estuda como o frio preserva a vida. Fala por enigmas, irrita quem ouve, e a resposta costuma servir.",
+      "encontros": [
+        {"evento": "a-constelacao-de-lys", "com": ["ophilia", "mike"], "texto": "Um enigma de leão, morcego, Sol e Lua. No fim, ele manda procurar o Palácio da Alvorada antes das cinco da tarde. Mike compra um relógio."}
+      ]
+    },
+    {
+      "id": "rycard",
+      "abertura": "Dono da taverna e de uma vinícola. Voz grave, muita paciência e cara de quem já viu muito. Em Lys, é a ele que se pergunta das coisas.",
+      "encontros": [
+        {"evento": "a-primeira-taverna", "com": ["bhalin", "luca"], "texto": "Bhalin chega a Lys com fome e come ali. É onde o primeiro grupo se junta."},
+        {"evento": "a-melodia-de-weisel", "com": ["weisel", "lucien"], "texto": "Weisel apresenta Lucien numa das mesas. Alguém do grupo tenta comprar de Rycard um pedaço de madeira."}
+      ]
+    },
+    {
+      "id": "luca",
+      "abertura": "Serve as mesas do pai e fala pouco. Tem os olhos roxos. Sai com moças que estão de olho na herança e some antes do café.",
+      "encontros": [
+        {"evento": "a-primeira-taverna", "com": ["bhalin", "rycard"], "texto": "A taverna é dele e do pai. Foi ali que Bhalin entrou com fome."}
+      ]
+    },
+    {
+      "id": "melissa",
+      "abertura": "Começou com poções por gosto e não conseguiu pensar em outra coisa. Hoje tem loja, faz tudo à mão e cobra por isso.",
+      "encontros": [
+        {"evento": "a-casa-vigiada", "com": ["mariah", "elise"], "texto": "Cobra caro por um nariz quebrado. Conta que Elise comprou perfumes e aponta uma casa ao norte."}
+      ]
+    },
+    {
+      "id": "wilhen",
+      "abertura": "Cuida da biblioteca de Lys, dos prazos e dos horários. Ranzinza. Pouca gente gosta dele, e ninguém discute o trabalho.",
+      "encontros": [
+        {"evento": "a-melodia-de-weisel", "com": ["weisel"], "texto": "Weisel manda o grupo falar com ele. O que respondeu, ninguém anotou."},
+        {"evento": "a-constelacao-de-lys", "com": ["mike"], "texto": "Mike espera na escada até “o velho” abrir. Devia ser ele."}
+      ]
+    },
+    {
+      "id": "natasha",
+      "abertura": "Manda em Theo, e até pouco tempo ninguém sabia o nome dela. De onde veio, continua sem resposta.",
+      "encontros": [
+        {"evento": "o-pacto-de-theo", "com": ["theo", "elise"], "texto": "O acordo entre os dois era matar Elise."},
+        {"evento": "a-missao-de-natasha", "com": ["corvo"], "texto": "Entra no sonho com o próprio corpo e pede a Corvo que descubra quem está drenando aquele lugar."},
+        {"evento": "o-caminho-de-velmort", "com": ["corvo"], "texto": "Dá a ele um endereço, o manicômio de Velmort, e um aviso: reze para que ela não cace."},
+        {"evento": "a-queda-da-barreira", "com": ["theo", "corvo"], "texto": "Chega com Theo e levanta o grupo do chão. Corvo, desacordado, só soube depois."}
+      ]
+    },
+    {
+      "id": "vesirion",
+      "abertura": "Reina em Mirlana há duzentos anos e não explica como. Anda com o grupo, conhece os caminhos do sonho e vai embora quando quer.",
+      "encontros": [
+        {"evento": "o-rei-no-trem", "com": ["paimon", "zadrak", "mike"], "texto": "Serve uma carne de sabor forte, sabe de que raça é Za'drak e pergunta a Paimon da travessia."},
+        {"evento": "o-reencontro-no-portal", "com": ["corvo", "paimon"], "texto": "Abre a passagem no subsolo de Velmort. Do outro lado está Corvo, sujo e vivo."},
+        {"evento": "vesirion-e-rika", "com": ["paimon"], "texto": "As armas derretem na criatura. Quando ela vai alcançar Paimon, o rei desce de cima e tudo some."},
+        {"evento": "o-retorno-de-oros", "com": ["silver", "mordaem"], "texto": "Encurrala Mordaem ao lado de Silver."}
+      ]
+    },
+    {
+      "id": "albedo",
+      "abertura": "Informante do mercado sombrio de Krondur. Trabalha com venenos e segue quem pagar mais.",
+      "encontros": [
+        {"evento": "o-preco-de-albedo", "com": ["morgana", "paimon", "corvo"], "texto": "Aceita o pagamento e diz que o ajudante está no covil das Rosas."},
+        {"evento": "o-golpe-e-o-coma", "com": ["theo", "mike", "kael"], "texto": "No mercado subterrâneo, Theo conversa com ele. Mike e Kael tinham descido junto."},
+        {"evento": "o-sabre-de-oros", "com": ["kael", "corvo"], "texto": "Manda levar uma moeda de prata a um lago. Quem pagou foi uma dama de cabelos dourados."},
+        {"evento": "corvo-contra-albedo", "com": ["eris", "corvo"], "texto": "Corre para buscar Eris, como já tinha feito com Oros. Corvo chega antes. Lutam pouco, e ele foge."}
+      ]
+    },
+    {
+      "id": "dama-do-lago",
+      "abertura": "Veste branco, tem cabelos dourados e aparece em sonhos. Talvez seja uma deusa. Ninguém sabe qual.",
+      "encontros": [
+        {"evento": "a-moeda-no-lago", "com": ["morgana"], "texto": "Morgana faz sua pergunta e joga a moeda. Sobre a água aparece uma Sorvine em miniatura."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "$comment": "Página /personagens/mike. nomeGrande = nome atrás da figura. figura: altura em vh, x em vw e y em vh a partir do lado do retrato; celular: tudo em vh, x a partir do meio da tela. pose = segunda arte (opcional). marcas: foco = [x, y] em % do recorte, zoom = aproximação. fundoFrase = arte clara do vault atrás da fala. passagens: evento = id em linha-do-tempo.json (sessão e título vêm de lá). lacos: id de alguém do elenco. sessao liga o texto ao corte de spoiler.",
+  "id": "mike",
+  "epiteto": "O arqueiro que espera a mãe",
+  "nomeGrande": "Mike",
+  "abertura": "Cresceu numa vila do litoral, fazendo flechas com a sucata do velho Osmar. Um dia sonhou que a mãe não voltava de Lys. Anos depois ela foi vender o peixe da família, e não voltou.",
+  "figura": { "altura": 120, "x": -1, "y": -3 },
+  "celular": { "altura": 84, "x": -34, "y": 7 },
+  "topoCortado": true,
+  "pose": { "src": "/recortes/mike/pose.webp", "altura": 118 },
+  "tituloMarcas": "O que fala por ele",
+  "marcas": [
+    { "id": "arco", "nome": "O arco", "foco": [57, 35], "zoom": 1.12, "sessao": 23, "texto": "Arco composto, com mira e lugar para uma runa. O antigo não ia dar conta, e ele sabia. Pediu ajuda à Mia e ganhou livros de desenho e de engenharia. Às duas da manhã ainda brigava com eles." },
+    { "id": "flechas", "nome": "As flechas", "foco": [64, 13], "zoom": 2.3, "sessao": null, "texto": "Três a mais no mesmo fôlego. Cada uma fere pela metade, mas é difícil escapar de todas." },
+    { "id": "lampiao", "nome": "O lampião", "foco": [27.5, 84], "zoom": 2.5, "sessao": 19, "texto": "Já não está com ele. Sonata o deixou ao cair, e a Deusa da Luz o abriu. Das almas que saíram girando, uma parou diante de Mike. Era a mãe. Falaram pouco: ela estava viva, e havia pressa. Depois foi embora com as outras, talvez cada uma para o seu corpo." },
+    { "id": "ampulheta", "nome": "A ampulheta", "foco": [65, 79], "zoom": 2.8, "sessao": 50, "texto": "Quem a entregou, nas ruínas de Alaria, não quis dizer o que era. A areia ainda corre. Mike acha que ela mede o tempo que resta à mãe." },
+    { "id": "luva", "nome": "A luva", "foco": [22, 31], "zoom": 2.2, "sessao": 57, "texto": "Paimon quis saber de um objeto. Mike mandou olhar para a luva, e a luva começou a apitar." }
+  ],
+  "fundoFrase": "mike-nevoa-azul-com-penas.png",
+  "tituloPassagens": "Por onde ele passou",
+  "passagens": [
+    { "evento": "o-sumico-de-seraphina", "nota": "Ele se muda para Lys e começa a perguntar. Ninguém nas barracas tinha visto a mãe." },
+    { "evento": "a-primeira-taverna", "nota": "Na escada da taverna, ele e Kael cruzam com um anão de barriga cheia." },
+    { "evento": "a-melodia-de-weisel", "nota": "É Mike quem acha a melodia, entalhada na madeira de um porão." },
+    { "evento": "a-voz-de-seraphina", "nota": "A mãe fala com ele por um instante, pede pressa e vai embora." },
+    { "evento": "weisel-na-cratera", "nota": "Ele desce até o fundo e cuida do doutor como pode." },
+    { "evento": "o-enterro-de-annatar", "nota": "Quem cavou a cova foi ele." },
+    { "evento": "a-ampulheta", "nota": "Três caminhos até o sonho e um relógio de areia." },
+    { "evento": "a-perda-do-sinete", "nota": "Roubam Mike no trem. O sinete some nos trilhos." },
+    { "evento": "o-jardim-negro", "nota": "Ele chega com a ampulheta e uma pergunta: e se ninguém morre no mundo dos sonhos?" }
+  ],
+  "tituloLacos": "Quem pesa na conta",
+  "lacos": [
+    { "id": "seraphina", "sessao": 19, "texto": "A mãe. Foi por ela que ele se mudou para Lys." },
+    { "id": "kael", "sessao": 51, "texto": "Prometeu ajudar na busca. Já levou dois socos dele." },
+    { "id": "annatar", "sessao": 43, "texto": "Dividiram um corredor sem fim. Mike o enterrou." },
+    { "id": "weisel", "sessao": 22, "texto": "Ouviu dele o nome do Maestro. Depois cuidou dele no fundo da cratera." },
+    { "id": "theo", "sessao": 32, "texto": "Apareceu atacando. Mais tarde, serviu de guia." }
+  ]
+}

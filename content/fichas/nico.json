@@ -1,0 +1,56 @@
+{
+  "id": "nico",
+  "epiteto": "O urso do bandolim",
+  "nomeGrande": "Nico",
+  "abertura": "Juntou-se ao grupo quando o segundo arco já tinha acabado. São cento e trinta quilos, um bandolim, um cajado com sinos e uma saudação aos Heirs para quem cruza o caminho.",
+  "figura": {
+    "altura": 155,
+    "x": -4,
+    "y": -5
+  },
+  "celular": {
+    "altura": 100,
+    "x": -34,
+    "y": 7
+  },
+  "tituloMarcas": "O que ele traz",
+  "marcas": [
+    {
+      "id": "bandolim",
+      "nome": "O bandolim",
+      "foco": [
+        70,
+        50
+      ],
+      "zoom": 1.9,
+      "sessao": 72,
+      "texto": "Aparece na mão dele sem que ninguém o veja tirar de lugar nenhum. Quem fala mal da música descobre que a paciência de um urso tem fim."
+    },
+    {
+      "id": "cajado",
+      "nome": "O cajado",
+      "foco": [
+        82,
+        18
+      ],
+      "zoom": 2.1,
+      "sessao": 72,
+      "texto": "Cabo de madeira com três sinos de bronze, fitas vermelhas e duas penas. Ninguém contou ainda de onde veio."
+    },
+    {
+      "id": "selo",
+      "nome": "O selo verde",
+      "foco": [
+        18,
+        28
+      ],
+      "zoom": 1.8,
+      "sessao": 72,
+      "texto": "Na palma aberta acende um selo de seis pontas, e caveiras de luz giram em volta. Ninguém explicou ainda o que são."
+    }
+  ],
+  "tituloPassagens": "",
+  "passagens": [],
+  "tituloLacos": "",
+  "lacos": []
+}

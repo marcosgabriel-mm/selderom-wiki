@@ -1,0 +1,119 @@
+{
+  "id": "morgana",
+  "epiteto": "A herdeira que voltou para casa",
+  "nomeGrande": "Morgana",
+  "abertura": "Tem um laboratório na mansão dos Castellano, em Krondur. Voltou para casa e achou a cidade pior do que a deixou, a um passo da guerra civil. Anotou quatro nomes para visitar.",
+  "figura": {
+    "altura": 170,
+    "x": -12,
+    "y": 3
+  },
+  "celular": {
+    "altura": 115,
+    "x": -43,
+    "y": 12
+  },
+  "tituloMarcas": "O que ficou nas mãos dela",
+  "marcas": [
+    {
+      "id": "moeda",
+      "nome": "A moeda",
+      "foco": [
+        31,
+        6
+      ],
+      "zoom": 2.8,
+      "sessao": 46,
+      "texto": "Albedo mandou levar uma moeda de prata a um lago. No Lago de Vernace, ela fez a pergunta e a jogou na água. O que apareceu foi uma Sorvine em miniatura: era para lá que precisavam ir."
+    },
+    {
+      "id": "braco",
+      "nome": "O antebraço",
+      "foco": [
+        34,
+        20
+      ],
+      "zoom": 2.2,
+      "sessao": 31,
+      "texto": "O de carne foi arrancado numa rua de Krondur, por um homem de lâminas de luz. No lugar, ela usa um de ouro."
+    },
+    {
+      "id": "espada",
+      "nome": "A espada",
+      "foco": [
+        82,
+        58
+      ],
+      "zoom": 1.7,
+      "sessao": 31,
+      "texto": "A anterior virou cacos no mesmo encontro que levou o braço. Naquela noite caíram todos, Paimon e Corvo também."
+    }
+  ],
+  "tituloPassagens": "Por onde andou",
+  "passagens": [
+    {
+      "evento": "a-carta-cifrada",
+      "nota": "A carta que a trouxe até ali pedia pressa e mandava não pegar o trem. Ela a decifrou já dentro dele."
+    },
+    {
+      "evento": "a-explosao-do-trem",
+      "nota": "O trem explode às quatro da tarde. Ela sai viva com Paimon e Corvo e chega a Krondur à noite."
+    },
+    {
+      "evento": "a-chegada-de-morgana",
+      "nota": "Na estação, o Dr. Viktor Schneider se oferece para acompanhá-la, o que ele não costuma fazer. Ela anota quatro nomes: Albedo, Vanessa, Mirlon e a doutora Elise Vaelmont."
+    },
+    {
+      "evento": "o-preco-de-albedo",
+      "nota": "Paga o que Albedo pede e ouve que o ajudante dela está no covil das Rosas."
+    },
+    {
+      "evento": "o-espadachim-de-luz",
+      "nota": "Perde o antebraço e a espada numa rua, para um homem de lâminas de luz."
+    },
+    {
+      "evento": "o-informante",
+      "nota": "Ouve um ruído atrás de uma parede mal refeita. Paimon a derruba com um chute e Corvo tira o informante de lá."
+    },
+    {
+      "evento": "o-sinete",
+      "nota": "Volta pálida, já sabendo da invasão ao palácio. Ao ver o anel, fica em choque: é a autoridade da rainha."
+    },
+    {
+      "evento": "a-moeda-no-lago",
+      "nota": "Faz a pergunta, joga a moeda e vê a Sorvine em miniatura."
+    },
+    {
+      "evento": "a-partitura",
+      "nota": "Toca a partitura certa, e a porta da biblioteca cede. Antes, Kael tentou outra no violino e nada aconteceu."
+    }
+  ],
+  "tituloLacos": "Quem anda com ela",
+  "lacos": [
+    {
+      "id": "paimon",
+      "sessao": 39,
+      "texto": "Embarcaram juntos para Krondur. Dele foi o chute que derrubou a parede falsa do informante."
+    },
+    {
+      "id": "corvo",
+      "sessao": 30,
+      "texto": "Entrou com ela no túnel do beco e a carregou até a escada quando ela foi ferida. Ela prometeu recompensá-lo bem."
+    },
+    {
+      "id": "albedo",
+      "sessao": 29,
+      "texto": "Vende informação a quem pagar mais. Ela pagou e soube onde estava o ajudante."
+    },
+    {
+      "id": "kael",
+      "sessao": 51,
+      "texto": "Riu com Paimon quando um portal jogou Kael contra a parede. Mais tarde, na fogueira, ouviu dele que tinha morrido uma vez, e falou de alguém que entra na cabeça e obriga a fazer coisas."
+    },
+    {
+      "id": "vesirion",
+      "sessao": 56,
+      "texto": "Quando os outros saíram da torre por um banheiro, ela já esperava do lado de fora, com o rei de Mirlana."
+    }
+  ]
+}

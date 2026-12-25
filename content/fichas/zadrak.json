@@ -1,0 +1,98 @@
+{
+  "id": "zadrak",
+  "epiteto": "Dezessete dias de vida e duas asas",
+  "nomeGrande": "Za’drak",
+  "abertura": "Sorian é a raça que muda o corpo ao ver, comer ou absorver algo. Chegou ao grupo na hora de invadir uma torre pelo esgoto, e parecia o mais frágil deles até a primeira briga.",
+  "figura": {
+    "altura": 130,
+    "x": -8,
+    "y": -3
+  },
+  "celular": {
+    "altura": 88,
+    "x": -40,
+    "y": 8
+  },
+  "tituloMarcas": "O que se vê nele",
+  "marcas": [
+    {
+      "id": "maos",
+      "nome": "As mãos",
+      "foco": [
+        14,
+        40
+      ],
+      "zoom": 2.2,
+      "sessao": 56,
+      "texto": "No esgoto da torre, uma mulher surgiu do nada e esfaqueou Paimon. Foi um golpe de Za’drak que a tirou do eixo. Ela fugiu e deixou para trás uma adaga e um clone."
+    },
+    {
+      "id": "presas",
+      "nome": "As presas",
+      "foco": [
+        63,
+        27
+      ],
+      "zoom": 2.6,
+      "sessao": 57,
+      "texto": "No trem, mostrou as presas ao rei sem alarde. O rei não reagiu e depois disse que sabia, desde o início, de que raça ele era."
+    },
+    {
+      "id": "asas",
+      "nome": "As asas",
+      "foco": [
+        50,
+        24
+      ],
+      "zoom": 1.35,
+      "sessao": 58,
+      "texto": "No teto do trem, soltou Kael das vinhas, abriu as asas e voou para longe. O sinete se perdeu nessa mesma viagem."
+    }
+  ],
+  "tituloPassagens": "Do esgoto ao teto do trem",
+  "passagens": [
+    {
+      "evento": "o-esgoto-da-torre",
+      "nota": "Entra na torre com o grupo pelo esgoto. A subida demora."
+    },
+    {
+      "evento": "a-adaga-e-o-clone",
+      "nota": "Conversa com Paimon sobre fardos em comum e, logo depois, derruba a mulher que atacou os dois."
+    },
+    {
+      "evento": "o-rei-no-trem",
+      "nota": "Mostrou as presas ao rei. O rei já sabia de que raça ele era."
+    },
+    {
+      "evento": "a-perda-do-sinete",
+      "nota": "Solta Kael das vinhas, abre as asas e some no ar."
+    },
+    {
+      "evento": "a-casa-d-orvane",
+      "nota": "Foi com Kael atrás de armas. Os dois demoraram mais do que o grupo esperava."
+    }
+  ],
+  "tituloLacos": "Quem esteve por perto",
+  "lacos": [
+    {
+      "id": "paimon",
+      "sessao": 56,
+      "texto": "Descobriram que carregam fardos em comum. Foi com ele que procurou saída no esgoto."
+    },
+    {
+      "id": "vesirion",
+      "sessao": 57,
+      "texto": "O rei o chamou de arrogante no trem e sabia de que raça ele era."
+    },
+    {
+      "id": "kael",
+      "sessao": 58,
+      "texto": "Kael o chama de Zadrakiras. Libertou-o das vinhas antes de voar."
+    },
+    {
+      "id": "mike",
+      "sessao": 58,
+      "texto": "Correu ao lado dele atrás de uma ladra, até a cozinha do trem."
+    }
+  ]
+}

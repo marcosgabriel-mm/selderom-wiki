@@ -1,0 +1,119 @@
+{
+  "id": "paimon",
+  "epiteto": "O cavalheiro de 166 quilos",
+  "nomeGrande": "Paimon",
+  "abertura": "Viajou de Volks até Lys sentado ao lado de um homem que depois apareceria atacando Mike. Reconheceu-o na hora. Vai de terno a qualquer briga, e pensa tanto antes de agir que o grupo já reclamou da demora.",
+  "figura": {
+    "altura": 170,
+    "x": -16,
+    "y": -1
+  },
+  "celular": {
+    "altura": 120,
+    "x": -43,
+    "y": 13
+  },
+  "tituloMarcas": "O que ele carrega",
+  "marcas": [
+    {
+      "id": "perola",
+      "nome": "A pérola negra",
+      "foco": [
+        46,
+        14
+      ],
+      "zoom": 2.0,
+      "sessao": 46,
+      "texto": "Pérola negra num engaste de ouro, presa à gravata. Outra pesou mais: a de vidro, que tirava uma pessoa de Krondur. Quis oferecê-la a Morgana em troca de um favor, sentiu fios apertarem o pescoço e a usou para fugir."
+    },
+    {
+      "id": "mao",
+      "nome": "A mão aberta",
+      "foco": [
+        80,
+        26
+      ],
+      "zoom": 2.3,
+      "sessao": 18,
+      "texto": "Na igreja de Lys, contra Sonata, deu o golpe mais forte que tinha e esqueceu de avisar que ele pegaria todo mundo. Quase todos saíram voando pela porta, T-2 inclusive."
+    },
+    {
+      "id": "corpo",
+      "nome": "O peso",
+      "foco": [
+        50,
+        27
+      ],
+      "zoom": 1.05,
+      "sessao": 66,
+      "texto": "São 166 quilos, e a massa muda quando ele quer. Nem sempre ajuda: ficou de fora de uma passagem estreita, afundou um trono de pedra e viu do chão os outros subirem num telhado."
+    }
+  ],
+  "tituloPassagens": "Onde ele pesou",
+  "passagens": [
+    {
+      "evento": "a-ameaca-a-paimon",
+      "nota": "Reconhece o passageiro que viajou ao seu lado de Volks até Lys. Depois, num beco, Elise mostra olhos em chamas e promete acabar com ele se atrapalhar."
+    },
+    {
+      "evento": "o-trato-com-karl",
+      "nota": "Vai atrás de Kael pela runa e cai numa casa nobre. O dono ameaça chamar os guardas, até ouvir o nome de Elise."
+    },
+    {
+      "evento": "a-queda-de-sonata",
+      "nota": "Esquece de avisar que o golpe pega o grupo todo. A maioria sai voando da igreja."
+    },
+    {
+      "evento": "o-cofre-da-rainha",
+      "nota": "Senta num trono de pedra. O trono afunda e uma peça se solta."
+    },
+    {
+      "evento": "a-proposta-de-kromo",
+      "nota": "Arruma briga com o dono do bar. Kromo vem tirar satisfação e o grupo precisa tirá-lo dali."
+    },
+    {
+      "evento": "o-golpe-em-paimon",
+      "nota": "Quando parece a salvo, uma lâmina sai do peito dele. É a de Kael."
+    },
+    {
+      "evento": "o-patrono",
+      "nota": "Sugere que o patrono de Kael é o mesmo dele, e que é uma mulher."
+    },
+    {
+      "evento": "o-rei-no-trem",
+      "nota": "Admite ao rei que a travessia foi ruim e que trouxe um parasita, uma perseguidora."
+    },
+    {
+      "evento": "a-casa-d-orvane",
+      "nota": "Tem influência na casa, e o mordomo Constantine não gosta dele. Manda Mike para a cozinha e Kael e Za'drak atrás de armas."
+    }
+  ],
+  "tituloLacos": "Quem o conhece",
+  "lacos": [
+    {
+      "id": "theo",
+      "sessao": 4,
+      "texto": "Viajaram juntos de Volks até Lys. Paimon o reconheceu quando Theo atacou Mike."
+    },
+    {
+      "id": "morgana",
+      "sessao": 25,
+      "texto": "Embarcaram juntos, com Corvo, no trem para Krondur. O trem explodiu e os três saíram vivos."
+    },
+    {
+      "id": "kael",
+      "sessao": 51,
+      "texto": "Kael o atravessou pelas costas nas ruínas de Alaria. Mais tarde, Paimon disse que o patrono dos dois podia ser o mesmo."
+    },
+    {
+      "id": "zadrak",
+      "sessao": 56,
+      "texto": "Procuraram uma saída pelos esgotos da torre e descobriram que carregam mais fardos em comum do que admitiam."
+    },
+    {
+      "id": "vesirion",
+      "sessao": 57,
+      "texto": "O rei o interrogou sobre a travessia e já sabia da perseguidora."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "$comment": "Elenco de /personagens. Jogadores vêm de personagens.json e as Filhas de antagonistas.json: aqui só entram os grupos e quem não está nesses dois. membros: id, nome, papel (rótulo curto), nota (caminho no vault), imagem (nome do arquivo no vault; vazio = carta sem retrato), foco (object-position da imagem antiga), mesclar (true se o fundo da imagem é branco: ele some na carta), busto (carta nova, gerada por scripts/cartas.mjs; tem prioridade sobre imagem), desde (sessão em que aparece; o corte de spoiler esconde antes disso), status (ativo | ausente | morto), rotulo, statusDesde (sessão em que o status passou a valer). Página própria: content/fichas/<id>.json.",
+  "grupos": [
+    { "id": "mesa", "nome": "A mesa", "texto": "Quem segura os dados." },
+    { "id": "desconhecido", "nome": "O Desconhecido", "texto": "Sete filhas, o pai delas e um arauto.", "cor": "#131518", "acento": "#a6a29a" },
+    { "id": "exploradores", "nome": "Os Exploradores", "texto": "Moram num dirigível e vão atrás do que some.", "cor": "#1b2127", "acento": "#d9a35b" },
+    { "id": "serentia", "nome": "Gente de Serentia", "texto": "A taverna, a biblioteca e a família que manda.", "cor": "#2e2a1a", "acento": "#e8d49a" },
+    { "id": "rosas", "nome": "Os Rosas Negras", "texto": "Mandavam no submundo de Krondur.", "cor": "#2a0a0e", "acento": "#a3242c" },
+    { "id": "estrada", "nome": "Pela estrada", "texto": "Um rei, uma campeã e gente que cobra pelo que sabe.", "cor": "#1d1e21", "acento": "#b9b3a6" }
+  ],
+  "membros": [
+    { "id": "maestro", "grupo": "desconhecido", "nome": "O Maestro", "papel": "Pai das sete", "nota": "Personagens/Arautos do Desconhecido/Maestro Resonacia.md", "imagem": "", "desde": 5 },
+    { "id": "struude", "grupo": "desconhecido", "nome": "Struude", "papel": "Arauto", "nota": "Personagens/Arautos do Desconhecido/Struude.md", "imagem": "", "desde": 18 },
+
+    { "id": "weisel", "grupo": "exploradores", "nome": "Weisel Albarich", "papel": "Doutor do Cria-Trilhas", "nota": "Personagens/Exploradores/Weisel Albarich.md", "imagem": "Weisel Albarich.jpg", "foco": "50% 4%", "mesclar": true, "desde": 5, "status": "ausente", "rotulo": "Em coma", "statusDesde": 22 },
+    { "id": "mia", "grupo": "exploradores", "nome": "Mia", "papel": "Mecânica", "nota": "Personagens/Exploradores/Mia.md", "imagem": "Mia a mecanica dos exploradores.jpg", "foco": "60% 0%", "mesclar": true, "desde": 5 },
+    { "id": "t-2", "grupo": "exploradores", "nome": "T-2", "papel": "Renascido do Aço", "nota": "Personagens/Exploradores/T-2.md", "imagem": "T-2.jpg", "foco": "55% 0%", "desde": 5 },
+    { "id": "mathew", "grupo": "exploradores", "nome": "Mathew", "papel": "O irmão mais velho", "nota": "Personagens/Exploradores/Mathew.md", "imagem": "Mathew.png", "foco": "50% 0%", "mesclar": true, "desde": 5 },
+    { "id": "eddie", "grupo": "exploradores", "nome": "Eddie", "papel": "Piloto do Cria-Trilhas", "nota": "Personagens/Exploradores/Eddie.md", "imagem": "Eddie.jpg", "foco": "42% 0%", "mesclar": true, "desde": 5 },
+
+    { "id": "seraphina", "grupo": "serentia", "nome": "Seraphina Bluefin", "papel": "Mãe do Mike", "nota": "Personagens/Serentia/Seraphina Bluefin.md", "imagem": "", "busto": "/recortes/cartas/seraphina.webp", "desde": 19 },
+    { "id": "mariah", "grupo": "serentia", "nome": "Capitã Mariah", "papel": "Dama de ferro", "nota": "Personagens/Serentia/Capitã Mariah.md", "imagem": "Capita Mariah.jpg", "foco": "46% 0%", "mesclar": true, "desde": 3 },
+    { "id": "edgar", "grupo": "serentia", "nome": "Edgar Plena Luz", "papel": "Da família regente", "nota": "Personagens/Serentia/Edgar Plena Luz.md", "imagem": "Edgar Plena-Luz.jpg", "foco": "50% 0%", "mesclar": true, "desde": null },
+    { "id": "lucien", "grupo": "serentia", "nome": "Lucien Plena Luz", "papel": "O primogênito", "nota": "Personagens/Serentia/Lucien Plena Luz.md", "imagem": "Lucien Plena-Luz.jpg", "foco": "30% 0%", "desde": 5 },
+    { "id": "karl", "grupo": "serentia", "nome": "Karl Frin Certaynt", "papel": "Magnata das runas", "nota": "Personagens/Serentia/Karl Frin Certaynt.md", "imagem": "Karl Frin Certaynt.jpg", "foco": "48% 30%", "desde": 8 },
+    { "id": "marcus", "grupo": "serentia", "nome": "Marcus", "papel": "Professor da A.D.E", "nota": "Personagens/ADE/Marcus.md", "imagem": "Professor Marcus.jpg", "foco": "50% 0%", "mesclar": true, "desde": 13 },
+    { "id": "rycard", "grupo": "serentia", "nome": "Rycard", "papel": "Dono da taverna", "nota": "Personagens/Serentia/Rycard.md", "imagem": "Rycard o dono da taverna do sol nascente.jpg", "foco": "46% 0%", "desde": 1 },
+    { "id": "luca", "grupo": "serentia", "nome": "Luca", "papel": "Filho do Rycard", "nota": "Personagens/Serentia/Luca.md", "imagem": "Luca.jpg", "foco": "36% 0%", "desde": 1 },
+    { "id": "melissa", "grupo": "serentia", "nome": "Melissa", "papel": "Alquimista", "nota": "Personagens/Serentia/Melissa.md", "imagem": "Melissa.jpg", "foco": "55% 0%", "desde": 3 },
+    { "id": "wilhen", "grupo": "serentia", "nome": "Wilhen", "papel": "Bibliotecário-mor", "nota": "Personagens/Serentia/Wilhen.md", "imagem": "Wilhen o bibliotecario-mor.jpg", "foco": "50% 0%", "desde": 5 },
+
+    { "id": "eris", "grupo": "rosas", "nome": "Eris Blair", "papel": "Uma das cabeças", "nota": "Personagens/Rosas Negras/Eris Blair.md", "imagem": "", "desde": 66, "status": "morto", "statusDesde": 69 },
+    { "id": "mordaem", "grupo": "rosas", "nome": "Dr. Kael Mordaem", "curto": "Mordaem", "papel": "O doutor de Velmort", "nota": "Personagens/Dr. Kael Mordaem.md", "imagem": "", "desde": 63, "status": "morto", "statusDesde": 71 },
+    { "id": "oros", "grupo": "rosas", "nome": "Oros", "papel": "Dois sabres roxos", "nota": "Personagens/Rosas Negras/Oros.md", "imagem": "", "desde": 42, "status": "morto", "statusDesde": 71 },
+    { "id": "kromo", "grupo": "rosas", "nome": "Kromo Kraus", "papel": "O representante", "nota": "Personagens/Kromo Kraus.md", "imagem": "", "desde": 44, "status": "morto", "statusDesde": 45 },
+
+    { "id": "theo", "grupo": "estrada", "nome": "Theo", "papel": "Perseguidor", "nota": "Personagens/Perseguidores/Theo.md", "imagem": "Theo.jpg", "foco": "58% 0%", "desde": 4 },
+    { "id": "natasha", "grupo": "estrada", "nome": "Natasha", "papel": "Chefe do Theo", "nota": "Personagens/Natasha.md", "imagem": "", "desde": 48 },
+    { "id": "silver", "grupo": "estrada", "nome": "Silver", "papel": "Grande Campeã", "nota": "Personagens/Silver.md", "imagem": "", "desde": 21 },
+    { "id": "vesirion", "grupo": "estrada", "nome": "Rei Vesirion", "papel": "Rei de Mirlana", "nota": "Personagens/Rei Vesirion.md", "imagem": "", "desde": 57 },
+    { "id": "albedo", "grupo": "estrada", "nome": "Albedo", "papel": "Informante de Krondur", "nota": "Personagens/Albedo.md", "imagem": "", "desde": 29 },
+    { "id": "dama-do-lago", "grupo": "estrada", "nome": "Dama do Lago", "curto": "Dama do Lago", "papel": "Aparece em sonhos", "nota": "Personagens/Dama do Lago.md", "imagem": "", "desde": 45 }
+  ]
+}
