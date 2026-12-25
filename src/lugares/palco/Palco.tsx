@@ -9,7 +9,7 @@ import { Figuras } from './Figuras';
 import { luz } from './luz';
 import { Nave } from './Nave';
 import { PILARES, RAIO_PILAR, Ronda } from './Ronda';
-import { ARTE, carregarSala, QUARTO, type Sala } from './sala';
+import { ARTE, carregarSala, QUADRO, QUARTO, type Sala } from './sala';
 
 /** Move a câmera e as luzes. É o único lugar que lê a rolagem e o mouse. */
 function Regente({ paredes, climas, aoAprontar }: { paredes: Sala[]; climas: NomeClima[]; aoAprontar: () => void }) {
@@ -42,7 +42,7 @@ function Regente({ paredes, climas, aoAprontar }: { paredes: Sala[]; climas: Nom
     const virado = MathUtils.smoothstep(Math.abs(volta(aux.giro)), 0.1, 0.8);
 
     // a arte cobre a altura da tela; numa tela muito larga, cobre a largura. Em pé, a nave fica no meio
-    const escala = Math.max(h / ARTE.h, w / (ARTE.w * 2.5)) * ARTE.f;
+    const escala = Math.max(h / QUADRO.h, w / QUADRO.w) * ARTE.f;
     const cx = MathUtils.lerp(emPe ? 0.5 : 0.62, 0.5, virado);
     const hy = MathUtils.lerp(c.horizonte, 0.27, virado) + (emPe ? 0.17 * (1 - virado) : 0);
     const perto = 0.05;
@@ -67,7 +67,7 @@ function Regente({ paredes, climas, aoAprontar }: { paredes: Sala[]; climas: Nom
     aux.local.copy(camera.position).applyAxisAngle(aux.eixo, lado * QUARTO);
     aux.alvo.copy(aux.dir).applyAxisAngle(aux.eixo, lado * QUARTO);
     const alem = parede.toque(aux.local, aux.alvo) * 0.88;
-    const nave = 2.3 - 0.78 * Math.max(c.vulto, c.sonata) - 0.95 * Math.max(c.orbe, c.almas) - c.passo;
+    const nave = 2.3 - 1.02 * Math.max(c.vulto, c.sonata) - 0.95 * Math.max(c.orbe, c.almas) - c.passo;
     let limite = MathUtils.lerp(nave, 1.05, virado);
     if (PILARES.some((p) => Math.abs(volta(p - rumo)) < 0.13)) limite = Math.min(limite, MathUtils.lerp(nave, RAIO_PILAR - 0.2, virado));
     aux.alvo.copy(aux.dir).multiplyScalar(Math.min(alem, Math.max(0.35, limite))).add(camera.position);

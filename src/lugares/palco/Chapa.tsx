@@ -7,7 +7,7 @@ import { degrausGLSL, luz, luzGLSL } from './luz';
 import { ARTE, noMundo, QUARTO, type Sala } from './sala';
 
 /** O vão do vitral, em pixels da malha de parede-1: o meio, a meia largura, onde o arco começa a fechar, o pé, e o sol pintado no vidro. */
-const VAO = { x: 367.5, meia: 114, ombro: 592, topo: 412, pe: 1028, sol: 838, z: 2.16 };
+const VAO = { x: 767.5, meia: 161, ombro: 396, topo: 214, pe: 820, sol: 562, z: 2.1 };
 const ALTO = VAO.pe - VAO.topo;
 const M = VAO.z / ARTE.f; // pixel da malha -> mundo
 
@@ -120,7 +120,7 @@ export function Chapa({ sala }: { sala: Sala }) {
       mFeixe: new ShaderMaterial({
         vertexShader: verticeFeixe,
         fragmentShader: fragFeixe,
-        uniforms: { uT: luz.uT, uTela: luz.uTela, uDe: luz.uSolEm, uAte: { value: new Vector3() }, uMeia: { value: 86 * M }, uFeixe: { value: 0 } },
+        uniforms: { uT: luz.uT, uTela: luz.uTela, uDe: luz.uSolEm, uAte: { value: new Vector3() }, uMeia: { value: 110 * M }, uFeixe: { value: 0 } },
         transparent: true,
         depthTest: false,
         depthWrite: false,
@@ -158,7 +158,8 @@ export function Chapa({ sala }: { sala: Sala }) {
   });
   return (
     <>
-      <mesh ref={chapa} geometry={geo} material={m} position={meio} rotation-y={-QUARTO} renderOrder={1} />
+      {/* sem descarte por quadro: no aquecimento a câmera olha para outra parede, e o shader só compilaria na chegada (100 ms parado) */}
+      <mesh ref={chapa} geometry={geo} material={m} position={meio} rotation-y={-QUARTO} frustumCulled={false} renderOrder={1} />
       <mesh ref={feixe} geometry={faixa} material={mFeixe} frustumCulled={false} renderOrder={10} />
     </>
   );

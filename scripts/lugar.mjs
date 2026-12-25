@@ -1,52 +1,83 @@
 #!/usr/bin/env node
 /**
- * Transforma a arte de um lugar (vault) numa sala em 3D onde a câmera entra: /lugares/<id>.
- * Uso: node scripts/lugar.mjs <id> [--debug <png>]
+ * Transforma as pinturas de um lugar (vault) numa sala em 3D onde a câmera entra: /lugares/<id>.
+ * Uso: node scripts/lugar.mjs <id> [--debug <jpg>]     (--debug: a profundidade medida ao lado de cada pintura)
  *
  * Saída em public/lugares/<id>/:
- *  - cor.webp   a arte em tinta e aguada: ampliada, alisada em manchas e com as linhas refeitas a nanquim.
- *               É o que deixa imagem pequena (736 px) aguentar tela cheia, e todo lugar com a mesma mão.
- *  - malha.bin  a profundidade da cena, medida à mão em LUGARES: o ponto de fuga, as paredes, o chão, o teto e as peças
- *               soltas (o órgão, a escada). Cabeçalho de 8 Uint16 (ver gravarMalha) e, por vértice, 1/z em Uint16.
- *  - parede-N.webp e malha-N.bin   o que se vê ao virar para a direita (1), para trás (2) e para a esquerda (3).
- *  - os objetos da cena (recortes de outras artes do vault), quando o lugar tem.
+ *  - cor.webp e parede-1 a 3   as quatro pinturas: de frente, à direita, atrás e à esquerda. Já nascem em nanquim (scripts/gerar.mjs).
+ *  - malha.bin e malha-1 a 3   a profundidade de cada uma, medida à mão em LUGARES: o ponto de fuga, as paredes, o chão com a
+ *                              escada, o teto e as peças que saltam (o órgão, a balaustrada). Por vértice, 1/z em Uint16.
+ *  - vulto.webp e os objetos da cena (recortes de outras artes do vault), quando o lugar tem.
  *
- * A sala vale para quem olha do ponto de vista do pintor: z = 1 é a borda da imagem. Para os lados a arte se repete espelhada.
+ * A sala vale para quem olha do ponto de vista do pintor. z = 1 é onde a parede do lado cruza `parede` px a partir do meio.
  */
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import * as compor from './lib/paredes.mjs';
-import { A as ALTO, L as LARGO, skrarag } from './lib/skrarag.mjs';
 
 const MESA = 'vault/Imagens/Mesa/';
-/** medidas em pixels da arte original */
+const GERADAS = 'vault/Imagens/Geradas/';
+/** a balaustrada, o pilarete com o sol e a mureta que fecham a frente dos dois lados. `x`: onde o pilarete começa; `pe`: onde ele acaba */
+const frente = (x, pe) =>
+  [(v) => v, (v) => 1536 - v].flatMap((m) => [
+    { z: 1.12, fixo: true, borda: 8, pontos: [[236, 830], [x, 830], [x - 60, 945], [236, 945]].map(([a, b]) => [m(a), b]) },
+    { z: 1.2, borda: 6, pontos: [[x, 762], [x + 52, 762], [x + 52, pe], [x, pe]].map(([a, b]) => [m(a), b]) },
+  ]);
 const LUGARES = {
   igreja: {
-    arte: 'A igreja de solis.jpg',
-    fuga: [368, 677],
-    /** meia largura da nave na borda da imagem, altura do teto, z do fundo; chão: [y, z] num ponto conhecido */
-    parede: 368,
-    teto: 1280,
-    fundo: 2.7,
-    chao: [850, 1.6],
-    pecas: [
-      // o órgão, pendurado no meio da nave
-      { z: 2.05, borda: 10, pontos: [[368, 284], [392, 318], [425, 372], [440, 412], [462, 440], [464, 566], [414, 562], [404, 512], [330, 512], [312, 560], [270, 562], [270, 440], [288, 408], [310, 372], [344, 318]] },
-      // o altar e as cortinas
-      { z: 2.3, borda: 14, pontos: [[262, 652], [474, 652], [470, 690], [446, 760], [440, 796], [296, 796], [288, 760], [266, 690]] },
-      // os pilares da escada e os bancos da frente
-      { z: 1.36, borda: 6, pontos: [[232, 806], [276, 806], [282, 920], [226, 920]] },
-      { z: 1.36, borda: 6, pontos: [[468, 806], [506, 806], [512, 920], [462, 920]] },
-      // os balcões, que avançam sobre a nave
-      { z: 0.92, borda: 26, pontos: [[-80, 52], [0, 56], [70, 72], [104, 120], [96, 172], [0, 176], [-80, 180]] },
-      { z: 1.3, borda: 22, pontos: [[60, 188], [130, 200], [148, 262], [110, 300], [50, 288]] },
-      { z: 0.92, borda: 26, pontos: [[816, 34], [736, 40], [660, 84], [622, 130], [640, 184], [736, 176], [816, 180]] },
-      { z: 1.3, borda: 22, pontos: [[676, 190], [606, 206], [584, 262], [628, 306], [690, 284]] },
+    /** medidas em pixels das pinturas (1536×1024). Todas têm a mesma moldura e o mesmo horizonte */
+    fuga: [768, 700],
+    /** até onde a parede do lado chega em z = 1 (px a partir do meio) e altura do teto */
+    parede: 506,
+    teto: 1250,
+    /** na ordem de quem vira para a direita. fundo: z da parede do fundo; chao: [y, z] de perto para longe, com a escada no meio */
+    paredes: [
+      {
+        arte: 'igreja-de-solis-o-orgao.png',
+        fundo: 2.7,
+        chao: [[1024, 0.852], [945, 1.126], [858, 1.3], [822, 1.75], [797, 2.2]],
+        pecas: [
+          // o órgão, pendurado no meio da nave
+          { z: 1.95, borda: 12, pontos: [[768, 190], [800, 262], [850, 300], [905, 350], [922, 400], [922, 545], [880, 612], [845, 590], [820, 520], [768, 545], [716, 520], [691, 590], [656, 612], [614, 545], [614, 400], [631, 350], [686, 300], [736, 262]] },
+          { z: 2.25, borda: 10, pontos: [[768, 640], [845, 690], [895, 740], [895, 822], [641, 822], [641, 740], [691, 690]] },
+          ...frente(488, 880),
+        ],
+      },
+      {
+        arte: 'igreja-de-solis-o-vitral.png',
+        fundo: 2.2,
+        chao: [[1024, 0.852], [942, 1.126], [873, 1.32], [850, 1.8], [822, 2.1]],
+        // o vidro fica de pé, num plano só: é nele que a chapa encosta
+        longe: { z: 2.2, borda: 16, pontos: [[590, 836], [590, 380], [625, 300], [690, 225], [768, 170], [846, 225], [911, 300], [946, 380], [946, 836]] },
+        pecas: frente(552, 905),
+      },
+      {
+        arte: 'igreja-de-solis-a-porta.png',
+        fundo: 1.95,
+        chao: [[1024, 0.852], [945, 1.126], [880, 1.85]],
+        // a cidade fica longe: é o que mais anda quando a cabeça se mexe
+        longe: { z: 3.1, borda: 14, pontos: [[676, 436], [860, 436], [860, 868], [676, 868]] },
+        pecas: [
+          { z: 1.6, borda: 10, pontos: [[610, 432], [678, 458], [678, 880], [610, 880]] },
+          { z: 1.6, borda: 10, pontos: [[926, 432], [858, 458], [858, 880], [926, 880]] },
+          ...frente(490, 925),
+        ],
+      },
+      {
+        arte: 'igreja-de-solis-a-capela.png',
+        fundo: 2.9,
+        chao: [[1024, 0.852], [940, 1.126], [858, 1.3], [772, 2.2], [738, 2.6]],
+        pecas: [
+          { z: 1.12, fixo: true, borda: 8, pontos: [[236, 806], [530, 806], [530, 786], [588, 786], [588, 812], [684, 812], [684, 942], [236, 942]] },
+          { z: 1.12, fixo: true, borda: 8, pontos: [[1300, 806], [1006, 806], [1006, 786], [948, 786], [948, 812], [852, 812], [852, 942], [1300, 942]] },
+          { z: 1.12, borda: 6, pontos: [[534, 672], [560, 650], [586, 672], [570, 786], [550, 786]] },
+          { z: 1.12, borda: 6, pontos: [[950, 672], [976, 650], [1002, 672], [986, 786], [966, 786]] },
+        ],
+      },
     ],
-    vulto: true,
-    /** o que se vê ao virar: à direita, atrás e à esquerda (scripts/lib/paredes.mjs) */
-    paredes: [{ tipo: 'vitral', janela: 'A cupula do sol.jpg' }, { tipo: 'porta', janela: 'A cupula do sol.jpg' }, { tipo: 'altar' }],
+    /** olhos: a caixa das fendas da máscara, x, y, largura, altura */
+    vulto: { arte: 'skrarag-de-pe-na-igreja.png', olhos: [470, 335, 84, 90] },
     objetos: [
       { id: 'orbe', arte: 'Orbe verde.png', largura: 360, circulo: [271, 282, 198] },
       { id: 'pedra', arte: 'Fragmento do Tenebriun.jpg', largura: 300, pontos: [[280, 30], [292, 60], [330, 150], [372, 238], [414, 306], [416, 344], [388, 392], [318, 486], [292, 513], [272, 512], [236, 462], [188, 400], [146, 330], [150, 310], [180, 262], [206, 200], [246, 100], [268, 42]] },
@@ -69,7 +100,7 @@ const smooth = (a, b, x) => {
   const t = clamp((x - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
-const { width: W, height: H } = await sharp(MESA + L.arte).metadata();
+const [W, H] = [1536, 1024]; // todas as pinturas saem do gerador neste tamanho
 
 // ---------------------------------------------------------------- a arte em tinta
 /** Kuwahara: cada ponto vira a média do quadrante mais liso em volta. Some o ruído, ficam manchas de aguada. */
@@ -152,14 +183,8 @@ async function tinta(arquivo, w, h, { cor = 0.8 } = {}) {
   return sharp(out, { raw: { width: w, height: h, channels: 3 } });
 }
 
-const ESCALA = Math.min(2, 1472 / W);
-const [cw, ch] = [Math.round(W * ESCALA), Math.round(H * ESCALA)];
-const cor = await tinta(MESA + L.arte, cw, ch);
-await cor.clone().webp({ quality: 82, smartSubsample: true }).toFile(`${saida}/cor.webp`);
-
 // ---------------------------------------------------------------- a sala
-const PASSO = 5;
-const MARGEM = Math.round((W * 0.75) / PASSO) * PASSO; // quanto a sala continua para cada lado, espelhada
+const PASSO = 6;
 
 /** distância com sinal até um polígono (positiva dentro) */
 function dentro(pts, x, y) {
@@ -175,56 +200,38 @@ function dentro(pts, x, y) {
   }
   return sim ? d : -d;
 }
-const chaoK = L.chao[1] * (L.chao[0] - L.fuga[1]);
-/** 1/z da sala vazia: paredes, chão, teto e fundo, com os cantos arredondados como numa abóbada */
-function sala(x, y) {
-  const lado = Math.abs(x - L.fuga[0]) / L.parede;
-  const alto = y < L.fuga[1] ? (L.fuga[1] - y) / L.teto : (y - L.fuga[1]) / chaoK;
-  const p = y < L.fuga[1] ? 5 : 12;
-  return (lado ** p + alto ** p + (1 / L.fundo) ** p) ** (1 / p);
+/** 1/z do chão: em linha reta entre os pontos medidos, e zero no horizonte */
+function chaoEm(pontos, y) {
+  const pts = [...pontos, [L.fuga[1], Infinity]];
+  let i = 0;
+  while (i < pts.length - 2 && y < pts[i + 1][0]) i++;
+  const [[y0, z0], [y1, z1]] = [pts[i], pts[i + 1]];
+  return 1 / z0 + ((1 / z1 - 1 / z0) * (y - y0)) / (y1 - y0);
 }
-/** 1/z num ponto da arte, com as peças soltas */
-function campo(x, y) {
-  let d = sala(x, y);
-  // as peças também se repetem no espelho, com a mesma folga em relação à parede
-  const ex = x < 0 ? -x : x > W ? 2 * W - x : x;
-  for (const p of L.pecas) {
-    const k = smooth(0, p.borda, dentro(p.pontos, ex, y));
-    if (!k) continue;
-    const alvo = ex === x ? 1 / p.z : (d * (1 / p.z)) / sala(ex, y);
-    d += (Math.max(d, alvo) - d) * k;
+/** 1/z num ponto da pintura: paredes, chão, teto e fundo, com os cantos arredondados como numa abóbada; `longe` achata ou afasta um vão, e as peças saltam */
+function campo(p, x, y) {
+  const lado = Math.abs(x - L.fuga[0]) / L.parede;
+  const acima = y < L.fuga[1];
+  const alto = acima ? (L.fuga[1] - y) / L.teto : chaoEm(p.chao, y);
+  const e = 5 + 7 * smooth(L.fuga[1] - 90, L.fuga[1] + 30, y); // a abóbada é redonda, o rodapé é quina
+  let d = (lado ** e + alto ** e + (1 / p.fundo) ** e) ** (1 / e);
+  if (p.longe) d += (1 / p.longe.z - d) * smooth(0, p.longe.borda, dentro(p.longe.pontos, x, y));
+  for (const q of p.pecas) {
+    const k = smooth(0, q.borda, dentro(q.pontos, x, y));
+    if (k) d += ((q.fixo ? 1 / q.z : Math.max(d, 1 / q.z)) - d) * k; // fixo: muro reto, que não acompanha a curva da sala
   }
   return d;
 }
-/** Cabeçalho: colunas, linhas, passo, margem, largura e altura da arte, ponto de fuga. Depois, 1/z por vértice. */
-async function gravarMalha(arquivo, { w, h, fx, fy, passo }, fundo) {
-  const nx = Math.round((w + MARGEM * 2) / passo) + 1;
-  const ny = Math.round(h / passo) + 1;
-  const malha = new Uint16Array(8 + nx * ny);
-  malha.set([nx, ny, passo, MARGEM, w, h, fx, fy]);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) malha[8 + j * nx + i] = Math.round(clamp(fundo(i * passo - MARGEM, j * passo) / 4) * 65535);
-  await fs.writeFile(`${saida}/${arquivo}`, Buffer.from(malha.buffer));
-  return { malha, nx, ny };
-}
-const { malha, nx, ny } = await gravarMalha('malha.bin', { w: W, h: H, fx: L.fuga[0], fy: L.fuga[1], passo: PASSO }, campo);
-
-// ---------------------------------------------------------------- as paredes em volta: 1 à direita, 2 atrás, 3 à esquerda
-await Promise.all(
-  (L.paredes ?? []).map(async (p, i) => {
-    const c = await compor[p.tipo](MESA + L.arte, p.janela && MESA + p.janela, cw, L.fuga[1]);
-    const mapa = await tinta(c.png, c.w, c.h);
-    await mapa.webp({ quality: 80, smartSubsample: true }).toFile(`${saida}/parede-${i + 1}.webp`);
-    // a parede é a arte dobrada: a profundidade de cada ponto é a do lugar de onde ele veio
-    const k = (c.k * W) / cw;
-    const [w, h, fy] = [W, Math.round((c.h * W) / cw), Math.round((c.horizonte * W) / cw)];
-    await gravarMalha(`malha-${i + 1}.bin`, { w, h, fx: w / 2, fy, passo: 8 }, (x, y) => {
-      const d = campo(c.dobra + (c.sinal * Math.abs(x - w / 2)) / k, y / k);
-      if (!c.painel) return d;
-      // o arco do fundo fica de pé, num plano só
-      const [meia, topo, base] = c.painel.map((v) => (v * W) / cw);
-      const t = smooth(0, 14, Math.min(meia - Math.abs(x - w / 2), y - topo, base - y));
-      return d + (1 / 2.35 - d) * t;
-    });
+const [nx, ny] = [W / PASSO + 1, Math.floor(H / PASSO) + 1];
+const malhas = await Promise.all(
+  L.paredes.map(async (p, n) => {
+    // Cabeçalho: colunas, linhas, passo, margem, largura e altura da pintura, ponto de fuga. Depois, 1/z por vértice
+    const malha = new Uint16Array(8 + nx * ny);
+    malha.set([nx, ny, PASSO, 0, W, H, ...L.fuga]);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) malha[8 + j * nx + i] = Math.round(clamp(campo(p, i * PASSO, j * PASSO) / 4) * 65535);
+    await fs.writeFile(`${saida}/malha${n ? `-${n}` : ''}.bin`, Buffer.from(malha.buffer));
+    await sharp(GERADAS + p.arte).resize(W, H, { fit: 'fill' }).webp({ quality: 84, smartSubsample: true }).toFile(`${saida}/${n ? `parede-${n}` : 'cor'}.webp`);
+    return malha;
   }),
 );
 
@@ -240,28 +247,38 @@ for (const o of L.objetos ?? []) {
 
 // ---------------------------------------------------------------- quem estava lá dentro
 if (L.vulto) {
-  // vermelho = mapa de luz, verde = olhos, alfa = silhueta. O leve borrão de aguada junta as peças
-  const d = skrarag();
-  const canal = (svg, borra) => sharp(svg).blur(borra).extractChannel(3).raw().toBuffer();
-  const [figura, corpo, olhos] = await Promise.all([sharp(d.figura).flatten({ background: '#000' }).blur(0.7).removeAlpha().extractChannel(0).raw().toBuffer(), canal(d.corpo, 0.8), canal(d.olhos, 1)]);
-  const px = Buffer.alloc(LARGO * ALTO * 4);
-  for (let i = 0; i < LARGO * ALTO; i++) {
-    px[i * 4] = figura[i];
-    px[i * 4 + 1] = olhos[i];
-    px[i * 4 + 3] = corpo[i];
+  // vermelho = mapa de luz, verde = olhos, alfa = silhueta. A cor da pintura não vai: quem ilumina é a sala
+  const recorte = path.join(await fs.mkdtemp('/tmp/lugar-'), 'vulto.webp');
+  execFileSync(process.execPath, ['scripts/recortar.mjs', GERADAS + L.vulto.arte, recorte, '30', '--fino', '--ilhas=0.00001'], { stdio: ['ignore', 'ignore', 'inherit'] });
+  const { data, info } = await sharp(recorte).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const [ox, oy, ol, oa] = L.vulto.olhos;
+  for (let i = 0; i < info.width * info.height; i++) {
+    const l = (data[i * 4] * 0.3 + data[i * 4 + 1] * 0.59 + data[i * 4 + 2] * 0.11) / 255;
+    const [x, y] = [i % info.width, Math.floor(i / info.width)];
+    const olho = x >= ox && x < ox + ol && y >= oy && y < oy + oa ? smooth(0.62, 0.9, l) : 0;
+    data[i * 4] = Math.round(smooth(0.12, 0.6, l) * (1 - olho) * 255);
+    data[i * 4 + 1] = Math.round(olho * 255);
+    data[i * 4 + 2] = 0;
   }
-  await sharp(px, { raw: { width: LARGO, height: ALTO, channels: 4 } }).resize({ width: 640 }).webp({ quality: 84, alphaQuality: 90, exact: true }).toFile(`${saida}/vulto.webp`);
+  await fs.rm(path.dirname(recorte), { recursive: true });
+  // de longe as fendas somem: elas engordam um pouco, com um halo curto
+  const fendas = Buffer.alloc(info.width * info.height);
+  for (let i = 0; i < fendas.length; i++) fendas[i] = data[i * 4 + 1];
+  const gordas = await sharp(fendas, { raw: { width: info.width, height: info.height, channels: 1 } }).blur(3).linear(2.6, 0).toColourspace('b-w').raw().toBuffer();
+  for (let i = 0; i < fendas.length; i++) data[i * 4 + 1] = Math.max(fendas[i], gordas[i]);
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).resize({ width: 640 }).webp({ quality: 84, alphaQuality: 90, exact: true }).toFile(`${saida}/vulto.webp`);
 }
 
 const iDebug = resto.indexOf('--debug');
 if (iDebug >= 0) {
-  const px = Buffer.alloc(nx * ny);
-  for (let k = 0; k < px.length; k++) px[k] = clamp((malha[8 + k] / 65535) * 4 * 0.6) * 255;
-  const prof = await sharp(px, { raw: { width: nx, height: ny, channels: 1 } }).resize(nx * 3, ny * 3).toColourspace('srgb').png().toBuffer();
-  const obj = await Promise.all((L.objetos ?? []).map(async (o, i) => ({ input: await sharp(`${saida}/${o.id}.webp`).resize(190, 190, { fit: 'inside' }).png().toBuffer(), left: 20 + i * 200, top: ny * 3 + 10 })));
-  await sharp({ create: { width: nx * 3 + 900, height: ny * 3 + 200, channels: 3, background: '#6b6760' } })
-    .composite([{ input: prof, left: 0, top: 0 }, { input: await cor.clone().png().toBuffer().then((b) => sharp(b).resize({ height: ny * 3 + 200, width: 900, fit: 'inside' }).toBuffer()), left: nx * 3, top: 0 }, ...obj])
-    .jpeg({ quality: 90 })
-    .toFile(path.resolve(resto[iDebug + 1]));
+  // a profundidade de cada parede ao lado da pintura
+  const cel = [];
+  for (const [n, malha] of malhas.entries()) {
+    const px = Buffer.alloc(nx * ny);
+    for (let k = 0; k < px.length; k++) px[k] = clamp((malha[8 + k] / 65535) * 4 * 0.75) * 255;
+    const prof = await sharp(px, { raw: { width: nx, height: ny, channels: 1 } }).resize(768, 512, { fit: 'fill' }).toColourspace('srgb').png().toBuffer();
+    cel.push({ input: prof, left: (n % 2) * 1536, top: (n >> 1) * 512 }, { input: await sharp(GERADAS + L.paredes[n].arte).resize(768, 512).png().toBuffer(), left: (n % 2) * 1536 + 768, top: (n >> 1) * 512 });
+  }
+  await sharp({ create: { width: 3072, height: 1024, channels: 3, background: '#6b6760' } }).composite(cel).jpeg({ quality: 90 }).toFile(path.resolve(resto[iDebug + 1]));
 }
 for (const f of await fs.readdir(saida)) console.log(f, Math.round((await fs.stat(`${saida}/${f}`)).size / 1024) + ' KB');

@@ -23,8 +23,8 @@ void main(){
   vec3 cor=texture2D(uCor,vUv).rgb;
   float l=dot(cor,L);
   // o próprio desenho dá o relevo miúdo: o que é claro salta, o que é escuro afunda
-  float gx=dot(texture2D(uCor,vUv+vec2(.0022,0.)).rgb,L)-l;
-  float gy=dot(texture2D(uCor,vUv+vec2(0.,.0018)).rgb,L)-l;
+  float gx=dot(texture2D(uCor,vUv+vec2(.00105,0.)).rgb,L)-l;
+  float gy=dot(texture2D(uCor,vUv+vec2(0.,.0016)).rgb,L)-l;
   vec3 n=normalize(normalize(vN)*(gl_FrontFacing?1.:-1.)-vec3(gx,gy,0.)*2.6);
   vec3 a=cor*cor;
   // sol: entra por cima e desce pela nave
