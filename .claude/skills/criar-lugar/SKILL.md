@@ -5,7 +5,7 @@ description: Cria ou ajusta um lugar em que se entra (/lugares/:id) no padrão d
 
 # Criar um lugar
 
-O padrão foi aprovado pelo usuário na Igreja de Solis (dezembro de 2026). Leia antes `docs/CONTEUDO.md` (seção Lugares) e `docs/ESTILO.md` (de "O lampião na mão" a "Uma vela por noite"). Texto do site: skill `escrever-texto`.
+O padrão foi aprovado pelo usuário na Igreja de Solis (dezembro de 2026). A Taverna do Sol Nascente é a segunda casa, e o modelo de sala com luz própria. Leia antes `docs/CONTEUDO.md` (seção Lugares) e `docs/ESTILO.md` (de "O lampião na mão" a "Uma vela por noite"). Texto do site: skill `escrever-texto`.
 
 ## O padrão, em sete regras
 1. **Quatro pinturas, uma por parede.** `cor.webp` é a de frente; `parede-1`, `-2` e `-3` são direita, atrás e esquerda. Cada uma é uma malha com relevo (1/z medido à mão), com o horizonte na mesma altura.
@@ -14,7 +14,7 @@ O padrão foi aprovado pelo usuário na Igreja de Solis (dezembro de 2026). Leia
 4. **De noite é escuro de verdade.** O lampião é o mouse ou o dedo. Uma cor de brilho por cena, no máximo.
 5. **Figura tem tamanho de gente.** Pés em `CHAO`, sombra no chão, altura pensada contra a escada e o órgão (Sonata: 0,32 no alto da escada; o Skrarag, que é um monstro, 1,08, e 70% disso na tela em pé). Figura grande demais flutua e estraga o tamanho da sala. Para ela crescer na tela, chegue a câmera (`passo`), não aumente a escala.
 6. **Virou, o texto sai.** Rolar traz o olhar de volta. Cada cena pode esconder algo atrás de quem olha.
-7. **A última cena vira sozinha para outra parede** (`vira` no clima) e dá um gesto a quem visita. Na igreja é a chapa do vitral (`palco/Chapa.tsx` + `Cupula.tsx`): fecha durante o giro, o clique abre, o sol entra em degraus pela sala inteira e queima uma palavra do texto. Fica tudo na mesma sala: nada de seção nova embaixo.
+7. **A última cena vira sozinha para outra parede** (`vira` no clima) e dá um gesto a quem visita. Na igreja é a chapa do vitral (`igreja/Chapa.tsx` + `Cupula.tsx`): fecha durante o giro, o clique abre, o sol entra em degraus pela sala inteira e queima uma palavra do texto. Na taverna são sete cordas (`taverna/Cordas.tsx` + `Alaude.tsx`): cada nota acende um lampião e a sétima traz o sol. Lugar novo, gesto novo. Fica tudo na mesma sala: nada de seção nova embaixo.
 
 ## Fatos primeiro
 - Levante no vault o que houve ali e em que sessão. Cena = um evento de `content/linha-do-tempo.json`.
@@ -32,14 +32,18 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 
 ## Montar
 1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura e teto do lugar; em cada parede, `chao` (pares `[y, z]`), `fundo`, `pecas` que saltam, `longe` (o que se vê pela porta ou janela) e `fixo` para parede reta que entortou. `node scripts/lugar.mjs <id> --debug /tmp/x.jpg` mostra a profundidade ao lado de cada pintura.
-2. No segundo lugar, tire o que hoje é da igreja para um arquivo por lugar: `ARTE` e `CHAO` (`palco/sala.ts`), velas e olhos (`Brilhos.tsx`), figuras (`Figuras.tsx`), o vão do vitral (`VAO`, em `Chapa.tsx`) e `CEU` (`Palco.tsx`).
-3. Climas em `palco/estado.ts` (tudo número, a rolagem mistura), som de cada um em `LUGAR` (`src/lib/audio.ts`).
+2. `src/lugares/<id>/index.tsx` com a `Casa` (`casas.ts`): `climas`, `velas`, `coluna` (a que o pilar veste; `quadrada` para poste), `livre`, `Dentro`, `Fim`, `icone` e `selo`. Registre em `casas`. Nada do lugar entra em `palco/`.
+3. Climas partem de `NADA` (tudo número, a rolagem mistura), som de cada um em `LUGAR.<id>` (`src/lib/audio.ts`). Sala com fogo próprio: `fogos`, `vidros` e `rua` em `LUGARES` geram a máscara, e `lampioes` na casa a liga.
 4. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
 
 ## Regras que evitam retrabalho
 - O estado de quadro mora em `cena` (`palco/estado.ts`) e é escrito pelo `Regente`. React só sabe da cena ativa, da parede e da chapa.
 - Tudo é desenhado uma vez atrás da porta fechada (`cena.aquecendo`). Peça nova que nasce invisível precisa entrar nessa conta e levar `frustumCulled={false}`: fora do quadro o three.js não a desenha, e o shader compila na chegada (a chapa parava 130 ms).
 - Halo e feixe não testam profundidade (`depthTest: false`), senão uma coluna os corta com linha reta.
+- Coisa perto (lampião do poste) ao lado de parede longe rasga quando a câmera entra. Emende numa rampa que caiba numa peça de madeira ou pedra (`beira`, em `scripts/lugar.mjs`) e segure o `passo` em torno de 0,4 na parede que tiver isso; `recua` negativo devolve a distância no celular.
+- O que pende na frente de um vão (`longe`) precisa de peça própria no plano do vão, senão entorta no giro.
+- Gesto de passar a mão: a sala balança com o mouse, então guarde de que lado da coisa a mão está, em vez de cruzar só o trajeto. Teste com dedo de verdade (`Input.dispatchTouchEvent`), não só com o mouse.
+- `Array.map` com o mesmo objeto repetido divide o estado entre todos: as sete cordas já tiveram a mesma ponta.
 - Pedaço de parede vizinha atravessando pilar: ajuste o `discard` de `Nave.tsx`.
 - Texto sobre arte clara leva sombra própria.
 - Na tela em pé o texto fica embaixo e a faixa das paredes em cima: figura e brilho moram entre os dois.
@@ -50,8 +54,8 @@ Uma cena a cada 1,25 tela de rolagem (cena `n` em 900 px de altura: `scrollpx:n*
 node scripts/dev/shot.mjs http://localhost:5173/lugares/igreja /tmp/x --gpu --vsync --size 1440x900 --steps "wait:6000;scrollpx:4500;move:1050,480;wait:2200;shot;key:ArrowRight;wait:1300;shot"
 ```
 - Cada cena de frente, cada parede em pelo menos duas luzes, o meio do giro (é onde a quina aparece) e a última cena antes e depois do gesto. Em 1440×900 e 390×844, olhando as imagens.
-- Também: 1366×640, 2560×1080, movimento reduzido, corte de spoiler baixo (`localStorage` `selderom:spoiler`), toque, teclado e arrasto por cima do que é clicável.
-- FPS com a skill `otimizar`, uma medição por vez: parado, girando, rolando tudo. A referência da igreja é 60, com no máximo dois quadros acima de 25 ms na rolagem inteira.
+- Também: 1366×640, 2560×1080, movimento reduzido, corte de spoiler baixo (`localStorage` `selderom:spoiler` = `{"state":{"cutoff":4},"version":0}`), toque, teclado e arrasto por cima do que é clicável.
+- FPS com a skill `otimizar`, uma medição por vez: parado, girando, rolando tudo. A referência das duas casas é 60, com no máximo dois quadros acima de 25 ms na rolagem inteira.
 
 ## Ao terminar
 Atualize `docs/CONTEUDO.md` e `docs/SPEC.md`, diga o que é provisório e o que foi inventado, com o caminho das capturas.

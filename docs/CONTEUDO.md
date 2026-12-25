@@ -45,7 +45,7 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 ## Lugares (`/lugares/:id`)
 `content/lugares.json`. Editar texto, ordem ou quem estava lá é só no JSON:
 - `cenas[].evento` é o id em `linha-do-tempo.json`, e a sessão dele decide o corte de spoiler. `com` são ids de personagem. `depois` é a frase que só vale a partir de outra sessão.
-- `clima` é uma das luzes de `src/lugares/palco/estado.ts`; o som de cada uma fica em `LUGAR`, em `src/lib/audio.ts`.
+- `clima` é uma das luzes do lugar (`climas`, em `src/lugares/<id>/index.tsx`); o som de cada uma fica em `LUGAR.<id>`, em `src/lib/audio.ts`.
 - Nome que a mesa só ouviu depois não entra na cena anterior (o monstro da igreja não é chamado de Skrarag: Paimon só deixa escapar na S019).
 
 - `paredes` dá nome ao que se vê de frente, à direita, atrás e à esquerda (aparece na faixa "olhar em volta").
@@ -53,17 +53,25 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 **A sala é redonda** (o truque das casas de Ocarina of Time e da torre de Spirit Tracks): quatro pinturas em volta de quem olha, `cor.webp` e `parede-1` a `parede-3.webp`, cada uma com a sua malha. Um anel de oito pilares 3D (`palco/Ronda.tsx`) fica entre quem olha e as pinturas: ao girar, o pilar corre mais que a parede, e é isso que faz a curva. Cada par de pilares esconde a quina entre duas pinturas, então as bordas delas não precisam bater. O giro mora em `cena.giro` (`src/lugares/Volta.tsx`), e rolar para outra cena traz o olhar de volta à nave.
 - As quatro pinturas da igreja são de 25/12/2026 (`igreja-de-solis-o-orgao`, `-o-vitral`, `-a-porta` e `-a-capela`, 1536×1024), todas com o mesmo ponto de fuga (768, 700). Vão inteiras para o site, sem filtro. O Skrarag também é pintura (`skrarag-de-pe-na-igreja`): o corpo dele abaixo do peito e o que há em cada parede são criação nossa, aceita pelo usuário, não fato do vault.
 - Em `LUGARES.igreja` (`scripts/lugar.mjs`), cada parede diz `chao` (pares `[y da pintura, z]`, do pé da tela ao fundo), `fundo`, `pecas` que saltam e `longe` (o que se vê por uma abertura vai para trás e fica plano). `fixo: true` impede que uma parede reta entorte. Balaústre e pilar de escada saem de `frente(x, pé)`.
-- O chão tem dois andares: `CHAO` embaixo e `NAVE` no alto da escada (`palco/sala.ts`). Figura no alto usa `NAVE`.
-- `cupula` (opcional) é a última cena: a sala vira para o vitral, e a chapa que o cobre abre no clique. `queima` é o pedaço do `texto` que o sol queima. A forma do vão está medida em `VAO` (`palco/Chapa.tsx`), sobre a pintura do vitral: trocou a pintura, meça de novo.
+- O chão da igreja tem dois andares: `CHAO` embaixo (`palco/sala.ts`) e `NAVE` no alto da escada (`igreja/Figuras.tsx`). Figura no alto usa `NAVE`.
+- `fim` é a última cena, com o gesto de cada casa: `titulo`, `texto`, `rotulo` (a palavra na fila de velas) e o que o componente dela pede. Na igreja a sala vira para o vitral e a chapa abre no clique; `queima` é o pedaço do `texto` que o sol queima, e a forma do vão está em `VAO` (`igreja/Chapa.tsx`), medida sobre a pintura: trocou a pintura, meça de novo.
 - A luz do lampião, das velas e do sol cai em degraus, como em Wind Waker (`degrausGLSL`, em `palco/luz.ts`). O degrau é só na luz: cortar a pintura em tons vira camuflagem.
+
+**Cada casa no seu arquivo.** O palco (`src/lugares/palco/`) não sabe em que lugar está. O que muda de um para outro é uma `Casa` (`src/lugares/casas.ts`): climas, velas, coluna que o pilar veste, até onde a mão alcança, o que há dentro (`Dentro`), a última cena (`Fim`) e o selo da porta.
+
+**Taverna do Sol Nascente** (`src/lugares/taverna/`, 25/12/2026; pinturas `taverna-do-sol-nascente-a-janela`, `-o-balcao`, `-a-porta` e `-a-lareira`, ponto de fuga (768, 632)):
+- Ela tem luz própria. `lampioes` na casa liga a máscara `luz-n.webp`, que `scripts/lugar.mjs` tira de `fogos` (chama, no vermelho) e `vidros` e `rua` (claridade de fora, no verde). De noite o vidro escurece e o fogo fica. Os sete lampiões do lustre acendem um por um (`uLustre`).
+- Fim: sete cordas do lustre ao alaúde (`Cordas.tsx` desenha, `Alaude.tsx` escuta a mão, `cordas.ts` guarda o estado). Cada nota acende um lampião. Com os sete, o sol nasce e `cena.desvio` vira a sala para a janela, enquanto `cena.recuo` afasta a câmera.
+- O corte de spoiler vale para as folhas do mural (S005) e para a frase das filhas no fim (`fim.depois`).
+- Criação nossa, ainda sem o sim do usuário: o que há em cada parede, o palco e o alaúde, as folhas com a melodia no mural, o par de olhos na rua (S004), Rycard como o taverneiro da S004 e o sol que deu nome à casa. Na S004 a nota do vault diz que Annatar leva Mike, mas quem narra a sessão é Paimon: o site segue a sessão.
 
 **Lugar novo** (passo a passo e armadilhas na skill `criar-lugar`):
 1. A arte precisa ser de dentro, de frente e com um ponto de fuga claro. Peça as quatro em 1536×1024, com o mesmo ponto de fuga.
 2. Descreva a profundidade em `LUGARES` (`scripts/lugar.mjs`): ponto de fuga, paredes, chão, fundo e as peças que saltam. `node scripts/lugar.mjs <id> --debug /tmp/x.png` mostra o mapa de profundidade.
-3. As medidas da arte em `src/lugares/palco/sala.ts`, e as figuras e velas em `Figuras.tsx` e `Brilhos.tsx`, ainda são as da igreja: no segundo lugar, passe isso para um arquivo por lugar.
+3. Crie `src/lugares/<id>/index.tsx` com a `Casa` dele e registre em `casas.ts`. A taverna é o modelo de sala com luz própria; a igreja, o de sala escura.
 4. Cenas em `lugares.json` e `"lugar": "<id>"` no pino de `content/mapa.json` (é o que faz aparecer o "Entrar").
 
-**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa.
+**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa. As salas redondas 02 a 07 já têm as quatro paredes: a taverna está montada; quartel, biblioteca, palácio, Melissa e Cria-Trilhas esperam.
 - `img_principal`: a sala vazia vista da porta, de frente. É a `arte` do lugar em `scripts/lugar.mjs`.
 - `img_sec`: uma coisa só, em fundo liso, que o lampião acha lá dentro. Recorte com `scripts/recortar.mjs`.
 - O que está em "Inventado por mim" no prompt não é fato do vault: confirme com o usuário antes de escrever no site.
