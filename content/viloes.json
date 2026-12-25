@@ -1,5 +1,5 @@
 {
-  "$comment": "Páginas de vilão (/personagens/<id>). papel = o que a mesa viu antes de saber quem era; tinta = depois do nome. linha: evento é um id de linha-do-tempo.json (sessão, título e corte de spoiler vêm de lá) e com é quem o vault cita ali. fim = a última cena; morte pinta o losango de sangue. ficou = o que sobrou, com quem está (id) e a sessão em que se soube. abertura não passa pelo corte: nada revelado depois da sessão em que a pessoa aparece. nota = índice da nota das Filhas que toca. duasCaras = só para quem viveu com dois nomes e dois rostos (Elise e Sonata): troca o topo pela lâmina; rosto = [x, y] do rosto na arte, de 0 a 1, para os dois caírem no mesmo ponto.",
+  "$comment": "Páginas de vilão (/personagens/<id>). papel = o que a mesa viu antes de saber quem era; tinta = depois do nome. linha: evento é um id de linha-do-tempo.json (sessão, título e corte de spoiler vêm de lá) e com é quem o vault cita ali. fim = a última cena; morte pinta o losango de sangue. ficou = o que sobrou, com quem está (id) e a sessão em que se soube. abertura não passa pelo corte: nada revelado depois da sessão em que a pessoa aparece. nota = índice da nota das Filhas que toca. fecho = a segunda imagem (uma ou duas), em pé no papel que fecha a página; aparece com a cena final. duasCaras = só para quem viveu com dois nomes e dois rostos (Elise e Sonata): troca o topo pela lâmina; rosto = [x, y] do rosto na arte, de 0 a 1, para os dois caírem no mesmo ponto.",
   "viloes": [
     {
       "id": "sonata",
@@ -42,7 +42,11 @@
         {"id": "struude", "nome": "A pedra negra", "sessao": 18, "texto": "Um mascarado a pegou e foi embora. Era Struude, e a pedra era um pedaço do Tenebriun."},
         {"id": "seraphina", "nome": "O lampião", "sessao": 19, "texto": "Estava cheio de almas. A Deusa da Luz o abriu, e uma delas era a mãe do Mike."}
       ],
-      "eco": {"frase": "Sonata caiu, mas sua música não se perdeu.", "de": "Struude, no caderno"}
+      "eco": {"frase": "Sonata caiu, mas sua música não se perdeu.", "de": "Struude, no caderno"},
+      "fecho": [
+        {"src": "/recortes/elise/pose.webp", "alt": "Elise em pé, de caderno no braço, com uma brasa subindo da mão aberta"},
+        {"src": "/recortes/sonata/pose.webp", "alt": "Sonata apoiada no florete, com a mão na aba do chapéu"}
+      ]
     },
     {
       "id": "resonance",
@@ -50,6 +54,7 @@
       "nota": 1,
       "arte": {"src": "/recortes/filhas/resonance.webp", "brilho": "/recortes/filhas/resonance-brilho.webp", "alt": "Resonance de vestido escuro, cercada de olhos vermelhos", "altura": 122, "x": 69},
       "abertura": "Irmã de Sonata. Entrou no fim da última luta do segundo arco e matou quem tinha devorado a estrela. De que lado está, ninguém sabe.",
+      "fecho": [{"src": "/recortes/resonance/pose.webp", "alt": "Resonance de cabeça baixa, com um lírio nas mãos e os olhos dos galhos quase todos fechados"}],
       "titulo": "Chegou no último compasso",
       "sub": "Uma noite só. É tudo o que a mesa tem dela.",
       "lados": ["Uma mulher", "Resonance"],

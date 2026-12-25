@@ -57,6 +57,152 @@
   height: calc(var(--h) * 1%);
   translate: -50% 0;
 }
+/* ============ A outra imagem da pessoa: espera na beira e troca em três rasgos (Troca.tsx) ============ */
+.np-outra {
+  position: absolute;
+  right: 1.2vw;
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bone-dim);
+  cursor: pointer;
+  animation: np-sobe 0.9s var(--ease-out) 0.5s backwards;
+}
+.np-outra span {
+  max-width: 6.2em;
+  padding-bottom: 0.5em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12rem;
+  line-height: 1.12;
+  text-align: right;
+  text-shadow: 0 0 12px var(--ink), 0 1px 3px var(--ink);
+  text-wrap: balance;
+  transition: color 0.3s;
+}
+.np-outra img {
+  height: 25vh;
+  margin-right: -1vh;
+  opacity: 0.72;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.5s var(--ease-out),
+    opacity 0.3s;
+  animation: np-chega 0.6s var(--ease-out) backwards;
+}
+@keyframes np-chega {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.np-outra:is(:hover, :focus-visible) {
+  color: var(--bone);
+}
+.np-outra:is(:hover, :focus-visible) img {
+  opacity: 1;
+  transform: scale(1.07);
+}
+.np-figura.tem-outra {
+  cursor: pointer;
+}
+.np-rasgos {
+  --sobra: 40%;
+  position: absolute;
+  inset: -30vh calc(var(--sobra) * -1) 0;
+}
+.np-rasgo {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--i) * 100% / 3);
+  width: calc(100% / 3);
+  transform: skewX(-12deg);
+}
+/* o fio de luz na borda de cada rasgo */
+.np-rasgo::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 2px;
+  background: linear-gradient(transparent 12%, var(--bone) 45%, transparent 92%);
+  transform-origin: 50% 100%;
+  animation: np-fio 0.78s linear calc(var(--i) * 0.09s) both;
+}
+.np-rasgo:last-child::after {
+  display: none;
+}
+@keyframes np-fio {
+  from {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  45% {
+    transform: none;
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* a janela e o miolo andam a mesma distância em sentidos contrários */
+.np-vao {
+  position: absolute;
+  inset: 0 -1px 0 0;
+  overflow: hidden;
+  animation: np-sobe-tudo var(--tempo) both;
+}
+.np-contra {
+  position: absolute;
+  inset: 0 1px 0 0;
+  animation: np-desce-tudo var(--tempo) both;
+}
+.np-vao,
+.np-contra {
+  --tempo: 0.72s cubic-bezier(0.7, 0, 0.18, 1) calc(var(--i) * 0.09s);
+  will-change: transform;
+}
+.is-nova,
+.is-nova .np-contra {
+  animation-name: np-entra;
+}
+.is-nova {
+  --de: 100%;
+}
+.is-nova .np-contra {
+  --de: -100%;
+}
+@keyframes np-sobe-tudo {
+  to {
+    transform: translateY(-100%);
+  }
+}
+@keyframes np-desce-tudo {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes np-entra {
+  from {
+    transform: translateY(var(--de));
+  }
+}
+/* desfaz a inclinação do rasgo: a imagem fica em pé e no lugar exato da que está parada */
+.np-plano {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--i) * -100%);
+  width: 300%;
+  transform: skewX(12deg);
+  transform-origin: calc((var(--i) + 0.5) * 100% / 3) 50%;
+}
+.is-recorte .np-plano img {
+  left: calc(50% + var(--x) * 1% / 1.8);
+  height: calc(var(--h) * (100% - 30vh) / 100);
+}
+
 .is-antiga .np-janela {
   /* 1px a menos: a imagem escapava do escurecido na borda fracionada */
   clip-path: polygon(0 var(--inc), calc(100% - 1px) 0, calc(100% - 1px) 100%, 0 100%);
@@ -116,10 +262,10 @@
   font-size: 1.1rem;
   color: var(--bone-dim);
 }
-.st-ausente .np-figura img {
+.st-ausente :is(.np-figura, .np-outra) img {
   filter: saturate(0.4) brightness(0.85);
 }
-.st-morto .np-figura img {
+.st-morto :is(.np-figura, .np-outra) img {
   filter: sepia(0.7) saturate(0.6) brightness(0.8);
 }
 .st-morto .np-lado h1 {
@@ -424,6 +570,22 @@ a.tr-rosto:hover .tr-moldura > span {
   .np-palco {
     display: block;
     min-height: 0;
+  }
+  /* o nome sobe sobre a base do retrato: ela espera acima dele */
+  .np-outra {
+    right: 3vw;
+    bottom: 9.4vh;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 6px;
+  }
+  .np-outra span {
+    padding: 0;
+    font-size: 1rem;
+    text-align: center;
+  }
+  .np-outra img {
+    height: 17vh;
   }
   .np-retrato {
     --inc: 11vw;

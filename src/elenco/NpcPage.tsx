@@ -11,6 +11,7 @@ import { avisarChegada } from './passagem';
 import { useProfundidade } from './profundidade';
 import { Tear, type Encontro } from './Tear';
 import { Topo } from './Topo';
+import { Troca } from './Troca';
 import { Vizinhos } from './Vizinhos';
 import './elenco.css';
 import './npc.css';
@@ -120,6 +121,8 @@ function Retrato({ f, ficha, index }: { f: Figurante; ficha: FichaNpc; index: Si
             ))}
             <span data-prof="-6">{inicial}</span>
           </div>
+        ) : ficha.recorte && ficha.outra ? (
+          <Troca nome={f.nome} fotos={[ficha.recorte, ficha.outra]} />
         ) : (
           src && (
             <div className="np-figura" data-prof={ficha.recorte ? 12 : 8}>

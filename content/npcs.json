@@ -1,11 +1,12 @@
 {
-  "$comment": "Página curta de quem não joga (/personagens/:id). Nome, papel, situação e arte antiga vêm de elenco.json. abertura = uma a três frases, sem nada que a pessoa só descubra depois da sessão em que o NPC aparece. cor/acento = opcional, da paleta (sem eles vale a cor do grupo em elenco.json). recorte = arte nova em corpo inteiro (altura em % da moldura, x em % a partir do meio). encontros: evento = id em linha-do-tempo.json (sessão e título vêm de lá, e o corte de spoiler também); texto = o que o NPC fez ali; com = ids de quem estava com ele e é citado no vault. Cada nome em com vira um fio até o rosto da pessoa.",
+  "$comment": "Página curta de quem não joga (/personagens/:id). Nome, papel, situação e arte antiga vêm de elenco.json. abertura = uma a três frases, sem nada que a pessoa só descubra depois da sessão em que o NPC aparece. cor/acento = opcional, da paleta (sem eles vale a cor do grupo em elenco.json). recorte = arte nova em corpo inteiro (altura em % da moldura, x em % a partir do meio). outra = a segunda arte, com as mesmas medidas: fica pequena ao lado e troca de lugar com a primeira no clique. encontros: evento = id em linha-do-tempo.json (sessão e título vêm de lá, e o corte de spoiler também); texto = o que o NPC fez ali; com = ids de quem estava com ele e é citado no vault. Cada nome em com vira um fio até o rosto da pessoa.",
   "npcs": [
     {
       "id": "seraphina",
       "cor": "#0d2240",
       "acento": "#7fb4ff",
       "recorte": {"src": "/recortes/seraphina/figura.webp", "altura": 112, "x": 0},
+      "outra": { "src": "/recortes/seraphina/pose.webp", "altura": 108, "x": 0 },
       "abertura": "Levava a Lys o peixe da família. De uma dessas viagens não voltou, e nas barracas ninguém a tinha visto. Depois disso, o filho só a ouviu uma vez.",
       "encontros": [
         {"evento": "nasce-mike", "com": ["mike"], "texto": "Filho dela e de Jonathan, o pescador. Ele puxava a rede, ela vendia."},
@@ -19,6 +20,7 @@
       "cor": "#2a0a0e",
       "acento": "#a3242c",
       "recorte": { "src": "/recortes/theo/figura.webp", "altura": 118, "x": 0 },
+      "outra": { "src": "/recortes/theo/pose.webp", "altura": 112, "x": 0 },
       "abertura": "Vinte e três anos, cabelo branco, quase nenhuma palavra. Caça o que vem do Desconhecido e, quando sobra tempo, gente com a cabeça a prêmio. Chamam-no de assassino carmesim. A ficha dele não tem um crime sequer.",
       "encontros": [
         {"evento": "a-ameaca-a-paimon", "com": ["elise", "mike", "paimon"], "texto": "Sai das sombras e ataca Mike. Paimon o reconhece: vieram na mesma carroça até Lys."},
@@ -44,6 +46,7 @@
     {
       "id": "weisel",
       "recorte": { "src": "/recortes/weisel/figura.webp", "altura": 108, "x": 0 },
+      "outra": { "src": "/recortes/weisel/pose.webp", "altura": 110, "x": 2 },
       "abertura": "Doutor da A.D.E. Fuma e bebe mais do que devia e estuda o Desconhecido. Foi ele quem primeiro ouviu música nos desaparecimentos.",
       "encontros": [
         {"evento": "mia-e-weisel", "com": ["mia"], "texto": "Conhece Mia numa das viagens dela e sobe a bordo do Cria-Trilhas."},
@@ -56,6 +59,7 @@
     {
       "id": "mia",
       "recorte": { "src": "/recortes/mia/figura.webp", "altura": 112, "x": 0 },
+      "outra": { "src": "/recortes/mia/pose.webp", "altura": 110, "x": -2 },
       "abertura": "Filha de explorador. Quando não restava mais ninguém no grupo, ela continuou voando sozinha e aprendeu mecânica para o dirigível não cair.",
       "encontros": [
         {"evento": "mia-e-weisel", "com": ["weisel"], "texto": "Numa das viagens conhece o doutor, e ele sobe a bordo."},
@@ -67,6 +71,7 @@
     {
       "id": "t-2",
       "recorte": { "src": "/recortes/t-2/figura.webp", "altura": 118, "x": 0 },
+      "outra": { "src": "/recortes/t-2/pose.webp", "altura": 108, "x": 0 },
       "abertura": "Dois metros e meio de aço e nenhuma lembrança. O nome é o código que estava escrito na armadura. Procura quem foi.",
       "encontros": [
         {"evento": "o-resgate-de-t-2", "com": ["mia", "mathew"], "texto": "Mia o tira do fundo de um rio. Depois ele salva Mathew de uns bandidos, e os irmãos entram na tripulação."},
@@ -79,6 +84,7 @@
     {
       "id": "mathew",
       "recorte": { "src": "/recortes/mathew/figura.webp", "altura": 112, "x": -8 },
+      "outra": { "src": "/recortes/mathew/pose.webp", "altura": 110, "x": -3 },
       "abertura": "Órfão das ruas de Mime, cabeça quente, capaz de comprar briga com qualquer um. É o irmão mais velho, mas o responsável é o outro.",
       "encontros": [
         {"evento": "o-resgate-de-t-2", "com": ["t-2", "eddie"], "texto": "T‑2 o salva de uns bandidos em Mime. É assim que ele e Eddie entram na tripulação."},
@@ -91,6 +97,7 @@
     {
       "id": "eddie",
       "recorte": { "src": "/recortes/eddie/figura.webp", "altura": 112, "x": 0 },
+      "outra": { "src": "/recortes/eddie/pose.webp", "altura": 110, "x": 0 },
       "abertura": "Aprendeu a pilotar em dois meses, com um condutor que depois foi embora. O Cria-Trilhas o convenceu a sair de Mime sem mais nenhuma pergunta.",
       "encontros": [
         {"evento": "o-resgate-de-t-2", "com": ["mathew", "t-2", "mia"], "texto": "T‑2 salva o irmão dele em Mime, e os dois sobem a bordo. O leme fica com Eddie."},
@@ -100,6 +107,7 @@
     {
       "id": "mariah",
       "recorte": { "src": "/recortes/mariah/figura.webp", "altura": 114, "x": -6 },
+      "outra": { "src": "/recortes/mariah/pose.webp", "altura": 112, "x": -1 },
       "abertura": "Capitã muito cedo, e ninguém percebe a idade quando ela fala de trabalho. Quem atacou uma base dela voltou para casa chamando-a de Dama de Ferro.",
       "encontros": [
         {"evento": "a-casa-vigiada", "com": ["mike", "elise", "melissa"], "texto": "Mike conduz a conversa. Foi ela quem contratou Elise, e é ela quem manda o grupo à loja de Melissa."}
@@ -108,6 +116,7 @@
     {
       "id": "edgar",
       "recorte": { "src": "/recortes/edgar/figura.webp", "altura": 110, "x": -4 },
+      "outra": { "src": "/recortes/edgar/pose.webp", "altura": 110, "x": 0 },
       "abertura": "Pai de Sophie, que governa, e de Lucien, que fala pouco. Tem um olho sempre aberto para conspiração e greve. A mesa ainda não cruzou com ele.",
       "encontros": [
         {"evento": "regencia-de-sophie", "com": ["lucien"], "texto": "Criou os filhos para servir. Sophie governa Serentia enquanto a Deusa está ausente."}
@@ -116,6 +125,7 @@
     {
       "id": "lucien",
       "recorte": { "src": "/recortes/lucien/figura.webp", "altura": 112, "x": -5 },
+      "outra": { "src": "/recortes/lucien/pose.webp", "altura": 110, "x": -2 },
       "abertura": "Apresentado como o “primogênito” dos Plena-Luz, com aspas que ninguém explica. Fala pouco, luta bem e sabe montar uma guerra.",
       "encontros": [
         {"evento": "regencia-de-sophie", "com": ["edgar"], "texto": "Sophie, a irmã, governa Serentia enquanto a Deusa está ausente."},
@@ -125,6 +135,7 @@
     {
       "id": "karl",
       "recorte": { "src": "/recortes/karl/figura.webp", "altura": 112, "x": 0 },
+      "outra": { "src": "/recortes/karl/pose.webp", "altura": 110, "x": 0 },
       "abertura": "Dono do comércio de runas do mundo inteiro, e ainda nem fez trinta. As dele são as melhores. O preço também.",
       "encontros": [
         {"evento": "karl-theo-e-t-2", "com": [], "texto": "Toma o comércio de runas ainda jovem e faz dele um monopólio que atende todas as nações."},
@@ -136,6 +147,7 @@
     {
       "id": "marcus",
       "recorte": { "src": "/recortes/marcus/figura.webp", "altura": 112, "x": 0 },
+      "outra": { "src": "/recortes/marcus/pose.webp", "altura": 110, "x": -3 },
       "abertura": "Professor da A.D.E. Estuda como o frio preserva a vida. Fala por enigmas, irrita quem ouve, e a resposta costuma servir.",
       "encontros": [
         {"evento": "a-constelacao-de-lys", "com": ["ophilia", "mike"], "texto": "Um enigma de leão, morcego, Sol e Lua. No fim, ele manda procurar o Palácio da Alvorada antes das cinco da tarde. Mike compra um relógio."}
@@ -153,6 +165,7 @@
     {
       "id": "luca",
       "recorte": { "src": "/recortes/luca/figura.webp", "altura": 112, "x": 0 },
+      "outra": { "src": "/recortes/luca/pose.webp", "altura": 110, "x": -2 },
       "abertura": "Serve as mesas do pai e fala pouco. Tem os olhos roxos. Sai com moças que estão de olho na herança e some antes do café.",
       "encontros": [
         {"evento": "a-primeira-taverna", "com": ["bhalin", "rycard"], "texto": "A taverna é dele e do pai. Foi ali que Bhalin entrou com fome."}
@@ -169,6 +182,7 @@
     {
       "id": "wilhen",
       "recorte": { "src": "/recortes/wilhen/figura.webp", "altura": 112, "x": 0 },
+      "outra": { "src": "/recortes/wilhen/pose.webp", "altura": 110, "x": 0 },
       "abertura": "Cuida da biblioteca de Lys, dos prazos e dos horários. Ranzinza. Pouca gente gosta dele, e ninguém discute o trabalho.",
       "encontros": [
         {"evento": "a-melodia-de-weisel", "com": ["weisel"], "texto": "Weisel manda o grupo falar com ele. O que respondeu, ninguém anotou."},

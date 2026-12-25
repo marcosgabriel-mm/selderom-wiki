@@ -99,11 +99,16 @@ export function VilaoPage({ v }: { v: FichaVilao }) {
             </ul>
           </section>
         )}
-        {v.eco && cena(v.fim.evento, corte) && (
-          <blockquote className="vl-eco">
-            <p>{v.eco.frase}</p>
-            <cite>{v.eco.de}</cite>
-          </blockquote>
+        {(v.eco || v.fecho) && cena(v.fim.evento, corte) && (
+          <section className={`vl-eco${v.fecho ? ` tem-fecho de-${v.fecho.length}` : ''}`}>
+            {v.eco && (
+              <blockquote>
+                <p>{v.eco.frase}</p>
+                <cite>{v.eco.de}</cite>
+              </blockquote>
+            )}
+            {v.fecho?.map((x) => <img key={x.src} src={x.src} alt={x.alt} width={1024} height={1536} loading="lazy" draggable={false} />)}
+          </section>
         )}
       </main>
       <Vizinhos f={f} />
