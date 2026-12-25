@@ -16,5 +16,8 @@ Checklist:
 5. Texto: skill `escrever-texto`.
 6. Valide: `node scripts/dev/shot.mjs http://localhost:5173/ /tmp/p --steps "wait:5500;enter;scrollpx:<y>;wait:1800;shot"` — a seção de jogadores começa depois do hero e das Filhas; calcule `y` com `document.getElementById('jogadores').offsetTop + i*innerHeight*1.1 + 300`.
 
+## Página própria e carta do elenco
+Carta em `/personagens` e página em `/personagens/<id>`: passos em `docs/CONTEUDO.md` → "Personagens". Modelo de quem joga: `content/fichas/mike.json`. NPC tem a página curta, em `content/npcs.json` (modelos: `seraphina` com arte nova, `theo` com arte antiga, `silver` sem arte). Vilão (O Desconhecido e Rosas Negras) tem a página de papel e tinta, em `content/viloes.json` (modelos: `resonance` com arte, `struude` sem arte, `sonata` para quem viveu com duas caras).
+
 ## Filha do Maestro (`content/antagonistas.json`)
 `revelado` e `morto` **só com confirmação do usuário**. `imagem` pode ser a real mesmo se não revelada (o site pinta de preto). `recorte` (prioridade sobre `imagem`) e `brilho` vêm de `node scripts/filhas.mjs <pasta>`: acrescente a filha na tabela `FILHAS` do script com o tratamento certo (`silhueta`, `fundo` ou `luz`). O retrato fica de pé sobre um espelho d'água com reflexo; a morta dissolve em cinza, mas o reflexo dela continua inteiro. `epigrafe` = uma frase do cronista. A ordem define a nota da escala (Dó, Ré, Mi…) e a posição no retrato.
