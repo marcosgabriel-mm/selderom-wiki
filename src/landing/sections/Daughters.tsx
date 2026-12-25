@@ -3,23 +3,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { SiteIndex } from '../../lib/content-types';
 import { music } from '../../lib/audio';
+import { extenso, maiuscula } from '../../lib/extenso';
 import { antagonistas, personagens, type Filha } from '../data';
 import { mediaFor, noteIdFromPath } from '../media';
 import { live } from '../store';
 import { Dissolve } from './Dissolve';
 
 const SOLFEJO = ['Dó', 'Ré', 'Mi', 'Fá', 'Sol', 'Lá', 'Si'];
-const EXTENSO = ['nenhum', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
 
 /** título do fundo do mergulho, contado dos dados: "Nove nomes. Cinco ainda respondem." */
 function chamada() {
   const n = personagens.length;
   const vivos = personagens.filter((p) => p.status === 'ativo').length;
-  const num = (x: number) => EXTENSO[x] ?? String(x);
-  const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-  if (vivos === n) return `${cap(num(n))} nomes. Todos ainda respondem.`;
-  if (vivos === 1) return `${cap(num(n))} nomes. Só um ainda responde.`;
-  return `${cap(num(n))} nomes. ${cap(num(vivos))} ainda respondem.`;
+  if (vivos === n) return `${maiuscula(extenso(n))} nomes. Todos ainda respondem.`;
+  if (vivos === 1) return `${maiuscula(extenso(n))} nomes. Só um ainda responde.`;
+  return `${maiuscula(extenso(n))} nomes. ${maiuscula(extenso(vivos))} ainda respondem.`;
 }
 
 /** telas de scroll do mergulho no espelho d'água, no fim da seção (ponte para os jogadores) */
