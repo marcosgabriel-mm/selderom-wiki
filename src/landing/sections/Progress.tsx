@@ -1,5 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { quadroDe } from "../../artes/dados";
+import { Quadro } from "../../artes/Quadro";
 import { personagens, progresso, type Personagem } from "../data";
 
 /** sessão → personagens que chegaram nela (a noite fica acesa na cor de quem chegou) */
@@ -55,15 +57,10 @@ export function Progress() {
 
   return (
     <section id="progresso" className="progresso">
-      {/* a tela do último jogador encolhendo até a noite em que ele chegou (Players.tsx conduz) */}
-      <div
-        className="progresso-noite"
-        aria-hidden
-        style={{
-          ["--pc" as string]: ULTIMO.cor,
-          ["--pa" as string]: ULTIMO.corAcento,
-        }}
-      />
+      {/* o quadro do grupo encolhendo até a noite em que o último chegou (Grupo.tsx conduz) */}
+      <div className="progresso-noite" aria-hidden style={{ ["--pa" as string]: ULTIMO.corAcento }}>
+        <Quadro q={quadroDe("sorvine")} enfeite />
+      </div>
       <header className="sec-head">
         <p className="eyebrow">Progresso da história</p>
         <h2>Setenta e duas noites à mesa, e a marca ainda não tem nome.</h2>

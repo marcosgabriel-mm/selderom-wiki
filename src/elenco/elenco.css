@@ -392,6 +392,7 @@ a.ct:focus-visible .ct-solta {
     gap: 14px;
   }
   /* no celular o cabeçalho fica com o essencial; o resto está na landing */
+  .el-nav a[href='/personagens'] + a[href='/artes'],
   .el-nav a[href='/linha-do-tempo'],
   .el-nav a[href='/mapa'] {
     display: none;
