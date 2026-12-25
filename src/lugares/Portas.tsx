@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'react';
+
+const TABUAS = [0, 78, 160, 236, 322, 408];
+const RAIOS = Array.from({ length: 13 }, (_, i) => (i / 12 + 0.5) * Math.PI);
+
+/** Uma folha da porta. O sol entalhado fica metade em cada uma e se parte quando elas abrem. */
+function Folha({ lado }: { lado: 'esq' | 'dir' }) {
+  return (
+    <div className={`lg-folha is-${lado}`}>
+      <svg viewBox="0 0 500 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden>
+        <rect width="500" height="1000" className="pt-fundo" />
+        {TABUAS.map((x, i) => (
+          <g key={x}>
+            <rect x={x} width={(TABUAS[i + 1] ?? 500) - x} height="1000" className={i % 2 ? 'pt-tabua' : 'pt-tabua is-b'} />
+            <path d={`M${x} 0C${x + 3} 260 ${x - 3} 540 ${x + 1} 1000`} className="pt-fresta" />
+            <path d={`M${x + 24} ${90 + i * 37}c8 90 -7 170 4 ${240 + i * 21}M${x + 50} ${520 - i * 22}c-7 120 6 200 -2 330`} className="pt-veio" />
+          </g>
+        ))}
+        {[236, 742].map((y) => (
+          <g key={y}>
+            <path d={`M0 ${y - 26}H400q34 0 58 26q-24 26 -58 26H0Z`} className="pt-ferro" />
+            {[60, 160, 260, 360].map((x) => (
+              <circle key={x} cx={x} cy={y} r="7" className="pt-cravo" />
+            ))}
+          </g>
+        ))}
+        <g transform="translate(500 470)">
+          <circle r="196" className="pt-disco" />
+          <circle r="178" className="pt-linha" />
+          {RAIOS.map((a, i) => {
+            const longe = i % 2 ? 150 : 172;
+            const [s, c] = [Math.sin(a), Math.cos(a)];
+            const p = (r: number, desvio: number) => `${(c * r - s * desvio).toFixed(1)} ${(s * r + c * desvio).toFixed(1)}`;
+            return <path key={a} d={`M${p(84, -11)}L${p(longe, 0)}L${p(84, 11)}Z`} className="pt-raio" />;
+          })}
+          <circle r="74" className="pt-ferro" />
+          <circle r="52" className="pt-linha" />
+        </g>
+        <g transform="translate(452 700)">
+          <circle r="17" className="pt-ferro" />
+          <circle cy="34" r="31" className="pt-argola" />
+        </g>
+      </svg>
+    </div>
+  );
+}
+
+/** As portas da igreja: fechadas enquanto a sala se ergue, abrem quando há o que ver. */
+export function Portas({ aberta, nome }: { aberta: boolean; nome: string }) {
+  const [saiu, setSaiu] = useState(false);
+  useEffect(() => {
+    if (!aberta) return;
+    const t = setTimeout(() => setSaiu(true), 2600);
+    return () => clearTimeout(t);
+  }, [aberta]);
+  if (saiu) return null;
+  return (
+    <div className={`lg-portas${aberta ? ' is-aberta' : ''}`} role="status" aria-label={aberta ? undefined : `Abrindo ${nome}`}>
+      <i className="lg-luzporta" />
+      <Folha lado="esq" />
+      <Folha lado="dir" />
+      <i className="lg-fresta" />
+    </div>
+  );
+}

@@ -1,0 +1,68 @@
+{
+  "$comment": "Lugares em que dá para entrar (/lugares/:id). A sala 3D sai de `node scripts/lugar.mjs <id>`. Cada cena usa um evento de content/linha-do-tempo.json (é ele que o corte de spoiler lê), um clima de src/lugares/palco/estado.ts e os ids de quem estava lá. Como criar um lugar: docs/CONTEUDO.md.",
+  "lugares": [
+    {
+      "id": "igreja",
+      "nome": "Igreja de Solis",
+      "onde": "Lys, Serentia",
+      "nota": "Historia/Serentia/A Igreja de Solis.md",
+      "mapa": "serentia",
+      "abertura": "O templo maior de Serentia, feito para parecer o sol por dentro.",
+      "aberturaDepois": { "sessao": 15, "texto": "Houve uma noite em que ele ficou no escuro." },
+      "cenas": [
+        {
+          "evento": "a-primeira-taverna",
+          "clima": "dia",
+          "titulo": "Vieram perguntar por Elise",
+          "texto": "Mike, Kael, Bhalin e Annatar entram atrás de uma informação.",
+          "depois": { "sessao": 3, "texto": "Quando voltam, um acólito conta quem contratou Elise: a capitã Mariah." },
+          "com": ["mike", "kael", "bhalin", "annatar"]
+        },
+        {
+          "evento": "o-cerco-a-igreja",
+          "clima": "noite",
+          "titulo": "Uma estátua os espera",
+          "texto": "A cidade lá fora está em ruínas. Aqui dentro, no escuro, uma coisa enorme está de pé e não se mexe.",
+          "com": ["ophilia", "mike", "annatar", "paimon"],
+          "dica": "O lampião está com você."
+        },
+        {
+          "evento": "skrarag",
+          "clima": "luta",
+          "titulo": "Lá fora é pior",
+          "texto": "Annatar corre para a porta. Há monstros demais na rua, e o grupo volta para lutar. Ophilia cai, depois Mike. Os outros chegam no meio da luta, e Bhalin mantém todo mundo de pé.",
+          "com": ["annatar", "ophilia", "mike", "paimon", "kael", "bhalin", "mathew", "t-2"]
+        },
+        {
+          "evento": "a-pedra-negra",
+          "clima": "pedra",
+          "titulo": "Sobra uma pedra",
+          "texto": "O monstro cai e deixa uma pedra preta no chão. Kael corre para pegar, e Sonata entra na frente. Quando a luta parece ganha, ela usa a pedra.",
+          "com": ["kael", "sonata"]
+        },
+        {
+          "evento": "a-queda-de-sonata",
+          "clima": "queda",
+          "titulo": "O último golpe é de Theo",
+          "texto": "Quase ninguém está de pé quando Theo chega, solto da prisão, e termina a luta. O corpo dela se desfaz e ficam três coisas: um orbe verde, a pedra e um lampião. Um mascarado leva a pedra.",
+          "com": ["theo", "sonata", "paimon", "bhalin", "struude"]
+        },
+        {
+          "evento": "a-voz-de-seraphina",
+          "clima": "almas",
+          "titulo": "Alguém abre o lampião",
+          "texto": "Uma mulher cura os feridos e pede o lampião a Kael. É a Deusa da Luz. Quando ela o abre, as almas saem girando. Uma delas vai até Mike. É a mãe dele.",
+          "com": ["kael", "mike", "seraphina", "paimon"]
+        }
+      ],
+      "cupula": {
+        "arte": "cupula",
+        "centro": [49.6, 68.6],
+        "titulo": "A Cúpula do Sol",
+        "texto": "O teto tem um filtro de vidro que junta os raios do sol até queimar madeira seca. Quando ninguém precisa dele, uma chapa de metal cobre o vidro.",
+        "queima": "madeira seca",
+        "fecho": "Em Serentia os mortos são queimados pelo sol, num lugar chamado Palco Solar. Talvez seja aqui."
+      }
+    }
+  ]
+}
