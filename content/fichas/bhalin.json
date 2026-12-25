@@ -117,6 +117,7 @@
   ],
   "pose": {
     "src": "/recortes/bhalin/pose.webp",
-    "altura": 108
+    "altura": 108,
+    "eixo": 48.5
   }
 }

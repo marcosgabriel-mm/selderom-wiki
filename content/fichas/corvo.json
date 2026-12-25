@@ -129,6 +129,7 @@
   ],
   "pose": {
     "src": "/recortes/corvo/pose.webp",
-    "altura": 120
+    "altura": 120,
+    "eixo": 56
   }
 }

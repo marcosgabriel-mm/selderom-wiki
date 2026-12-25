@@ -243,8 +243,14 @@
   padding-bottom: 22px;
 }
 .pp-lente {
+  --alto: min(80vh, 780px);
   position: relative;
-  height: min(80vh, 780px);
+  height: var(--alto);
+}
+/* com a segunda arte, o que fica centrado na tela é a figura inteira, e não só a moldura que ela ultrapassa */
+.pp-lente.tem-pose {
+  --alto: min(73vh, 720px);
+  margin-top: calc((var(--pose-h) - 100) / 100 * var(--alto));
 }
 .pp-lente-vidro {
   position: absolute;
@@ -286,9 +292,9 @@
 .pp-pose img {
   position: absolute;
   bottom: 0;
-  left: calc(var(--pose-x) * 1%);
+  left: 50%;
   height: calc(var(--pose-h) / 122 * 100%);
-  translate: -50% 0;
+  translate: calc(var(--eixo) * -1%) 0;
   opacity: 0;
   transform: translateY(5%);
   transition: transform 0.7s var(--ease-out), opacity 0.35s;
@@ -575,9 +581,14 @@
     gap: 5vh;
     padding: 9vh 6vw;
   }
-  .pp-lente {
+  .pp-lente,
+  .pp-lente.tem-pose {
+    --alto: 62vh;
     order: -1;
-    height: 62vh;
+  }
+  /* na tela estreita a arma já encosta na borda: centraliza a imagem, e não o corpo */
+  .pp-pose img {
+    translate: -50% 0;
   }
   .pp-passagens h2 {
     position: static;

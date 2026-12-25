@@ -52,7 +52,11 @@ export function Marcas({ titulo, marcas, arte, pose }: Props) {
           ))}
         </div>
       </div>
-      <div className={`pp-lente${pose && aberta < 0 ? ' is-pose' : ''}`} aria-hidden>
+      <div
+        className={`pp-lente${pose ? ' tem-pose' : ''}${pose && aberta < 0 ? ' is-pose' : ''}`}
+        style={pose && ({ '--pose-h': pose.altura ?? 116, '--eixo': pose.eixo ?? 50 } as CSSProperties)}
+        aria-hidden
+      >
         <div className="pp-lente-vidro">
           <div className="pp-lente-arte" style={{ '--fx': m.foco[0], '--fy': m.foco[1], '--z': m.zoom } as CSSProperties}>
             <img src={arte} alt="" draggable={false} />
@@ -60,7 +64,7 @@ export function Marcas({ titulo, marcas, arte, pose }: Props) {
           </div>
         </div>
         {pose && (
-          <div className="pp-pose" style={{ '--pose-h': pose.altura ?? 116, '--pose-x': pose.x ?? 50 } as CSSProperties}>
+          <div className="pp-pose">
             <img src={pose.src} alt="" loading="lazy" draggable={false} />
           </div>
         )}

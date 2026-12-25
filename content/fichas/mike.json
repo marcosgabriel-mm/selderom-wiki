@@ -7,7 +7,7 @@
   "figura": { "altura": 120, "x": -1, "y": -3 },
   "celular": { "altura": 84, "x": -34, "y": 7 },
   "topoCortado": true,
-  "pose": { "src": "/recortes/mike/pose.webp", "altura": 118 },
+  "pose": { "src": "/recortes/mike/pose.webp", "altura": 118, "eixo": 51.5 },
   "tituloMarcas": "O que fala por ele",
   "marcas": [
     { "id": "arco", "nome": "O arco", "foco": [57, 35], "zoom": 1.12, "sessao": 23, "texto": "Arco composto, com mira e lugar para uma runa. O antigo não ia dar conta, e ele sabia. Pediu ajuda à Mia e ganhou livros de desenho e de engenharia. Às duas da manhã ainda brigava com eles." },

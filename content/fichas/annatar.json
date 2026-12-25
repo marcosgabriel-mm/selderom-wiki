@@ -118,6 +118,7 @@
   ],
   "pose": {
     "src": "/recortes/annatar/pose.webp",
-    "altura": 110
+    "altura": 110,
+    "eixo": 50.5
   }
 }
