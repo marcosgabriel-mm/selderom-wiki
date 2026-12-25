@@ -12,7 +12,7 @@ O padrão foi aprovado pelo usuário na Igreja de Solis (dezembro de 2026). Leia
 2. **Roda de oito pilares** (`palco/Ronda.tsx`) entre a câmera e as pinturas. O pilar corre mais que a parede quando a sala gira, e é isso que faz a curva. Cada par esconde a quina: as bordas das pinturas não precisam bater. O pilar veste uma coluna da própria pintura; textura procedural ficou com cara de plástico.
 3. **A luz cai em degraus, a pintura não** (`degrausGLSL`). Cortar a arte em tons vira camuflagem. Em parede lisa e grande o degrau vira faixa reta: tire a luz de cima daquela cena.
 4. **De noite é escuro de verdade.** O lampião é o mouse ou o dedo. Uma cor de brilho por cena, no máximo.
-5. **Figura tem tamanho de gente.** Pés em `CHAO`, sombra no chão, altura pensada contra a escada e o órgão (Sonata: 0,38; o Skrarag, que é um monstro, 1,02). Figura grande demais flutua e estraga o tamanho da sala. Para ela crescer na tela, chegue a câmera (`passo`), não aumente a escala.
+5. **Figura tem tamanho de gente.** Pés em `CHAO`, sombra no chão, altura pensada contra a escada e o órgão (Sonata: 0,32 no alto da escada; o Skrarag, que é um monstro, 1,08, e 70% disso na tela em pé). Figura grande demais flutua e estraga o tamanho da sala. Para ela crescer na tela, chegue a câmera (`passo`), não aumente a escala.
 6. **Virou, o texto sai.** Rolar traz o olhar de volta. Cada cena pode esconder algo atrás de quem olha.
 7. **A última cena vira sozinha para outra parede** (`vira` no clima) e dá um gesto a quem visita. Na igreja é a chapa do vitral (`palco/Chapa.tsx` + `Cupula.tsx`): fecha durante o giro, o clique abre, o sol entra em degraus pela sala inteira e queima uma palavra do texto. Fica tudo na mesma sala: nada de seção nova embaixo.
 
@@ -27,17 +27,18 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 - Em todas: `standing on the exact center of the round room, strict one-point perspective, vanishing point in the middle of the width, horizon two thirds of the way down, 90 degree view`; o quinto de fora de cada lado só com pedra e coluna; luz do mesmo horário; sem gente e sem texto; 3:2.
 - Da segunda em diante: `same temple, same spot, same lens, same hour, same painting style. Now the camera turned 90 degrees to the right`.
 - Confira a altura do horizonte nas quatro antes de montar.
-- Sem cota de imagem: monte paredes provisórias com `scripts/lib/paredes.mjs` (dobra metades da arte do vault e encaixa um arco) e avise que são provisórias.
+- Com o ok do usuário para gastar, `scripts/gerar.mjs <pasta> img_direita --formato=3:2 --teto=<US$>` gera cada parede (a da frente primeiro; ela vai anexada nas outras).
+- Sem cota de imagem: a igreja viveu semanas com paredes provisórias, dobradas da arte do vault. O script está no git (`git show 0509412:scripts/lib/paredes.mjs`).
 
 ## Montar
-1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura, teto, fundo, um ponto do chão e as peças que saltam. `node scripts/lugar.mjs <id> --debug /tmp/x.png` mostra a profundidade.
+1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura e teto do lugar; em cada parede, `chao` (pares `[y, z]`), `fundo`, `pecas` que saltam, `longe` (o que se vê pela porta ou janela) e `fixo` para parede reta que entortou. `node scripts/lugar.mjs <id> --debug /tmp/x.jpg` mostra a profundidade ao lado de cada pintura.
 2. No segundo lugar, tire o que hoje é da igreja para um arquivo por lugar: `ARTE` e `CHAO` (`palco/sala.ts`), velas e olhos (`Brilhos.tsx`), figuras (`Figuras.tsx`), o vão do vitral (`VAO`, em `Chapa.tsx`) e `CEU` (`Palco.tsx`).
 3. Climas em `palco/estado.ts` (tudo número, a rolagem mistura), som de cada um em `LUGAR` (`src/lib/audio.ts`).
 4. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
 
 ## Regras que evitam retrabalho
 - O estado de quadro mora em `cena` (`palco/estado.ts`) e é escrito pelo `Regente`. React só sabe da cena ativa, da parede e da chapa.
-- Tudo é desenhado uma vez atrás da porta fechada (`cena.aquecendo`). Peça nova que nasce invisível precisa entrar nessa conta, senão engasga na primeira vez.
+- Tudo é desenhado uma vez atrás da porta fechada (`cena.aquecendo`). Peça nova que nasce invisível precisa entrar nessa conta e levar `frustumCulled={false}`: fora do quadro o three.js não a desenha, e o shader compila na chegada (a chapa parava 130 ms).
 - Halo e feixe não testam profundidade (`depthTest: false`), senão uma coluna os corta com linha reta.
 - Pedaço de parede vizinha atravessando pilar: ajuste o `discard` de `Nave.tsx`.
 - Texto sobre arte clara leva sombra própria.

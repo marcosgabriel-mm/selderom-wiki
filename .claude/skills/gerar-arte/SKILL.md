@@ -7,6 +7,8 @@ description: Cria artes no estilo do Selderom (nanquim com aguada, em camadas pa
 
 O usuário gera as imagens num gerador externo (chat com imagem). Você escreve o prompt, ele gera e salva em `~/Imagens/personagens` (ou outra pasta que ele disser), e você recorta, monta e valida. **Um personagem ou lugar por vez.** O prompt vai no chat, em bloco de código, pronto para colar.
 
+Com o ok dele para gastar, você mesmo gera: `node scripts/gerar.mjs <pasta> <bloco> --teto=<US$>` (custo, erros comuns e como consertar só uma mão em `docs/PROMPTS-PERSONAGENS.md`, "Gerar pela API").
+
 ## Estilo da casa (não negociável)
 - **Nanquim com aguada:** ink linework with muted watercolor wash, desaturated palette, painterly torn cloth edges.
 - **Uma cor de acento só**, a `corAcento` do personagem (`content/personagens.json`) no objeto marcante. O resto em preto, cinza, marrom e osso.
@@ -66,8 +68,8 @@ Wide 3:2 format, no characters, no text, no frame.
 Use a imagem atual do lugar no vault como referência de aparência. As três camadas no mesmo chat. Para o site: hoje só jogadores têm camadas; usar cenário em camadas em outra seção é mudança de UI (leia `docs/ESTILO.md` antes e combine com o usuário).
 
 ## Montar (depois que o usuário manda)
-1. Olhe as imagens (Read) e diga o que ficou bom e o que falhou, antes de mexer.
-2. Recorte em `public/recortes/<id>/`:
+1. Olhe as imagens (Read) e diga o que ficou bom e o que falhou, antes de mexer. Amplie **cada mão** e conte os dedos; siga cada braço do ombro ao pulso; veja se peito e quadril apontam para o mesmo lado.
+2. NPC, vilão ou Filha: escreva uma receita em `scripts/nanquim.mjs` (ela chama os passos abaixo e fica versionada). Jogador: recorte à mão em `public/recortes/<id>/`:
    - Figura: `node scripts/recortar.mjs <img> public/recortes/<id>/figura.webp [tol] --ilhas`
      - `--ilhas` limpa fundo preso (vão de corrente, dentro do arco). Se abrir buraco em roupa clara, baixe a tolerância (ex. `30`) ou use `--ilhas=0.004` (só manchas grandes).
      - `--fino` tira o fio cinza da borda e limpa raio ou chama fina (cor pura + transparência). Use em figura com pena, pano rasgado ou brilho; com ele, `--ilhas=0.00002` limpa também os vãos pequenos. Lâmina ou chama larga e colorida pede também `--luz=60` (sem ele, a ponta da foice do Kael escurecia).
@@ -80,8 +82,9 @@ Use a imagem atual do lugar no vault como referência de aparência. As três ca
    - Espelhe com sharp `.flop()` se a direção estiver trocada.
    - Confira o recorte sobre a cor da seção (sharp `flatten({background: cor})`) antes de montar.
 3. `content/personagens.json`: `recorte`, `esfumar?`, `escala?`, `camadas: [{ src, x, y, largura (% do arco), prof (~2), giro, voo [vw, vh], desfoque (~0.5), esfumar }]`. Comece a frente saindo da mão/arma, sem cobrir rosto nem texto.
+   Depois de qualquer recorte novo, `npm run content` redesenha sombra, tom e reflexo do retrato (`public/media/assado/`); sem isso a landing mostra o antigo.
 4. Valide (skill `validar-visual`): desktop 1440×900 e celular 390×844. Rolagem do jogador `i`: `document.getElementById("jogadores").getBoundingClientRect().top + scrollY + innerHeight*(i + 0.5)`. Olhe as capturas; ajuste x/y/largura até a frente não tapar rosto nem texto.
-5. Mortos (sépia + vela) e ausentes (desbotado) o CSS aplica sozinho, inclusive na camada da frente. Gere sempre com cor normal.
+5. Mortos (sépia + vela) e ausentes (desbotado) saem sozinhos do `npm run content`, inclusive na camada da frente. Gere sempre com cor normal.
 6. `npx tsc -p tsconfig.json --noEmit`; sem erro novo no console.
 
 ## Levar para o vault
