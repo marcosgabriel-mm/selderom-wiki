@@ -185,7 +185,7 @@ lilac #d58bff accent,
 Aparece inteira na seção dos detalhes de `/personagens/<id>`, com a cabeça para fora da moldura. A primeira foto é ação; esta é **atitude**: parado, à vontade, do jeito de cada um. A seção tem o texto à esquerda, então o corpo ou o olhar puxa para a **esquerda**.
 
 **Como gerar:** chat novo por personagem, anexando **só o retrato novo dele** (`vault/Imagens/Geradas/<id>-*.png`, o da figura). Ele já traz traço e roupa.
-**Como montar:** recorte em `public/recortes/<id>/pose.webp` (`recortar.mjs <img> <saida> 44 --fino --vaos=...`, sem `--ilhas` se houver osso, pano claro ou fumaça), tom com `tom.mjs`, e `"pose": { "src": "/recortes/<id>/pose.webp", "altura": 116 }` em `content/fichas/<id>.json` (`altura` em % da lente; `x` = centro, padrão 50). Confira com `node scripts/dev/ficha.mjs <id>`.
+**Como montar:** recorte em `public/recortes/<id>/pose.webp` (`recortar.mjs <img> <saida> 44 --fino --vaos=...`, sem `--ilhas` se houver osso, pano claro ou fumaça), tom com `tom.mjs`, e `"pose": { "src": "/recortes/<id>/pose.webp", "altura": 116 }` em `content/fichas/<id>.json` (`altura` em % da lente; `eixo` = onde passa o meio do corpo na imagem, em % da largura, padrão 50: é ele que fica no centro da moldura). Confira com `node scripts/dev/ficha.mjs <id>`.
 
 | Personagem | Status |
 |---|---|

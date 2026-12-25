@@ -114,6 +114,7 @@
   ],
   "pose": {
     "src": "/recortes/kael/pose.webp",
-    "altura": 118
+    "altura": 118,
+    "eixo": 47
   }
 }

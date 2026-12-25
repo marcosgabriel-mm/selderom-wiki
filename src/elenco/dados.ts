@@ -84,8 +84,8 @@ export interface Ficha {
   celular: { altura: number; x: number; y: number };
   /** a arte acaba reta no topo (figura cortada na origem): some aos poucos no celular */
   topoCortado?: boolean;
-  /** segunda arte, em pose: ocupa a lente inteira até alguém abrir um detalhe. Sem ela, a lente já abre no primeiro */
-  pose?: { src: string; altura?: number; x?: number };
+  /** segunda arte, em pose: ocupa a lente inteira até alguém abrir um detalhe. Sem ela, a lente já abre no primeiro. eixo: onde passa o meio do corpo na imagem (% da largura); é ele que fica no centro */
+  pose?: { src: string; altura?: number; eixo?: number };
   tituloMarcas: string;
   marcas: Marca[];
   /** arte clara do vault atrás da fala */
