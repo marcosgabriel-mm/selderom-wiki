@@ -23,7 +23,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `src/timeline/` | Linha do tempo (`/linha-do-tempo`) e o layout que a vitrine da landing (`sections/Chronicle.tsx`) reaproveita | Agente |
 | `src/timeline/` | Linha do tempo interativa (`/linha-do-tempo`), dados em `content/linha-do-tempo.json` | Agente |
 | `src/elenco/` | Elenco (`/personagens`, grade de cartas) e página de cada personagem (`/personagens/:id`). Dados em `content/elenco.json`, `content/fichas/<id>.json` (quem joga), `content/npcs.json` (página curta dos NPCs; a segunda arte troca em `Troca.tsx`) e `content/viloes.json` (página de papel e tinta dos vilões) | Agente |
-| `src/lugares/` | Lugares em que se entra (`/lugares/:id`, hoje só a Igreja de Solis): a sala 3D em `palco/` (redonda: quatro pinturas e um anel de pilares), o giro (`Volta.tsx`), as portas e a última cena (`Cupula.tsx` + `palco/Chapa.tsx`, a chapa do vitral). Dados em `content/lugares.json`, arte em `public/lugares/<id>/` gerada por `scripts/lugar.mjs` (versionada) | Agente |
+| `src/lugares/` | Lugares em que se entra (`/lugares/:id`: Igreja de Solis e Taverna do Sol Nascente): a sala 3D em `palco/` (redonda: quatro pinturas e um anel de pilares, igual para todos), o giro (`Volta.tsx`), as portas e uma pasta por lugar (`igreja/`, `taverna/`) com climas, figuras e a última cena, registrada em `casas.ts`. Dados em `content/lugares.json`, arte em `public/lugares/<id>/` gerada por `scripts/lugar.mjs` (versionada) | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
 
 ## Comandos
@@ -36,7 +36,7 @@ npx tsc -p tsconfig.json --noEmit         # typecheck do app
 npx tsc -p tsconfig.node.json --noEmit    # typecheck dos scripts
 node scripts/dev/shot.mjs <url> /tmp/x --size 1440x900 --steps "wait:5500;enter;scrollpx:1500;wait:1200;shot"
 node scripts/relevo.mjs    # planta do mapa-múndi; cidades: node scripts/cidade.mjs <id>; cratera: node scripts/cratera.mjs
-node scripts/lugar.mjs <id>   # sala 3D de um lugar, a partir das quatro pinturas no vault (ex.: igreja)
+node scripts/lugar.mjs <id>   # sala 3D de um lugar, a partir das quatro pinturas no vault (ex.: taverna)
 node scripts/gerar.mjs <pasta do pers-wik|local-wik> <bloco> --teto=<US$>   # GASTA crédito do usuário: pergunte antes
 node scripts/dev/shot.mjs <url> /tmp/x --gpu --vsync --steps "..."   # com a placa de vídeo (WebGL pesado, engasgos)
 node scripts/dev/engasgo.mjs rolagem <url> --rastro   # onde e por que a rolagem trava (skill otimizar)
