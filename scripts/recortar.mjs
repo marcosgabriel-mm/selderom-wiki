@@ -9,6 +9,8 @@
  * --claro: como --suave, mas só o que é mais claro que o fundo (espíritos, luz): corpo translúcido por igual.
  * --fino: tira o fio da cor do fundo que sobra na borda e no brilho colorido (raios, chamas finas):
  *          cada ponto da borda vira cor pura + transparência, em vez de tinta misturada com cinza.
+ * --luz: com --fino, para lâmina ou chama larga e colorida (a foice do Kael): a transparência do brilho segue a
+ *          saturação do próprio ponto, e o miolo fica inteiro. --luz=70 é a saturação a partir da qual é opaco.
  * --vaos=x:y,x:y: abre o rasgo ou a fresta em cada ponto indicado, onde sobrou um pontinho claro do fundo.
  * Ex.:  node scripts/recortar.mjs "vault/Imagens/Mesa/kael Capuz serio.png" public/recortes/kael.webp
  * Serve para fundos lisos; para fundos complexos, gere a imagem já com transparência.
@@ -197,10 +199,19 @@ if (process.argv.includes('--fino')) {
   // brilho colorido: tão claro quanto o fundo ou quase, mas com cor (tinta escura e osso ficam de fora)
   const croma = (p) => Math.max(...p) - Math.min(...p);
   const brilho = (p) => croma(p) > 14 && Math.max(...p) > 120 && p[2] > p[1] + 12;
+  const opLuz = process.argv.find((a) => a.startsWith('--luz'));
+  const CHEIA = opLuz ? Number(opLuz.split('=')[1]) || 70 : 0;
   for (let i = 0; i < w * h; i++) {
     if (!prof[i] || prof[i] === 255) continue;
     const p = px(i);
-    const luz = brilho(p);
+    // com --luz, pano colorido de meio-tom não é brilho: fica inteiro
+    const luz = brilho(p) && (!CHEIA || Math.max(...p) > 175);
+    if (luz && CHEIA) {
+      const a = Math.min(1, croma(p) / CHEIA);
+      for (let c = 0; c < 3; c++) out[i * 4 + c] = Math.min(255, Math.max(0, Math.round((p[c] - (1 - a) * med[c]) / a)));
+      out[i * 4 + 3] = Math.min(out[i * 4 + 3], Math.round(a * 255));
+      continue;
+    }
     // resto de fundo preso num vão estreito: quase a cor do fundo e sem cor própria
     const sobra = croma(p) < 14 && dist(p, med) < 75;
     if (prof[i] > (luz ? LONGE : sobra ? 6 : 2)) continue;
