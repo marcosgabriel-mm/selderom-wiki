@@ -41,7 +41,7 @@ export const cena = {
   virouEm: 0,
   /** o quanto a própria cena já virou além do clima dela (o amanhecer da taverna leva o olhar à janela) */
   desvio: 0,
-  /** quanto do passo da câmera ela desfaz enquanto isso (0 a 1) */
+  /** quanto do passo da câmera ela desfaz enquanto isso (0 a 1). Negativo: avança mais */
   recuo: 0,
   /** para onde a câmera está olhando agora, já com o balanço do mouse */
   olhar: 0,

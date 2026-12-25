@@ -42,7 +42,109 @@ const VAO = [[663, 744], ...Array.from({ length: 19 }, (_, i) => [768 - 105 * Ma
 const LUSTRE = [[640, 105, 896, 246]];
 const NOS_POSTES = [[205, 345, 262, 432], [1275, 345, 1332, 432]]; // os dois lampiões dos postes
 const mesa = (m, z = 1.02) => ({ z, borda: 10, pontos: [[118, 752], [190, 742], [215, 700], [300, 700], [300, 748], [410, 752], [410, 805], [432, 820], [432, 975], [118, 985]].map(([a, b]) => [m(a), b]) });
+
+/** Cria-Trilhas: o casco é uma abóbada redonda (`teto` igual a `parede`), com o ponto de fuga em 620 */
+const NAVIO = 620;
+const noPiso = (y) => (T.chao * 920) / (y - NAVIO);
+/** a mesma peça dos dois lados da pintura; `z` recebe o x do lado esquerdo */
+const dois = (z, pontos, borda = 8, extra = {}) => [(v) => v, (v) => 1536 - v].map((m) => ({ z: typeof z === 'function' ? (x, y) => z(m(x), y) : z, borda, ...extra, pontos: pontos.map(([a, b]) => [m(a), b]) }));
+/** o que está encostado na parede do lado foge para o fundo junto com ela: `meia` é a distância até o meio, em px a z = 1 */
+const encostado = (meia, perto) => (x) => Math.max(perto, meia / (768 - x));
+/** o arco de madeira que fecha a frente */
+const COSTELA = dois(1, [[-20, -20], [215, -20], [204, 10], [168, 90], [146, 170], [130, 300], [124, 500], [118, 964], [-20, 964]], 8, { fixo: true });
+const CORTINA = dois(1.07, [[118, 964], [190, 915], [206, 830], [183, 660], [168, 500], [200, 400], [262, 220], [335, -20], [205, -20], [165, 90], [130, 250], [120, 500]], 7);
+/** os lampiões pendem na frente da abóbada: [distância do meio, y, z, meia largura] */
+const pendente = ([d, y, z, l]) => dois(z, [[768 - d - l, y - l * 2.6], [768 - d + l, y - l * 2.6], [768 - d + l, y + l * 1.7], [768 - d - l, y + l * 1.7]], 9);
+const roda = (cx, cy, r, n = 28) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos((i / n) * 2 * Math.PI), cy + r * Math.sin((i / n) * 2 * Math.PI)]);
+/** as runas do painel do teto: a estrela e o ziguezague */
+const RUNAS_DO_TETO = [[722, 14, 814, 110], [752, 124, 784, 264]];
+const vidrosDe = (lista) => lista.flatMap(([d, y, l, a]) => [[768 - d - l, y - a, 768 - d + l, y + a], [768 + d - l, y - a, 768 + d + l, y + a]]);
+
 const LUGARES = {
+  'cria-trilhas': {
+    fuga: [768, NAVIO],
+    parede: 950,
+    teto: 950,
+    abobada: true,
+    paredes: [
+      {
+        arte: 'cria-trilhas-a-janela.png',
+        fundo: 4.3,
+        chao: [[1024, noPiso(1024)], [800, noPiso(800)], [697, 4.3]],
+        pecas: [
+          // as camas, uma atrás da outra, e a cortina de cada uma
+          ...dois(3.6, [[545, 650], [650, 650], [650, 714], [545, 714]]),
+          ...dois(3.1, [[506, 520], [600, 545], [600, 700], [506, 700]]),
+          ...dois(2.76, [[466, 634], [614, 634], [614, 746], [466, 746]]),
+          ...dois(2.35, [[394, 478], [470, 478], [470, 772], [394, 772]]),
+          ...dois(1.98, [[300, 455], [400, 480], [400, 640], [300, 640]]),
+          ...dois(1.87, [[300, 636], [553, 676], [553, 802], [300, 802]]),
+          ...dois(1.6, [[186, 372], [306, 395], [306, 700], [332, 704], [330, 836], [186, 836]]),
+          ...pendente([358, 343, 1.62, 32]), ...pendente([213, 461, 2.75, 19]),
+          ...CORTINA, ...COSTELA,
+        ],
+        fogos: vidrosDe([[358, 343, 24, 34], [213, 461, 13, 22], [148, 505, 9, 15]]),
+        ceu: [[768.3, 546.7, 101, 1024]],
+        runas: RUNAS_DO_TETO,
+        raios: [[690, 697], [846, 697], [930, 1024], [606, 1024]],
+      },
+      {
+        arte: 'cria-trilhas-a-maca.png',
+        fundo: 3,
+        chao: [[1024, noPiso(1024)], [800, noPiso(800)], [742, 2.75]],
+        pecas: [
+          ...dois(2.75, [[462, 512], [516, 512], [516, 745], [462, 745]]),
+          ...dois(2.25, [[392, 480], [460, 486], [454, 770], [394, 770]]),
+          ...dois(encostado(815, 1.5), [[196, 372], [300, 405], [392, 500], [398, 680], [398, 772], [262, 840], [196, 834]]),
+          // a maca é um corpo só: reta, para o vidro não entortar
+          { z: 2.58, fixo: true, borda: 7, pontos: [[508, 590], [560, 556], [738, 556], [738, 530], [798, 530], [798, 556], [976, 556], [1028, 590], [1028, 746], [508, 746]] },
+          { z: 2.33, borda: 6, pontos: [[1002, 636], [1086, 636], [1086, 764], [1002, 764]] },
+          ...pendente([380, 340, 1.62, 32]), ...pendente([223, 472, 2.5, 19]),
+          ...dois(1.07, [[133, 392], [192, 396], [192, 640], [208, 830], [192, 900], [135, 942]], 7), ...COSTELA,
+        ],
+        fogos: vidrosDe([[380, 340, 25, 36], [223, 472, 14, 22]]),
+        runas: RUNAS_DO_TETO,
+        tubo: [[584, 584], [600, 578], [938, 578], [954, 592], [956, 650], [930, 662], [606, 662], [582, 650]],
+      },
+      {
+        arte: 'cria-trilhas-o-corredor.png',
+        fundo: 1.93,
+        chao: [[1024, noPiso(1024)], [797, 1.9]],
+        pecas: [
+          // o corredor: parede, chão e teto dele correm até o convés
+          {
+            z: (x, y) => 1 / Math.max(1 / 5.2, Math.abs(x - 768) / 292, y > NAVIO ? (y - NAVIO) / 331 : (NAVIO - y) / 480),
+            fixo: true, borda: 6, pontos: [[642, 784], [642, 470], [672, 425], [716, 398], [768, 388], [820, 398], [864, 425], [894, 470], [894, 784]],
+          },
+          ...dois((x) => 1.84 + 0.23 * clamp((x - 557) / 83), [[555, 396], [600, 410], [641, 470], [641, 784], [555, 802]], 5),
+          ...dois(1.45, [[138, 668], [330, 668], [366, 728], [386, 832], [240, 862], [138, 854]]),
+          ...pendente([358, 343, 1.62, 32]), ...COSTELA,
+        ],
+        fogos: [...vidrosDe([[358, 343, 24, 34]]), [752, 425, 784, 468], [754, 482, 782, 512], [757, 524, 779, 552], ...vidrosDe([[114, 535, 9, 14], [95, 556, 8, 12], [82, 570, 14, 14]])],
+        ceu: [[768, 616, 74, 684], [611, 548, 22, 1024], [927, 548, 22, 1024]],
+        runas: RUNAS_DO_TETO,
+        raios: [[720, 697], [816, 697], [880, 1024], [656, 1024]],
+      },
+      {
+        arte: 'cria-trilhas-a-roda.png',
+        fundo: 3.62,
+        chao: [[1024, noPiso(1024)], [800, noPiso(800)], [712, 3.6]],
+        pecas: [
+          ...dois(3.35, [[558, 570], [612, 570], [636, 640], [636, 716], [558, 716]]),
+          ...dois(encostado(700, 1.47), [[190, 595], [290, 580], [410, 566], [520, 590], [560, 645], [562, 724], [275, 850], [190, 842]]),
+          // a roda gira dentro da pintura: precisa de uma parede reta
+          { z: 3.55, fixo: true, borda: 8, pontos: roda(768, 540, 170) },
+          { z: 3.55, fixo: true, borda: 6, pontos: [[622, 676], [914, 676], [914, 716], [622, 716]] },
+          ...pendente([358, 343, 1.62, 32]), ...pendente([213, 461, 2.75, 19]),
+          ...CORTINA, ...COSTELA,
+        ],
+        fogos: [...vidrosDe([[358, 343, 24, 34], [213, 461, 13, 22]]), [386, 568, 409, 632], [1132, 568, 1155, 632]],
+        runas: RUNAS_DO_TETO,
+        anel: [768.8, 540, 84, 114],
+      },
+    ],
+    gente: ['eddie', 'mathew', 't-2', 'mia', 'ophilia', 'weisel', 'mike', 'kael'],
+  },
   taverna: {
     fuga: T.fuga,
     parede: 1334,
@@ -310,7 +412,9 @@ function campo(p, x, y) {
   const acima = y < L.fuga[1];
   const alto = acima ? (L.fuga[1] - y) / L.teto : chaoEm(p.chao, y);
   const e = 5 + 7 * smooth(L.fuga[1] - 90, L.fuga[1] + 30, y); // a abóbada é redonda, o rodapé é quina
-  let d = (lado ** e + alto ** e + (1 / p.fundo) ** e) ** (1 / e);
+  // o casco é um cilindro deitado: acima do olho, a distância até o eixo já é a profundidade
+  const volta = L.abobada && acima ? Math.hypot(lado, alto) : (lado ** e + alto ** e) ** (1 / e);
+  let d = (volta ** e + (1 / p.fundo) ** e) ** (1 / e);
   if (p.longe) d += (1 / p.longe.z - d) * smooth(0, p.longe.borda, dentro(p.longe.pontos, x, y));
   for (const q of p.pecas) {
     const k = smooth(0, q.borda, dentro(q.pontos, x, y));
@@ -350,7 +454,7 @@ async function semSol(p) {
   return sharp(data, { raw: info }).png().toBuffer();
 }
 
-/** O que muda quando é noite, na metade do tamanho. Vermelho: a chama e o vidro que ela acende. Verde: a claridade de fora (janela, rua e o sol deitado no chão). */
+/** O que muda quando é noite, na metade do tamanho. Vermelho: a chama e o vidro que ela acende. Verde: a claridade de fora (janela, rua e o sol deitado no chão). Azul: o que só esta casa acende. */
 async function mascara(p, arquivo) {
   const { data } = await sharp(GERADAS + p.arte).removeAlpha().resize(W, H, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
   const out = Buffer.alloc(W * H * 3);
@@ -362,8 +466,14 @@ async function mascara(p, arquivo) {
       if (caixa(p.fogos, x, y)) out[i] = 255 * smooth(0.5, 0.78, l) * (p.tapa && y > 260 ? naFrente : 1);
       let g = caixa(p.vidros, x, y) ? smooth(0.5, 0.64, l) : 0;
       if (p.rua) g = Math.max(g, smooth(-1, 1, dentro(p.rua, x, y)) * (1 - naFrente));
+      // céu pintado: claro e sem o amarelo do metal
+      if (p.ceu?.some(([cx, cy, r, ate]) => y < ate && Math.hypot(x - cx, y - cy) < r)) g = Math.max(g, smooth(64, 40, data[i] - data[i + 2]) * smooth(0.48, 0.58, l));
       if (p.raios) g = Math.max(g, smooth(0, 40, dentro(p.raios, x, y)) * smooth(0.36, 0.62, l) * 0.92);
       out[i + 1] = 255 * g;
+      // azul: o que a casa acende por conta própria (runa, vidro da maca)
+      const noAnel = p.anel && Math.abs(Math.hypot(x - p.anel[0], y - p.anel[1]) - (p.anel[2] + p.anel[3]) / 2) < (p.anel[3] - p.anel[2]) / 2;
+      if (noAnel || caixa(p.runas, x, y)) out[i + 2] = 255 * smooth(noAnel ? 0.5 : 0.46, noAnel ? 0.68 : 0.62, l);
+      if (p.tubo) out[i + 2] = Math.max(out[i + 2], 255 * smooth(0, 5, dentro(p.tubo, x, y)) * smooth(34, 8, data[i] - data[i + 2]));
     }
   await sharp(out, { raw: { width: W, height: H, channels: 3 } }).blur(0.8).resize(W / 2, H / 2).webp({ quality: 88, smartSubsample: true }).toFile(arquivo);
 }

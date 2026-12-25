@@ -123,7 +123,7 @@ function Sala3D({ base, casa, climas, aoAprontar, baixo }: { base: string; casa:
     <>
       <Regente casa={casa} paredes={paredes} climas={climas} aoAprontar={aoAprontar} />
       {LADOS.map((n) => (
-        <Nave key={n} sala={paredes[n]} cor={cores[n]} fogos={imagens[4 + n]} giro={n} ceu={casa.ceu[n]} />
+        <Nave key={n} sala={paredes[n]} cor={cores[n]} fogos={imagens[4 + n]} giro={n} ceu={casa.ceu[n]} tinta={casa.tinta} />
       ))}
       <Ronda cores={cores} coluna={casa.coluna} />
       <casa.Dentro base={base} paredes={paredes} baixo={baixo} />

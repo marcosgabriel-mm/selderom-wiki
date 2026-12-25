@@ -63,7 +63,7 @@ export function useVolta(ativo: boolean) {
     };
     return {
       onPointerDown: (e: PonteiroReact<HTMLElement>) => {
-        if (e.button || (e.target as Element).closest('a, button')) return;
+        if (e.button || (e.target as Element).closest('a, button, [data-gesto]')) return;
         [x0, g0, vel, antes, estado] = [e.clientX, cena.giro, 0, e.clientX, 'talvez'];
         cena.arrastou = false;
       },

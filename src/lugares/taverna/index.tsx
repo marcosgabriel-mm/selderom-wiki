@@ -2,11 +2,11 @@ import { Vector3 } from 'three';
 import type { Casa } from '../casas';
 import { Fora, pares, type Chama } from '../palco/Brilhos';
 import { NADA as BASE, type Clima } from '../palco/estado';
+import { Gente, type Pessoa } from '../palco/Gente';
 import { QUARTO } from '../palco/sala';
 import { Alaude } from './Alaude';
 import { Cordas } from './Cordas';
 import { LUSTRE } from './cordas';
-import { Gente } from './Gente';
 import { Mural } from './Mural';
 
 const NADA: Clima = {
@@ -14,7 +14,7 @@ const NADA: Clima = {
   horizonte: 0.27,
   /** os sete lampiões do lustre, juntos */
   lustre: 0,
-  /** quem está de pé, por cena (Gente.tsx) */
+  /** quem está de pé, por cena (GENTE, abaixo) */
   escada: 0,
   balcao: 0,
   manha: 0,
@@ -53,6 +53,25 @@ const velas: Chama[] = [
 ];
 const olhos: Chama[] = [[2, 744, 622, 6.5]];
 const BRASA = new Vector3(1, 0.36, 0.1);
+const SOL = new Vector3(1, 0.72, 0.36);
+/** quem esteve aqui, por cena */
+const GENTE: Pessoa[] = [
+  // a noite da chegada: Mike e Kael descem, Bhalin sobe
+  { quem: 'kael', quando: 'escada', lado: 0, x: 392, z: 2.7, y: 552, metros: 1.8, corpo: 0.96 },
+  { quem: 'mike', quando: 'escada', lado: 0, x: 318, z: 2.13, y: 716, metros: 1.8, corpo: 1 },
+  { quem: 'bhalin', quando: 'escada', lado: 0, x: 492, z: 1.98, metros: 1.35, corpo: 1, espelho: true },
+  { quem: 'rycard', quando: 'balcao', lado: 1, x: 676, z: 2.3, metros: 1.86, corpo: 1 },
+  { quem: 'luca', quando: 'balcao', lado: 1, x: 1010, z: 1.86, metros: 1.79, corpo: 1, espelho: true },
+  // a manhã: os quatro contra a janela
+  { quem: 'kael', quando: 'manha', lado: 0, x: 660, z: 2.3, metros: 1.8, corpo: 0.96, contra: true },
+  { quem: 'mike', quando: 'manha', lado: 0, x: 748, z: 2.05, metros: 1.8, corpo: 1, contra: true },
+  { quem: 'bhalin', quando: 'manha', lado: 0, x: 852, z: 1.95, metros: 1.35, corpo: 1, contra: true },
+  { quem: 'annatar', quando: 'manha', lado: 0, x: 938, z: 2.2, metros: 1.8, corpo: 0.91, contra: true },
+  { quem: 'annatar', quando: 'madrugada', lado: 1, x: 800, z: 1.92, metros: 1.8, corpo: 0.91, espelho: true },
+  { quem: 'paimon', quando: 'madrugada', lado: 1, x: 905, z: 1.72, metros: 1.9, corpo: 0.96 },
+  { quem: 'lucien', quando: 'mesa', lado: 3, x: 448, z: 1.8, metros: 1.83, corpo: 1 },
+  { quem: 'weisel', quando: 'mesa', lado: 3, x: 590, z: 1.7, metros: 1.85, corpo: 1, espelho: true },
+];
 
 export const taverna: Casa = {
   climas,
@@ -73,7 +92,7 @@ export const taverna: Casa = {
   livre: () => 1.8,
   Dentro: ({ base, paredes }) => (
     <>
-      <Gente base={base} arte={paredes[0].arte} />
+      <Gente base={base} arte={paredes[0].arte} gente={GENTE} beira={SOL} />
       <Mural sala={paredes[2]} />
       <Fora paredes={paredes} onde={olhos} cor={BRASA} foge={0.4} />
       <Cordas paredes={paredes} />

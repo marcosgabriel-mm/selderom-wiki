@@ -41,6 +41,16 @@ const Relato = memo(function Relato({ c, index, on }: { c: CenaVista; index: Sit
       </p>
       <h2>{c.titulo}</h2>
       <p>{c.texto}</p>
+      {c.falas && (
+        // na sala elas estão escritas no ar; aqui, para quem lê com os ouvidos
+        <ul className="sr-only">
+          {c.falas.map((f) => (
+            <li key={f.texto}>
+              {f.quem}: {f.texto}
+            </li>
+          ))}
+        </ul>
+      )}
       {c.dica && <p className="lg-dica">{c.dica}</p>}
       {c.com.length > 0 && (
         <ul className="lg-rostos" aria-label="Quem estava lá">
@@ -209,7 +219,7 @@ function Sala({ l }: { l: Lugar }) {
         </section>
 
         <nav className="lg-saidas" aria-label="Sair daqui">
-          <Link to={`/mapa?cidade=${l.mapa}`}>Voltar para a rua</Link>
+          <Link to={`/mapa?cidade=${l.mapa}`}>{l.saida ?? 'Voltar para a rua'}</Link>
           <Link to={`/wiki/${noteIdFromPath(l.nota)}`}>Ler a nota</Link>
           {cenas.length > 0 && <Link to={`/linha-do-tempo#${cenas[cenas.length - 1].evento}`}>Ver na linha do tempo</Link>}
         </nav>

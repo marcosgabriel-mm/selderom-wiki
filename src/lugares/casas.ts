@@ -1,4 +1,6 @@
 import type { ComponentType, ReactElement } from 'react';
+import type { IUniform } from 'three';
+import { criaTrilhas } from './cria-trilhas';
 import type { FimLugar } from './dados';
 import { igreja } from './igreja';
 import type { Chama } from './palco/Brilhos';
@@ -18,6 +20,16 @@ export interface Coluna {
   trechos: [number, number, number, number, number, number][];
   /** o que se vê entre os dois pilares de cada quina: um retângulo da pintura (de 0 a 1, y para cima), a que distância e com quantos graus */
   nicho: { parede: number; de: [number, number]; ate: [number, number]; raio: number; graus: number };
+}
+
+/** O que só uma casa faz com a própria pintura. Vai para dentro do shader das paredes (palco/Nave.tsx), com `PAREDE` valendo de 0 a 3. */
+export interface Tinta {
+  uniforms: Record<string, IUniform>;
+  /**
+   * Três funções. `mover(uv)`: de onde vem cada ponto da pintura. `apagar(a, marca, uv)`: a tinta antes da luz.
+   * `acender(soma, a, marca, uv, p)`: a cor pronta. `marca` é a máscara luz-n.webp: chama, claridade de fora e o azul, que é da casa.
+   */
+  glsl: string;
 }
 
 export interface UltimaCena {
@@ -41,6 +53,8 @@ export interface Casa {
   /** a casa tem luz própria: as chamas pintadas iluminam a parede de noite, e `luz-n.webp` diz o que é fogo e o que é vidro */
   lampioes?: { lustre: Chama[] };
   coluna: Coluna;
+  /** precisa de `lampioes`: é na máscara deles que ela se orienta */
+  tinta?: Tinta;
   /** até onde vai a mão com o lampião antes de esbarrar em quem está de pé */
   livre: (c: Clima) => number;
   /** o que só existe neste lugar: gente, objetos, o que se mexe na última cena */
@@ -50,7 +64,7 @@ export interface Casa {
   /** o desenho dela na fila de velas */
   icone: ReactElement;
   /** o entalhe da porta */
-  selo: 'sol' | 'nascente';
+  selo: 'sol' | 'nascente' | 'leme';
 }
 
-export const casas: Record<string, Casa> = { igreja, taverna };
+export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas };
