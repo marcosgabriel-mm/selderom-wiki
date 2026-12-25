@@ -31,6 +31,8 @@ export interface Pino {
   sessao?: number;
   /** ids de content/linha-do-tempo.json */
   eventos?: string[];
+  /** id em content/lugares.json: dá para entrar */
+  lugar?: string;
   /** a posição vem da cena (o dirigível) */
   movel?: boolean;
 }
@@ -38,7 +40,7 @@ export interface Pino {
 /** como se chega a este mapa: o papiro abre (primeira vez), descendo do mundo ou subindo de uma cidade */
 export type Entrada = { tipo: 'papiro' } | { tipo: 'descida' } | { tipo: 'subida'; de: string };
 /** como se vai embora dele */
-export type Saida = { tipo: 'desce'; para: string } | { tipo: 'sobe' } | null;
+export type Saida = { tipo: 'desce'; para: string } | { tipo: 'sobe' } | { tipo: 'entra'; pino: string } | null;
 
 /** onde cada cidade está de pé no mapa-múndi (px da arte): é para lá que a câmera mergulha */
 const NO_MUNDO: Record<string, [number, number]> = { serentia: [930, 278], mirlana: [880, 708], cratera: [1118, 322] };
@@ -198,6 +200,10 @@ export function Cena({ planta, cidade, pinos, escolhido, sobre, onEscolher, onSo
     if (saida.tipo === 'desce') {
       const em = noMundo(saida.para);
       voar(new Vector3(em.x, em.y + 0.55, em.z + 0.5), em, 1.5, mergulho);
+    } else if (saida.tipo === 'entra') {
+      // rente ao chão, na direção da porta
+      const { pe } = lugares.get(saida.pino)!;
+      voar(new Vector3(pe.x, pe.y + 0.24, pe.z + 0.5), pe.clone().setY(pe.y + 0.2), 1.5, mergulho);
     } else voar(new Vector3(c.target.x, 26 * recuo, c.target.z + 3), c.target.clone(), 1.5, mergulho);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [saida]);

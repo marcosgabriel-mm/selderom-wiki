@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import type { WebGLRenderer } from 'three';
 import tempoJson from '../../content/linha-do-tempo.json';
 import mapaJson from '../../content/mapa.json';
@@ -221,6 +221,19 @@ export default function MapPage() {
       semVoo ? 480 : 1420,
     );
   };
+  const navigate = useNavigate();
+  const entrar = (p: Pino) => {
+    if (saida) return;
+    const semVoo = live.reducedMotion;
+    setSaida({ tipo: 'entra', pino: p.id });
+    setEscolhido(null);
+    setSobre(null);
+    sound.descida();
+    window.clearTimeout(relogio.current);
+    setCalmo(false);
+    window.setTimeout(() => setVeu('tinta'), semVoo ? 0 : 800);
+    window.setTimeout(() => navigate(`/lugares/${p.lugar}`), semVoo ? 480 : 1500);
+  };
   const escolher = (id: string | null) => {
     setEscolhido(id);
     if (id) sound.chime(0.4);
@@ -341,15 +354,20 @@ export default function MapPage() {
                 </ul>
               </div>
             )}
-            {(sel.mapa || nota) && (
+            {(sel.mapa || sel.lugar || nota) && (
               <div className="map-card-actions">
                 {sel.mapa && (
                   <button type="button" className="btn" onClick={() => irPara(sel.mapa!)}>
                     {sel.misterio ? 'Descer até a cratera' : 'Descer até a cidade'}
                   </button>
                 )}
+                {sel.lugar && (
+                  <button type="button" className="btn" onClick={() => entrar(sel)}>
+                    Entrar
+                  </button>
+                )}
                 {nota && (
-                  <Link className={sel.mapa ? 'btn btn-ghost' : 'btn'} to={`/wiki/${nota.id}`}>
+                  <Link className={sel.mapa || sel.lugar ? 'btn btn-ghost' : 'btn'} to={`/wiki/${nota.id}`}>
                     Ler a nota
                   </Link>
                 )}

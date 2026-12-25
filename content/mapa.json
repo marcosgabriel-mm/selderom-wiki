@@ -29,7 +29,7 @@
       "imagem": "mapa_serentia.png",
       "pinos": [
         { "id": "palacio", "nome": "Palácio da Alvorada", "x": 0.4, "y": 0.39, "nota": "Historia/Serentia/Palácio da Alvorada.md", "destaque": true, "eventos": ["a-voz-de-seraphina"] },
-        { "id": "igreja", "nome": "Igreja de Solis", "x": 0.495, "y": 0.45, "nota": "Historia/Serentia/A Igreja de Solis.md", "eventos": ["o-cerco-a-igreja", "skrarag", "a-pedra-negra", "a-queda-de-sonata"] },
+        { "id": "igreja", "nome": "Igreja de Solis", "lugar": "igreja", "texto": "O templo maior de Serentia, feito para parecer o sol por dentro.", "x": 0.495, "y": 0.45, "nota": "Historia/Serentia/A Igreja de Solis.md", "eventos": ["o-cerco-a-igreja", "skrarag", "a-pedra-negra", "a-queda-de-sonata"] },
         { "id": "biblioteca", "nome": "Biblioteca de Serentia", "x": 0.473, "y": 0.485, "nota": "Historia/Serentia/Biblioteca de Serentia.md", "eventos": ["a-constelacao-de-lys"] },
         { "id": "centro", "nome": "Centro Comercial", "x": 0.594, "y": 0.535, "nota": "Historia/Serentia/O Centro Comercial.md" },
         { "id": "taverna", "nome": "Taverna do Sol Nascente", "x": 0.5, "y": 0.375, "nota": "Historia/Serentia/Taverna do Sol Nascente.md", "eventos": ["a-primeira-taverna", "a-ameaca-a-paimon"] },
