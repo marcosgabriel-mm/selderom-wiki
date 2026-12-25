@@ -53,7 +53,8 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existe a **Igreja de Solis**.
 - A sala é a própria pintura do vault em relevo: uma malha de profundidade medida à mão, com a câmera andando por dentro. A rolagem passa pelas noites que o lugar viveu (dia, escuro, luta, a pedra, a queda, as almas), e cada uma tem luz, figuras, texto, rostos de quem estava lá e som próprios.
 - De noite, o mouse (ou o dedo) é o lampião: a coisa de pé só aparece onde a luz bate, e os olhos do lado de fora fogem dela. Sem mouse por 7 s, a luz passeia sozinha.
-- No fim, a **Cúpula do Sol**: um botão abre a chapa de metal em íris, e o feixe queima as palavras "madeira seca" do texto. O que queimou não volta.
+- A sala é redonda: arrastar, as setas ou os botões viram para o vitral, a porta e a capela (`Volta.tsx`).
+- A última cena é a **Cúpula do Sol**: a sala vira sozinha para o vitral e uma chapa de metal em íris fecha sobre ele. O botão, ou um clique no vidro, abre a chapa: o sol entra pela sala inteira e o feixe queima as palavras "madeira seca" do texto. O que queimou não volta.
 - O corte de spoiler tira as cenas que ainda não aconteceram. Código em `src/lugares/`; como criar outro lugar em `docs/CONTEUDO.md`.
 
 ## Personagens (`/personagens` e `/personagens/:id`)
