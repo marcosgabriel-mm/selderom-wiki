@@ -257,6 +257,7 @@ export default function Landing() {
           <img src="/favicon.svg" alt="" width={28} height={28} />
         </Link>
         <nav>
+          <Link to="/personagens">Personagens</Link>
           <Link to="/wiki">Wiki</Link>
           <Link to="/linha-do-tempo">Linha do tempo</Link>
           <Link to="/mapa">Mapa</Link>

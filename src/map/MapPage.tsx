@@ -308,6 +308,7 @@ export default function MapPage() {
           ))}
         </nav>
         <nav className="map-nav">
+          <Link to="/personagens">Personagens</Link>
           <Link to="/wiki">Wiki</Link>
           <Link to="/linha-do-tempo">Linha do tempo</Link>
           <SoundToggle />

@@ -1,0 +1,623 @@
+/* Página de um personagem (/personagens/:id). Palco com a figura, detalhes de perto, fala, passagens e laços. */
+.pp-page {
+  position: relative;
+  background: var(--ink);
+  --inc: 5vw;
+}
+
+/* ============ Palco ============ */
+.pp-palco {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+}
+.pp-fundo {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 75% at 30% 45%, color-mix(in oklab, var(--pa) 26%, var(--pc)), transparent 72%),
+    linear-gradient(100deg, var(--pc) 30%, color-mix(in oklab, var(--pc) 45%, #000));
+}
+.lado-dir .pp-fundo {
+  transform: scaleX(-1);
+}
+/* a base do palco vira tinta para a próxima seção entrar sem corte */
+.pp-palco::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 26vh;
+  background: linear-gradient(transparent, var(--ink));
+  z-index: 2;
+  pointer-events: none;
+}
+.pp-nome,
+.pp-figura {
+  position: absolute;
+  will-change: transform;
+}
+.pp-nome {
+  right: 3.5vw;
+  top: 9vh;
+  z-index: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  /* cabe em ~58vw seja qual for o nome; o limite em vh segura os curtos em tela baixa */
+  font-size: min(calc(58vw / (var(--letras) * 0.5)), 50vh);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: var(--bone);
+  user-select: none;
+}
+.lado-dir .pp-nome {
+  right: auto;
+  left: 3.5vw;
+}
+.pp-figura {
+  left: calc(var(--fig-x) * 1vw);
+  top: calc(var(--fig-y) * 1vh);
+  height: calc(var(--fig-h) * 1vh);
+  z-index: 1;
+  view-transition-name: figura-personagem;
+}
+.lado-dir .pp-figura {
+  left: auto;
+  right: calc(var(--fig-x) * 1vw);
+}
+.pp-figura img {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+/* a capa termina reta na borda do recorte: esfuma os lados */
+.pp-figura.is-esfumada img {
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 91%, transparent);
+}
+.st-ausente .pp-figura img {
+  filter: saturate(0.4) brightness(0.88);
+}
+.st-morto .pp-figura img {
+  filter: sepia(0.7) saturate(0.6) brightness(0.82);
+}
+.pp-texto {
+  position: absolute;
+  right: 5vw;
+  bottom: 8vh;
+  width: min(35vw, 500px);
+  z-index: 4;
+  animation: pp-sobe 1s var(--ease-out) 0.25s backwards;
+}
+.lado-dir .pp-texto {
+  right: auto;
+  left: 5vw;
+}
+@keyframes pp-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.pp-epiteto {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: color-mix(in oklab, var(--pa) 65%, var(--bone));
+}
+.pp-texto h1 {
+  margin: 0.1rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  line-height: 1;
+}
+.pp-abertura {
+  margin: 0 0 1.5rem;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--bone) 90%, transparent);
+  text-wrap: pretty;
+}
+.pp-texto dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 0 0 1.6rem;
+}
+.pp-texto dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.pp-texto dd {
+  margin: 3px 0 0;
+  font-size: 0.95rem;
+}
+.pp-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--pa);
+}
+.pp-link span {
+  display: inline-block;
+  transition: transform 0.4s var(--ease-out);
+}
+.pp-link:hover span {
+  transform: translateX(6px);
+}
+
+/* ============ Corpo: opaco, passa por cima do efeito fixo ============ */
+.pp-corpo {
+  position: relative;
+  z-index: 5;
+  background: var(--ink);
+}
+.pp-corpo h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* ---------- detalhes de perto ---------- */
+.pp-marcas {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 7vw;
+  align-items: center;
+  padding: 14vh 5vw 16vh;
+}
+.pp-marcas h2 {
+  margin-bottom: 5vh;
+}
+.pp-marca {
+  border-top: 1px solid rgba(236, 231, 220, 0.16);
+}
+.pp-marca:last-child {
+  border-bottom: 1px solid rgba(236, 231, 220, 0.16);
+}
+.pp-marca button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 15px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ash);
+  transition: color 0.3s;
+}
+.pp-marca button span {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.pp-marca button small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+}
+.pp-marca button:hover,
+.pp-marca.is-on button {
+  color: var(--bone);
+}
+.pp-marca button:focus-visible {
+  outline: 2px solid var(--soul);
+  outline-offset: 2px;
+}
+.pp-marca-texto {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.5s var(--ease-out), opacity 0.4s, visibility 0s 0.5s;
+}
+.pp-marca.is-on .pp-marca-texto {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.5s var(--ease-out), opacity 0.5s 0.12s, visibility 0s;
+}
+.pp-marca-texto p {
+  overflow: hidden;
+  margin: 0;
+  max-width: 34em;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--bone-dim);
+}
+.pp-marca.is-on .pp-marca-texto p {
+  padding-bottom: 22px;
+}
+.pp-lente {
+  position: relative;
+  height: min(80vh, 780px);
+}
+.pp-lente-vidro {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  clip-path: polygon(0 var(--inc), 100% 0, 100% calc(100% - var(--inc)), 0 100%);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 45%, color-mix(in oklab, var(--pa) 42%, var(--pc)), transparent 80%),
+    var(--pc);
+}
+/* o ponto em foco vai para o centro, mas a arte para na borda da lente: o corte reto dela nunca aparece.
+   A largura sai da menor medida, para a tela larga mostrar o mesmo recorte. */
+.pp-lente-arte {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(min(100cqw, 90cqh), 80cqh);
+  transform-origin: 0 0;
+  transform:
+    translate(
+      min(-50cqw, max(var(--fx) * var(--z) * -1%, 50cqw - var(--z) * 100%)),
+      min(-50cqh, max(var(--fy) * var(--z) * -1%, 50cqh - var(--z) * 100%))
+    )
+    scale(var(--z));
+  transition: transform 1.1s var(--ease-io), opacity 0.45s;
+}
+.pp-lente.is-pose .pp-lente-arte {
+  opacity: 0;
+}
+/* a segunda arte: em pé dentro da moldura, com a cabeça para fora dela; embaixo, o corte inclinado segura os pés */
+.pp-pose {
+  position: absolute;
+  inset: -22% -8% 0;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--inc) * 0.92), 0 100%);
+  pointer-events: none;
+}
+.pp-pose img {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--pose-x) * 1%);
+  height: calc(var(--pose-h) / 122 * 100%);
+  translate: -50% 0;
+  opacity: 0;
+  transform: translateY(5%);
+  transition: transform 0.7s var(--ease-out), opacity 0.35s;
+}
+.is-pose .pp-pose img {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.9s var(--ease-out) 0.12s, opacity 0.5s 0.12s;
+}
+.pp-lente-arte img {
+  display: block;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 94%, transparent), linear-gradient(#000 95%, transparent);
+  mask-composite: intersect;
+}
+.pp-mira {
+  position: absolute;
+  left: calc(var(--fx) * 1%);
+  top: calc(var(--fy) * 1%);
+  width: calc(74px / var(--z));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: calc(1px / var(--z)) solid var(--soul);
+  opacity: 0;
+  animation: pp-mira 1.5s var(--ease-out) 0.75s;
+}
+@keyframes pp-mira {
+  from {
+    opacity: 0.9;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.3);
+  }
+}
+
+/* ---------- a fala: a única sala clara da página ---------- */
+.pp-fala {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 86vh;
+  padding: 16vh 8vw;
+  background: var(--fog);
+  color: var(--ink);
+  clip-path: polygon(0 var(--inc), 100% 0, 100% calc(100% - var(--inc)), 0 100%);
+}
+.pp-fala > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* sem arte clara própria, a figura vira mancha de aguada no papel */
+.pp-fala > img.is-sombra {
+  inset: -30% auto auto 50%;
+  width: auto;
+  max-width: none;
+  height: 190%;
+  translate: -50% 0;
+  filter: grayscale(1) contrast(0.7);
+  mix-blend-mode: multiply;
+  opacity: 0.13;
+}
+.pp-fala blockquote {
+  position: relative;
+  margin: 0;
+  text-align: center;
+}
+.pp-fala p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.8rem, 7.4vw, 7.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.pp-fala cite {
+  display: block;
+  margin-top: 2.2rem;
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ---------- passagens ---------- */
+.pp-passagens {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 6vw;
+  padding: 16vh 5vw;
+}
+.pp-passagens h2 {
+  position: sticky;
+  top: 14vh;
+  align-self: start;
+}
+.pp-passagens ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pp-passagens li {
+  position: relative;
+  border-left: 1px solid rgba(236, 231, 220, 0.24);
+}
+/* o losango dos marcos da linha do tempo */
+.pp-passagens li::before {
+  content: '';
+  position: absolute;
+  left: -5.5px;
+  top: 9px;
+  width: 10px;
+  height: 10px;
+  background: var(--bone);
+  transform: rotate(45deg);
+  transition: transform 0.5s var(--ease-out), background 0.3s;
+}
+.pp-passagens li.is-morte::before {
+  background: var(--blood);
+}
+.pp-passagens a {
+  display: grid;
+  gap: 6px;
+  padding: 0 0 44px 34px;
+  text-decoration: none;
+}
+.pp-passagens li:last-child a {
+  padding-bottom: 0;
+}
+.pp-passagens small {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 28px;
+  color: var(--ash);
+}
+.pp-passagens strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  line-height: 1.08;
+  transition: color 0.3s;
+}
+.pp-passagens a > span {
+  max-width: 38em;
+  line-height: 1.6;
+  color: var(--bone-dim);
+}
+.pp-passagens a:hover strong,
+.pp-passagens a:focus-visible strong {
+  color: var(--pa);
+}
+.pp-passagens li:hover::before {
+  transform: rotate(45deg) scale(1.5);
+}
+
+/* ---------- laços ---------- */
+.pp-lacos {
+  padding: 6vh 5vw 14vh;
+}
+.pp-lacos ul {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2.4vw;
+  margin: 8vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pp-lacos li p {
+  margin: 1.1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--bone-dim);
+  text-wrap: pretty;
+}
+
+/* ---------- a mesa, no pé ---------- */
+.pp-mesa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 6vh 5vw 8vh;
+  border-top: 1px solid rgba(236, 231, 220, 0.14);
+}
+.pp-mesa ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pp-mesa li > * {
+  display: block;
+  position: relative;
+  width: 62px;
+  height: 92px;
+  overflow: hidden;
+  clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+  background: linear-gradient(color-mix(in oklab, var(--pa) 30%, var(--pc)), var(--pc));
+  opacity: 0.68;
+  transition: opacity 0.3s;
+}
+.pp-mesa li > a:hover,
+.pp-mesa li > a:focus-visible,
+.pp-mesa .is-aqui {
+  opacity: 1;
+}
+.pp-mesa img {
+  position: absolute;
+  left: -14%;
+  top: -46%;
+  width: 128%;
+}
+
+/* ============ Da carta para o palco ============ */
+::view-transition-group(figura-personagem) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+
+@media (max-width: 900px) {
+  .pp-page {
+    --inc: 9vw;
+  }
+  /* a figura vem primeiro; o nome cruza a cintura dela e o texto segue embaixo */
+  .pp-palco {
+    height: auto;
+    min-height: 0;
+    padding-top: 74vh;
+  }
+  .pp-figura,
+  .lado-dir .pp-figura {
+    left: 50%;
+    right: auto;
+    top: calc(var(--cel-y) * 1vh);
+    height: calc(var(--cel-h) * 1vh);
+    margin-left: calc(var(--cel-x) * 1vh);
+  }
+  .pp-figura.is-esfumada img {
+    mask-image: none;
+  }
+  /* o topo da arte cai dentro da tela: some aos poucos atrás do cabeçalho */
+  .pp-figura.is-cortada img {
+    mask-image: linear-gradient(transparent 1%, #000 13%);
+  }
+  .pp-nome,
+  .lado-dir .pp-nome {
+    left: 0;
+    right: 0;
+    top: 47vh;
+    z-index: 4;
+    text-align: center;
+    font-size: min(calc(92vw / (var(--letras) * 0.5)), 26vh);
+  }
+  .pp-palco::after {
+    height: 62%;
+    background: linear-gradient(transparent, var(--ink) 48%);
+  }
+  .pp-texto,
+  .lado-dir .pp-texto {
+    position: relative;
+    inset: auto;
+    width: auto;
+    padding: 0 6vw 9vh;
+  }
+  .pp-marcas,
+  .pp-passagens {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5vh;
+    padding: 9vh 6vw;
+  }
+  .pp-lente {
+    order: -1;
+    height: 62vh;
+  }
+  .pp-passagens h2 {
+    position: static;
+  }
+  .pp-fala {
+    min-height: 66vh;
+  }
+  .pp-lacos {
+    padding: 4vh 0 9vh;
+  }
+  .pp-lacos h2 {
+    padding: 0 6vw;
+  }
+  .pp-lacos ul {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 46vw;
+    gap: 5vw;
+    margin-top: 0;
+    padding: 7vh 6vw 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    scroll-padding: 6vw;
+  }
+  .pp-lacos li {
+    scroll-snap-align: start;
+  }
+  .pp-mesa ul {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp-texto,
+  .pp-mira {
+    animation: none;
+  }
+  .pp-lente-arte,
+  .pp-pose img,
+  .pp-marca-texto {
+    transition-duration: 0.01s !important;
+  }
+}

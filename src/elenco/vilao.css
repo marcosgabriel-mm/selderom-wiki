@@ -1,0 +1,927 @@
+/* Página de vilão (content/viloes.json): parede de papel, figura em tinta e um fio de sangue costurando as cenas.
+   Topo: o cartaz (.vl-cartaz) ou, para quem viveu com duas caras, a lâmina (.vl-palco). */
+.vl-page {
+  --papel: #a6a29a;
+  --brasa: #cf6a2a;
+  position: relative;
+  background: var(--ink);
+  overflow-x: clip;
+}
+
+/* ============ A lâmina (duas caras) ============ */
+.vl-palco {
+  --lamina: -8deg;
+  --olhos: 35vh;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  touch-action: pan-y;
+  view-transition-name: figura-personagem;
+}
+.vl-lado {
+  position: absolute;
+  inset: 0;
+}
+.vl-lado.is-papel {
+  color: var(--ink);
+  background:
+    linear-gradient(rgba(5, 5, 6, 0.86), rgba(5, 5, 6, 0.4) 6vh, transparent 15vh),
+    radial-gradient(ellipse 75% 90% at 42% 42%, #b9b3a6, var(--papel) 45%, #7d7971);
+}
+/* a caixa inclinada corta; a de dentro desfaz a inclinação, e o desenho fica reto */
+.vl-fora {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160vw;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: 0 var(--olhos);
+  will-change: transform;
+  border-left: 1px solid var(--bone);
+}
+.vl-lado.is-tinta {
+  right: auto;
+  width: 100vw;
+  color: var(--bone);
+  background: var(--ink);
+  transform-origin: 0 var(--olhos);
+  will-change: transform;
+}
+.vl-nevoa {
+  position: absolute;
+  inset: -10vh -10vw;
+  background:
+    radial-gradient(ellipse 44vw 70vh at 57% 42%, color-mix(in oklab, var(--pa) 60%, transparent), color-mix(in oklab, var(--pa) 24%, transparent) 42%, transparent),
+    radial-gradient(ellipse 46vw 34vh at 70% 80%, color-mix(in oklab, var(--pa) 26%, transparent), transparent);
+  animation: vl-deriva 13s ease-in-out infinite alternate;
+}
+@keyframes vl-deriva {
+  from {
+    transform: translate3d(-1.5vw, 1vh, 0);
+    opacity: 0.78;
+  }
+  to {
+    transform: translate3d(2vw, -2vh, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+/* os dois rostos no mesmo ponto: a lâmina, parada, passa entre os olhos */
+.vl-figura {
+  --h: var(--alt);
+  position: absolute;
+  left: 50%;
+  top: calc(var(--olhos) - var(--h) * var(--oy));
+  height: var(--h);
+  translate: calc(var(--ox) * -100%) 0;
+}
+.vl-figura img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+}
+.vl-olhos {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.vl-olhos i {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1.7;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse at center, #ffe2b0, var(--brasa) 28%, transparent 70%);
+}
+.vl-brasas i {
+  position: absolute;
+  bottom: -2vh;
+  border-radius: 50%;
+  background: var(--brasa);
+  opacity: 0;
+  animation: vl-brasa var(--t) linear var(--d) infinite;
+}
+@keyframes vl-brasa {
+  0% {
+    transform: none;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(var(--v), -74vh, 0) scale(0.4);
+    opacity: 0;
+  }
+}
+.is-longe .vl-brasas i,
+.is-longe .vl-nevoa {
+  animation-play-state: paused;
+}
+.vl-texto {
+  position: absolute;
+  bottom: 9vh;
+  width: 25vw;
+}
+.is-papel > .vl-texto {
+  left: 5vw;
+}
+.is-tinta > .vl-texto {
+  right: 5vw;
+  text-align: right;
+}
+.vl-nome {
+  margin: 0 0 0.16em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(4.6rem, 10.4vw, 12rem);
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+}
+.is-tinta > .vl-texto .vl-nome {
+  /* a palavra é mais larga que a coluna: cresce para dentro */
+  margin-left: -20vw;
+}
+.vl-dito p {
+  margin: 0 0 1.1rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.vl-dito .vl-funcao {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+.vl-dito.is-papel .np-link {
+  color: var(--ink);
+}
+.vl-ditos {
+  display: none;
+}
+
+/* ============ O cartaz ============ */
+.vl-page:not(.tem-lamina) .el-top,
+.vl-page:not(.tem-lamina) .el-top :is(a, button) {
+  color: var(--ink);
+}
+.vl-page:not(.tem-lamina) .el-top :is(a, button):hover {
+  color: #6d1218;
+}
+.vl-cartaz {
+  /* centro da figura e unidade dos sinais: no celular tudo encolhe para a metade de cima */
+  --cx: 74vw;
+  --cy: 49vh;
+  --u: 1vh;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  color: var(--ink);
+  background: radial-gradient(ellipse 80% 95% at 66% 40%, #bdb7aa, var(--papel) 48%, #827e76);
+  view-transition-name: figura-personagem;
+}
+/* o papel acaba num corte de tinta, e a página desce por ele */
+.vl-cartaz::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 7vw;
+  background: var(--ink);
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
+}
+/* camada fixa: sem isto, o texto e a pauta eram redesenhados a cada passo do mouse */
+.vl-cartaz [data-prof] {
+  will-change: transform;
+}
+.vl-sinal,
+.vl-frente {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vl-cartaz > header {
+  position: absolute;
+  left: 5vw;
+  bottom: 12vh;
+  width: 44vw;
+}
+.vl-cartaz h1 {
+  margin: 0 0 0.22em -0.04em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: min(var(--t), 21vh);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+}
+.vl-cartaz h1 span {
+  display: block;
+  white-space: nowrap;
+}
+.vl-cartaz .vl-funcao {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+.vl-cartaz .vl-funcao span {
+  margin-left: 0.8em;
+  padding-left: 0.8em;
+  border-left: 1px solid currentColor;
+}
+.vl-abertura {
+  max-width: 31em;
+  margin: 0 0 1.5rem;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.vl-cartaz .np-link {
+  color: var(--ink);
+}
+.vl-arte {
+  position: absolute;
+  top: 3vh;
+  left: var(--x);
+  height: var(--h);
+}
+.vl-arte img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  translate: -50% 0;
+  /* a arte tem fundo próprio: some antes da borda da imagem */
+  mask-image: radial-gradient(ellipse 50% 58% at 50% 50%, #000 66%, transparent);
+}
+.vl-arte .vl-brilho {
+  position: absolute;
+  inset: 0 auto auto 0;
+  animation: vl-pulsa 4.5s ease-in-out infinite alternate;
+}
+@keyframes vl-pulsa {
+  from {
+    opacity: 0.25;
+  }
+}
+.vl-letra {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: min(calc(var(--u) * 122), 72vw);
+  line-height: 1;
+}
+/* a base da letra encosta no corte de tinta */
+.vl-letra span {
+  position: absolute;
+  left: var(--cx);
+  top: calc(var(--cy) + var(--u) * 3);
+  translate: -50% -54%;
+}
+.vl-letra .is-eco {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(5, 5, 6, 0.5);
+}
+
+/* --- sinais --- */
+.vl-espiral {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: calc(var(--u) * 108);
+  height: calc(var(--u) * 108);
+  margin: calc(var(--u) * -54);
+  fill: none;
+  stroke: var(--pa);
+  stroke-width: 3;
+  will-change: transform;
+  animation: vl-gira 120s linear infinite reverse;
+}
+.vl-espiral circle {
+  fill: var(--pa);
+}
+@keyframes vl-gira {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.vl-corvo {
+  position: absolute;
+  overflow: visible;
+  fill: var(--ink);
+  animation: vl-voa 26s linear var(--d) infinite;
+}
+.vl-corvo path {
+  transform-origin: 50% 40%;
+  animation: vl-bate 0.9s ease-in-out var(--d) infinite alternate;
+}
+@keyframes vl-voa {
+  from {
+    transform: translate3d(34vw, 10vh, 0);
+  }
+  to {
+    transform: translate3d(-72vw, -26vh, 0);
+  }
+}
+@keyframes vl-bate {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+.vl-pauta {
+  position: absolute;
+  left: -2vw;
+  top: calc(var(--u) * 1);
+  width: 104vw;
+  height: calc(var(--u) * 58);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.vl-pauta ellipse {
+  stroke-width: 2.4;
+}
+.vl-pauta .is-soou ellipse {
+  fill: var(--ink);
+}
+.vl-pauta .is-caida {
+  stroke: #7d161d;
+}
+.vl-pauta .is-caida ellipse {
+  fill: #7d161d;
+}
+.vl-onda {
+  position: absolute;
+  left: var(--cx);
+  top: calc(var(--u) * 36);
+  width: calc(var(--u) * 150);
+  height: calc(var(--u) * 150);
+  margin: calc(var(--u) * -75);
+  border: 3px solid #7d161d;
+  border-radius: 50%;
+  opacity: 0;
+  animation: vl-abre 12s linear calc(var(--i) * -3s) infinite;
+}
+@keyframes vl-abre {
+  from {
+    transform: scale(0.12);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+.vl-fumo {
+  position: absolute;
+  left: calc(var(--cx) - 44vw + var(--i) * 9vw);
+  bottom: calc(var(--u) * -30);
+  width: 44vw;
+  height: calc(var(--u) * 84);
+  background: radial-gradient(ellipse at center, color-mix(in oklab, var(--pa) 74%, transparent), color-mix(in oklab, var(--pa) 26%, transparent) 38%, transparent 68%);
+  animation: vl-sobe 14s ease-in-out calc(var(--i) * -5.3s) infinite alternate;
+}
+@keyframes vl-sobe {
+  from {
+    transform: translate3d(-3vw, calc(var(--u) * 12), 0) scale(0.9);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate3d(4vw, calc(var(--u) * -30), 0) scale(1.2);
+    opacity: 0.95;
+  }
+}
+.vl-parede {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+}
+.vl-parede b {
+  position: absolute;
+  font-weight: 500;
+  line-height: 1;
+}
+.vl-sabre {
+  position: absolute;
+  left: calc(var(--cx) - var(--u) * 41);
+  top: calc(var(--cy) + var(--u) * 36);
+  width: calc(var(--u) * 100);
+  overflow: visible;
+  transform: rotate(-43deg);
+  transform-origin: 0 50%;
+  fill: var(--ink);
+  animation: vl-saca 0.9s var(--ease-out) 0.5s backwards;
+}
+.vl-sabre path:first-child {
+  fill: var(--pa);
+  stroke: var(--bone);
+  stroke-width: 2;
+}
+.vl-sabre path:last-child {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+.vl-sabre + .vl-sabre {
+  left: calc(var(--cx) + var(--u) * 41);
+  transform: rotate(223deg) scaleY(-1);
+  animation-name: vl-saca-dois;
+  animation-delay: 0.7s;
+}
+@keyframes vl-saca {
+  from {
+    transform: rotate(-88deg);
+    opacity: 0;
+  }
+}
+@keyframes vl-saca-dois {
+  from {
+    transform: rotate(268deg) scaleY(-1);
+    opacity: 0;
+  }
+}
+.vl-prata {
+  position: absolute;
+  width: calc(var(--u) * var(--s));
+  overflow: visible;
+  stroke: var(--ink);
+  animation: vl-boia 7s ease-in-out var(--d) infinite alternate;
+}
+@keyframes vl-boia {
+  from {
+    transform: translate3d(0, calc(var(--u) * 1.6), 0);
+  }
+  to {
+    transform: translate3d(0, calc(var(--u) * -1.6), 0) rotate(8deg);
+  }
+}
+
+/* ============ A costura ============ */
+.vl-costura > header {
+  padding: 17vh 5vw 11vh;
+  text-align: center;
+}
+.vl-costura h2,
+.vl-ficou h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 5.4vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.vl-costura > header p {
+  margin: 1.2rem auto 0;
+  max-width: 30em;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  line-height: 1.35;
+  color: var(--bone-dim);
+  text-wrap: balance;
+}
+.vl-linha {
+  --fim: 25rem;
+  position: relative;
+}
+.vl-linha.sem-fim {
+  --fim: 0rem;
+}
+/* o nome que a mesa usava, e o nome que era */
+.vl-lados {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 15vh;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2.2rem, 4vw, 4.2rem);
+  line-height: 1;
+}
+.vl-linha .vl-lados p {
+  max-width: none;
+  margin: 0;
+  padding: 0 5vw 0 10vw;
+  font-size: inherit;
+  line-height: inherit;
+}
+.vl-linha .vl-lados p:first-child {
+  padding: 0 10vw 0 5vw;
+  text-align: right;
+  color: var(--ink);
+}
+.vl-linha .vl-lados p + p {
+  padding: 13vh 5vw 0 10vw;
+}
+.vl-lados + .vl-fio + ol {
+  padding-top: 5vh;
+}
+/* a metade de papel acaba antes do fim: na última cena só existe um nome */
+.vl-linha::before {
+  content: '';
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: linear-gradient(100deg, #8a867e, var(--papel) 60%, #b9b3a6);
+  clip-path: polygon(0 0, 100% 7vw, 100% calc(100% - var(--fim)), 0 calc(100% - var(--fim) - 7vw));
+}
+.vl-fio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.vl-fio path {
+  fill: none;
+  stroke: var(--blood);
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1s var(--ease-io);
+}
+.vl-fio path.is-on {
+  stroke-dashoffset: 0;
+}
+.vl-linha ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 15vh 0 0;
+  list-style: none;
+}
+.vl-linha ol > li {
+  position: relative;
+  grid-column: 1;
+  padding: 0 10vw 9vh 5vw;
+  color: var(--ink);
+  text-align: right;
+}
+.vl-linha ol > li.is-tinta {
+  grid-column: 2;
+  /* desce meio passo: o fio cruza em diagonal, como ponto de costura */
+  margin-top: 13vh;
+  padding: 0 5vw 9vh 10vw;
+  color: var(--bone);
+  text-align: left;
+}
+.vl-linha ol > li > i {
+  position: absolute;
+  top: 2.2rem;
+  right: 5vw;
+  width: 11px;
+  height: 11px;
+  rotate: 45deg;
+  background: var(--ink);
+  z-index: 1;
+}
+.vl-linha .is-tinta > i {
+  right: auto;
+  left: 5vw;
+  background: var(--bone);
+}
+.vl-linha ol > li > div {
+  opacity: 0;
+  transform: translateX(-26px);
+  /* camada pronta antes de aparecer: criada na hora, desenhar texto e rostos engasgava a rolagem */
+  will-change: opacity, transform;
+  transition:
+    opacity 0.7s,
+    transform 0.9s var(--ease-out);
+}
+.vl-linha .is-tinta > div {
+  transform: translateX(26px);
+}
+.vl-linha ol > li.is-on > div {
+  opacity: 1;
+  transform: none;
+}
+.vl-linha small {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.vl-linha ol a {
+  color: inherit;
+  text-decoration: none;
+}
+.vl-linha a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.vl-linha strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 2.5vw, 2.5rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+.vl-linha p {
+  max-width: 27em;
+  margin: 0.7rem 0 1.1rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.is-papel p {
+  margin-left: auto;
+}
+.vl-linha ol ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-linha .is-tinta ul {
+  justify-content: flex-start;
+}
+.vl-page .tr-nome {
+  min-width: 0;
+}
+.vl-page .tr-rosto {
+  gap: 10px;
+}
+.vl-linha ol > li.is-fim {
+  grid-column: 1 / -1;
+  min-height: 25rem;
+  padding: 0 6vw;
+  color: var(--bone);
+  text-align: center;
+}
+.vl-linha .is-fim > i {
+  top: 9rem;
+  right: auto;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  background: var(--bone);
+}
+.vl-linha.is-morte .is-fim > i {
+  background: var(--blood);
+}
+.vl-linha ol > .is-fim > div {
+  padding-top: 11.5rem;
+  transform: translateY(20px);
+}
+.vl-linha .is-fim strong {
+  font-size: clamp(2.2rem, 4vw, 4rem);
+}
+.vl-linha .is-fim p {
+  margin: 0.9rem auto 1.3rem;
+}
+.vl-linha .is-fim ul {
+  justify-content: center;
+}
+
+/* ============ O que ficou ============ */
+.vl-ficou {
+  padding: 15vh 5vw 0;
+  text-align: center;
+}
+.vl-ficou ul {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 4vw;
+  max-width: 1180px;
+  margin: 3vh auto 0;
+  padding: 0;
+  list-style: none;
+}
+.vl-ficou path {
+  fill: none;
+  stroke: var(--blood);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.vl-ficou h3 {
+  margin: 0.7rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.vl-ficou p {
+  margin: 0 auto 1.2rem;
+  max-width: 21em;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--bone-dim);
+  text-wrap: balance;
+}
+.vl-ficou .tr-rosto {
+  display: inline-flex;
+}
+.vl-eco {
+  margin: 0;
+  padding: 19vh 6vw 21vh;
+  text-align: center;
+}
+.vl-eco p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2rem, 4vw, 4rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.vl-eco cite {
+  display: block;
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--ash);
+}
+
+/* janela baixa: o texto desce e a pauta sobe, para um não passar sobre o outro */
+@media (min-width: 901px) and (max-height: 760px) {
+  .vl-cartaz > header {
+    bottom: 7.5vh;
+  }
+  .vl-cartaz h1 {
+    font-size: min(var(--t), 17vh);
+  }
+  .vl-cartaz .vl-funcao {
+    margin-bottom: 0.7rem;
+    font-size: 1.25rem;
+  }
+  .vl-abertura {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  .vl-pauta {
+    top: calc(var(--u) * -4);
+  }
+}
+@media (max-width: 900px) {
+  .vl-cartaz {
+    --cx: 54vw;
+    --cy: 27svh;
+    --u: 0.5svh;
+    height: auto;
+    min-height: 100svh;
+    padding: 49svh 6vw 24vw;
+  }
+  .vl-sinal,
+  .vl-frente {
+    height: 47svh;
+  }
+  .vl-cartaz > header {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+  }
+  .vl-cartaz h1 {
+    font-size: var(--tc);
+  }
+  .vl-cartaz .vl-funcao {
+    font-size: 1.25rem;
+    margin-bottom: 0.8rem;
+  }
+  .vl-letra {
+    font-size: min(calc(var(--u) * 116), 112vw);
+  }
+  .vl-arte {
+    top: 5svh;
+    left: 52vw;
+    height: 47svh;
+  }
+  .vl-palco {
+    --lamina: -6deg;
+    --olhos: 43vh;
+  }
+  .vl-figura {
+    --h: var(--alt-cel);
+  }
+  /* no celular os nomes ficam no alto, onde não há figura atrás, e os textos descem */
+  .vl-texto {
+    top: 11vh;
+    bottom: auto;
+    width: auto;
+  }
+  .vl-nome,
+  .is-tinta > .vl-texto .vl-nome {
+    margin: 0;
+    font-size: 15.5vw;
+  }
+  .vl-texto .vl-dito {
+    display: none;
+  }
+  .vl-ditos {
+    display: block;
+  }
+  .vl-ditos .vl-dito {
+    padding: 6vh 6vw;
+  }
+  .vl-ditos .is-papel {
+    color: var(--ink);
+    background: var(--papel);
+  }
+  .vl-ditos .is-tinta {
+    text-align: right;
+  }
+  .vl-costura > header {
+    padding: 11vh 6vw 7vh;
+  }
+  .vl-linha::before,
+  .vl-lados {
+    display: none;
+  }
+  /* o fio corre numa calha à esquerda; as faixas de papel e tinta dizem quem é */
+  .vl-linha ol {
+    display: block;
+    padding: 0;
+  }
+  .vl-lados + .vl-fio + ol {
+    padding: 0;
+  }
+  .vl-linha ol > li,
+  .vl-linha ol > li.is-tinta,
+  .vl-linha ol > li.is-fim {
+    min-height: 0;
+    margin: 0;
+    padding: 4.5vh 6vw 4.5vh 20vw;
+    text-align: left;
+  }
+  .vl-linha ol > li.is-papel {
+    background: var(--papel);
+  }
+  .vl-fio {
+    z-index: 1;
+  }
+  .vl-linha ol > li > i,
+  .vl-linha .is-tinta > i {
+    top: calc(4.5vh + 1.9rem);
+    right: auto;
+    left: 5.5vw;
+  }
+  .vl-linha .is-tinta > i {
+    left: 12vw;
+  }
+  .is-papel p {
+    margin-left: 0;
+  }
+  .vl-linha ol ul {
+    justify-content: flex-start;
+  }
+  .vl-linha .is-fim > i {
+    top: calc(4.5vh + 2.1rem);
+    left: calc(12vw - 2.5px);
+  }
+  .vl-linha ol > .is-fim > div {
+    padding-top: 0;
+  }
+  .vl-linha .is-fim p {
+    margin: 0.7rem 0 1.1rem;
+  }
+  .vl-linha .is-fim ul {
+    justify-content: flex-start;
+  }
+  .vl-ficou {
+    padding: 11vh 6vw 0;
+  }
+  .vl-ficou ul {
+    grid-template-columns: 1fr;
+    gap: 5vh;
+  }
+  .vl-eco {
+    padding: 13vh 6vw 14vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-nevoa,
+  .vl-brasas i,
+  .vl-sinal *,
+  .vl-frente *,
+  .vl-brilho {
+    animation: none;
+  }
+  .vl-linha ol > li > div,
+  .vl-fio path {
+    transition: none;
+  }
+}
