@@ -4,7 +4,7 @@
  * Uso:
  *   node scripts/dev/shot.mjs <url> <saida-prefixo> [--size 1440x900] [--steps "enter;wait:2500;shot;scroll:0.2;shot"]
  * Passos: enter | enter:som (clica "Entrar em silêncio" / "Entrar com som") · wait:ms · shot · scroll:<fração 0..1 do documento> ·
- *         fps:<ms> (mede quadros por segundo) · scrollpx:<px> · move:x,y · click:x,y · eval:<js> · evalfile:<arquivo.js>
+ *         fps:<ms> (mede quadros por segundo) · scrollpx:<px> · move:x,y · click:x,y · key:<tecla> (ex.: ArrowRight) · eval:<js> · evalfile:<arquivo.js>
  *         wheel:x,y,delta[,vezes] (roda do mouse) · eval não aceita ponto e vírgula: use evalfile
  * --gpu usa a placa de vídeo da máquina (rápido, bom para medir FPS); sem ele, SwiftShader (lento, roda em qualquer lugar).
  * --gpu --vsync segura em 60 quadros, como no navegador de verdade: use para capturar e para procurar engasgo
@@ -63,7 +63,8 @@ for (const s of steps) {
   } else if (cmd === 'click') {
     const [x, y] = arg.split(',').map(Number);
     await page.mouse.click(x, y);
-  } else if (cmd === 'fps') {
+  } else if (cmd === 'key') await page.keyboard.press(arg);
+  else if (cmd === 'fps') {
     const r = await page.evaluate(
       (ms) =>
         new Promise((ok) => {

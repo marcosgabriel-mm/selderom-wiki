@@ -46,11 +46,23 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 - `clima` é uma das luzes de `src/lugares/palco/estado.ts`; o som de cada uma fica em `LUGAR`, em `src/lib/audio.ts`.
 - Nome que a mesa só ouviu depois não entra na cena anterior (o monstro da igreja não é chamado de Skrarag: Paimon só deixa escapar na S019).
 
-**Lugar novo:**
+- `paredes` dá nome ao que se vê de frente, à direita, atrás e à esquerda (aparece na faixa "olhar em volta").
+
+**A sala é redonda** (o truque das casas de Ocarina of Time e da torre de Spirit Tracks): quatro pinturas em volta de quem olha, `cor.webp` e `parede-1` a `parede-3.webp`, cada uma com a sua malha. Um anel de oito pilares 3D (`palco/Ronda.tsx`) fica entre quem olha e as pinturas: ao girar, o pilar corre mais que a parede, e é isso que faz a curva. Cada par de pilares esconde a quina entre duas pinturas, então as bordas delas não precisam bater. O giro mora em `cena.giro` (`src/lugares/Volta.tsx`), e rolar para outra cena traz o olhar de volta à nave.
+- Hoje as três paredes laterais da igreja são provisórias: `scripts/lib/paredes.mjs` dobra metades da arte do vault e encaixa a janela da Cúpula. Quando chegarem `img_direita`, `img_atras` e `img_esquerda`, crie ali um tipo que use a pintura nova inteira (com a profundidade medida, como na nave) e troque em `LUGARES`.
+- `cupula` (opcional) é a última cena: a sala vira para o vitral, e a chapa que o cobre abre no clique. `queima` é o pedaço do `texto` que o sol queima. A forma do vão está medida em `VAO` (`palco/Chapa.tsx`), sobre a pintura provisória: meça de novo quando `img_direita` chegar.
+- A luz do lampião, das velas e do sol cai em degraus, como em Wind Waker (`degrausGLSL`, em `palco/luz.ts`). O degrau é só na luz: cortar a pintura em tons vira camuflagem.
+
+**Lugar novo** (passo a passo e armadilhas na skill `criar-lugar`):
 1. A arte precisa ser de dentro, de frente e com um ponto de fuga claro. Imagem pequena serve: a de `igreja` tem 736 px.
 2. Descreva a profundidade em `LUGARES` (`scripts/lugar.mjs`): ponto de fuga, paredes, chão, fundo e as peças que saltam. `node scripts/lugar.mjs <id> --debug /tmp/x.png` mostra o mapa de profundidade.
 3. As medidas da arte em `src/lugares/palco/sala.ts`, e as figuras e velas em `Figuras.tsx` e `Brilhos.tsx`, ainda são as da igreja: no segundo lugar, passe isso para um arquivo por lugar.
 4. Cenas em `lugares.json` e `"lugar": "<id>"` no pino de `content/mapa.json` (é o que faz aparecer o "Entrar").
+
+**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa.
+- `img_principal`: a sala vazia vista da porta, de frente. É a `arte` do lugar em `scripts/lugar.mjs`.
+- `img_sec`: uma coisa só, em fundo liso, que o lampião acha lá dentro. Recorte com `scripts/recortar.mjs`.
+- O que está em "Inventado por mim" no prompt não é fato do vault: confirme com o usuário antes de escrever no site.
 
 ## O que nunca entra no site
 - `Arquivos/`, PDFs e READMEs do vault.

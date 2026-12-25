@@ -23,7 +23,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `src/timeline/` | Linha do tempo (`/linha-do-tempo`) e o layout que a vitrine da landing (`sections/Chronicle.tsx`) reaproveita | Agente |
 | `src/timeline/` | Linha do tempo interativa (`/linha-do-tempo`), dados em `content/linha-do-tempo.json` | Agente |
 | `src/elenco/` | Elenco (`/personagens`, grade de cartas) e página de cada personagem (`/personagens/:id`). Dados em `content/elenco.json`, `content/fichas/<id>.json` (quem joga), `content/npcs.json` (página curta dos NPCs) e `content/viloes.json` (página de papel e tinta dos vilões) | Agente |
-| `src/lugares/` | Lugares em que se entra (`/lugares/:id`, hoje só a Igreja de Solis): a sala 3D em `palco/`, as portas e a cúpula. Dados em `content/lugares.json`, arte em `public/lugares/<id>/` gerada por `scripts/lugar.mjs` (versionada) | Agente |
+| `src/lugares/` | Lugares em que se entra (`/lugares/:id`, hoje só a Igreja de Solis): a sala 3D em `palco/` (redonda: quatro pinturas e um anel de pilares), o giro (`Volta.tsx`), as portas e a última cena (`Cupula.tsx` + `palco/Chapa.tsx`, a chapa do vitral). Dados em `content/lugares.json`, arte em `public/lugares/<id>/` gerada por `scripts/lugar.mjs` (versionada) | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
 
 ## Comandos
@@ -81,6 +81,7 @@ Siga as regras globais do usuário em `~/.claude/CLAUDE.md`. Na prática:
 |---|---|
 | `atualizar-conteudo` | Depois de uma sessão nova: sync, content, checagens, progresso e deploy |
 | `editar-personagem` | Criar ou alterar um jogador ou uma Filha do Maestro (dados, imagem, efeito, tema musical, texto) |
+| `criar-lugar` | Criar ou ajustar um lugar em que se entra (`/lugares/:id`): sala redonda, cenas, luz, figuras e prompts das quatro paredes |
 | `criar-efeito` | Criar um efeito WebGL de jogador ou ajustar um existente |
 | `gerar-arte` | Prompts e montagem de artes no estilo nanquim (jogadores em camadas, cenários), recorte e vault |
 | `validar-visual` | Capturas e revisão visual de landing, wiki e mapa antes de dar algo por pronto |

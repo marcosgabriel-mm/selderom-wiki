@@ -1,0 +1,56 @@
+---
+name: criar-lugar
+description: Cria ou ajusta um lugar em que se entra (/lugares/:id) no padrão da Igreja de Solis - sala redonda com quatro pinturas e roda de pilares, cenas pela rolagem, lampião na mão, luz em degraus e uma última cena em que a sala vira sozinha e quem visita mexe em algo. Use para "faz a taverna por dentro", "mandei as imagens do lugar X", "novo lugar", "a cena Y da igreja está estranha", "o personagem está grande demais na sala".
+---
+
+# Criar um lugar
+
+O padrão foi aprovado pelo usuário na Igreja de Solis (dezembro de 2026). Leia antes `docs/CONTEUDO.md` (seção Lugares) e `docs/ESTILO.md` (de "O lampião na mão" a "Uma vela por noite"). Texto do site: skill `escrever-texto`.
+
+## O padrão, em sete regras
+1. **Quatro pinturas, uma por parede.** `cor.webp` é a de frente; `parede-1`, `-2` e `-3` são direita, atrás e esquerda. Cada uma é uma malha com relevo (1/z medido à mão), com o horizonte na mesma altura.
+2. **Roda de oito pilares** (`palco/Ronda.tsx`) entre a câmera e as pinturas. O pilar corre mais que a parede quando a sala gira, e é isso que faz a curva. Cada par esconde a quina: as bordas das pinturas não precisam bater. O pilar veste uma coluna da própria pintura; textura procedural ficou com cara de plástico.
+3. **A luz cai em degraus, a pintura não** (`degrausGLSL`). Cortar a arte em tons vira camuflagem. Em parede lisa e grande o degrau vira faixa reta: tire a luz de cima daquela cena.
+4. **De noite é escuro de verdade.** O lampião é o mouse ou o dedo. Uma cor de brilho por cena, no máximo.
+5. **Figura tem tamanho de gente.** Pés em `CHAO`, sombra no chão, altura pensada contra a escada e o órgão (Sonata: 0,38; o Skrarag, que é um monstro, 1,02). Figura grande demais flutua e estraga o tamanho da sala. Para ela crescer na tela, chegue a câmera (`passo`), não aumente a escala.
+6. **Virou, o texto sai.** Rolar traz o olhar de volta. Cada cena pode esconder algo atrás de quem olha.
+7. **A última cena vira sozinha para outra parede** (`vira` no clima) e dá um gesto a quem visita. Na igreja é a chapa do vitral (`palco/Chapa.tsx` + `Cupula.tsx`): fecha durante o giro, o clique abre, o sol entra em degraus pela sala inteira e queima uma palavra do texto. Fica tudo na mesma sala: nada de seção nova embaixo.
+
+## Fatos primeiro
+- Levante no vault o que houve ali e em que sessão. Cena = um evento de `content/linha-do-tempo.json`.
+- O vault quase nunca diz o que há em cada parede. O que você inventar, diga ao usuário e espere o sim.
+- Nome que a mesa só ouviu depois não entra na cena anterior.
+
+## Pedir as imagens
+O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/prompt.txt`. O modelo completo está em `01-igreja-de-solis/prompt.txt`: copie a estrutura.
+- As quatro paredes no **mesmo chat**, uma depois da outra, com a referência anexada.
+- Em todas: `standing on the exact center of the round room, strict one-point perspective, vanishing point in the middle of the width, horizon two thirds of the way down, 90 degree view`; o quinto de fora de cada lado só com pedra e coluna; luz do mesmo horário; sem gente e sem texto; 3:2.
+- Da segunda em diante: `same temple, same spot, same lens, same hour, same painting style. Now the camera turned 90 degrees to the right`.
+- Confira a altura do horizonte nas quatro antes de montar.
+- Sem cota de imagem: monte paredes provisórias com `scripts/lib/paredes.mjs` (dobra metades da arte do vault e encaixa um arco) e avise que são provisórias.
+
+## Montar
+1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura, teto, fundo, um ponto do chão e as peças que saltam. `node scripts/lugar.mjs <id> --debug /tmp/x.png` mostra a profundidade.
+2. No segundo lugar, tire o que hoje é da igreja para um arquivo por lugar: `ARTE` e `CHAO` (`palco/sala.ts`), velas e olhos (`Brilhos.tsx`), figuras (`Figuras.tsx`), o vão do vitral (`VAO`, em `Chapa.tsx`) e `CEU` (`Palco.tsx`).
+3. Climas em `palco/estado.ts` (tudo número, a rolagem mistura), som de cada um em `LUGAR` (`src/lib/audio.ts`).
+4. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
+
+## Regras que evitam retrabalho
+- O estado de quadro mora em `cena` (`palco/estado.ts`) e é escrito pelo `Regente`. React só sabe da cena ativa, da parede e da chapa.
+- Tudo é desenhado uma vez atrás da porta fechada (`cena.aquecendo`). Peça nova que nasce invisível precisa entrar nessa conta, senão engasga na primeira vez.
+- Halo e feixe não testam profundidade (`depthTest: false`), senão uma coluna os corta com linha reta.
+- Pedaço de parede vizinha atravessando pilar: ajuste o `discard` de `Nave.tsx`.
+- Texto sobre arte clara leva sombra própria.
+- Na tela em pé o texto fica embaixo e a faixa das paredes em cima: figura e brilho moram entre os dois.
+
+## Validar
+Uma cena a cada 1,25 tela de rolagem (cena `n` em 900 px de altura: `scrollpx:n*1125`).
+```bash
+node scripts/dev/shot.mjs http://localhost:5173/lugares/igreja /tmp/x --gpu --vsync --size 1440x900 --steps "wait:6000;scrollpx:4500;move:1050,480;wait:2200;shot;key:ArrowRight;wait:1300;shot"
+```
+- Cada cena de frente, cada parede em pelo menos duas luzes, o meio do giro (é onde a quina aparece) e a última cena antes e depois do gesto. Em 1440×900 e 390×844, olhando as imagens.
+- Também: 1366×640, 2560×1080, movimento reduzido, corte de spoiler baixo (`localStorage` `selderom:spoiler`), toque, teclado e arrasto por cima do que é clicável.
+- FPS com a skill `otimizar`, uma medição por vez: parado, girando, rolando tudo. A referência da igreja é 60, com no máximo dois quadros acima de 25 ms na rolagem inteira.
+
+## Ao terminar
+Atualize `docs/CONTEUDO.md` e `docs/SPEC.md`, diga o que é provisório e o que foi inventado, com o caminho das capturas.

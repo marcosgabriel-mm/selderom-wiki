@@ -32,6 +32,10 @@ Proibido: inventar cor fora dessa tabela, usar ciano em texto grande ou em fundo
 - **Papel e tinta:** a página dos vilões, a única clara do site. Papel é o que a mesa via, tinta é quem era; um fio de sangue costura. Figura, letra e sinal em tinta chapada, com contorno, nada com brilho de metal ou de luz. Um sinal por vilão, atrás ou na frente da figura, sem passar por cima do texto nem do menu. Na grade, vilão sem retrato tem a mesma parede de papel.
 - **A lâmina:** só para quem viveu com duas caras (hoje, Elise e Sonata). Uma linha inclinada de 8 graus, da mesma família da moldura das cartas, corta entre o papel e a tinta. Vilão comum não tem lâmina. Laranja de brasa para uma e verde do orbe para a outra são cores daquela página; não use fora dela.
 - **O lampião na mão:** dentro de um lugar, a noite é escura de verdade e quem visita leva a luz. Tudo sai da mesma luz de vela (`palco/luz.ts`): parede, figura e poeira. O verde do orbe e o ciano das almas só entram nas cenas deles.
+- **A sala dá a volta:** dentro de um lugar, quem visita está no meio de uma roda de pilares e vira para os lados. Perto corre mais que longe. Virou, o texto sai e a sala fica sozinha; cada noite pode esconder algo atrás (na S016, os olhos na porta).
+- **O último gesto:** a cena final de um lugar vira a sala para outra parede e deixa quem visita mexer em alguma coisa que muda a luz de tudo (na igreja, a chapa do vitral). Continua dentro da sala, sem seção nova embaixo.
+- **Tamanho de gente:** figura na sala pisa no chão, faz sombra e é pequena perto da arquitetura. Só monstro é grande.
+- **Luz em degraus:** ali dentro a luz cai em anéis de borda limpa sobre a pintura inteira.
 - **Uma vela por noite:** a navegação das cenas de um lugar. A que está acesa é a noite de agora; as que já passaram ficam mais curtas.
 - **Arco de retrato:** a moldura dos jogadores. Mortos ganham sépia e luz de vela; ausentes ficam desbotados, como lembrança.
 - **Granulação de filme** (`.grain`) por cima de tudo, bem sutil.
