@@ -155,7 +155,8 @@
     },
     {
       "id": "rycard",
-      "recorte": { "src": "/recortes/rycard/figura.webp", "altura": 110, "x": -3 },
+      "recorte": { "src": "/recortes/rycard/figura.webp", "altura": 114, "x": 2 },
+      "outra": { "src": "/recortes/rycard/pose.webp", "altura": 110, "x": -3 },
       "abertura": "Dono da taverna e de uma vinícola. Voz grave, muita paciência e cara de quem já viu muito. Em Lys, é a ele que se pergunta das coisas.",
       "encontros": [
         {"evento": "a-primeira-taverna", "com": ["bhalin", "luca"], "texto": "Bhalin chega a Lys com fome e come ali. É onde o primeiro grupo se junta."},
@@ -173,7 +174,8 @@
     },
     {
       "id": "melissa",
-      "recorte": { "src": "/recortes/melissa/figura.webp", "altura": 116, "x": 0 },
+      "recorte": { "src": "/recortes/melissa/figura.webp", "altura": 107, "x": 0 },
+      "outra": { "src": "/recortes/melissa/pose.webp", "altura": 116, "x": 0 },
       "abertura": "Começou com poções por gosto e não conseguiu pensar em outra coisa. Hoje tem loja, faz tudo à mão e cobra por isso.",
       "encontros": [
         {"evento": "a-casa-vigiada", "com": ["mariah", "elise"], "texto": "Cobra caro por um nariz quebrado. Conta que Elise comprou perfumes e aponta uma casa ao norte."}

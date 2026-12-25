@@ -47,7 +47,7 @@ const RECEITAS = {
     vaos: ['--tol=30', '--min=6', '--fora=570,130,300,420;765,1030,120,120'],
   },
   weisel: {
-    arte: 'weisel-entre-as-partituras-de-luva-aberta.png',
+    arte: 'weisel-entre-as-partituras-de-cinco-dedos.png',
     tol: 30,
     vaos: ['--tol=30', '--min=6', '--fora=10,370,190,180;380,100,120,120;248,436,50,92'],
     veu: { area: '225,25 340,25 340,150 365,185 400,199 400,206 340,198 225,198', tol: 7, alfa: 0.55 }, // a fumaça
@@ -76,9 +76,11 @@ Object.assign(RECEITAS, {
   lucien: { arte: 'lucien-andando-de-espada-baixa.png', tol: 30, ilhas: true, fora: '130,180,200,110;50,835,260,370', abre: '786:89,791:108,794:141,782:121,752:190,622:164', tom: ['--preto=0.06', '--branco=0.95', '--cor=1.25'], vaos: ['--tol=1', '--fios=560,10,260,210'] },
   karl: { arte: 'karl-com-as-runas-no-ar.png', tol: 30, ilhas: true, tom: ['--preto=0.07', '--branco=1', '--cor=1.12'] },
   marcus: { arte: 'marcus-com-o-cristal-de-gelo.png', tol: 30, ilhas: true, fora: '400,15,190,170;520,460,90,110;790,180,85,70', tom: ['--preto=0.08', '--branco=1', '--cor=1.25'] },
-  rycard: { arte: 'rycard-enxugando-a-caneca.png', tol: 30, ilhas: true, abre: '430:77,423:103,413:111,413:147,404:196', tom: ['--preto=0.06', '--branco=1', '--cor=1.05'] },
+  rycard: { arte: 'rycard-parando-a-briga.png', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=1', '--cor=1.05'] },
+  'rycard-pose': { arte: 'rycard-enxugando-a-caneca.png', saida: 'public/recortes/rycard/pose.webp', tol: 30, ilhas: true, abre: '430:77,423:103,413:111,413:147,404:196', tom: ['--preto=0.06', '--branco=1', '--cor=1.05'] },
   luca: { arte: 'luca-com-a-coqueteleira.png', tol: 30, ilhas: true, tom: ['--preto=0.09', '--branco=1', '--cor=1.2'], vaos: ['--tol=1', '--fios=310,5,240,250'] },
-  melissa: { arte: 'melissa-erguendo-o-frasco.png', tol: 30, ilhas: true, abre: '484:47,607:135,385:166,372:196,570:257,285:260,568:262,259:272,197:305,203:318,206:326,246:339,194:397,233:406', tom: ['--preto=0.07', '--branco=1', '--cor=1.15'], vaos: ['--tol=1', '--fios=560,40,90,250'] },
+  melissa: { arte: 'melissa-com-as-borboletas-no-ar.png', tol: 30, ilhas: true, tom: ['--preto=0.07', '--branco=1', '--cor=1.15'] },
+  'melissa-pose': { arte: 'melissa-erguendo-o-frasco.png', saida: 'public/recortes/melissa/pose.webp', tol: 30, ilhas: true, abre: '484:47,607:135,385:166,372:196,570:257,285:260,568:262,259:272,197:305,203:318,206:326,246:339,194:397,233:406', tom: ['--preto=0.07', '--branco=1', '--cor=1.15'], vaos: ['--tol=1', '--fios=560,40,90,250'] },
   wilhen: { arte: 'wilhen-apontando-com-os-livros.png', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=1', '--cor=1.08'] },
   // segunda foto dos jogadores (`pose` na ficha)
   'paimon-pose': { arte: 'paimon-em-pose-com-a-carta-acesa.png', saida: 'public/recortes/paimon/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=0.78', '--cor=1.2'] },
