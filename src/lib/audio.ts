@@ -42,6 +42,8 @@ const LUGAR: Record<string, { root: number; pattern?: Pattern }> = {
   // o Dó de Sonata, rachado
   pedra: { root: 36, pattern: { steps: [60, null, 63, null, 60, null, 66, null], bpm: 58, voice: 'musicbox', root: 36, gain: 0.8, color: [2, 2, 2, 2, 2, 2, 2, 2] } },
   queda: { root: 33, pattern: { steps: [60, null, null, null, 57, null, null, null], bpm: 44, voice: 'musicbox', root: 33, gain: 0.6, color: [2, 0, 0, 0, 1, 0, 0, 0] } },
+  /** a sala parada, com o vitral tampado */
+  cupula: { root: 31 },
   almas: { root: 38, pattern: { steps: [62, 69, 74, 78, 81, 78, 74, 69], bpm: 66, voice: 'celesta', root: 38, gain: 0.75 } },
 };
 
@@ -273,6 +275,7 @@ class SoundEngine {
     const t = this.ctx.currentTime + 0.02;
     if (clima === 'noite') this.noise(t, 2.6, 'lowpass', 160, 50, 0.16);
     if (clima === 'luta') this.trovao();
+    if (clima === 'cupula') this.chapa(true);
     if (clima === 'almas') this.noise(t, 3.4, 'bandpass', 500, 2600, 0.05, 1.4);
   }
 

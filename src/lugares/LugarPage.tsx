@@ -14,6 +14,7 @@ import { lugares, type CenaLugar, type Lugar } from './dados';
 import { cena, type NomeClima } from './palco/estado';
 import { Palco } from './palco/Palco';
 import { Portas } from './Portas';
+import { useVolta, Volta } from './Volta';
 import '../elenco/elenco.css';
 import '../elenco/npc.css';
 import './lugar.css';
@@ -63,6 +64,7 @@ function Sala({ l }: { l: Lugar }) {
   const [fora, setFora] = useState(false);
   const palco = useRef<HTMLElement>(null);
   const base = `/lugares/${l.id}`;
+  const { lado, virado, pegou, virar, mao } = useVolta(aberta && !fora);
 
   const cenas = useMemo(
     () =>
@@ -79,8 +81,9 @@ function Sala({ l }: { l: Lugar }) {
       }),
     [l, corte],
   );
-  const climas = useMemo<NomeClima[]>(() => ['porta', ...cenas.map((c) => c.clima)], [cenas]);
+  const climas = useMemo<NomeClima[]>(() => ['porta', ...cenas.map((c) => c.clima), ...(l.cupula ? ['cupula' as const] : [])], [cenas, l]);
   const total = climas.length;
+  const noVitral = climas[ativa] === 'cupula';
 
   useLayoutEffect(() => {
     if (chegada !== 'POP') scrollTo(0, 0);
@@ -131,7 +134,6 @@ function Sala({ l }: { l: Lugar }) {
     if (aberta) sound.lugar(climas[ativa] ?? 'porta');
   }, [ativa, aberta, climas]);
 
-  const cupula = useMemo(() => l.cupula && <Cupula base={`/lugares/${l.id}`} c={l.cupula} />, [l]);
   const aprontou = useCallback(() => {
     sound.porta();
     setAberta(true);
@@ -143,17 +145,19 @@ function Sala({ l }: { l: Lugar }) {
       <Topo elenco />
       <main>
         <section className="lg-palco" ref={palco} style={{ height: `${(total - 1) * PASSO * 100 + 100}vh` }}>
-          <div className={`lg-tela is-${climas[ativa] ?? 'porta'}`}>
+          <div className={`lg-tela is-${climas[ativa] ?? 'porta'}${virado ? ' is-virada' : ''}${pegou ? ' is-pega' : ''}`} {...mao}>
             <Palco base={base} climas={climas} aoAprontar={aprontou} parado={fora} />
             <div className="lg-sombra" aria-hidden />
 
-            <header className={`lg-cena lg-capa${ativa === 0 && aberta ? ' is-on' : ''}`} inert={ativa !== 0}>
+            <Volta paredes={l.paredes} lado={(lado + (noVitral ? 1 : 0)) % 4} virar={virar} />
+
+            <header className={`lg-cena lg-capa${ativa === 0 && aberta && !virado ? ' is-on' : ''}`} inert={ativa !== 0 || virado}>
               <p className="lg-onde">{l.onde}</p>
               <h1>{l.nome}</h1>
               <p>
                 {l.abertura} {l.aberturaDepois && allowed(l.aberturaDepois.sessao, corte) && l.aberturaDepois.texto}
               </p>
-              {cenas.length > 0 && (
+              {total > 1 && (
                 <button type="button" className="lg-desce" onClick={() => ir(1)}>
                   Atravessar a porta
                   <svg width="12" height="26" viewBox="0 0 12 26" fill="none" stroke="currentColor" aria-hidden>
@@ -164,10 +168,12 @@ function Sala({ l }: { l: Lugar }) {
             </header>
 
             {cenas.map((c, i) => (
-              <Relato key={c.evento} c={c} index={index} on={ativa === i + 1} />
+              <Relato key={c.evento} c={c} index={index} on={ativa === i + 1 && !virado} />
             ))}
 
-            {cenas.length > 0 && (
+            {l.cupula && <Cupula c={l.cupula} aqui={noVitral} virado={virado} />}
+
+            {total > 1 && (
               <nav className="lg-velas" aria-label="As noites deste lugar">
                 {cenas.map((c, i) => (
                   <button
@@ -185,12 +191,20 @@ function Sala({ l }: { l: Lugar }) {
                     </i>
                   </button>
                 ))}
+                {l.cupula && (
+                  <button type="button" className={`is-sol${noVitral ? ' is-on' : ''}`} onClick={() => ir(total - 1)} aria-label={l.cupula.titulo} aria-current={noVitral}>
+                    <span aria-hidden>Vitral</span>
+                    <svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden>
+                      <circle r="7.5" />
+                      <path d="M0 -7.5V7.5M-7.5 0H7.5M-5.3 -5.3L5.3 5.3M5.3 -5.3L-5.3 5.3" />
+                      <circle r="3" className="lg-miolo" />
+                    </svg>
+                  </button>
+                )}
               </nav>
             )}
           </div>
         </section>
-
-        {cupula}
 
         <nav className="lg-saidas" aria-label="Sair daqui">
           <Link to={`/mapa?cidade=${l.mapa}`}>Voltar para a rua</Link>

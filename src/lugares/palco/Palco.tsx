@@ -1,18 +1,20 @@
 import { Canvas, useFrame, useLoader, useThree } from '@react-three/fiber';
 import { memo, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { TextureLoader, Vector3, type PerspectiveCamera } from 'three';
+import { MathUtils, TextureLoader, Vector3, type PerspectiveCamera } from 'three';
 import { detectTier } from '../../landing/store';
 import { Almas, Fora, Mao, Poeira, Velas } from './Brilhos';
-import { cena, misturar, type NomeClima } from './estado';
+import { Chapa } from './Chapa';
+import { cena, misturar, volta, type NomeClima } from './estado';
 import { Figuras } from './Figuras';
 import { luz } from './luz';
 import { Nave } from './Nave';
-import { ARTE, carregarSala, type Sala } from './sala';
+import { PILARES, RAIO_PILAR, Ronda } from './Ronda';
+import { ARTE, carregarSala, QUARTO, type Sala } from './sala';
 
 /** Move a câmera e as luzes. É o único lugar que lê a rolagem e o mouse. */
-function Regente({ sala, climas, aoAprontar }: { sala: Sala; climas: NomeClima[]; aoAprontar: () => void }) {
+function Regente({ paredes, climas, aoAprontar }: { paredes: Sala[]; climas: NomeClima[]; aoAprontar: () => void }) {
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
-  const aux = useMemo(() => ({ dir: new Vector3(), alvo: new Vector3(0, 0, -1), mx: 0, my: 0, visto: -99, quadros: 0 }), []);
+  const aux = useMemo(() => ({ dir: new Vector3(), alvo: new Vector3(0, 0, -1), local: new Vector3(), eixo: new Vector3(0, 1, 0), mx: 0, my: 0, giro: 0, visto: -99, quadros: 0 }), []);
   useFrame(({ size, clock, viewport }, dt0) => {
     const dt = Math.min(dt0, 0.05);
     const t = clock.elapsedTime;
@@ -29,34 +31,55 @@ function Regente({ sala, climas, aoAprontar }: { sala: Sala; climas: NomeClima[]
     aux.mx += (px - aux.mx) * k;
     aux.my += (py - aux.my) * k;
 
-    // a arte cobre a altura da tela; numa tela muito larga, cobre a largura. Em pé, a nave fica no meio
+    // virar: a câmera gira no meio da roda de pilares, e o mouse sozinho já balança um pouco a sala
+    aux.giro += (cena.giro - aux.giro) * (cena.reduzido ? 1 : 1 - Math.exp(-dt * 6.5));
     const { width: w, height: h } = size;
     const emPe = w < h * 0.9;
+    // na tela em pé cabe pouco para os lados: balança menos
+    const balanco = cena.reduzido ? 0 : emPe ? 0.4 : 1;
+    const rumoDaCena = c.vira;
+    const olhar = (cena.olhar = rumoDaCena + aux.giro + aux.mx * 0.075 * balanco);
+    const virado = MathUtils.smoothstep(Math.abs(volta(aux.giro)), 0.1, 0.8);
+
+    // a arte cobre a altura da tela; numa tela muito larga, cobre a largura. Em pé, a nave fica no meio
     const escala = Math.max(h / ARTE.h, w / (ARTE.w * 2.5)) * ARTE.f;
-    const cx = emPe ? 0.5 : 0.62;
-    const hy = c.horizonte + (emPe ? 0.17 : 0);
+    const cx = MathUtils.lerp(emPe ? 0.5 : 0.62, 0.5, virado);
+    const hy = MathUtils.lerp(c.horizonte, 0.27, virado) + (emPe ? 0.17 * (1 - virado) : 0);
     const perto = 0.05;
-    const balanco = cena.reduzido ? 0 : 1;
-    camera.position.set(aux.mx * 0.035 * balanco, aux.my * 0.02 * balanco, -c.passo);
-    // a projeção é deslocada em vez de a câmera girar: as colunas continuam de pé, como na pintura
-    const [e, d] = [(-(cx + camera.position.x * 0.5) * w * perto) / escala, ((1 - cx - camera.position.x * 0.5) * w * perto) / escala];
+    // de frente para a cena, ela anda na direção do que a cena mostra. Virada, volta para o meio e chega um pouco perto do que olha: o pilar passa mais rápido que a parede
+    const chega = 0.1 * virado;
+    const reto = 1 - virado;
+    const [seno, cosseno, passo] = [Math.sin(rumoDaCena), Math.cos(rumoDaCena), c.passo * reto];
+    const ginga = aux.mx * 0.035 * balanco * reto;
+    camera.position.set(ginga * cosseno + passo * seno + Math.sin(olhar) * chega, aux.my * 0.02 * balanco, ginga * seno - passo * cosseno - Math.cos(olhar) * chega);
+    camera.rotation.set(0, -olhar, 0);
+    // a projeção é deslocada em vez de a câmera inclinar: as colunas continuam de pé, como na pintura
+    const [e, d] = [(-(cx + ginga * 0.5) * w * perto) / escala, ((1 - cx - ginga * 0.5) * w * perto) / escala];
     camera.projectionMatrix.makePerspective(e, d, ((1 - hy) * h * perto) / escala, (-hy * h * perto) / escala, perto, 12);
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     camera.updateMatrixWorld();
 
-    // a mão com o lampião encosta na parede, mas não passa de quem está de pé no caminho
+    // a mão com o lampião encosta na parede, mas não passa de quem está de pé no caminho nem do pilar que cruza na frente
     aux.dir.set(aux.mx, aux.my, 0.5).unproject(camera).sub(camera.position).normalize();
-    sala.toque(camera.position, aux.dir, aux.alvo).sub(camera.position);
-    const limite = 2.3 - 0.78 * Math.max(c.vulto, c.sonata) - 0.95 * Math.max(c.orbe, c.almas) - c.passo;
-    const alem = aux.alvo.length() * 0.88;
-    aux.alvo.setLength(Math.min(alem, Math.max(0.35, limite))).add(camera.position);
+    const rumo = Math.atan2(aux.dir.x, -aux.dir.z);
+    const lado = Math.round(rumo / QUARTO);
+    const parede = paredes[((lado % 4) + 4) % 4];
+    aux.local.copy(camera.position).applyAxisAngle(aux.eixo, lado * QUARTO);
+    aux.alvo.copy(aux.dir).applyAxisAngle(aux.eixo, lado * QUARTO);
+    const alem = parede.toque(aux.local, aux.alvo) * 0.88;
+    const nave = 2.3 - 0.78 * Math.max(c.vulto, c.sonata) - 0.95 * Math.max(c.orbe, c.almas) - c.passo;
+    let limite = MathUtils.lerp(nave, 1.05, virado);
+    if (PILARES.some((p) => Math.abs(volta(p - rumo)) < 0.13)) limite = Math.min(limite, MathUtils.lerp(nave, RAIO_PILAR - 0.2, virado));
+    aux.alvo.copy(aux.dir).multiplyScalar(Math.min(alem, Math.max(0.35, limite))).add(camera.position);
     luz.uMaoEm.value.lerp(aux.alvo, 1 - Math.exp(-dt * 12));
 
     luz.uT.value = cena.reduzido ? 0 : t;
     luz.uDia.value = c.dia;
     luz.uLua.value = c.lua;
+    luz.uTampa.value = c.chapa;
     luz.uNevoa.value = c.nevoa;
-    luz.uMao.value = c.mao;
+    // com o sol dentro da sala, o lampião empalidece
+    luz.uMao.value = c.mao * (1 - 0.65 * luz.uSol.value);
     luz.uTela.value.set(w, h).multiplyScalar(viewport.dpr);
     if (aux.quadros < 4) {
       aux.quadros++;
@@ -66,32 +89,40 @@ function Regente({ sala, climas, aoAprontar }: { sala: Sala; climas: NomeClima[]
   });
   return null;
 }
+const LADOS = [0, 1, 2, 3];
+/** onde começa o céu em cada parede: atrás, a porta está aberta e a claridade vai até o chão */
+const CEU = [0.1, -0.1, -0.42, 0.1];
+
 function Sala3D({ base, climas, aoAprontar, baixo }: { base: string; climas: NomeClima[]; aoAprontar: () => void; baixo: boolean }) {
-  const cor = useLoader(TextureLoader, `${base}/cor.webp`);
-  const [sala, setSala] = useState<Sala | null>(null);
+  const cores = useLoader(TextureLoader, LADOS.map((n) => (n ? `${base}/parede-${n}.webp` : `${base}/cor.webp`)));
+  const [paredes, setParedes] = useState<Sala[] | null>(null);
   useEffect(() => {
     let vivo = true;
-    let minha: Sala | null = null;
-    carregarSala(`${base}/malha.bin`).then((s) => {
-      minha = s;
-      if (vivo) setSala(s);
-      else s.geo.dispose();
+    let minhas: Sala[] = [];
+    Promise.all(LADOS.map((n) => carregarSala(`${base}/malha${n ? `-${n}` : ''}.bin`))).then((s) => {
+      minhas = s;
+      if (vivo) setParedes(s);
+      else s.forEach((p) => p.geo.dispose());
     });
     return () => {
       vivo = false;
-      minha?.geo.dispose();
+      minhas.forEach((p) => p.geo.dispose());
     };
   }, [base]);
-  if (!sala) return null;
+  if (!paredes) return null;
   return (
     <>
-      <Regente sala={sala} climas={climas} aoAprontar={aoAprontar} />
-      <Nave sala={sala} cor={cor} />
+      <Regente paredes={paredes} climas={climas} aoAprontar={aoAprontar} />
+      {LADOS.map((n) => (
+        <Nave key={n} sala={paredes[n]} cor={cores[n]} giro={n} ceu={CEU[n]} />
+      ))}
+      <Ronda cor={cores[0]} lateral={cores[1]} />
+      <Chapa sala={paredes[1]} />
       <Figuras base={base} />
-      <Velas sala={sala} />
-      <Fora sala={sala} />
+      <Velas paredes={paredes} />
+      <Fora paredes={paredes} />
       <Poeira n={baixo ? 160 : 380} />
-      <Almas n={baixo ? 30 : 52} />
+      <Almas n={baixo ? 34 : 64} />
       <Mao />
     </>
   );

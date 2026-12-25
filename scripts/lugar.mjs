@@ -7,7 +7,8 @@
  *  - cor.webp   a arte em tinta e aguada: ampliada, alisada em manchas e com as linhas refeitas a nanquim.
  *               É o que deixa imagem pequena (736 px) aguentar tela cheia, e todo lugar com a mesma mão.
  *  - malha.bin  a profundidade da cena, medida à mão em LUGARES: o ponto de fuga, as paredes, o chão, o teto e as peças
- *               soltas (o órgão, a escada). Cabeçalho de 4 Uint16 (colunas, linhas, passo, margem) e, por vértice, 1/z em Uint16.
+ *               soltas (o órgão, a escada). Cabeçalho de 8 Uint16 (ver gravarMalha) e, por vértice, 1/z em Uint16.
+ *  - parede-N.webp e malha-N.bin   o que se vê ao virar para a direita (1), para trás (2) e para a esquerda (3).
  *  - os objetos da cena (recortes de outras artes do vault), quando o lugar tem.
  *
  * A sala vale para quem olha do ponto de vista do pintor: z = 1 é a borda da imagem. Para os lados a arte se repete espelhada.
@@ -15,6 +16,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import * as compor from './lib/paredes.mjs';
 import { A as ALTO, L as LARGO, skrarag } from './lib/skrarag.mjs';
 
 const MESA = 'vault/Imagens/Mesa/';
@@ -43,8 +45,8 @@ const LUGARES = {
       { z: 1.3, borda: 22, pontos: [[676, 190], [606, 206], [584, 262], [628, 306], [690, 284]] },
     ],
     vulto: true,
-    /** artes que a página usa fora da sala */
-    extras: [{ id: 'cupula', arte: 'A cupula do sol.jpg', largura: 1000 }],
+    /** o que se vê ao virar: à direita, atrás e à esquerda (scripts/lib/paredes.mjs) */
+    paredes: [{ tipo: 'vitral', janela: 'A cupula do sol.jpg' }, { tipo: 'porta', janela: 'A cupula do sol.jpg' }, { tipo: 'altar' }],
     objetos: [
       { id: 'orbe', arte: 'Orbe verde.png', largura: 360, circulo: [271, 282, 198] },
       { id: 'pedra', arte: 'Fragmento do Tenebriun.jpg', largura: 300, pontos: [[280, 30], [292, 60], [330, 150], [372, 238], [414, 306], [416, 344], [388, 392], [318, 486], [292, 513], [272, 512], [236, 462], [188, 400], [146, 330], [150, 310], [180, 262], [206, 200], [246, 100], [268, 42]] },
@@ -158,8 +160,6 @@ await cor.clone().webp({ quality: 82, smartSubsample: true }).toFile(`${saida}/c
 // ---------------------------------------------------------------- a sala
 const PASSO = 5;
 const MARGEM = Math.round((W * 0.75) / PASSO) * PASSO; // quanto a sala continua para cada lado, espelhada
-const nx = Math.round((W + MARGEM * 2) / PASSO) + 1;
-const ny = Math.round(H / PASSO) + 1;
 
 /** distância com sinal até um polígono (positiva dentro) */
 function dentro(pts, x, y) {
@@ -183,23 +183,50 @@ function sala(x, y) {
   const p = y < L.fuga[1] ? 5 : 12;
   return (lado ** p + alto ** p + (1 / L.fundo) ** p) ** (1 / p);
 }
-const malha = new Uint16Array(4 + nx * ny);
-malha.set([nx, ny, PASSO, MARGEM]);
-for (let j = 0; j < ny; j++)
-  for (let i = 0; i < nx; i++) {
-    const [x, y] = [i * PASSO - MARGEM, j * PASSO];
-    let d = sala(x, y);
-    // as peças também se repetem no espelho, com a mesma folga em relação à parede
-    const ex = x < 0 ? -x : x > W ? 2 * W - x : x;
-    for (const p of L.pecas) {
-      const k = smooth(0, p.borda, dentro(p.pontos, ex, y));
-      if (!k) continue;
-      const alvo = ex === x ? 1 / p.z : (d * (1 / p.z)) / sala(ex, y);
-      d += (Math.max(d, alvo) - d) * k;
-    }
-    malha[4 + j * nx + i] = Math.round(clamp(d / 4, 0, 1) * 65535);
+/** 1/z num ponto da arte, com as peças soltas */
+function campo(x, y) {
+  let d = sala(x, y);
+  // as peças também se repetem no espelho, com a mesma folga em relação à parede
+  const ex = x < 0 ? -x : x > W ? 2 * W - x : x;
+  for (const p of L.pecas) {
+    const k = smooth(0, p.borda, dentro(p.pontos, ex, y));
+    if (!k) continue;
+    const alvo = ex === x ? 1 / p.z : (d * (1 / p.z)) / sala(ex, y);
+    d += (Math.max(d, alvo) - d) * k;
   }
-await fs.writeFile(`${saida}/malha.bin`, Buffer.from(malha.buffer));
+  return d;
+}
+/** Cabeçalho: colunas, linhas, passo, margem, largura e altura da arte, ponto de fuga. Depois, 1/z por vértice. */
+async function gravarMalha(arquivo, { w, h, fx, fy, passo }, fundo) {
+  const nx = Math.round((w + MARGEM * 2) / passo) + 1;
+  const ny = Math.round(h / passo) + 1;
+  const malha = new Uint16Array(8 + nx * ny);
+  malha.set([nx, ny, passo, MARGEM, w, h, fx, fy]);
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) malha[8 + j * nx + i] = Math.round(clamp(fundo(i * passo - MARGEM, j * passo) / 4) * 65535);
+  await fs.writeFile(`${saida}/${arquivo}`, Buffer.from(malha.buffer));
+  return { malha, nx, ny };
+}
+const { malha, nx, ny } = await gravarMalha('malha.bin', { w: W, h: H, fx: L.fuga[0], fy: L.fuga[1], passo: PASSO }, campo);
+
+// ---------------------------------------------------------------- as paredes em volta: 1 à direita, 2 atrás, 3 à esquerda
+await Promise.all(
+  (L.paredes ?? []).map(async (p, i) => {
+    const c = await compor[p.tipo](MESA + L.arte, p.janela && MESA + p.janela, cw, L.fuga[1]);
+    const mapa = await tinta(c.png, c.w, c.h);
+    await mapa.webp({ quality: 80, smartSubsample: true }).toFile(`${saida}/parede-${i + 1}.webp`);
+    // a parede é a arte dobrada: a profundidade de cada ponto é a do lugar de onde ele veio
+    const k = (c.k * W) / cw;
+    const [w, h, fy] = [W, Math.round((c.h * W) / cw), Math.round((c.horizonte * W) / cw)];
+    await gravarMalha(`malha-${i + 1}.bin`, { w, h, fx: w / 2, fy, passo: 8 }, (x, y) => {
+      const d = campo(c.dobra + (c.sinal * Math.abs(x - w / 2)) / k, y / k);
+      if (!c.painel) return d;
+      // o arco do fundo fica de pé, num plano só
+      const [meia, topo, base] = c.painel.map((v) => (v * W) / cw);
+      const t = smooth(0, 14, Math.min(meia - Math.abs(x - w / 2), y - topo, base - y));
+      return d + (1 / 2.35 - d) * t;
+    });
+  }),
+);
 
 // ---------------------------------------------------------------- os objetos
 for (const o of L.objetos ?? []) {
@@ -209,11 +236,6 @@ for (const o of L.objetos ?? []) {
   const base = await (await tinta(MESA + o.arte, ow, oh, { cor: 0.95 })).png().toBuffer();
   const junto = await sharp(base).joinChannel(mascara).png().toBuffer();
   await sharp(junto).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 }).resize({ width: o.largura, withoutEnlargement: true }).webp({ quality: 86 }).toFile(`${saida}/${o.id}.webp`);
-}
-
-for (const e of L.extras ?? []) {
-  const m = await sharp(MESA + e.arte).metadata();
-  await (await tinta(MESA + e.arte, e.largura, Math.round((m.height * e.largura) / m.width))).webp({ quality: 82, smartSubsample: true }).toFile(`${saida}/${e.id}.webp`);
 }
 
 // ---------------------------------------------------------------- quem estava lá dentro
@@ -234,7 +256,7 @@ if (L.vulto) {
 const iDebug = resto.indexOf('--debug');
 if (iDebug >= 0) {
   const px = Buffer.alloc(nx * ny);
-  for (let k = 0; k < px.length; k++) px[k] = clamp((malha[4 + k] / 65535) * 4 * 0.6) * 255;
+  for (let k = 0; k < px.length; k++) px[k] = clamp((malha[8 + k] / 65535) * 4 * 0.6) * 255;
   const prof = await sharp(px, { raw: { width: nx, height: ny, channels: 1 } }).resize(nx * 3, ny * 3).toColourspace('srgb').png().toBuffer();
   const obj = await Promise.all((L.objetos ?? []).map(async (o, i) => ({ input: await sharp(`${saida}/${o.id}.webp`).resize(190, 190, { fit: 'inside' }).png().toBuffer(), left: 20 + i * 200, top: ny * 3 + 10 })));
   await sharp({ create: { width: nx * 3 + 900, height: ny * 3 + 200, channels: 3, background: '#6b6760' } })
