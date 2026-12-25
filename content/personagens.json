@@ -15,9 +15,9 @@
         "Brasão": "Água",
         "Arma": "Arco composto"
       },
-      "descricao": "Arqueiro de Lys. Carrega no lampião a alma da própria mãe e, no bolso, uma ampulheta cuja areia ninguém sabe para onde escorre. Estas páginas foram escritas pelos olhos dele, e olhos também se enganam.",
-      "frase": "Olhe para minha luva.",
-      "fraseSessao": 57,
+      "descricao": "Arqueiro de Lys. A alma da mãe saiu de um lampião, falou com ele por um instante e foi embora com as outras. No bolso ele leva uma ampulheta cuja areia ninguém sabe para onde escorre. Estas páginas foram escritas pelos olhos dele, e olhos também se enganam.",
+      "frase": "Só preciso de uma flecha, apenas uma!",
+      "fraseSessao": null,
       "primeiraSessao": 1,
       "recorte": "/recortes/mike/figura.webp",
       "esfumar": true,
@@ -40,8 +40,8 @@
         "Armas": "Foices e corrente"
       },
       "descricao": "Elfo negro, duzentos e cinquenta anos de paciência e nenhuma sobrando. Luta com foices e corrente. Derrubou Kromo Kraus, caiu junto com Eris Blair e, nas ruínas de Alaria, enterrou a lâmina nas costas de Paimon. Por um tempo, depois disso, a razão foi embora sem avisar.",
-      "frase": "VAI DORMIR MIKE!",
-      "fraseSessao": 23,
+      "frase": "Proibido tocar? Tarde demais!",
+      "fraseSessao": null,
       "primeiraSessao": 1,
       "recorte": "/recortes/kael/figura.webp",
       "escala": 1.45,
@@ -69,7 +69,7 @@
         "Ofício": "Cozinheiro"
       },
       "descricao": "Anão, cozinheiro, barba trançada e facas no cinto. Na noite da Sonata, foi ele quem manteve todo mundo de pé. Depois daquela noite a estrada seguiu sem ele, e o grupo nunca mais comeu tão bem.",
-      "frase": "Como sera que eu posso preparar algo gostoso com esses bixos",
+      "frase": "Como será que eu posso preparar algo gostoso com esses bichos?",
       "fraseSessao": 1,
       "primeiraSessao": 1,
       "rotulo": "Seguiu outro caminho"
@@ -95,7 +95,7 @@
         "Origem": "Lotrian"
       },
       "descricao": "Alto-elfo de Lotrian, arqueiro do vento e da guerra. Morreu sozinho num quarto de pousada, longe de qualquer batalha que merecesse. Quem cavou a cova foi o Mike.",
-      "frase": "",
+      "frase": "O vento escolhe o caminho. Eu escolho o alvo.",
       "fraseSessao": null,
       "primeiraSessao": 1,
       "ultimaSessao": 43,
@@ -116,7 +116,7 @@
         "Altura": "1,90 m"
       },
       "descricao": "Tiefling de quinhentos e onze anos, terno impecável e um sorriso que nunca se explica. Em Mime dizem que ele saiu da Sombra Eterna, e ele nunca desmentiu. Seus golpes não perguntam de que lado você está. Foi ele quem juntou o grupo para invadir o Rei.",
-      "frase": "",
+      "frase": "Saiam da frente. Vale para os amigos também!",
       "fraseSessao": null,
       "primeiraSessao": 3,
       "recorte": "/recortes/paimon/figura.webp",
@@ -166,8 +166,8 @@
         "Casa": "Castellano"
       },
       "descricao": "Herdeira dos Castellano, espada na mão e dinheiro para comprar qualquer silêncio. Deixou um antebraço num combate e uma moeda no Lago de Vernace. A moeda abriu o caminho para Sorvine Onírica. O braço não voltou.",
-      "frase": "VÃO DORMIR OS DOIS!",
-      "fraseSessao": 23,
+      "frase": "Levaram meu braço. O novo é de ouro.",
+      "fraseSessao": null,
       "primeiraSessao": 22
     },
     {
@@ -185,7 +185,7 @@
         "Peso": "752 kg"
       },
       "descricao": "Renascido do Aço: setecentos e cinquenta e dois quilos de metal e um caderno onde anota tudo, até o que os outros preferiam esquecer. Achou a passagem do beco, derrubou um telhado inteiro sobre Eris e viu o próprio braço crescer de novo, como se o corpo se recusasse a perder.",
-      "frase": "",
+      "frase": "Pode mentir à vontade. Eu anoto tudo.",
       "fraseSessao": null,
       "primeiraSessao": 30,
       "recorte": "/recortes/corvo/figura.webp",
@@ -213,7 +213,7 @@
         "Altura": "1,65 m"
       },
       "descricao": "Sorian de dezessete dias, asas nas costas e olhos que acendem no escuro. Nasceu ontem, para os padrões de qualquer um. Quebrou a guarda da assassina no esgoto e, no trem, abriu as asas e não olhou para trás.",
-      "frase": "",
+      "frase": "Eu nasci ontem. Imagina amanhã!",
       "fraseSessao": null,
       "primeiraSessao": 54,
       "rotulo": "Voou para longe"
@@ -234,7 +234,7 @@
         "Peso": "130 kg"
       },
       "descricao": "Haurian-ursídeo de dois metros, simples nas vestes e leal no resto. Toca um bandolim que tira do nada, e quem fala mal da música dele descobre que até a paciência de um urso acaba. Leva no peito a medalha de uma ordem ligada a Vaetherium e anuncia os Heirs por onde passa. Da própria origem, prefere não falar.",
-      "frase": "",
+      "frase": "Pode falar mal de mim. Da minha música, não!",
       "fraseSessao": null,
       "primeiraSessao": 72,
       "recorte": "/recortes/nico/figura.webp",
