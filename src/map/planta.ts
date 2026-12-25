@@ -8,7 +8,7 @@ import type { Recado } from './oficina.worker';
 export { LARGURA, type Planta } from './medidas';
 
 /** muda junto com o formato do relevo, para o navegador não misturar arquivo velho com código novo */
-const VERSAO = 3;
+const VERSAO = 4;
 
 /** Uma planta já fabricada: o desenho, as malhas (só números) e as imagens que a pintura vai usar. */
 export interface PlantaViva extends Planta {

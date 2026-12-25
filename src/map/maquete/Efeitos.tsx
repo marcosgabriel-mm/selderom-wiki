@@ -21,6 +21,7 @@ import { music } from '../../lib/audio';
 import { live } from '../../landing/store';
 import { geometriaDe, type Planta } from '../planta';
 import { Construtor, COR } from './construtor';
+import { linhaDe, type Lugar } from './ferrovia';
 import type { Uniformes } from './glsl';
 import { materialMaquete } from './material';
 
@@ -185,6 +186,139 @@ export function Trem({ planta, u }: { planta: Planta; u: Uniformes }) {
           <mesh geometry={peca.g} material={peca.m} raycast={() => null} />
         </group>
       ))}
+    </>
+  );
+}
+
+const RITMO = 15; // px da arte por segundo
+const EMBALO = 2.6; // s para pegar velocidade, e para perder
+const PARADA = 4.5; // s na estação
+const ENGATE = 9.6; // px entre um carro e o seguinte
+const CARROS = 4; // a locomotiva e três vagões
+const BAFOS = 20;
+const VIDA = 4.2; // s de uma baforada
+
+/** Os trens de Sorvine dão a volta no anel e param em cada estação. Tudo sai do relógio: dois trens nunca se alcançam. */
+export function Trens({ planta, u }: { planta: Planta; u: Uniformes }) {
+  const linhas = useMemo(() => (planta.ferrovias ?? []).filter((f) => f.fechada && !f.corte).map((f) => {
+    const linha = linhaDe(planta, f);
+    const { paradas, total } = linha;
+    const trechos = paradas.map((de, i) => {
+      const l = (paradas[i + 1] ?? paradas[0] + total) - de;
+      return { de, l, dura: l / RITMO + EMBALO };
+    });
+    const volta = trechos.reduce((s, t) => s + t.dura + PARADA, 0);
+    /** onde está a frente do trem no instante t */
+    const onde = (t0: number) => {
+      let t = ((t0 % volta) + volta) % volta;
+      for (const { de, l, dura } of trechos) {
+        if (t < PARADA) return de;
+        t -= PARADA;
+        if (t < dura) return de + (t < EMBALO ? (RITMO * t * t) / (2 * EMBALO) : t < dura - EMBALO ? RITMO * (t - EMBALO / 2) : l - (RITMO * (dura - t) ** 2) / (2 * EMBALO));
+        t -= dura;
+      }
+      return paradas[0];
+    };
+    return { linha, volta, onde };
+  }), [planta]);
+  const trens = useMemo(() => linhas.flatMap((l) => [0, 0.5].map((f) => ({ ...l, atraso: f * l.volta }))), [linhas]);
+
+  const loco = usePeca(planta, u, (c) => {
+    c.caixa(0, 0, 3.4, 8.6, 1.1, { y: 0.3, tipo: 'liso', cor: COR.tinta }).caixa(0, 2.6, 3.6, 3.2, 4.4, { y: 1.2, cor: '#7a2a28', topo: 'telhado', corTopo: '#26211e' });
+    c.tubo([[0, 3, 1.4, 1.5], [0, 3, -4.2, 1.5], [0, 3, -4.4, 0.05]], { cor: '#3a3330', n: 9 }).torre(0, -3.1, 0.55, 2.4, { y: 4, n: 7, r2: 1, tipo: 'liso', cor: COR.tinta });
+    c.caixa(0, -4.6, 1.2, 0.5, 1.2, { y: 2.4, tipo: 'luz', cor: COR.luz });
+  });
+  const vagao = usePeca(planta, u, (c) => {
+    c.caixa(0, 0, 3.4, 8.4, 1, { y: 0.3, tipo: 'liso', cor: COR.tinta }).caixa(0, 0, 3.5, 7.8, 3.4, { y: 1.2, cor: '#8a5a3c' }).caixa(0, 0, 3.9, 8.4, 0.6, { y: 4.6, tipo: 'liso', cor: '#3a322c' });
+    // a fileira de janelas acesas
+    for (const l of [-1, 1]) for (const z of [-2.7, -0.9, 0.9, 2.7]) c.caixa(l * 1.72, z, 0.2, 0.9, 1.1, { y: 2.5, tipo: 'luz', cor: COR.luz });
+  });
+
+  const { geo, mat } = useMemo(() => {
+    const g = new BufferGeometry();
+    const n = trens.length * (BAFOS + 1);
+    g.setAttribute('position', new BufferAttribute(new Float32Array(n * 3), 3));
+    // idade (0..1) da baforada; -1 é a luz da frente
+    g.setAttribute('aIdade', new BufferAttribute(new Float32Array(n), 1));
+    const m = new ShaderMaterial({
+      uniforms: { uErgue: u.uErgue, uTempo: u.uTempo, uAltura: { value: 900 } },
+      vertexShader: /* glsl */ `uniform float uAltura; attribute float aIdade; varying float vI;
+        void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; vI = aIdade;
+          gl_PointSize = (aIdade < 0.0 ? 0.24 : 0.045 + 0.15 * aIdade) * uAltura / -mv.z; }`,
+      // alfa pré-multiplicado: a fumaça cobre e a luz soma, no mesmo desenho
+      fragmentShader: /* glsl */ `uniform float uErgue; varying float vI;
+        void main(){
+          float a = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
+          vec4 c = vI < 0.0 ? vec4(vec3(1.0, 0.70, 0.36) * a * a * 0.7, 0.0) : vec4(vec3(0.60, 0.57, 0.51), 1.0) * a * 0.72 * smoothstep(0.0, 0.06, vI) * pow(1.0 - vI, 1.4);
+          gl_FragColor = c * smoothstep(0.9, 1.0, uErgue);
+        }`,
+      transparent: true,
+      premultipliedAlpha: true,
+      depthWrite: false,
+    });
+    return { geo: g, mat: m };
+  }, [trens, u]);
+  useEffect(() => () => geo.dispose(), [geo]);
+
+  const grupos = useRef<(Group | null)[]>([]);
+  const aux = useMemo(() => ({ a: { x: 0, y: 0, h: 0 } as Lugar, b: { x: 0, y: 0, h: 0 } as Lugar }), []);
+  useFrame((s) => {
+    // quem pediu menos movimento vê os trens parados na linha
+    const agora = live.reducedMotion ? 0 : s.clock.elapsedTime;
+    const { a, b } = aux;
+    const [w2, h2] = [planta.w / 2, planta.h / 2];
+    const vivo = suave(0.85, 1, u.uErgue.value);
+    mat.uniforms.uAltura.value = s.size.height * s.viewport.dpr * 1.45;
+    const pos = geo.getAttribute('position') as BufferAttribute;
+    const idade = geo.getAttribute('aIdade') as BufferAttribute;
+    trens.forEach(({ linha, onde, atraso }, i) => {
+      const t = agora + atraso;
+      // o meio do trem, e não a frente, para na estação
+      const frente = onde(t) + ((CARROS - 1) / 2) * ENGATE;
+      for (let k = 0; k < CARROS; k++) {
+        const g = grupos.current[i * CARROS + k];
+        if (!g) continue;
+        // apoiado em dois pontos do trilho: vira e inclina como um carro de verdade
+        linha.em(frente - k * ENGATE + 2.8, a);
+        linha.em(frente - k * ENGATE - 2.8, b);
+        const [dx, dh, dz] = [(a.x - b.x) * planta.u, a.h - b.h, (a.y - b.y) * planta.u];
+        g.position.set(((a.x + b.x) / 2 - w2) * planta.u, (a.h + b.h) / 2, ((a.y + b.y) / 2 - h2) * planta.u);
+        g.rotation.set(Math.atan2(dh, Math.hypot(dx, dz)), Math.atan2(-dx, -dz), 0, 'YXZ');
+        g.scale.set(1, Math.max(0.001, vivo), 1);
+        g.visible = vivo > 0.01;
+        if (k === 0) {
+          const j = i * (BAFOS + 1) + BAFOS;
+          linha.em(frente + 5.4, a);
+          pos.setXYZ(j, (a.x - w2) * planta.u, a.h + 3 * planta.u, (a.y - h2) * planta.u);
+          idade.setX(j, -1);
+        }
+      }
+      for (let k = 0; k < BAFOS; k++) {
+        // cada baforada nasce onde a chaminé estava e fica para trás
+        const v = (t / VIDA + k / BAFOS) % 1;
+        const j = i * (BAFOS + 1) + k;
+        linha.em(onde(t - (live.reducedMotion ? 0 : v * VIDA)) + ((CARROS - 1) / 2) * ENGATE + 3.1, a);
+        const solta = Math.sin(k * 7.3) * 0.03 * v;
+        pos.setXYZ(j, (a.x - w2) * planta.u + v * v * 0.12 + solta, a.h + 0.07 + 0.3 * v ** 0.75, (a.y - h2) * planta.u - v * v * 0.05 + solta);
+        idade.setX(j, v);
+      }
+    });
+    pos.needsUpdate = true;
+    idade.needsUpdate = true;
+  });
+  return (
+    <>
+      {trens.flatMap((_, i) =>
+        Array.from({ length: CARROS }, (_, k) => {
+          const peca = k ? vagao : loco;
+          return (
+            <group key={`${i}-${k}`} ref={(g) => void (grupos.current[i * CARROS + k] = g)}>
+              <mesh geometry={peca.g} material={peca.m} raycast={() => null} />
+            </group>
+          );
+        }),
+      )}
+      <points geometry={geo} material={mat} frustumCulled={false} raycast={() => null} />
     </>
   );
 }

@@ -6,7 +6,7 @@ import type { MapControls as MapControlsImpl } from 'three-stdlib';
 import { music } from '../lib/audio';
 import { live } from '../landing/store';
 import { Arvores } from './maquete/Arvores';
-import { Barcos, Caravanas, CriaTrilhas, Fumaca, Nuvens, Passaros, ponto, Tempestade, Trem, type Emissor } from './maquete/Efeitos';
+import { Barcos, Caravanas, CriaTrilhas, Fumaca, Nuvens, Passaros, ponto, Tempestade, Trem, Trens, type Emissor } from './maquete/Efeitos';
 import { acervoDe, compilar } from './maquete/acervo';
 import { LUA, medidas } from './maquete/assar';
 import { Folha } from './maquete/Folha';
@@ -352,6 +352,8 @@ export function Cena({ planta, cidade, pinos, escolhido, sobre, onEscolher, onSo
     } else {
       lista.push({ em: ponto(planta, 1250, 186, 6), cor: '#d8d2c0', sobe: 1.5, tam: 0.62, vento: [-0.5, -0.45], forca: 0.4 });
       lista.push({ em: ponto(planta, 598, 782, 6), cor: '#8d8981', sobe: 0.8, tam: 0.22, vento: [0.5, -0.3], forca: 0.36 });
+      // a ponte de Krondur, que ninguém consertou
+      lista.push({ em: ponto(planta, 892, 756, 3), cor: '#4a4540', sobe: 0.6, tam: 0.12, vento: [0.4, -0.2], forca: 0.3 });
       lista.push({ em: ponto(planta, 475, 545, 10), cor: '#5f8f7c', sobe: 0.25, tam: 0.7, vento: [0, 0], forca: 0.12, anel: 0.7 });
       lista.push({ em: ponto(planta, 380, 500, 10), cor: '#3a3230', sobe: 0.3, tam: 0.9, vento: [0, 0], forca: 0.22, anel: 1.2 });
       lista.push({ em: ponto(planta, 1118, 322, 14), cor: '#6e2420', sobe: 1.3, tam: 0.5, vento: [0.3, -0.2], forca: 0.2 });
@@ -414,6 +416,7 @@ export function Cena({ planta, cidade, pinos, escolhido, sobre, onEscolher, onSo
         <>
           <Nuvens planta={planta} u={u} />
           <Caravanas planta={planta} u={u} />
+          <Trens planta={planta} u={u} />
           <Passaros u={u} bandos={BANDOS} />
           <Barcos planta={planta} u={u} tam={1.7} volta={46} pontos={NAVIOS} />
         </>

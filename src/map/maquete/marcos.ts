@@ -1,6 +1,7 @@
 import type { Planta } from '../medidas';
 import { Construtor, COR, type Malha } from './construtor';
 import { CRATERA } from './cratera';
+import { assentar } from './ferrovia';
 
 /**
  * As construções feitas à mão, em pixels da arte de cada mapa (alturas também).
@@ -380,6 +381,7 @@ const MUNDO: Record<string, Obra> = {
     // e a que fecha o passo ao pé da Montanha Indomável
     c.muro([[418, 268], [452, 290], [478, 322], [484, 356]], 0.07, 2.2, 2.6);
   },
+  _ferrovias: (c, _m, p) => p.ferrovias?.forEach((f) => assentar(c, p, f)),
   _vulcoes: (c) => {
     // o das ilhas, em brasa, e o do norte, que solta verde
     for (const [x, y, r, cor] of [[598, 780, 6, '#ff7a35'], [1250, 186, 7.5, '#8fd6a4']] as const) {
