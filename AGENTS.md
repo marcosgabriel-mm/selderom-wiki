@@ -13,7 +13,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `public/data/`, `public/media/` | JSON e mídia gerados | Só pelo `npm run content` (ficam no gitignore) |
 | `content/*.json` | Dados editáveis à mão: personagens, antagonistas, mapa, progresso, linha do tempo, regras do sync | Humano ou agente |
 | `content/mapas/`, `public/mapas/` | Arte das cidades e plantas 3D geradas por `scripts/{cidade,relevo,cratera}.mjs` (versionadas) | Só pelos scripts |
-| `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), recortes (`recortar.mjs`, `filhas.mjs`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`, `dev/engasgo.mjs`) | Agente |
+| `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), recortes (`recortar.mjs`, `filhas.mjs`, `cartas.mjs`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`, `dev/engasgo.mjs`) | Agente |
 | `src/lib/` | Código compartilhado: contrato de dados (`content-types.ts`), som (`audio.ts`), anti-spoiler (`spoiler.ts`), slug, cliente do vault | Agente |
 | `src/landing/` | A landing: cenas WebGL em `scene/`, efeitos dos jogadores em `scene/fx/`, seções em `sections/` | Agente |
 | `src/wiki/` | O wiki (abas, árvore, notas, grafo, canvas, busca) | Agente |
@@ -22,6 +22,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `src/map/` | Mapa 3D (`/mapa`) e o papiro da landing (`Papiro.tsx`). Leia `docs/MAPA.md` antes de mexer | Agente |
 | `src/timeline/` | Linha do tempo (`/linha-do-tempo`) e o layout que a vitrine da landing (`sections/Chronicle.tsx`) reaproveita | Agente |
 | `src/timeline/` | Linha do tempo interativa (`/linha-do-tempo`), dados em `content/linha-do-tempo.json` | Agente |
+| `src/elenco/` | Elenco (`/personagens`, grade de cartas) e página de cada personagem (`/personagens/:id`). Dados em `content/elenco.json`, `content/fichas/<id>.json` (quem joga), `content/npcs.json` (página curta dos NPCs) e `content/viloes.json` (página de papel e tinta dos vilões) | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
 
 ## Comandos
@@ -36,6 +37,7 @@ node scripts/dev/shot.mjs <url> /tmp/x --size 1440x900 --steps "wait:5500;enter;
 node scripts/relevo.mjs    # planta do mapa-múndi; cidades: node scripts/cidade.mjs <id>; cratera: node scripts/cratera.mjs
 node scripts/dev/shot.mjs <url> /tmp/x --gpu --vsync --steps "..."   # com a placa de vídeo (WebGL pesado, engasgos)
 node scripts/dev/engasgo.mjs rolagem <url> --rastro   # onde e por que a rolagem trava (skill otimizar)
+node scripts/dev/ficha.mjs <id>   # página de um personagem inteira, em folhas de desktop e celular
 node scripts/dev/sheet.mjs /tmp/folha.jpg /tmp/x-01.png /tmp/x-02.png   # folha de contatos
 ```
 

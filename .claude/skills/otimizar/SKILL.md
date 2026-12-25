@@ -43,6 +43,7 @@ node scripts/dev/engasgo.mjs parado http://localhost:4180/mapa --seg 40
 | Parada ao subir textura | Imagem de 4000 px indo inteira para a placa | Reduzir no worker (`imagem`, em `oficina.ts`) |
 | Muitos programas novos ao montar algo | Mudou o número de luzes da cena | Clarão por uniforme, nunca `pointLight` a mais |
 | Efeito invisível que ainda custa | Peso zero, mas `visible` ligado (o pó do hero) | `visible = false` quando o peso chega a zero |
+| Pico a cada item que aparece na rolagem | `useState` no observador redesenha a lista inteira, e a camada nasce na hora | Classe direto no elemento e `will-change` desde o começo (`Costura.tsx`: de 50 para 60 FPS) |
 
 ## 4. Já tentado, não ajudou
 - Decodificar o retrato vizinho antes (`img.decode()`): não melhorou a chegada e disputou com ela.

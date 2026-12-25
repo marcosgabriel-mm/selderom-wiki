@@ -70,11 +70,12 @@ Use a imagem atual do lugar no vault como referência de aparência. As três ca
 2. Recorte em `public/recortes/<id>/`:
    - Figura: `node scripts/recortar.mjs <img> public/recortes/<id>/figura.webp [tol] --ilhas`
      - `--ilhas` limpa fundo preso (vão de corrente, dentro do arco). Se abrir buraco em roupa clara, baixe a tolerância (ex. `30`) ou use `--ilhas=0.004` (só manchas grandes).
-     - `--fino` tira o fio cinza da borda e limpa raio ou chama fina (cor pura + transparência). Use em figura com pena, pano rasgado ou brilho; com ele, `--ilhas=0.00002` limpa também os vãos pequenos.
+     - `--fino` tira o fio cinza da borda e limpa raio ou chama fina (cor pura + transparência). Use em figura com pena, pano rasgado ou brilho; com ele, `--ilhas=0.00002` limpa também os vãos pequenos. Lâmina ou chama larga e colorida pede também `--luz=60` (sem ele, a ponta da foice do Kael escurecia).
      - Sombra de chão virou borrão claro? Suba a tolerância (ex. `52`) e/ou use `"esfumar": true`.
      - Imagem horizontal ou quadrada: `.trim()` com sharp e `"escala"` no JSON (1.4 horizontal, 1.28 quadrada).
    - Frente sólida (flechas, corrente): mesmo comando. Frente de brilho/desfoque (brasas, vento, fumaça): `--suave` (tol 18–34; menor = mais opaco). Espírito ou luz mais clara que o fundo (o Tito): `--claro` (tol ~20), que deixa o corpo translúcido por igual.
    - Sobrou um pontinho claro num rasgo ou numa fresta? `--vaos=x:y,x:y` abre só os pontos indicados (coordenadas da imagem original).
+   - Fundo claro entre cachos ou chuvisco em volta de cabelo escuro? `scripts/vaos.mjs` sobre o recorte pronto (`--ver` antes; `--fora` protege rosto e metal; `--fios` limpa a beira dos fios).
    - **Tom:** meça com `node scripts/tom.mjs <recorte>` e compare com os outros ativos. Preto acima de 8 ou saturação abaixo de 25% parece desbotado ao lado da série: corrija com `--preto`, `--branco` e `--cor`, olhe lado a lado e anote a dose em `docs/PROMPTS-PERSONAGENS.md`. Não use filtro CSS para isso (pesa na troca de jogador).
    - Espelhe com sharp `.flop()` se a direção estiver trocada.
    - Confira o recorte sobre a cor da seção (sharp `flatten({background: cor})`) antes de montar.

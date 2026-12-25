@@ -25,6 +25,18 @@ Como fazer: skill `gerar-arte` (`.claude/skills/gerar-arte/SKILL.md`). Ela tem o
 | Mike | `--preto=0.03 --branco=0.95 --cor=1.15` |
 | Paimon | `--preto=0.03 --branco=0.92 --cor=1.05` |
 
+**Vãos limpos (24/12/2026).** A página do personagem mostra a figura em tela cheia, e sobrava fundo claro entre os cachos e na capa. `node scripts/vaos.mjs <original> <recorte> <saida>` sobre o recorte pronto (refez o recorte? rode depois do tom; use `--ver` antes para conferir em magenta):
+
+| Jogador | Opções |
+|---|---|
+| Kael | `--desvio=16,13 --tol=20 --min=12` |
+| Bhalin | `--tol=26 --min=16 --fora="205,120,60,70"` |
+| Morgana | `--tol=16 --min=30` |
+| Za'drak | `--tol=20 --min=20 --fora="670,300,120,80"` (os dentes) |
+| Ophilia | `--tol=14 --min=40` |
+| Nico | `--tol=16 --min=25` |
+| Annatar | `--tol=14 --min=40 --fora="690,440,110,110;240,1100,110,110;540,1060,180,80;820,400,80,70"`; o furo antigo na barra branca foi preenchido com a original |
+
 O Corvo não precisou. Mortos e ausentes ficam como estão: o desbotado deles é de propósito.
 
 As originais ficam em `~/Downloads/seldrom/Imagens/Geradas/` (`<id>-*.png`).
@@ -50,6 +62,7 @@ nothing else in the frame, no character, plain flat light grey background, no te
 
 ## Mike Bluefin: feito
 Figura e flechas em `public/recortes/mike/`.
+Recorte refeito em 24/12/2026 para aguentar a página do personagem (figura em tela cheia), sem fundo preso no cabelo: `node scripts/recortar.mjs <img> <saida> 44 --fino --vaos=248:173,258:196,252:237,602:226,198:726,39:1012,70:1355,260:300,340:60,560:120,600:190,300:107`, e depois o tom da tabela.
 
 ## Kael'Tharis (efeito: sombras, acento violeta #9b7bff)
 **Figura:**
@@ -164,3 +177,97 @@ single accent color: lilac #d58bff flames licking around his hands,
 lilac demonic flames and a few torn dark wing membranes flaring toward the viewer, ink and watercolor,
 lilac #d58bff accent,
 ```
+
+---
+
+# Segunda foto: em pose (página do personagem)
+
+Aparece inteira na seção dos detalhes de `/personagens/<id>`, com a cabeça para fora da moldura. A primeira foto é ação; esta é **atitude**: parado, à vontade, do jeito de cada um. A seção tem o texto à esquerda, então o corpo ou o olhar puxa para a **esquerda**.
+
+**Como gerar:** chat novo por personagem, anexando **só o retrato novo dele** (`vault/Imagens/Geradas/<id>-*.png`, o da figura). Ele já traz traço e roupa.
+**Como montar:** recorte em `public/recortes/<id>/pose.webp` (`recortar.mjs <img> <saida> 44 --fino --vaos=...`, sem `--ilhas` se houver osso, pano claro ou fumaça), tom com `tom.mjs`, e `"pose": { "src": "/recortes/<id>/pose.webp", "altura": 116 }` em `content/fichas/<id>.json` (`altura` em % da lente; `x` = centro, padrão 50). Confira com `node scripts/dev/ficha.mjs <id>`.
+
+| Personagem | Status |
+|---|---|
+| Corvo | feito com `corvo-construto-em-golpe-de-foice.png`: `44 --fino --vaos=440:452,522:558,92:225,256:223,77:1188,297:500,343:589,124:470`, tom `--preto=0.06 --branco=0.92 --cor=1.5` |
+| Mike | feito com `mike-em-pose-com-uma-flecha-so.png` (o arco veio com erro da geração e foi corrigido: lado esquerdo refeito com o direito espelhado, corda passando por trás do pescoço): `44 --fino --luz=60 --ilhas=0.00002`, `vaos.mjs --tol=36 --min=6 --fora="440,90,105,125;605,25,75,400;780,50,240,215;20,315,330,100;20,250,160,60;565,590,50,80;415,585,65,60;620,330,130,150;240,225,100,110;655,225,60,50;130,300,55,60"`, tom `--preto=0.02 --branco=0.88 --cor=1.2` |
+| Kael | feito com `kael-em-pose-com-a-foice-no-ombro.png`: `44 --fino --luz=60 --ilhas=0.00002`, `vaos.mjs --tol=30 --min=8 --fora="120,190,220,120;285,505,100,175;590,570,130,130;640,790,110,390;330,20,370,200;540,1010,260,280"`, tom `--preto=0.02 --branco=0.86 --cor=1.18` |
+| Bhalin | feito com `bhalin-em-pose-com-a-frigideira-no-ombro.png`: `44 --fino --ilhas=0.00002`, `vaos.mjs --tol=62 --min=3 --fora="505,70,122,135;615,495,200,350;610,300,60,85;665,165,290,95;150,100,235,215;160,280,190,150;520,390,65,50;755,445,45,50;470,535,70,60;170,1250,240,120;715,1250,290,120;435,340,315,560;390,600,45,300;490,840,320,240" --fios="370,20,130,300;500,20,125,60;625,20,60,330;680,265,90,90;770,480,100,120"`, tom `--preto=0.04 --branco=0.94 --cor=1`, `.trim()` |
+| Annatar | feito com `annatar-em-pose-com-o-arco-e-as-folhas.png` (segunda tentativa, de frente): `28 --fino --ilhas=0.00004`, tom `--preto=0.07 --branco=0.95 --cor=1.2`, farelos com menos de 14 px apagados, cortado rente |
+| Paimon, Ophilia, Morgana, Za'drak, Nico | falta gerar (prompts em `pers-wik`) |
+
+**Não peça corpo de costas com a cabeça virada:** a primeira do Annatar saiu deformada assim (roupa de frente com aljava de costas, tronco comprido, braço curto). Peito visível, de frente em três quartos. Arco, descreva inteiro: peça única, corda de ponta a ponta. Se sair deformado, gere em chat novo; no mesmo chat ele repete o erro.
+
+## Modelo (troque os três trechos entre colchetes)
+```
+Draw the same character from the attached image in a new illustration, in exactly the same art style: ink linework with muted watercolor wash, desaturated palette, painterly torn cloth edges, dark fantasy character concept art.
+Keep the face, hair, outfit and props design from the attached image. Change only the pose. [CHANGES]
+
+Pose: a confident character portrait, standing still and full of attitude, like a hero card in a fighting game. [POSE]
+Body turned slightly toward the LEFT side of the frame, [LOOK].
+Natural anatomy: realistic proportions, broad shoulders, head, shoulders and hips facing the same direction, both arms the same length.
+Slightly low camera angle, vertical portrait format, full figure from head to boots, both boots visible, generous empty margin on every side, nothing cropped by the frame.
+Light from above and to the side, half of the face in shadow, deep blacks.
+Single accent color: [ACCENT]. Everything else muted.
+
+Plain flat light grey background, no scenery, no floor, no cast shadow, no text, no frame, no watermark.
+```
+
+| Quem | [CHANGES] | [POSE] | [LOOK] | [ACCENT] |
+|---|---|---|---|---|
+| Mike | Remove the lantern from his belt: he no longer carries it. Keep the hourglass in the leather pouch. | His bow rests across one shoulder, his wrist hanging lazily over it. With the other hand he holds up ONE single arrow between two fingers, at face height, as if saying one is enough. The quiver on his back is empty. Weight on one leg, cloak settling around him. | looking straight at the viewer with one eyebrow raised and a restrained half smile | blue #7fb4ff on the arrow fletching |
+| Kael | Keep the face hidden in the hood. | Leaning back with crossed ankles as if against an invisible wall, one sickle resting on his shoulder, the other hanging from its chain and swinging near his boots, the chain wrapped around his forearm. Out of patience. | head tilted, one faint red eye staring at the viewer from inside the hood | violet #9b7bff on the blades |
+| Bhalin | | The iron skillet resting on his shoulder like a war hammer, the other hand holding a wooden spoon he has just tasted from. Chest out, boots planted wide. | looking at the viewer sideways, chewing, with a proud knowing smirk | amber #ffb15c embers in the skillet |
+| Annatar | | Standing tall and relaxed, seen from the FRONT in a three-quarter view, chest visible, weight on one leg. One hand holds the longbow upright beside him like a staff, its lower tip resting near his boot and its upper tip above his head. The bow is one continuous piece with two symmetrical limbs and a single straight bowstring tied from tip to tip, fully visible. The other hand is raised at chest height, palm up, letting a dry leaf go in the wind. Long hair and coat drifting to one side. | face toward the viewer, chin slightly raised, calm and severe | pale gold #e8d49a on the bow inlay |
+| Paimon | | Straightening his red tie with one gloved hand, the other holding a burning playing card between two fingers. Tail curling behind his legs. Perfectly at ease. | chin raised, looking down at the viewer with a wide closed-mouth smile | red #ff4d4d on the burning card and the eyes |
+| Ophilia | | Standing with her feet turned slightly inward, hugging a translucent spectral rabbit with very long ears against her chest, its ears falling over her arm. The rabbit is awake, she is almost asleep. | head tilted against the rabbit, eyes half closed toward the viewer | pale aqua #a8fff0 on the spectral rabbit |
+| Morgana | | Leaning on her rapier like a walking cane, its tip down, hip to one side, a gold coin rolling across the knuckles of her golden prosthetic hand. Fur cape over one shoulder. | chin up, looking down at the viewer, unimpressed | gold #e9c46a on the prosthetic hand and the coin |
+| Za'drak | | Floating just above the ground, legs loosely crossed in the air, wings half folded around him, chin resting on one fist, a small lilac flame dancing on the fingertip of the other hand. | grinning with fangs at the viewer, like a kid about to do something stupid | lilac #d58bff on the flame and the eyes |
+| Nico | | Playing his mandolin standing, body leaning back with the music, one foot tapping, two or three small jade spirits floating close to listen. | eyes almost closed, a content smile | jade #5fd69a on the spirits |
+
+---
+
+# Seraphina Bluefin (mãe do Mike, NPC)
+
+**Feito (24/12/2026).** O vault não descreve a aparência dela: roupa, cabelo e gesto são criação para a arte, liberada por quem joga com o Mike. Não viram fato em texto do site. O que é fato: 40 anos, vila de pescadores, ia a Lys vender o pescado da família, sumiu, e a alma dela falou com o filho por um instante (S019).
+
+**Como foi montada:** original em `vault/Imagens/Geradas/seraphina-mae-do-mike-na-despedida.png`, gerada em chat novo só com o retrato do Mike anexado.
+1. `recortar.mjs <original> <a> 44 --ilhas=0.00002 --fino`
+2. `vaos.mjs <original> <a> <b> --tol=36 --min=6 --fora="560,310,225,275;520,580,130,195;680,610,60,70;300,1010,560,270"` (manga e mão, faca, fivela, barra com sal)
+3. `tom.mjs <b> public/recortes/seraphina/figura.webp --preto=0.03 --branco=0.95 --cor=1.35`
+4. linha `seraphina` em `scripts/cartas.mjs` e `"busto"` em `content/elenco.json`
+
+Serve de receita para dar arte nova a outro NPC.
+
+```
+Create a NEW character: the mother of the man in the attached image. Use the attached image for two things only.
+1. The art style: ink linework with muted watercolor wash, desaturated palette, painterly torn cloth edges, dark fantasy character concept art.
+2. The family resemblance: same brown hair, same eyes and brow, same stubborn look. Anyone should see at a glance that he is her son.
+Do not copy his beard, bow, quiver, armor, lantern or pose.
+
+Character: a woman of 40 from a small fishing village, who travelled alone to the big city to sell her family's catch and never came back. Weathered, sun-touched skin, strong working hands, tired and kind eyes. Wavy dark brown hair, half tied with a strip of blue cloth, a few grey strands pulled loose by the sea wind.
+Outfit: a faded wool shawl in the same blue as his cloak, linen blouse with rolled sleeves, worn leather belt with a small fish knife, long heavy skirt with a salt-stained hem, sturdy boots. An empty wicker fish basket on her hip, a piece of old fishing net over one shoulder.
+
+Pose: already walking away, she turns back over her shoulder toward someone who called her. One hand reaches out to him, held below chin height so the face stays clear. Lips slightly parted, about to say one last thing, with no time left. The fingertips of that hand and the trailing ends of the shawl come apart into thin threads of soul light.
+Mood: tenderness and urgency, not horror. She is alive and solid, not a transparent ghost.
+
+Three-quarter view, body turned to the RIGHT, slightly low camera angle, vertical portrait format, full figure from head to boots, face large and readable in the upper third, generous empty margin on every side, nothing cropped.
+Light from above and to the side, half of the face in shadow, deep blacks.
+Single accent color: soul cyan #37f8fb, only on the threads of light. Everything else muted.
+
+Plain flat light grey background, no scenery, no floor, no cast shadow, no text, no frame, no watermark.
+```
+
+---
+
+# Pasta `~/Documentos/pers-wik` (24/12/2026)
+
+O que falta gerar, uma pasta por personagem (`01-paimon` a `33-dama-do-lago`), cada uma com a referência e um `prompt.txt` de dois blocos: `img_principal` e `img_sec`. O usuário salva o resultado na mesma pasta com esses nomes (`img_principal.png`, `img_sec.png`) e avisa. A lista está no `LEIA-ME.txt` de lá.
+
+**Quando ele passar a pasta:** monte o que existir e deixe o resto.
+- Jogador (`img_sec`): `pose.webp` e `pose` na ficha, como na tabela acima.
+- NPC (`img_principal`): recorte em `public/recortes/<id>/figura.webp`, `recorte` em `content/npcs.json`, busto em `scripts/cartas.mjs` e `busto` em `content/elenco.json` (modelo: `seraphina`).
+- Vilão (`img_principal`: Struude, Maestro, Eris, Mordaem, Oros, Kromo): recorte em `public/recortes/<id>/figura.webp`, `arte` em `content/viloes.json` (`src`, `alt`, `altura` em vh, `x` em vw), que toma o lugar da inicial, e busto na carta como nos NPCs. A figura fica à direita, sobre papel claro, e age para a esquerda.
+- NPC e vilão (`img_sec`): a página de NPC ainda não tem lugar para a segunda imagem. Decidir quando chegarem as primeiras.
+- Elise (`img_principal`): troca `public/recortes/elise/figura.webp`, que hoje é uma ampliação da arte pequena do vault (`scripts/elise.mjs`). Realinhe o rosto em `content/viloes.json` (`duasCaras.papel.arte`: `altura`, `alturaCel`, `rosto`, e os `olhos`).
+- Quem não tem imagem no vault tem aparência inventada no prompt: confirme com o usuário antes de tratar como fato.

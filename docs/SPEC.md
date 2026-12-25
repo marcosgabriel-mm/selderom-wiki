@@ -24,6 +24,10 @@ Site da mesa de RPG **Selderom**: landing em scroll, parcialmente 3D, e um wiki 
 - `personagens.json`: jogadores, com ordem, cor de fundo, efeito, frase, status (`ativo | ausente | morto`) e imagem.
 - `antagonistas.json`: as Filhas do Maestro, com `revelado` (o usuário decide), `morto` e imagem. Se não for revelada, aparece como silhueta preta com "???".
 - `mapa.json`: os mapas (mundo, cidades e cratera) e seus pinos (x e y normalizados de 0 a 1, nota, texto, acontecimentos, sessão).
+- `elenco.json`: grupos da página de personagens e quem não é jogador nem Filha.
+- `npcs.json`: página curta de cada NPC (abertura, cor, recorte e encontros com quem estava lá).
+- `viloes.json`: página dos vilões (O Desconhecido e os Rosas Negras): abertura, cenas em papel ou em tinta, o que ficou, frase final e, para quem viveu com dois nomes, as duas caras.
+- `fichas/<id>.json`: a página própria de um personagem. Existir o arquivo já liga a página.
 - `progresso.json`: arcos e o palpite da IA sobre o progresso da história.
 
 ## Landing (`/`)
@@ -43,6 +47,15 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - O mapa-múndi em 3D sobre um papiro, com descida para Lys, Mirlana e a Cratera (`?cidade=<id>` abre direto). Cada lugar tem ficha, texto do cronista e o que houve ali, ligado à linha do tempo.
 - O lampião segue o mouse. A qualidade desce sozinha se o FPS cair. Respeita o corte de spoiler: a Cratera é só "???" antes da S022.
 - Estrutura, scripts e regras de desempenho em `docs/MAPA.md`.
+
+## Personagens (`/personagens` e `/personagens/:id`)
+- **Elenco:** todos os personagens em cartas inclinadas, por grupo, com filtro (`?grupo=<id>`) e setas do teclado. Três artes: busto novo (`public/recortes/cartas/`), imagem antiga do vault, ou só a inicial. Filha não revelada é um arquivo de tinta pura: a arte real não vai para a carta.
+- Página de NPC (`NpcPage.tsx`, `Tear.tsx`): uma tela. Retrato de um lado (arte nova, antiga ou a inicial), do outro a linha de vida: cada encontro é um nó, e de cada nó sai um fio até o rosto de quem estava lá. Mouse no fio, no rosto ou no encontro puxa a corda (vibra e toca). Quem morreu tem a linha cortada no último nó. Se o NPC ainda não apareceu no corte de spoiler, a página volta para a grade do grupo.
+- Página de vilão (`VilaoPage.tsx`, `vilao.css`): a única clara do site. No topo, o cartaz (`Cartaz.tsx`): parede de papel, nome grande, a figura em tinta (ou a inicial, sem retrato) e um sinal próprio (espiral e corvos do Struude, pauta de sete notas do Maestro, 033 do Mordaem, sabres do Oros...). Embaixo, as cenas (`Costura.tsx`): no papel, antes de a mesa saber quem era; na tinta, depois. Um fio de sangue costura as duas metades e acaba num nó vermelho se a pessoa morreu, cor de osso se não. Com o corte de spoiler antes da última cena, o título vira "Até aqui" e a frase final some.
+- Duas caras (`Lamina.tsx`, hoje só Elise e Sonata): no lugar do cartaz, as duas figuras com o rosto no mesmo ponto e uma lâmina inclinada dividindo a tela; o lado para onde o mouse vai toma o quadro (no toque, a lâmina segue o dedo). A página só abre a partir da sessão em que se soube (`desde` em `viloes.json`: 18), e `/personagens/elise` leva para `/personagens/sonata`.
+- A carta leva à página do personagem; sem página, à nota do wiki; sem nota, a lugar nenhum. A figura da carta vira a da página (View Transitions, `src/elenco/passagem.ts`).
+- **Página:** palco com a figura, o nome atrás e o efeito WebGL do jogador; detalhes de perto na própria arte; a fala na única sala clara; passagens ligadas à linha do tempo; laços; a mesa no pé.
+- O corte de spoiler esconde quem ainda não apareceu, a morte que ainda não aconteceu e cada detalhe, passagem ou laço com sessão maior que o corte.
 
 ## Wiki (`/wiki/*`)
 - Visual do Obsidian, com acento ciano `#37f8fb`: barra lateral, explorador de pastas, abas, painel direito (backlinks, outline, grafo local), busca com Ctrl+K, callouts, tags, canvas e grafo 3D global com controle de sessão.
