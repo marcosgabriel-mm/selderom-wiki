@@ -11,7 +11,7 @@ Um papiro numa mesa escura. Ele se desenrola, a terra sobe do papel e o lampião
 
 Os scripts gravam em `public/mapas/` (versionado). Todos aceitam `--debug <png>`. São determinísticos: rodar de novo dá o mesmo arquivo.
 
-Estradas, lagos, vilarejos, moinhos, faróis, muros e barcos do mapa-múndi são **cenário inventado**, com autorização do usuário. Não viram fato da campanha.
+Estradas, lagos, vilarejos, o traçado da ferrovia, moinhos, faróis, muros e barcos do mapa-múndi são **cenário inventado**, com autorização do usuário. Não viram fato da campanha.
 
 ## Mexer nos lugares
 - **Pino, texto, acontecimentos:** `content/mapa.json`. `/mapa?editar` copia a coordenada do clique. `sessao` esconde o lugar de quem está antes dela.
@@ -19,6 +19,8 @@ Estradas, lagos, vilarejos, moinhos, faróis, muros e barcos do mapa-múndi são
 - **Construção feita à mão:** `src/map/maquete/marcos.ts` (e `cratera.ts`). A chave é o `id` do pino; o que começa com `_` é só cenário. Medidas em pixels da arte.
 - **Cidade nova:** arte em `content/mapas/`, traçado em `scripts/lib/cidades.config.mjs`, `node scripts/cidade.mjs <id>`, mapa em `content/mapa.json`, marcos em `marcos.ts`, posição em `NO_MUNDO` (`src/map/Cena.tsx`) e `"mapa": "<id>"` no pino do mapa-múndi.
 - **Mudou o formato do relevo?** `FAIXA` e `FUNDO` são iguais em `scripts/lib/relevo.mjs` e `src/map/medidas.ts`. Suba `VERSAO` em `src/map/planta.ts`.
+
+- **Ferrovia de Sorvine:** o traçado está em `FERROVIAS` (`scripts/relevo.mjs`). Mudou? Rode o script e suba `VERSAO` em `src/map/planta.ts`. O leito, os trilhos e as estações saem de `src/map/maquete/ferrovia.ts`; os trens, de `Trens` (`Efeitos.tsx`). O anel passa por Mirlana, pelos vilarejos e por Arindor. O ramal de Krondur está partido no rio porque a linha foi destruída (S033, S064). Se a mesa a consertar, o ramal precisa perder o `corte` e entrar num anel: trem só anda em linha `fechada`.
 
 ## Como funciona
 1. `planta.ts` encomenda o mapa à **oficina** (`oficina.ts`, num worker): ela decodifica o relevo, ergue as construções, tece a malha e planta o bosque. Nada disso trava a página. `oficina.ts`, `medidas.ts`, `construtor.ts`, `marcos.ts` e `cratera.ts` **não podem importar three nem usar DOM**.
