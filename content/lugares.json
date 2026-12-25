@@ -54,7 +54,7 @@
           "evento": "a-voz-de-seraphina",
           "clima": "almas",
           "titulo": "Alguém abre o lampião",
-          "texto": "Uma mulher cura os feridos e pede o lampião a Kael. É a Deusa da Luz. Quando ela o abre, as almas saem girando. Uma delas vai até Mike. É a mãe dele.",
+          "texto": "Uma mulher cura os feridos e pede o lampião a Kael. Seria a Deusa da Luz. Quando ela o abre, as almas saem girando. Uma delas vai até Mike. É a mãe dele.",
           "com": ["kael", "mike", "seraphina", "paimon"]
         }
       ],
