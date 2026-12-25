@@ -1,5 +1,5 @@
 {
-  "$comment": "Lugares em que dá para entrar (/lugares/:id). A sala 3D sai de `node scripts/lugar.mjs <id>`. Cada cena usa um evento de content/linha-do-tempo.json (é ele que o corte de spoiler lê), um clima de src/lugares/palco/estado.ts e os ids de quem estava lá. Como criar um lugar: docs/CONTEUDO.md.",
+  "$comment": "Lugares em que dá para entrar (/lugares/:id). A sala 3D sai de `node scripts/lugar.mjs <id>`. Cada cena usa um evento de content/linha-do-tempo.json (é ele que o corte de spoiler lê), um clima de src/lugares/palco/estado.ts e os ids de quem estava lá. paredes: o nome do que se vê de frente e ao virar para a direita, para trás e para a esquerda. Como criar um lugar: docs/CONTEUDO.md.",
   "lugares": [
     {
       "id": "igreja",
@@ -8,11 +8,13 @@
       "nota": "Historia/Serentia/A Igreja de Solis.md",
       "mapa": "serentia",
       "abertura": "O templo maior de Serentia, feito para parecer o sol por dentro.",
+      "paredes": ["O órgão", "O vitral", "A porta", "A capela"],
       "aberturaDepois": { "sessao": 15, "texto": "Houve uma noite em que ele ficou no escuro." },
       "cenas": [
         {
           "evento": "a-primeira-taverna",
           "clima": "dia",
+          "dica": "Arraste a sala para olhar em volta.",
           "titulo": "Vieram perguntar por Elise",
           "texto": "Mike, Kael, Bhalin e Annatar entram atrás de uma informação.",
           "depois": { "sessao": 3, "texto": "Quando voltam, um acólito conta quem contratou Elise: a capitã Mariah." },
@@ -29,6 +31,7 @@
         {
           "evento": "skrarag",
           "clima": "luta",
+          "dica": "A porta está atrás de você.",
           "titulo": "Lá fora é pior",
           "texto": "Annatar corre para a porta. Há monstros demais na rua, e o grupo volta para lutar. Ophilia cai, depois Mike. Os outros chegam no meio da luta, e Bhalin mantém todo mundo de pé.",
           "com": ["annatar", "ophilia", "mike", "paimon", "kael", "bhalin", "mathew", "t-2"]
@@ -56,10 +59,8 @@
         }
       ],
       "cupula": {
-        "arte": "cupula",
-        "centro": [49.6, 68.6],
         "titulo": "A Cúpula do Sol",
-        "texto": "O teto tem um filtro de vidro que junta os raios do sol até queimar madeira seca. Quando ninguém precisa dele, uma chapa de metal cobre o vidro.",
+        "texto": "Este vidro junta os raios do sol até queimar madeira seca. Quando ninguém precisa dele, uma chapa de metal o cobre.",
         "queima": "madeira seca",
         "fecho": "Em Serentia os mortos são queimados pelo sol, num lugar chamado Palco Solar. Talvez seja aqui."
       }

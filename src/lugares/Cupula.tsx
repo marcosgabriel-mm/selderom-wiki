@@ -1,104 +1,73 @@
-import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { sound } from '../lib/audio';
 import type { Lugar } from './dados';
+import { cena } from './palco/estado';
 
-const LAMINAS = 12;
-
-function Laminas({ de }: { de: number }) {
-  return Array.from({ length: LAMINAS }, (_, i) => (
-    <g key={i} transform={`rotate(${((i + de) * 360) / LAMINAS})`}>
-      <g className="lg-lamina">
-        <path d="M0 -120H130V120H0Z" fill="url(#lg-metal)" />
-        <path d="M0 -120V120" className="lg-fio" />
-        <circle cx="12" cy="-78" r="2.4" className="lg-rebite" />
-      </g>
-    </g>
-  ));
-}
-
-/** O filtro de vidro e a chapa que o cobre. Aberta, a luz desce até as palavras e queima o que é madeira. */
-export function Cupula({ base, c }: { base: string; c: NonNullable<Lugar['cupula']> }) {
+/** A última cena: a sala vira para o vitral, e uma chapa cobre o vidro. Aberta, o sol desce até as palavras e queima o que é madeira. */
+export function Cupula({ c, aqui, virado }: { c: NonNullable<Lugar['cupula']>; aqui: boolean; virado: boolean }) {
+  const on = aqui && !virado;
   const [aberta, setAberta] = useState(false);
   const [queimou, setQueimou] = useState(false);
-  const caixa = useRef<HTMLElement>(null);
-  const iris = useRef<HTMLButtonElement>(null);
   const lenha = useRef<HTMLElement>(null);
-  const [feixe, setFeixe] = useState<CSSProperties>({});
 
-  // o feixe sai do vidro e acaba nas palavras, onde quer que elas estejam na tela
-  useLayoutEffect(() => {
-    const el = caixa.current!;
-    const medir = () => {
-      const [k, a, b] = [el, iris.current!, lenha.current!].map((x) => x.getBoundingClientRect());
-      const de = { x: a.left + a.width / 2 - k.left, y: a.top + a.height / 2 - k.top };
-      const [dx, dy] = [b.left + b.width / 2 - k.left - de.x, b.top + b.height / 2 - k.top - de.y];
-      setFeixe({ left: de.x, top: de.y, width: Math.hypot(dx, dy), '--ang': `${Math.atan2(dy, dx)}rad`, '--boca': `${a.width * 0.42}px`, '--ponta': `${b.width * 0.62}px` } as CSSProperties);
-    };
-    medir();
-    const olho = new ResizeObserver(medir);
-    olho.observe(el);
-    document.fonts.ready.then(medir);
-    return () => olho.disconnect();
+  // o feixe acaba na palavra: guarda onde ela está na tela, de -1 a 1
+  const medir = useCallback(() => {
+    const [a, b] = [lenha.current!.closest('.lg-tela')!, lenha.current!].map((x) => x.getBoundingClientRect());
+    Object.assign(cena.sol.lenha, { x: ((b.left + b.width / 2 - a.left) / a.width) * 2 - 1, y: 1 - ((b.top + b.height / 2 - a.top) / a.height) * 2, meia: (b.width * 0.56) / a.width });
   }, []);
+  const mexer = useCallback(() => {
+    const abre = !cena.sol.aberta;
+    if (abre) medir();
+    sound.chapa(!abre);
+    cena.sol.aberta = abre;
+    setAberta(abre);
+    if (abre) setQueimou(true);
+  }, [medir]);
 
-  const mexer = () => {
-    sound.chapa(aberta);
-    setAberta(!aberta);
-    if (!aberta) setQueimou(true);
-  };
+  // ao sair da cena a chapa volta a fechar, mas quem só olha em volta vê a sala com o sol dentro. O que queimou continua queimado
+  useEffect(() => {
+    if (aqui) return;
+    cena.sol.aberta = false;
+    setAberta(false);
+  }, [aqui]);
+  useEffect(() => {
+    if (!on) return;
+    const tela = lenha.current!.closest<HTMLElement>('.lg-tela')!;
+    const noVidro = (e: MouseEvent) => {
+      const { x, y, alto } = cena.sol.vao;
+      const [dx, dy] = [(e.clientX / innerWidth) * 2 - 1 - x, 1 - (e.clientY / innerHeight) * 2 - y];
+      return !(e.target as Element).closest('a, button') && Math.abs(dy) < alto && Math.abs(dx * innerWidth) < alto * innerHeight * 0.37;
+    };
+    const clicar = (e: MouseEvent) => {
+      if (!cena.arrastou && noVidro(e)) mexer();
+    };
+    const mover = (e: MouseEvent) => void (tela.style.cursor = noVidro(e) ? 'pointer' : '');
+    tela.addEventListener('click', clicar);
+    tela.addEventListener('pointermove', mover);
+    addEventListener('resize', medir);
+    return () => {
+      tela.style.cursor = '';
+      tela.removeEventListener('click', clicar);
+      tela.removeEventListener('pointermove', mover);
+      removeEventListener('resize', medir);
+    };
+  }, [on, mexer, medir]);
+
   const [antes, depois] = c.texto.split(c.queima);
-
   return (
-    <section className={`lg-cupula${aberta ? ' is-aberta' : ''}`} ref={caixa} aria-labelledby="lg-cupula">
-      <div className="lg-cupula-arte" style={{ '--cx': `${c.centro[0]}%`, '--cy': `${c.centro[1]}%` } as CSSProperties}>
-        <img src={`${base}/${c.arte}.webp`} alt="Salão de arcos altos com uma janela redonda de vidro no fundo, por onde o sol entra" loading="lazy" decoding="async" />
-        <i className="lg-cupula-noite" />
-        <button type="button" className="lg-iris" ref={iris} onClick={mexer} aria-pressed={aberta} aria-label={aberta ? 'Fechar a chapa de metal' : 'Abrir a chapa de metal'}>
-          <svg viewBox="-110 -110 220 220" aria-hidden>
-            <defs>
-              <clipPath id="lg-iris">
-                <circle r="96" />
-              </clipPath>
-              <clipPath id="lg-metade">
-                <rect x="0" y="-110" width="110" height="220" />
-              </clipPath>
-              <linearGradient id="lg-metal" x1="0" x2="1">
-                <stop offset="0" stopColor="#5b5650" />
-                <stop offset="0.06" stopColor="#2b2927" />
-                <stop offset="1" stopColor="#141314" />
-              </linearGradient>
-            </defs>
-            <g clipPath="url(#lg-iris)">
-              {/* cada lâmina passa por cima da anterior, e a última por baixo da primeira: a volta se fecha com uma segunda pilha na metade direita */}
-              <Laminas de={0} />
-              <g clipPath="url(#lg-metade)">
-                <Laminas de={LAMINAS / 2} />
-              </g>
-            </g>
-            <circle r="100" className="lg-aro" />
-            {Array.from({ length: LAMINAS }, (_, i) => (
-              <circle key={i} r="2.4" cx={100 * Math.cos((i * 2 * Math.PI) / LAMINAS)} cy={100 * Math.sin((i * 2 * Math.PI) / LAMINAS)} className="lg-cravo" />
-            ))}
-          </svg>
-        </button>
-      </div>
-      <i className="lg-feixe" style={feixe} aria-hidden>
-        <b />
-      </i>
-      <div className="lg-cupula-texto">
-        <h2 id="lg-cupula">{c.titulo}</h2>
-        <p>
-          {antes}
-          <em className={`lg-lenha${queimou ? ' is-queimada' : ''}`} ref={lenha}>
-            {c.queima}
-          </em>
-          {depois}
-        </p>
-        <button type="button" className="btn" onClick={mexer}>
-          {aberta ? 'Fechar a chapa' : 'Abrir a chapa'}
-        </button>
-        <p className="lg-fecho">{c.fecho}</p>
-      </div>
-    </section>
+    <article className={`lg-cena lg-cupula${on ? ' is-on' : ''}`} inert={!on}>
+      <h2>{c.titulo}</h2>
+      <p>
+        {antes}
+        <em className={`lg-lenha${queimou ? ' is-queimada' : ''}`} ref={lenha}>
+          {c.queima}
+        </em>
+        {depois}
+      </p>
+      <button type="button" className="btn" onClick={mexer}>
+        {aberta ? 'Fechar a chapa' : 'Abrir a chapa'}
+      </button>
+      <p className="lg-fecho">{c.fecho}</p>
+    </article>
   );
 }
