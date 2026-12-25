@@ -18,6 +18,7 @@ import { sampleText, type TextSample } from './scene/sampleText';
 import { Chronicle } from './sections/Chronicle';
 import { Daughters, Ensaio } from './sections/Daughters';
 import { Finale } from './sections/Finale';
+import { Grupo } from './sections/Grupo';
 import { Loader } from './sections/Loader';
 import { Players } from './sections/Players';
 import { Progress } from './sections/Progress';
@@ -260,6 +261,7 @@ export default function Landing() {
         </Link>
         <nav>
           <Link to="/personagens">Personagens</Link>
+          <Link to="/artes">Galeria</Link>
           <Link to="/wiki">Wiki</Link>
           <Link to="/linha-do-tempo">Linha do tempo</Link>
           <Link to="/mapa">Mapa</Link>
@@ -286,6 +288,7 @@ export default function Landing() {
 
       <Daughters index={index} />
       <Players index={index} />
+      <Grupo />
       <Progress />
       <Chronicle />
       <World index={index} />

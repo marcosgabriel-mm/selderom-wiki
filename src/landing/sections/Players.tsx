@@ -36,57 +36,17 @@ export function Players({ index }: { index: SiteIndex | null }) {
   const [inView, setInView] = useState(false);
 
   // parallax pelo mouse: a figura anda mais que o arco (profundidade)
-  // e a noite: passada a seção, a tela do último jogador encolhe até o traço da sessão em que ele chegou
   useEffect(() => {
     const el = section.current!;
     retratos.current = Array.from(el.querySelectorAll<HTMLElement>('.jog-portrait'));
     textos.current = Array.from(el.querySelectorAll<HTMLElement>('.jog-copy'));
-    const ultimo = personagens[n - 1];
     let raf = 0;
-    let mAntes = 0;
-    let prog: HTMLElement | null = null;
-    let alvo: HTMLElement | null = null;
-    let nt: HTMLElement | null = null;
     const loop = () => {
       // o parallax só muda variáveis do retrato ativo: na seção inteira, cada quadro recalculava o estilo dos dez
       const ativo = retratos.current[live.player.index];
       if (ativo && !live.reducedMotion && live.player.visible) {
         ativo.style.setProperty('--mx', live.mouse.x.toFixed(3));
         ativo.style.setProperty('--my', live.mouse.y.toFixed(3));
-      }
-      prog ??= document.getElementById('progresso');
-      nt ??= prog?.querySelector<HTMLElement>('.progresso-noite') ?? null;
-      alvo ??= prog?.querySelector<HTMLElement>(`.tick[data-s="${ultimo.primeiraSessao}"]`) ?? null;
-      if (nt) {
-        const vh = innerHeight;
-        const d = vh - el.getBoundingClientRect().bottom; // scroll depois que o palco se soltou
-        if (d <= 0 || d > vh * 3 || !prog) {
-          nt.style.opacity = '0';
-          el.classList.toggle('is-entregue', d > 0);
-        } else {
-          el.classList.add('is-entregue');
-          const pr = prog.getBoundingClientRect();
-          // posição do traço sem o transform da animação de entrada (offset* ignora transform)
-          const base = (alvo?.offsetParent as HTMLElement | null)?.getBoundingClientRect() ?? pr;
-          const tx = alvo ? base.left + alvo.offsetLeft : innerWidth / 2;
-          const ty = alvo ? base.top + alvo.offsetTop : pr.top + vh * 0.4;
-          const tw = alvo ? Math.max(2, alvo.offsetWidth) : 2;
-          const th = alvo ? Math.max(2, alvo.offsetHeight) : 2;
-          // termina quando o traço está a 62% da altura da tela
-          const fim = Math.max(1, ty - pr.top + vh * 0.38);
-          const m = Math.min(1, d / fim);
-          const e = m < 0.5 ? 4 * m * m * m : 1 - Math.pow(-2 * m + 2, 3) / 2;
-          // encolhe como câmera recuando (escala exponencial) e anda junto até o traço
-          const w = innerWidth * Math.pow(tw / innerWidth, e);
-          const h = vh * Math.pow(th / vh, e);
-          const fx = (innerWidth - w) / Math.max(1, innerWidth - tw);
-          const fy = (vh - h) / Math.max(1, vh - th);
-          nt.style.opacity = m >= 1 ? '0' : '1';
-          nt.style.transform = `translate(${(tx * fx).toFixed(2)}px, ${(ty * fy).toFixed(2)}px) scale(${(w / innerWidth).toFixed(5)}, ${(h / vh).toFixed(5)})`;
-          nt.style.setProperty('--acento', Math.pow(e, 3).toFixed(3));
-          if (mAntes < 0.08 && m >= 0.08) music.fios();
-          mAntes = m;
-        }
       }
       raf = requestAnimationFrame(loop);
     };
@@ -162,7 +122,6 @@ export function Players({ index }: { index: SiteIndex | null }) {
             index={index}
           />
         ))}
-        <div className="jog-escoa" aria-hidden />
       </div>
       {/* texto acima do canvas de efeitos */}
       <div className={`jog-copy-layer ${inView ? 'is-on' : ''}`}>

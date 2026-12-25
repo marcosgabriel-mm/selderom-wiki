@@ -1174,6 +1174,95 @@ canvas.webgl,
   opacity: 1;
 }
 
+/* ============ O grupo: a cor do último jogador vira noite, e o quadro se monta (Grupo.tsx) ============ */
+.grupo {
+  position: relative;
+  /* começa por cima da última tela dos jogadores, já com a mesma cor */
+  margin-top: -100vh;
+  /* acima do canvas dos efeitos (5) e abaixo do Progresso (11) */
+  z-index: 6;
+  pointer-events: none;
+}
+.grupo-palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  visibility: hidden;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 50%, color-mix(in oklab, var(--pc) 85%, #fff 6%) 0%, var(--pc) 45%, color-mix(in oklab, var(--pc) 40%, #000) 100%);
+}
+.grupo-palco .qd {
+  background: none;
+}
+.grupo-texto {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: last baseline;
+  gap: 3vw;
+  padding: 0 4vw 4.6vh;
+  opacity: 0;
+}
+.grupo-texto .eyebrow {
+  margin: 0 0 0.7rem;
+}
+/* o menu passa por cima do disco e dos olhos: o alto escurece, igual no quadro que encolhe */
+.grupo-palco .qd::after,
+.progresso-noite .qd::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 17vh;
+  background: linear-gradient(rgba(5, 5, 6, 0.82), rgba(5, 5, 6, 0.55) 45%, rgba(5, 5, 6, 0));
+}
+/* o nome fica no pé, abaixo dos rostos */
+.grupo-texto h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(4.6rem, min(16vw, 26vh), 17rem);
+  line-height: 0.74;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 34px var(--ink), 0 0 8px rgba(5, 5, 6, 0.7);
+}
+.grupo-texto p:not(.eyebrow) {
+  max-width: 17em;
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+.grupo-texto .btn {
+  justify-self: end;
+  pointer-events: auto;
+}
+@media (max-aspect-ratio: 1 / 1) {
+  .grupo-texto {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 2.4vh;
+    padding-bottom: 5.5vh;
+    text-align: center;
+  }
+  .grupo-texto > div {
+    display: contents;
+  }
+  .grupo-texto .eyebrow {
+    order: -1;
+    margin: 0;
+    color: var(--bone);
+    text-shadow: 0 0 10px var(--ink), 0 0 3px var(--ink);
+  }
+  .grupo-texto h2 {
+    order: -1;
+  }
+  .grupo-texto .btn {
+    justify-self: center;
+  }
+}
+
 /* ============ Saída dos jogadores: a câmera recua até a noite em que o último chegou ============ */
 /* --escoa (0..1) vem do scroll (Players.tsx): o último retrato e o texto se apagam e fica só a cor. */
 .jog-copy-layer {
@@ -1183,20 +1272,8 @@ canvas.webgl,
   opacity: clamp(0, calc(1 - var(--escoa, 0) * 1.4), 1);
   transform: translateY(calc(var(--escoa, 0) * -5vh)) scale(calc(1 - var(--escoa, 0) * 0.08));
 }
-/* quando a noite assume (tela inteira, idêntica ao palco), o palco vira tinta por baixo */
-.jog-escoa {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: var(--ink);
-  opacity: 0;
-  pointer-events: none;
-}
-.jogadores.is-entregue .jog-escoa {
-  opacity: 1;
-}
-/* a tela do último jogador encolhendo até o traço da sessão dele (transform vem do Players.tsx).
-   Mora dentro do Progresso: fica acima dos jogadores e abaixo do texto da seção. */
+/* o quadro do grupo encolhendo até o traço da sessão em que o último jogador chegou (transform vem do Grupo.tsx).
+   Mora dentro do Progresso: fica acima do grupo e abaixo do texto da seção. */
 .progresso-noite {
   position: fixed;
   left: 0;
@@ -1207,8 +1284,12 @@ canvas.webgl,
   transform-origin: 0 0;
   pointer-events: none;
   opacity: 0;
-  background:
-    radial-gradient(ellipse 80% 70% at 50% 50%, color-mix(in oklab, var(--pc) 85%, #fff 6%) 0%, var(--pc) 45%, color-mix(in oklab, var(--pc) 40%, #000) 100%);
+  background: var(--ink);
+  /* encolhe inteiro, numa camada só */
+  will-change: transform;
+}
+.progresso-noite .qd-camada {
+  will-change: auto;
 }
 .progresso-noite::after {
   content: '';
@@ -1853,6 +1934,10 @@ canvas.webgl,
     font-size: 0.64rem;
     letter-spacing: 0.05em;
     white-space: nowrap;
+  }
+  /* a galeria tem porta própria no quadro do grupo, logo abaixo; no celular o menu fica com quatro */
+  .topbar nav a[href='/artes'] {
+    display: none;
   }
   .filha-caption {
     top: calc(56vh + 20px);

@@ -1,0 +1,242 @@
+/* A galeria (/artes): parede escura, um quadro por vez, cada um com a lâmpada dele. */
+.ar-parede {
+  display: grid;
+  gap: 16vh;
+  margin: 7vh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ar-peca {
+  --alto: min(86vh, 62vw);
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--alto) * 2 / 3) minmax(0, 27rem);
+  justify-content: center;
+  align-items: end;
+  gap: clamp(40px, 7vw, 130px);
+}
+.ar-peca:nth-child(even) {
+  grid-template-columns: minmax(0, 27rem) calc(var(--alto) * 2 / 3);
+}
+.ar-peca:nth-child(even) .ar-moldura {
+  grid-column: 2;
+  grid-row: 1;
+}
+/* a luz da lâmpada na parede, atrás da moldura */
+.ar-peca::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: -16vh;
+  left: 50%;
+  width: 100vw;
+  height: calc(100% + 32vh);
+  translate: -50% 0;
+  background: radial-gradient(ellipse 34vw 62vh at var(--foco, 32%) 34%, rgba(236, 231, 220, 0.13), rgba(236, 231, 220, 0.04) 55%, transparent 78%);
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out);
+  pointer-events: none;
+}
+.ar-peca:nth-child(even)::before {
+  --foco: 68%;
+}
+.ar-peca.is-acesa::before {
+  opacity: 1;
+}
+
+/* ---------- a moldura ---------- */
+.ar-moldura {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(236, 231, 220, 0.5), 0 0 0 13px var(--ink-2), 0 0 0 14px rgba(236, 231, 220, 0.24), 0 40px 70px 10px rgba(0, 0, 0, 0.75);
+}
+button.ar-moldura {
+  cursor: zoom-in;
+}
+button.ar-moldura:focus-visible {
+  outline: 2px solid var(--soul);
+  outline-offset: 20px;
+}
+/* a lâmpada apagada: o quadro está ali, no escuro */
+.ar-moldura::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0.88;
+  transition: opacity 1.8s var(--ease-out);
+  pointer-events: none;
+}
+.is-acesa .ar-moldura::after {
+  opacity: 0;
+}
+/* o braço da lâmpada */
+.ar-moldura::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -34px;
+  left: 50%;
+  width: 34%;
+  height: 5px;
+  translate: -50% 0;
+  background: var(--ash);
+  opacity: 0.35;
+  transition: opacity 0.9s, background 0.9s, box-shadow 0.9s;
+}
+.is-acesa .ar-moldura::before {
+  background: var(--bone);
+  opacity: 1;
+  box-shadow: 0 5px 26px 4px rgba(236, 231, 220, 0.45);
+}
+
+/* ---------- a placa ---------- */
+.ar-placa {
+  padding-bottom: 2vh;
+}
+.ar-placa .eyebrow {
+  margin: 0;
+}
+.ar-placa h2 {
+  margin: 0.12em 0 0.24em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.6rem, 7.4vw, 7.4rem);
+  line-height: 0.88;
+  letter-spacing: -0.025em;
+}
+.ar-placa p:not(.eyebrow) {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--bone-dim);
+  text-wrap: pretty;
+}
+.ar-rostos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ar-rostos .tr-nome {
+  min-width: 0;
+}
+.ar-placa .btn {
+  margin-top: 32px;
+}
+
+/* ---------- coberto e em branco ---------- */
+.ar-pano {
+  position: absolute;
+  inset: -20px -20px -5%;
+  z-index: 2;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 6, 0), rgba(5, 5, 6, 0.7)),
+    repeating-linear-gradient(91deg, #131518 0 5%, #24262a 8%, #0b0c0e 13%, #1b1d21 17%, #131518 21%);
+}
+.is-coberta .ar-moldura::after {
+  display: none;
+}
+.is-coberta .ar-moldura::before {
+  opacity: 0.35;
+  background: var(--ash);
+  box-shadow: none;
+}
+.ar-peca.is-coberta::before {
+  opacity: 0.35;
+}
+.ar-tela {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 70% at 50% 12%, var(--fog), #55524c 62%, #24231f);
+}
+
+/* ---------- de perto ---------- */
+.ar-lupa {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--ink);
+  color: var(--bone);
+  cursor: zoom-out;
+  scrollbar-width: none;
+  animation: ar-abre 0.5s var(--ease-out);
+}
+.ar-lupa::backdrop {
+  background: var(--ink);
+}
+@keyframes ar-abre {
+  from {
+    opacity: 0;
+  }
+}
+.ar-perto {
+  position: relative;
+  width: max(min(100vw, 1100px), 72dvh);
+  aspect-ratio: 2 / 3;
+  margin: 0 auto;
+}
+.ar-fechar {
+  position: fixed;
+  top: 18px;
+  right: 4vw;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(236, 231, 220, 0.35);
+  background: var(--ink);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ar-fechar:hover {
+  color: var(--soul);
+}
+
+@media (max-width: 800px) {
+  .ar-parede {
+    gap: 13vh;
+    margin-top: 6vh;
+  }
+  .ar-peca,
+  .ar-peca:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .ar-peca:nth-child(even) .ar-moldura {
+    grid-column: 1;
+  }
+  .ar-moldura {
+    width: calc(100% - 28px);
+    margin: 0 auto;
+  }
+  .ar-peca::before,
+  .ar-peca:nth-child(even)::before {
+    --foco: 50%;
+    background: radial-gradient(ellipse 90vw 46vh at 50% 26%, rgba(236, 231, 220, 0.12), transparent 78%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ar-peca::before,
+  .ar-moldura::after,
+  .ar-moldura::before {
+    transition: none;
+  }
+  .ar-lupa {
+    animation: none;
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$comment": "Os quadros da galeria (/artes). O de id `sorvine` também é a foto do grupo na landing, depois dos jogadores. As camadas saem de `node scripts/quadro.mjs <id>`, a partir das pinturas em vault/Imagens/Geradas. Cada camada é [largura, deslocamento do meio, topo]: `alto` em % da largura do quadro em pé (2:3, também o celular), `largo` em % da altura da tela deitada. prof: quanto ela anda com o mouse. sessao: o corte de spoiler cobre o quadro antes dela.",
+  "quadros": [
+    {
+      "id": "lys",
+      "arco": "arco-1",
+      "rotulo": "Arco I",
+      "titulo": "Lys",
+      "sessao": 18,
+      "texto": "Seis dos que enfrentaram Sonata na Igreja de Solis. Quase ninguém estava de pé no fim. Quem terminou a luta foi Theo, que não está no quadro.",
+      "descricao": "Sonata, enorme, sorri debaixo do chapéu por cima do órgão da igreja, com a lua atrás. Embaixo, Annatar, Paimon, Ophilia, Mike, Bhalin e Kael em posição de luta.",
+      "com": ["mike", "kael", "bhalin", "annatar", "paimon", "ophilia", "sonata"],
+      "porta": { "para": "/lugares/igreja", "texto": "Entrar na igreja" },
+      "camadas": [
+        { "arq": "fundo", "prof": 0.5 },
+        { "arq": "frente", "prof": 2.2, "alto": [104, 0, 82] }
+      ]
+    },
+    {
+      "id": "sorvine",
+      "arco": "arco-2",
+      "rotulo": "Arco II",
+      "titulo": "Sorvine",
+      "sessao": 72,
+      "texto": "Quem chegou ao fim do segundo arco, e Nico, que veio na noite seguinte. Resonance apareceu no último compasso e matou quem havia engolido uma estrela.",
+      "descricao": "Resonance, enorme, de cabeça baixa, diante de um disco negro no céu rachado de Sorvine. À frente dela, Corvo, Paimon e Nico de pé, e Kael, Mike e Morgana adiante.",
+      "com": ["mike", "kael", "morgana", "corvo", "paimon", "nico", "resonance"],
+      "porta": { "para": "/linha-do-tempo#resonance", "texto": "Ver essa noite" },
+      "camadas": [
+        { "arq": "fundo", "prof": 0.4 },
+        { "arq": "filha", "prof": 1, "alto": [152, 0, -4], "largo": [168, 0, -13] },
+        { "arq": "tras", "prof": 1.9, "alto": [106, 0, 45], "largo": [92, 0, 33] },
+        { "arq": "frente", "prof": 3, "alto": [101, 0, 84], "largo": [88, 0, 47] }
+      ]
+    },
+    {
+      "id": "exploradores",
+      "rotulo": "Os Exploradores",
+      "titulo": "O Cria-Trilhas",
+      "sessao": 5,
+      "texto": "O dirigível tem séculos. Quem mora nele hoje é um médico, uma engenheira, um piloto, o irmão do piloto e um renascido de aço que não lembra quem foi.",
+      "descricao": "O dirigível Cria-Trilhas sai das nuvens ao entardecer. Embaixo, Weisel, T-2 e Eddie de pé, Mathew sentado num caixote e Mia ajoelhada com a chave no ombro.",
+      "com": ["weisel", "mia", "eddie", "mathew", "t-2"],
+      "porta": { "para": "/lugares/cria-trilhas", "texto": "Subir a bordo" },
+      "camadas": [
+        { "arq": "fundo", "prof": 0.6 },
+        { "arq": "frente", "prof": 2.2, "alto": [100, 0, 70.5] }
+      ]
+    }
+  ]
+}
