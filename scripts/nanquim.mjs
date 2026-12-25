@@ -86,6 +86,25 @@ Object.assign(RECEITAS, {
   'morgana-pose': { arte: 'morgana-em-pose-com-a-moeda-e-o-florete.png', saida: 'public/recortes/morgana/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.08', '--branco=0.96', '--cor=1.5'] },
   'zadrak-pose': { arte: 'zadrak-em-pose-com-a-chama-no-dedo.png', saida: 'public/recortes/zadrak/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=0.84', '--cor=1.15'] },
   'nico-pose': { arte: 'nico-em-pose-com-o-cajado-nos-ombros.png', saida: 'public/recortes/nico/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=0.86', '--cor=1.2'] },
+  // segunda imagem de quem não joga: a pessoa em paz (`outra`, em npcs.json)
+  'seraphina-pose': { arte: 'seraphina-com-o-lampiao-e-a-cesta.png', saida: 'public/recortes/seraphina/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=1', '--cor=1.15'] },
+  'weisel-pose': { arte: 'weisel-ajustando-os-oculos.png', saida: 'public/recortes/weisel/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.25'] },
+  'mia-pose': { arte: 'mia-com-a-chave-atras-do-pescoco.png', saida: 'public/recortes/mia/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.15'] },
+  't-2-pose': { arte: 't-2-com-o-passarinho-no-ombro.png', saida: 'public/recortes/t-2/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.2'] },
+  'mathew-pose': { arte: 'mathew-estalando-os-dedos.png', saida: 'public/recortes/mathew/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.05'] },
+  'eddie-pose': { arte: 'eddie-olhando-o-ceu.png', saida: 'public/recortes/eddie/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.1'] },
+  'mariah-pose': { arte: 'mariah-com-a-espada-no-chao.png', saida: 'public/recortes/mariah/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.07', '--branco=1', '--cor=1.3'] },
+  'edgar-pose': { arte: 'edgar-de-bracos-cruzados.png', saida: 'public/recortes/edgar/pose.webp', tol: 30, ilhas: true, fora: '490,20,130,75;510,125,90,60;405,64,58,62', tom: ['--preto=0.07', '--branco=1', '--cor=1.25'] },
+  'lucien-pose': { arte: 'lucien-calcando-a-luva.png', saida: 'public/recortes/lucien/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=0.95', '--cor=1.25'] },
+  'karl-pose': { arte: 'karl-olhando-uma-runa.png', saida: 'public/recortes/karl/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.07', '--branco=1', '--cor=1.12'] },
+  'marcus-pose': { arte: 'marcus-com-o-floco-de-gelo.png', saida: 'public/recortes/marcus/pose.webp', tol: 30, ilhas: true, fora: '484,26,124,92;500,470,110,130', tom: ['--preto=0.08', '--branco=1', '--cor=1.25'] },
+  'luca-pose': { arte: 'luca-com-a-bandeja.png', saida: 'public/recortes/luca/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.09', '--branco=1', '--cor=1.2'] },
+  'wilhen-pose': { arte: 'wilhen-com-o-relogio-de-bolso.png', saida: 'public/recortes/wilhen/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=1', '--cor=1.08'] },
+  'theo-pose': { arte: 'theo-ajeitando-a-luva.png', saida: 'public/recortes/theo/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.1'] },
+  // e as três do Desconhecido, no fecho da página delas
+  'elise-pose': { arte: 'elise-de-livro-e-brasa-na-mao.png', saida: 'public/recortes/elise/pose.webp', tol: 26, ilhas: true },
+  'sonata-pose': { arte: 'sonata-apoiada-no-florete.png', saida: 'public/recortes/sonata/pose.webp', tol: 26, ilhas: true, fora: '455,165,100,110;468,640,72,860;340,700,140,340' },
+  'resonance-pose': { arte: 'resonance-de-maos-juntas.png', saida: 'public/recortes/resonance/pose.webp', tol: 30, ilhas: true },
 });
 const LARGURA = 1050;
 const ALTURA = 1400;
