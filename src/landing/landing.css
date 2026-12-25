@@ -1805,8 +1805,12 @@ canvas.webgl,
   .loader-sep {
     display: none;
   }
+  /* quatro páginas e o som numa linha só */
   .topbar nav {
-    gap: 18px;
+    gap: 12px;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
   }
   .filha-caption {
     top: calc(56vh + 20px);

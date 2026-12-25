@@ -9,6 +9,8 @@ const Landing = lazy(() => import('./landing/Landing'));
 const WikiApp = lazy(() => import('./wiki/WikiApp'));
 const MapPage = lazy(() => import('./map/MapPage'));
 const TimelinePage = lazy(() => import('./timeline/TimelinePage'));
+const ElencoPage = lazy(() => import('./elenco/ElencoPage'));
+const PersonagemPage = lazy(() => import('./elenco/PersonagemPage'));
 const OpenRouterCallback = lazy(() => import('./ai/OpenRouterCallback'));
 
 startFpsMeter();
@@ -23,6 +25,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/wiki/*" element={<WikiApp />} />
           <Route path="/mapa" element={<MapPage />} />
           <Route path="/linha-do-tempo" element={<TimelinePage />} />
+          <Route path="/personagens" element={<ElencoPage />} />
+          <Route path="/personagens/:id" element={<PersonagemPage />} />
           <Route path="/ia/callback" element={<OpenRouterCallback />} />
           <Route path="*" element={<Landing />} />
         </Routes>

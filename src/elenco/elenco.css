@@ -1,0 +1,433 @@
+/* Elenco (/personagens): grade de cartas inclinadas. A carta (.ct) é a mesma nos laços da página do personagem. */
+
+/* ---------- cabeçalho (mesmo do mapa) ---------- */
+.el-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 4vw;
+  z-index: 30;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.el-mark img {
+  display: block;
+}
+.el-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.el-nav a {
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.el-nav a:hover {
+  color: var(--soul);
+}
+
+/* ---------- página ---------- */
+.el-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 4vw 14vh;
+  isolation: isolate;
+}
+/* a cor de quem está sob o mouse toma a sala: a camada fica pronta e só a opacidade muda */
+.el-luz {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, var(--luz, transparent), transparent 78%);
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out);
+}
+.el-luz.is-acesa {
+  opacity: 0.85;
+}
+.el-cabeca {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.6rem 6vw;
+  padding: 104px 0 2.5vh;
+}
+.el-cabeca h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(3.4rem, 8vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+.el-cabeca h1 small {
+  margin-left: 0.4em;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  vertical-align: 0.4em;
+  color: var(--ash);
+}
+.el-sub {
+  max-width: 25em;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.35;
+  color: var(--bone-dim);
+  text-wrap: balance;
+}
+
+.el-filtros {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 30px;
+  margin: 0 -4vw;
+  padding: 18px 4vw 22px;
+}
+.el-filtros::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--ink) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.el-filtros.is-presa::before {
+  opacity: 1;
+}
+.el-filtros button {
+  position: relative;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ash);
+  transition: color 0.3s;
+}
+.el-filtros button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 2px;
+  background: var(--bone);
+  transform: skewY(-1.5deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.el-filtros button:hover,
+.el-filtros button[aria-pressed='true'] {
+  color: var(--bone);
+}
+.el-filtros button[aria-pressed='true']::after {
+  transform: skewY(-1.5deg) scaleX(1);
+}
+.el-filtros small {
+  font-size: 0.62rem;
+  opacity: 0.6;
+}
+
+.el-grupo {
+  margin-top: 2.5vh;
+}
+.el-grupo + .el-grupo {
+  margin-top: 13vh;
+}
+.el-grupo > header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-bottom: 4vh;
+}
+.el-grupo h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1;
+}
+.el-grupo > header p {
+  margin: 0;
+  color: var(--ash);
+  font-size: 0.95rem;
+}
+.el-grade {
+  --col: 5;
+  display: grid;
+  grid-template-columns: repeat(var(--col), minmax(0, 1fr));
+  gap: 7vh 1.9vw;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ============ Carta ============ */
+.ct {
+  --inc: 8%; /* o quanto o topo e a base sobem para a direita */
+  --borda: rgba(236, 231, 220, 0.24);
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.72;
+  text-decoration: none;
+  color: var(--bone);
+  outline: none;
+  animation: ct-chega 0.9s var(--ease-out) calc(min(var(--o), 12) * 45ms) backwards;
+}
+@keyframes ct-chega {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+.ct-moldura,
+.ct-fundo {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 var(--inc), 100% 0, 100% calc(100% - var(--inc)), 0 100%);
+}
+.ct-moldura {
+  background: var(--borda);
+  transition: background 0.4s;
+}
+.ct-fundo {
+  inset: 1px;
+  background:
+    radial-gradient(ellipse 90% 55% at 60% 34%, color-mix(in oklab, var(--pa, var(--bone)) 34%, transparent), transparent 75%),
+    linear-gradient(color-mix(in oklab, var(--pc, var(--ink-3)) 82%, #fff 5%), var(--pc, var(--ink-2)) 60%, var(--ink));
+}
+/* a janela corta os lados e a base, mas deixa a figura sair por cima da moldura */
+.ct-janela {
+  position: absolute;
+  inset: 0 1px 1px;
+  clip-path: polygon(0 -16%, 100% -16%, 100% calc(100% - var(--inc)), 0 100%);
+}
+.ct-figura {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 70%;
+  transition: transform 0.8s var(--ease-out);
+}
+.arte-busto .ct-figura img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+}
+.ct-solta {
+  position: absolute;
+  right: -14%;
+  top: 40%;
+  width: 78%;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-46%, -30%);
+  transition: opacity 0.35s, transform 0.9s var(--ease-out);
+}
+.ct-tarja {
+  position: absolute;
+  inset: auto 0 0;
+  height: 52%;
+  background: linear-gradient(transparent, rgba(5, 5, 6, 0.72) 52%, rgba(5, 5, 6, 0.94));
+}
+/* o texto fica reto: só a moldura inclina */
+.ct-texto {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--inc) + 5%);
+  padding: 0 9%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.ct-papel,
+.ct-rotulo {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.13em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+.ct-nome {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.05vw, 2rem);
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.ct-rotulo {
+  color: var(--ash);
+}
+
+/* arte antiga: a imagem inteira dentro da moldura, um tom abaixo da nova */
+.arte-antiga .ct-janela {
+  inset: 1px;
+  clip-path: polygon(0 var(--inc), 100% 0, 100% calc(100% - var(--inc)), 0 100%);
+}
+.arte-antiga .ct-figura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.5) brightness(0.8);
+  transition: filter 0.5s;
+}
+/* fundo branco: vira a parede clara das Filhas, e só a tinta da figura fica */
+.is-mesclada .ct-figura {
+  background: radial-gradient(ellipse 85% 60% at 50% 32%, #a6a29a, #5d5a55 68%, #34322f);
+}
+.is-mesclada .ct-figura img {
+  mix-blend-mode: multiply;
+}
+/* sem retrato: a inicial em tinta, com o contorno de osso da marca */
+.arte-vazia .ct-figura {
+  display: grid;
+  place-items: center;
+  padding-bottom: 30%;
+}
+.ct-inicial {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(8rem, 15vw, 15rem);
+  line-height: 1;
+  color: var(--ink);
+  -webkit-text-stroke: 1px rgba(236, 231, 220, 0.42);
+}
+
+/* vilão sem retrato: a mesma parede de papel da página dele, com a inicial em tinta */
+.is-vilao.arte-vazia .ct-fundo {
+  background: radial-gradient(ellipse 85% 60% at 56% 38%, #bdb7aa, #a6a29a 52%, #827e76);
+}
+.is-vilao .ct-inicial {
+  font-size: clamp(11rem, 21vw, 21rem);
+  -webkit-text-stroke: 0;
+}
+/* não revelada: tinta pura contra uma parede clara */
+.st-oculto .ct-fundo {
+  background: radial-gradient(ellipse 85% 55% at 50% 38%, rgba(166, 162, 154, 0.5), rgba(60, 58, 55, 0.2) 62%, transparent), var(--ink-2);
+}
+.is-desconhecido .arte-busto:not(.st-oculto) .ct-fundo {
+  background: radial-gradient(ellipse 85% 55% at 50% 36%, rgba(166, 162, 154, 0.62), rgba(80, 76, 72, 0.25) 66%, transparent), var(--ink-3);
+}
+/* ausentes desbotam, mortos ficam em sépia: o mesmo código da landing */
+.ct.st-ausente .ct-figura img {
+  filter: saturate(0.35) brightness(0.8);
+}
+.ct.st-morto .ct-figura img {
+  filter: sepia(0.7) saturate(0.6) brightness(0.78);
+}
+.ct.st-morto .ct-nome {
+  font-style: italic;
+}
+
+/* foco e mouse */
+.ct:focus-visible {
+  outline: 2px solid var(--soul);
+  outline-offset: 6px;
+}
+a.ct:focus-visible .ct-moldura {
+  background: var(--pa, var(--bone));
+}
+a.ct:focus-visible .ct-figura {
+  transform: scale(1.07);
+}
+a.ct:focus-visible .ct-solta {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) {
+  a.ct:hover .ct-moldura {
+    background: var(--pa, var(--bone));
+  }
+  a.ct:hover .ct-figura {
+    transform: scale(1.07);
+  }
+  a.ct:hover .ct-solta {
+    opacity: 1;
+    transform: none;
+  }
+  a.arte-antiga:not(.st-ausente, .st-morto):hover .ct-figura img {
+    filter: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .el-grade {
+    --col: 4;
+  }
+}
+@media (max-width: 700px) {
+  .el-page {
+    padding: 0 5vw 10vh;
+  }
+  .el-top {
+    padding: 14px 5vw;
+    gap: 14px;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+  }
+  .el-nav {
+    gap: 14px;
+  }
+  /* no celular o cabeçalho fica com o essencial; o resto está na landing */
+  .el-nav a[href='/linha-do-tempo'],
+  .el-nav a[href='/mapa'] {
+    display: none;
+  }
+  .el-cabeca {
+    padding: 96px 0 1vh;
+  }
+  .el-filtros {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -5vw;
+    padding: 12px 5vw 20px;
+    gap: 22px;
+  }
+  .el-filtros button {
+    min-height: 44px;
+  }
+  .el-grade {
+    --col: 2;
+    gap: 4.5vh 4vw;
+  }
+  .ct-nome {
+    font-size: 1.45rem;
+  }
+  .ct-inicial {
+    font-size: 8.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct {
+    animation: none;
+  }
+  .ct-figura,
+  .ct-solta,
+  .el-luz {
+    transition-duration: 0.01s;
+  }
+}

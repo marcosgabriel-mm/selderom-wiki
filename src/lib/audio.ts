@@ -320,6 +320,13 @@ class SoundEngine {
     escala.slice(0, 9).forEach((m, i) => this.note(m, 'harp', t + i * 0.11 + Math.random() * 0.03, 0.42 - i * 0.025));
   }
 
+  /** um fio só, puxado na página de um NPC: cada pessoa tem a sua corda */
+  corda(n: number, forca = 1) {
+    if (!this.on || !this.ctx) return;
+    const escala = [50, 53, 57, 60, 62, 65, 69, 72, 74, 77];
+    this.note(escala[((n % escala.length) + escala.length) % escala.length], 'harp', this.ctx.currentTime + 0.01, 0.4 * forca);
+  }
+
   // ---------------- o mapa se abre e vira rede (progresso → mundo → registros) ----------------
   /** pergaminho se deitando na mesa: um sopro de papel */
   papel() {

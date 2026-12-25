@@ -420,3 +420,10 @@
     display: none;
   }
 }
+
+/* no celular o cabeçalho já está cheio: Personagens fica na landing */
+@media (max-width: 700px) {
+  .map-nav a[href='/personagens'] {
+    display: none;
+  }
+}
