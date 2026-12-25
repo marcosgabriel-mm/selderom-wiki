@@ -2,6 +2,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { memo, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { assado, CAIXA, folgaCamada } from '../../lib/assado';
 import { music } from '../../lib/audio';
 import type { SiteIndex } from '../../lib/content-types';
 import { personagens, type Personagem } from '../data';
@@ -173,6 +174,16 @@ export function Players({ index }: { index: SiteIndex | null }) {
   );
 }
 
+const pct = (v: number) => `${(v * 100).toFixed(3)}%`;
+/** a imagem assada tem folga em volta da caixa do recorte, para a sombra */
+const NA_CAIXA = {
+  left: pct(-CAIXA.lado / CAIXA.largura),
+  top: pct(-CAIXA.topo / CAIXA.altura),
+  width: pct(1 + (2 * CAIXA.lado) / CAIXA.largura),
+  height: pct(1 + (CAIXA.topo + CAIXA.base) / CAIXA.altura),
+};
+const naCamada = (folga: number) => ({ width: pct(1 + 2 * folga), margin: pct(-folga) });
+
 function stateOf(i: number, active: number): 'on' | 'past' | 'next' {
   return i === active ? 'on' : i < active ? 'past' : 'next';
 }
@@ -197,7 +208,13 @@ const PlayerPortrait = memo(function PlayerPortrait({
     >
       <div className={`arch ${p.recorte || media?.alpha ? 'has-cutout' : ''} ${p.esfumar ? 'is-esfumado' : ''}`}>
         {p.recorte || media?.alpha ? (
-          <img src={p.recorte ?? media!.src} alt={p.nome} draggable={false} />
+          <div className="peca">
+            {p.recorte ? (
+              <img className="assado" src={assado(p.id)} alt={p.nome} draggable={false} style={NA_CAIXA} />
+            ) : (
+              <img src={media!.src} alt={p.nome} draggable={false} />
+            )}
+          </div>
         ) : media ? (
           <img
             src={media.src}
@@ -208,14 +225,11 @@ const PlayerPortrait = memo(function PlayerPortrait({
         ) : (
           <div className="arch-empty" />
         )}
-        {p.camadas?.map((c) => (
-          <img
+        {p.camadas?.map((c, i) => (
+          <div
             key={c.src}
-            className={`camada ${c.esfumar ? 'is-esfumado' : ''}`}
-            src={c.src}
-            alt=""
+            className="peca is-camada"
             aria-hidden
-            draggable={false}
             style={{
               left: `${c.x}%`,
               top: `${c.y}%`,
@@ -224,9 +238,10 @@ const PlayerPortrait = memo(function PlayerPortrait({
               ['--giro' as string]: `${c.giro ?? 0}deg`,
               ['--vx' as string]: `${c.voo?.[0] ?? 0}vw`,
               ['--vy' as string]: `${c.voo?.[1] ?? 0}vh`,
-              ['--desfoque' as string]: `${c.desfoque ?? 0}px`,
             }}
-          />
+          >
+            <img className="assado" src={assado(p.id, `camada${i}`)} alt="" draggable={false} style={naCamada(folgaCamada(c, p.status))} />
+          </div>
         ))}
         {p.status !== 'ativo' && <div className="memory-veil" />}
       </div>

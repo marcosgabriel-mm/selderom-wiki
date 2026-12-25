@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { assarRetratos } from './lib/assar';
 import { naturalCompare } from './lib/html';
 import { buildMedia } from './lib/media';
 import { newState, renderMarkdown, type RenderEnv, type RenderState } from './lib/markdown';
@@ -89,6 +90,7 @@ async function main(): Promise<void> {
 
   const files = await listFiles(VAULT);
   const mediaResult = await buildMedia(VAULT, files, PUBLIC);
+  const retratos = await assarRetratos(ROOT);
 
   // --- registros
   const contentFiles = files.filter((f) => /\.(md|canvas)$/i.test(f)).sort(naturalCompare);
@@ -268,6 +270,7 @@ async function main(): Promise<void> {
   const s = mediaResult.stats;
   console.log(`content: ${notes.length - canvases} notas, ${canvases} canvas, maxSession ${maxSession}`);
   console.log(`  mídia: ${s.images} imagens (${s.imagesEncoded} codificadas), ${s.audio} áudios (${s.audioEncoded} convertidos/copiados)`);
+  console.log(`  retratos da landing: ${retratos.total} peças (${retratos.novas} redesenhadas)`);
   console.log(`  firstSession definido: ${notes.filter((n) => n.firstSession !== null).length}`);
   console.log(`  wikilinks sem alvo: ${unresolved} (${missingCount.size} alvos distintos)`);
   for (const m of top) console.log(`    ${String(m.n).padStart(3)}  ${m.label}`);

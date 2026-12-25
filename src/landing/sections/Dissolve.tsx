@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 
 const W = 420;
 
@@ -6,8 +6,11 @@ const W = 420;
  * Retrato que vira cinza: conforme o scroll avança, a imagem se desfaz de baixo
  * para cima em pó preto, com uma borda de brasa, e as cinzas sobem.
  * Canvas 2D em resolução baixa (barato e sem shader).
+ * `local` é o progresso enquanto ela está em foco; `passou` deixa a foto queimada; `apagar` escurece (0..1).
  */
-export function Dissolve({ src, progress, active }: { src: string; progress: number; active: boolean }) {
+const QUEIMA = 0.42;
+
+export function Dissolve({ src, local, active, passou, apagar }: { src: string; local: RefObject<number>; active: boolean; passou: boolean; apagar: number }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const state = useRef<{
     img: ImageData | null;
@@ -16,8 +19,9 @@ export function Dissolve({ src, progress, active }: { src: string; progress: num
     h: number;
     ash: { x: number; y: number; vx: number; vy: number; life: number }[];
   }>({ img: null, noise: null, out: null, h: 0, ash: [] });
-  const prog = useRef(progress);
-  prog.current = progress;
+  const parada = useRef(0);
+  parada.current = passou ? QUEIMA : 0;
+  const tinta = useRef(apagar);
   const ativo = useRef(active);
   ativo.current = active;
 
@@ -49,13 +53,21 @@ export function Dissolve({ src, progress, active }: { src: string; progress: num
     img.src = src;
   }, [src]);
 
-  // fora de foco: quadro parado no ponto atual (foto queimada)
+  // fora de foco: quadro parado no ponto atual (foto queimada), que escurece ou clareia aos poucos
   useEffect(() => {
-    if (active) return;
-    const raf = requestAnimationFrame(() => draw());
+    if (active) {
+      tinta.current = 0;
+      return;
+    }
+    let raf = requestAnimationFrame(function passo() {
+      const falta = apagar - tinta.current;
+      tinta.current = Math.abs(falta) < 0.01 ? apagar : tinta.current + falta * 0.12;
+      draw();
+      if (tinta.current !== apagar) raf = requestAnimationFrame(passo);
+    });
     return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [progress, active]);
+  }, [passou, active, apagar]);
 
   useEffect(() => {
     if (!active) return;
@@ -75,7 +87,9 @@ export function Dissolve({ src, progress, active }: { src: string; progress: num
     const ctx = c.getContext('2d')!;
     const h = s.h;
     // limiar sobe com o scroll (de 0.15 até tudo virar pó)
-    const t = -0.15 + Math.min(1, prog.current * 1.15) * 1.35;
+    const queima = ativo.current ? local.current * QUEIMA : parada.current;
+    const t = -0.15 + Math.min(1, queima * 1.15) * 1.35;
+    const luz = 1 - tinta.current;
     const src = s.img.data;
     const dst = s.out.data;
     const band = 0.045;
@@ -83,8 +97,9 @@ export function Dissolve({ src, progress, active }: { src: string; progress: num
       const bias = (y / h) * 0.55; // de baixo para cima
       for (let x = 0; x < W; x++) {
         const i = y * W + x;
-        const n = s.noise[i] * 0.45 + bias;
         const k = i * 4;
+        if (!src[k + 3]) continue; // fundo vazio: mais da metade da imagem
+        const n = s.noise[i] * 0.45 + bias;
         const d = n - (1 - t);
         if (d > band) {
           dst[k + 3] = 0;
@@ -107,9 +122,9 @@ export function Dissolve({ src, progress, active }: { src: string; progress: num
             s.ash.push({ x, y, vx: (Math.random() - 0.5) * 0.6, vy: -0.4 - Math.random() * 0.9, life: 1 });
           }
         } else {
-          dst[k] = src[k];
-          dst[k + 1] = src[k + 1];
-          dst[k + 2] = src[k + 2];
+          dst[k] = src[k] * luz;
+          dst[k + 1] = src[k + 1] * luz;
+          dst[k + 2] = src[k + 2] * luz;
           dst[k + 3] = src[k + 3];
         }
       }

@@ -9,5 +9,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["scripts", "src/lib/content-types.ts", "content"]
+  "include": ["scripts", "src/lib/content-types.ts", "src/lib/assado.ts", "content"]
 }
