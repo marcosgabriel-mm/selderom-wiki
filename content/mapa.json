@@ -51,7 +51,7 @@
         { "id": "rio-fluente", "nome": "O Rio Fluente", "sub": "taverna", "x": 0.648, "y": 0.749, "sessao": 25, "texto": "A taverna que Morgana indicou no primeiro dia. Theo já estava lá, e não gostou de ver Kael.", "eventos": ["a-taverna-rio-fluente", "o-poste-de-mirlana", "a-fuga-de-krondur"] },
         { "id": "tribunal", "nome": "Delegacia, fórum e tribunal", "x": 0.5086, "y": 0.6347, "texto": "Três portas na mesma calçada: quem prende, quem ouve e quem decide." },
         { "id": "pousada", "nome": "Pousada do Sono Suave", "x": 0.768, "y": 0.5764, "destaque": true, "sessao": 24, "texto": "Uma desafiante esperava na porta o vice-campeão de Serentia. A tempestade chegou junto com a luta. Kael caiu e acordou com o totem de Mike.", "eventos": ["chegada-a-mirlana", "o-sonho-de-kael", "o-sumico-de-tito"] },
-        { "id": "cria-trilhas", "nome": "O Cria-Trilhas", "sub": "o dirigível da casa", "x": 0.7, "y": 0.52, "movel": true, "sessao": 24, "nota": "Personagens/Exploradores/O Cria-Trilhas.md", "texto": "Trouxe todo mundo no dia 189 e ficou esperando.", "eventos": ["chegada-a-mirlana", "o-rastro-da-fogueira"] }
+        { "id": "cria-trilhas", "lugar": "cria-trilhas", "nome": "O Cria-Trilhas", "sub": "o dirigível da casa", "x": 0.7, "y": 0.52, "movel": true, "sessao": 24, "nota": "Personagens/Exploradores/O Cria-Trilhas.md", "texto": "Trouxe todo mundo no dia 189 e ficou esperando.", "eventos": ["chegada-a-mirlana", "o-rastro-da-fogueira"] }
       ]
     },
     {
@@ -63,7 +63,7 @@
         { "id": "weisel", "nome": "Onde Weisel respirava", "sub": "o fundo da cratera", "x": 0.442, "y": 0.628, "destaque": true, "sessao": 22, "nota": "Personagens/Exploradores/Weisel Albarich.md", "texto": "Procuravam restos dele. Acharam o professor queimado e respirando mal. Mike se ajoelhou e cuidou dele como pôde.", "eventos": ["weisel-na-cratera"] },
         { "id": "poupado", "nome": "O chão que sobrou", "sub": "quem estava perto do loiro ficou vivo", "x": 0.634, "y": 0.417, "sessao": 22, "texto": "Um rapaz de cabelo loiro protegeu quem estava ao lado dele. Em volta, a terra desceu. Este pedaço ficou.", "eventos": ["a-explosao"] },
         { "id": "arena", "nome": "A arquibancada", "sub": "o torneio de Serentia", "x": 0.195, "y": 0.778, "sessao": 21, "texto": "As lutas pararam no meio. Foi daqui que Weisel tirou parte do grupo, sabendo o que ia encontrar." },
-        { "id": "dirigivel", "nome": "O Cria-Trilhas", "sub": "veio buscar os vivos", "x": 0.812, "y": 0.722, "sessao": 22, "nota": "Personagens/Exploradores/O Cria-Trilhas.md", "texto": "Levou Weisel daqui. Mia gritou quando viu o estado dele e o fechou numa maca que virou um tubo.", "eventos": ["weisel-na-cratera"] }
+        { "id": "dirigivel", "lugar": "cria-trilhas", "nome": "O Cria-Trilhas", "sub": "veio buscar os vivos", "x": 0.812, "y": 0.722, "sessao": 22, "nota": "Personagens/Exploradores/O Cria-Trilhas.md", "texto": "Levou Weisel daqui. Mia gritou quando viu o estado dele e o fechou numa maca que virou um tubo.", "eventos": ["weisel-na-cratera"] }
       ]
     }
   ]

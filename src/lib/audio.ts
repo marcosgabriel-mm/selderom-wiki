@@ -57,6 +57,18 @@ const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>>
     mesa: { root: 36, pattern: { steps: [60, null, 64, null, 62, null, 67, null, 65, null, 69, null, null, null, null, null], bpm: 66, voice: 'musicbox', root: 36, gain: 0.6 } },
     palco: { root: 33 },
   },
+  // o motor é o zumbido; por cima dele, pouca coisa
+  'cria-trilhas': {
+    porta: { root: 34, pattern: { steps: [58, null, 65, null, 62, null, 69, null, 67, null, 65, null, 62, null, null, null], bpm: 72, voice: 'harp', root: 34, gain: 0.55 } },
+    corredor: { root: 34, pattern: { steps: [58, null, 65, null, 62, null, 69, null, 67, null, 65, null, 62, null, null, null], bpm: 72, voice: 'harp', root: 34, gain: 0.6 } },
+    papeis: { root: 37, pattern: { steps: [73, null, 80, null, 77, null, null, 84, null, null, 80, null, null, null, null, null], bpm: 70, voice: 'celesta', root: 37, gain: 0.55 } },
+    // um coração, com um tempo a mais do que devia
+    maca: { root: 30, pattern: { steps: [42, 42, null, null, null, 42, 42, null, null, null], bpm: 62, voice: 'marimba', root: 30, gain: 0.7 } },
+    voo: { root: 39, pattern: { steps: [63, 70, 75, 79, 77, 75, 70, 67, 65, 72, 77, 80, 79, 77, 72, 70], bpm: 92, voice: 'harp', root: 39, gain: 0.65 } },
+    falas: { root: 32, pattern: { steps: [68, null, null, null, 63, null, null, null, null, null, 67, null, null, null, null, null], bpm: 50, voice: 'musicbox', root: 32, gain: 0.5 } },
+    vazio: { root: 30, pattern: { steps: [66, null, null, null, null, null, 61, null, null, null, null, null, 64, null, null, null], bpm: 44, voice: 'musicbox', root: 30, gain: 0.45 } },
+    leme: { root: 29 },
+  },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
@@ -308,6 +320,24 @@ class SoundEngine {
     this.note(64, 'pad', t + 1.2, 0.4);
   }
 
+  /** a roda do Cria-Trilhas: cada runa que acende sobe um degrau, por cima do clique da catraca */
+  runa(n: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.05, 'bandpass', 1500, 700, 0.07, 5);
+    this.note([53, 56, 58, 60, 63][n % 5] + 12 * Math.floor(n / 5), 'celesta', t, 0.55);
+  }
+  /** as dezesseis acesas: o motor pega, o ar passa e ele sobe */
+  levanta() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.05;
+    this.noise(t, 6, 'lowpass', 70, 420, 0.2);
+    this.noise(t + 1.4, 6.5, 'bandpass', 260, 1500, 0.06, 0.8);
+    this.note(41, 'pad', t + 0.2, 0.6);
+    [53, 60, 65, 68, 72, 77, 80, 84].forEach((m, i) => this.note(m, 'harp', t + 3.4 + i * 0.34, 0.5));
+    this.note(53, 'pad', t + 5, 0.45);
+  }
+
   /** a porta da igreja: tranca, dobradiça e o ar que sai */
   porta() {
     if (!this.on || !this.ctx) return;
@@ -393,6 +423,17 @@ class SoundEngine {
     const t = this.ctx.currentTime + 0.02;
     const escala = [50, 53, 57, 60, 62, 65, 69, 72, 74, 77];
     escala.slice(0, 9).forEach((m, i) => this.note(m, 'harp', t + i * 0.11 + Math.random() * 0.03, 0.42 - i * 0.025));
+  }
+
+  /** o quadro do grupo se monta: uma nota por pessoa, e por baixo a corda grave de quem está atrás */
+  grupo() {
+    if (!this.on || !this.ctx) return;
+    this.setPattern(null);
+    const t = this.ctx.currentTime + 0.02;
+    this.note(33, 'pad', t, 0.7);
+    this.noise(t, 4, 'lowpass', 90, 340, 0.12);
+    [57, 60, 64, 65, 69, 72].forEach((m, i) => this.note(m, 'harp', t + 0.5 + i * 0.32, 0.5));
+    this.note(62, 'musicbox', t + 3, 0.6, 1);
   }
 
   /** um fio só, puxado na página de um NPC: cada pessoa tem a sua corda */

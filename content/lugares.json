@@ -117,6 +117,78 @@
         "fecho": "Quem toca até o fim da noite vê o sol que deu nome à casa.",
         "depois": { "sessao": 5, "texto": "E o Maestro tem uma filha para cada uma dessas notas." }
       }
+    },
+    {
+      "id": "cria-trilhas",
+      "nome": "O Cria-Trilhas",
+      "onde": "Os céus de Nordum",
+      "nota": "Personagens/Exploradores/O Cria-Trilhas.md",
+      "mapa": "mirlana",
+      "saida": "Descer em Mirlana",
+      "abertura": "Um dirigível movido a runas. Tem séculos e nunca parou de viajar.",
+      "paredes": ["A janela", "A maca", "O corredor", "A roda"],
+      "cenas": [
+        {
+          "evento": "a-melodia-de-weisel",
+          "clima": "corredor",
+          "titulo": "A casa deles voa",
+          "texto": "Mathew traz o grupo para falar com o doutor. Quem mostra o caminho é Eddie, o irmão dele, que pilota isto tudo. No corredor está T-2, um renascido de aço que não lembra quem foi e deve muito a Mia.",
+          "com": ["mathew", "eddie", "t-2"]
+        },
+        {
+          "evento": "a-constelacao-de-lys",
+          "clima": "papeis",
+          "titulo": "Um leão e um morcego",
+          "texto": "Ophilia procura na sala do Weisel a resposta de um enigma. Mike vem ajudar e derruba uns papéis marcados. A constelação maior é um leão, a menor é um morcego, e as ruas de Lys têm o desenho de uma constelação.",
+          "com": ["ophilia", "mike", "weisel"],
+          "dica": "Passe a luz por cima da roda."
+        },
+        {
+          "evento": "weisel-na-cratera",
+          "clima": "maca",
+          "titulo": "Mia grita",
+          "texto": "Weisel volta da cratera queimado e respirando mal. Mia vê, grita e corre com ele para cá. A maca em que ela o deita se fecha e vira um tubo.",
+          "com": ["weisel", "mia", "mike", "paimon"]
+        },
+        {
+          "evento": "partida-de-serentia",
+          "clima": "voo",
+          "titulo": "Mike diz que não estão voando",
+          "texto": "O navio sai para Sorvine. Mike olha o mar de nuvens quando Kael acorda e pergunta se eles estão voando. Mike responde que é uma ilusão.",
+          "com": ["mike", "kael"]
+        },
+        {
+          "evento": "partida-de-serentia",
+          "clima": "falas",
+          "titulo": "2:15 da manhã",
+          "texto": "Mike passou para ver Weisel, pediu ajuda a Mia com o arco e abriu o livro de desenho. Às duas e quinze a folha rasga, e o navio inteiro fica sabendo.",
+          "com": ["mike", "mia", "kael", "morgana", "mathew"],
+          "dica": "Passe a luz pelas camas.",
+          "falas": [
+            { "quem": "Mike", "texto": "QUE DESENHO DOS INFERNOS .... AAAH DROGA ... RASGOU!!" },
+            { "quem": "Kael", "texto": "VAI DORMIR MIKE!" },
+            { "quem": "Mike", "texto": "VAI VOCÊ SAFADO" },
+            { "quem": "Morgana", "texto": "VÃO DORMIR OS DOIS!" },
+            { "quem": "Mathew", "texto": "SE EU SUBIR AI VAI APANHAR TODO MUNDO..." }
+          ]
+        },
+        {
+          "evento": "o-rastro-da-fogueira",
+          "clima": "vazio",
+          "titulo": "Mais vazio que de costume",
+          "texto": "Antes de sair, Mike passa pela ala médica. Mia não está, e o doutor não acorda. Ele a encontra depois, conta para onde vão e pede que ela se cuide.",
+          "com": ["mike", "weisel", "mia"]
+        }
+      ],
+      "fim": {
+        "clima": "leme",
+        "rotulo": "Runas",
+        "titulo": "O que ele possui",
+        "texto": "“O cria-trilhas não é comum, ele não cede ao tempo e não se curva às adversidades, contra tudo ele irá perseverar, pois eu o fiz e sei de algo que ele possui...”",
+        "dica": "Gire a roda.",
+        "fecho": "Ambição.",
+        "assina": "Quem o construiu deixou a frase. O nome se perdeu."
+      }
     }
   ]
 }

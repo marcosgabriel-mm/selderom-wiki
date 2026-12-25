@@ -11,6 +11,8 @@ export interface CenaLugar {
   depois?: { sessao: number; texto: string };
   com: string[];
   dica?: string;
+  /** o que se ouviu, palavra por palavra. Fica escrito no ar da sala, e a luz é que acha */
+  falas?: { quem: string; texto: string }[];
 }
 /** A última cena: a sala vira sozinha para outra parede, e quem visita mexe em alguma coisa. */
 export interface FimLugar {
@@ -23,6 +25,8 @@ export interface FimLugar {
   queima?: string;
   dica?: string;
   fecho: string;
+  /** de quem é o fecho, quando ele é uma frase dita */
+  assina?: string;
   /** continuação do fecho, só para quem já passou desta sessão */
   depois?: { sessao: number; texto: string };
 }
@@ -33,6 +37,8 @@ export interface Lugar {
   nota: string;
   /** cidade do mapa em que fica o pino */
   mapa: string;
+  /** o que diz o link que leva de volta ao mapa; sem ele, "Voltar para a rua" */
+  saida?: string;
   abertura: string;
   /** continuação da abertura, só para quem já passou desta sessão */
   aberturaDepois?: { sessao: number; texto: string };

@@ -3,6 +3,8 @@ import type { Casa } from './casas';
 
 const TABUAS = [0, 78, 160, 236, 322, 408];
 const RAIOS = Array.from({ length: 13 }, (_, i) => (i / 12 + 0.5) * Math.PI);
+/** a roda do dirigível: oito raios e dezesseis runas, metade em cada folha */
+const RODA = Array.from({ length: 9 }, (_, i) => i * 22.5);
 
 /** Uma folha da porta. O sol entalhado fica metade em cada uma e se parte quando elas abrem. */
 function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
@@ -28,7 +30,19 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
         <g transform="translate(500 470)">
           <circle r="196" className="pt-disco" />
           <circle r="178" className="pt-linha" />
+          {selo === 'leme' && (
+            <>
+              <circle r="122" className="pt-linha" />
+              {RODA.map((g, i) => (
+                <g key={g} transform={`rotate(${-g})`}>
+                  {i % 2 === 0 && <path d="M-7 -70L-5 -122H5L7 -70Z" className="pt-raio" />}
+                  <path d="M0 -166L9 -150L0 -134L-9 -150Z" className="pt-raio" />
+                </g>
+              ))}
+            </>
+          )}
           {RAIOS.map((a, i) => {
+            if (selo === 'leme') return null;
             // o sol nascente só tem os raios de cima; embaixo dele, a linha da terra
             if (selo === 'nascente' && Math.sin(a) > -0.05) return null;
             const longe = i % 2 ? 150 : 172;
