@@ -22,7 +22,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `src/map/` | Mapa 3D (`/mapa`) e o papiro da landing (`Papiro.tsx`). Leia `docs/MAPA.md` antes de mexer | Agente |
 | `src/timeline/` | Linha do tempo (`/linha-do-tempo`) e o layout que a vitrine da landing (`sections/Chronicle.tsx`) reaproveita | Agente |
 | `src/timeline/` | Linha do tempo interativa (`/linha-do-tempo`), dados em `content/linha-do-tempo.json` | Agente |
-| `src/elenco/` | Elenco (`/personagens`, grade de cartas) e página de cada personagem (`/personagens/:id`). Dados em `content/elenco.json`, `content/fichas/<id>.json` (quem joga), `content/npcs.json` (página curta dos NPCs) e `content/viloes.json` (página de papel e tinta dos vilões) | Agente |
+| `src/elenco/` | Elenco (`/personagens`, grade de cartas) e página de cada personagem (`/personagens/:id`). Dados em `content/elenco.json`, `content/fichas/<id>.json` (quem joga), `content/npcs.json` (página curta dos NPCs; a segunda arte troca em `Troca.tsx`) e `content/viloes.json` (página de papel e tinta dos vilões) | Agente |
 | `src/lugares/` | Lugares em que se entra (`/lugares/:id`, hoje só a Igreja de Solis): a sala 3D em `palco/` (redonda: quatro pinturas e um anel de pilares), o giro (`Volta.tsx`), as portas e a última cena (`Cupula.tsx` + `palco/Chapa.tsx`, a chapa do vitral). Dados em `content/lugares.json`, arte em `public/lugares/<id>/` gerada por `scripts/lugar.mjs` (versionada) | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
 
