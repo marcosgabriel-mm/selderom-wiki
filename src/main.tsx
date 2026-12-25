@@ -11,6 +11,7 @@ const MapPage = lazy(() => import('./map/MapPage'));
 const TimelinePage = lazy(() => import('./timeline/TimelinePage'));
 const ElencoPage = lazy(() => import('./elenco/ElencoPage'));
 const PersonagemPage = lazy(() => import('./elenco/PersonagemPage'));
+const LugarPage = lazy(() => import('./lugares/LugarPage'));
 const OpenRouterCallback = lazy(() => import('./ai/OpenRouterCallback'));
 
 startFpsMeter();
@@ -27,6 +28,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/linha-do-tempo" element={<TimelinePage />} />
           <Route path="/personagens" element={<ElencoPage />} />
           <Route path="/personagens/:id" element={<PersonagemPage />} />
+          <Route path="/lugares/:id" element={<LugarPage />} />
           <Route path="/ia/callback" element={<OpenRouterCallback />} />
           <Route path="*" element={<Landing />} />
         </Routes>

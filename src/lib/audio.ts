@@ -4,9 +4,9 @@
  * jogador). Módulo único: continua tocando ao navegar entre landing, wiki e mapa.
  */
 type Listener = (on: boolean) => void;
-type Voice = 'musicbox' | 'harp' | 'pad' | 'marimba' | 'harpsichord' | 'brass' | 'celesta' | 'metal' | 'demon';
+type Voice = 'musicbox' | 'harp' | 'pad' | 'marimba' | 'harpsichord' | 'brass' | 'celesta' | 'metal' | 'demon' | 'orgao';
 
-export type Scene = 'hero' | 'filhas' | 'jogadores' | 'fim' | 'wiki' | 'mapa';
+export type Scene = 'hero' | 'filhas' | 'jogadores' | 'fim' | 'wiki' | 'mapa' | 'lugar';
 
 interface Pattern {
   steps: (number | null)[]; // notas MIDI por colcheia
@@ -33,8 +33,20 @@ const MOTIFS: Record<string, Pattern> = {
   nico: { steps: [64, 67, 69, 72, 69, 67, 64, 62], bpm: 88, voice: 'harp', root: 40, gain: 0.7 },
 };
 
+/** O que se ouve dentro de um lugar em cada clima (src/lugares/palco/estado.ts). Sem entrada aqui, fica só o zumbido e o vento. */
+const LUGAR: Record<string, { root: number; pattern?: Pattern }> = {
+  porta: { root: 36, pattern: { steps: [60, null, 67, null, 72, null, 67, null, 65, null, 69, null, 64, null, 67, null], bpm: 46, voice: 'orgao', root: 36, gain: 0.7 } },
+  dia: { root: 36, pattern: { steps: [60, null, 67, null, 72, null, 67, null, 65, null, 69, null, 64, null, 67, null], bpm: 46, voice: 'orgao', root: 36, gain: 0.7 } },
+  noite: { root: 29 },
+  luta: { root: 28, pattern: { steps: [40, null, 40, 41, null, 40, null, 46], bpm: 104, voice: 'demon', root: 28, gain: 0.6 } },
+  // o Dó de Sonata, rachado
+  pedra: { root: 36, pattern: { steps: [60, null, 63, null, 60, null, 66, null], bpm: 58, voice: 'musicbox', root: 36, gain: 0.8, color: [2, 2, 2, 2, 2, 2, 2, 2] } },
+  queda: { root: 33, pattern: { steps: [60, null, null, null, 57, null, null, null], bpm: 44, voice: 'musicbox', root: 33, gain: 0.6, color: [2, 0, 0, 0, 1, 0, 0, 0] } },
+  almas: { root: 38, pattern: { steps: [62, 69, 74, 78, 81, 78, 74, 69], bpm: 66, voice: 'celesta', root: 38, gain: 0.75 } },
+};
+
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
-const SCENE_GAIN: Record<Scene, number> = { hero: 0.9, filhas: 0.85, jogadores: 0.8, fim: 0.8, wiki: 0.45, mapa: 0.65 };
+const SCENE_GAIN: Record<Scene, number> = { hero: 0.9, filhas: 0.85, jogadores: 0.8, fim: 0.8, wiki: 0.45, mapa: 0.65, lugar: 0.75 };
 const STORAGE = 'selderom:som';
 
 const mtof = (m: number) => 440 * Math.pow(2, (m - 69) / 12);
@@ -206,7 +218,7 @@ class SoundEngine {
   scene(s: Scene) {
     if (s === this.currentScene) return;
     this.currentScene = s;
-    if (s === 'hero' || s === 'fim' || s === 'wiki' || s === 'mapa') this.setPattern(null);
+    if (s === 'hero' || s === 'fim' || s === 'wiki' || s === 'mapa' || s === 'lugar') this.setPattern(null);
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
     if (this.on) this.master.gain.setTargetAtTime(SCENE_GAIN[s], t, 1.5);
@@ -250,6 +262,37 @@ class SoundEngine {
       const notes = m.steps.filter((x): x is number => x !== null).slice(0, 3);
       notes.forEach((n, i) => this.note(n, m.voice, t + i * 0.06, 0.7 * m.gain));
     }
+  }
+
+  // ---------------- dentro de um lugar ----------------
+  lugar(clima: string | null) {
+    const c = clima ? LUGAR[clima] : undefined;
+    this.setPattern(c?.pattern ?? null);
+    if (c) this.setRoot(c.root);
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    if (clima === 'noite') this.noise(t, 2.6, 'lowpass', 160, 50, 0.16);
+    if (clima === 'luta') this.trovao();
+    if (clima === 'almas') this.noise(t, 3.4, 'bandpass', 500, 2600, 0.05, 1.4);
+  }
+
+  /** a porta da igreja: tranca, dobradiça e o ar que sai */
+  porta() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.12, 'lowpass', 420, 120, 0.3);
+    for (let i = 0; i < 16; i++) this.noise(t + 0.2 + i * 0.085 + Math.random() * 0.04, 0.05, 'bandpass', 420 + i * 24 + Math.random() * 120, 340, 0.05, 14);
+    this.noise(t + 0.3, 2.4, 'bandpass', 260, 900, 0.07, 0.7);
+  }
+
+  /** a chapa de metal que cobre o vidro da cúpula */
+  chapa(fecha = false) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 1.6, 'bandpass', fecha ? 1900 : 700, fecha ? 600 : 2300, 0.07, 5);
+    for (let i = 0; i < 12; i++) this.noise(t + i * 0.12, 0.03, 'bandpass', 2600, 2200, 0.05, 6);
+    if (fecha) this.noise(t + 1.6, 0.3, 'lowpass', 300, 80, 0.25);
+    else this.note(72, 'orgao', t + 1.2, 0.8);
   }
 
   // ---------------- gota d'água (efeito do Mike) ----------------
@@ -750,6 +793,27 @@ class SoundEngine {
         mod.start(t);
         car.stop(t + 0.8);
         mod.stop(t + 0.8);
+        break;
+      }
+      case 'orgao': {
+        // tubos: oitavas e quinta, ataque de ar e corpo parado
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(1, t + 0.18);
+        g.gain.setValueAtTime(1, t + 1.5);
+        g.gain.linearRampToValueAtTime(0, t + 3);
+        g.connect(out);
+        for (const [razao, forca] of [[0.5, 0.03], [1, 0.042], [2, 0.02], [3, 0.008], [4, 0.006]]) {
+          const o = ctx.createOscillator();
+          o.type = razao < 1 ? 'triangle' : 'sine';
+          o.frequency.value = f * razao;
+          o.detune.value = (razao - 1) * 2;
+          const v = ctx.createGain();
+          v.gain.value = forca;
+          o.connect(v).connect(g);
+          o.start(t);
+          o.stop(t + 3.05);
+        }
         break;
       }
       case 'demon': {
