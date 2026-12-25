@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { CylinderGeometry, DoubleSide, InstancedMesh, LatheGeometry, Matrix4, ShaderMaterial, Vector2, type Texture } from 'three';
 import { degrausGLSL, luz, luzGLSL } from './luz';
+import { ARTE } from './sala';
 
 /**
  * O que faz quatro paredes planas parecerem uma sala redonda: um anel de pilares em volta de quem olha.
@@ -43,7 +44,7 @@ vec3 acender(vec3 a,vec3 n,float claro){
   return soma;
 }`;
 
-/** O pilar veste a coluna azul da própria pintura, que está na beira de parede-1.webp (medidas em pixels dela, a partir do meio da coluna). */
+/** O pilar veste a coluna azul da própria pintura, a da beira esquerda de parede-1.webp (medidas em pixels dela; o meio da coluna é x 150). */
 const fragPilar = /* glsl */ `
 uniform sampler2D uCor;uniform vec2 uArte;
 varying vec3 vEixo;
@@ -52,10 +53,10 @@ float trecho(float y,float a,float b,float pa,float pb){return mix(pa,pb,clamp((
 void main(){
   vec3 n=normalize(vN);
   vec3 fora=normalize(vec3(vEixo.x,0.,vEixo.z)),lado=vec3(-fora.z,0.,fora.x);
-  float y=vL.y,s=abs(dot(vP-vEixo,lado))/.0475;
+  float y=vL.y,s=dot(vP-vEixo,lado)/.0475;
   // cada altura do pilar tem o seu pedaço na pintura: plinto, base, fuste, capitel e arco
-  float py=y<-.106?trecho(y,-.7,-.106,2420.,2130.):y<-.07?trecho(y,-.106,-.07,2130.,2070.):y<.205?trecho(y,-.07,.205,2070.,995.):y<.309?trecho(y,.205,.309,995.,856.):y<.342?trecho(y,.309,.342,856.,776.):trecho(y,.342,1.2,1900.,1100.);
-  vec3 c=texture2D(uCor,vec2(min(s*60.,82.)/uArte.x,1.-py/uArte.y)).rgb;
+  float py=y<-.106?trecho(y,-.32,-.106,948.,797.):y<-.07?trecho(y,-.106,-.07,794.,744.):y<.385?trecho(y,-.07,.385,740.,122.):y<.489?trecho(y,.385,.489,120.,14.):trecho(y,.489,1.6,700.,130.);
+  vec3 c=texture2D(uCor,vec2((150.+clamp(s*43.,-66.,66.))/uArte.x,1.-py/uArte.y)).rgb;
   vec3 a=pow(c,vec3(2.35))*3.4;
   // o sol cai no meio da sala e pende para a nave: um lado do pilar acende, o outro afunda
   float frente=max(dot(n,normalize(-fora*.75+vec3(0.,.25,-.6))),0.);
@@ -71,7 +72,7 @@ const fragNicho = /* glsl */ `
 uniform sampler2D uCor;
 ${comum}
 void main(){
-  vec3 c=texture2D(uCor,mix(vec2(.012,.02),vec2(.272,.94),vUv)).rgb;
+  vec3 c=texture2D(uCor,mix(vec2(.158,.075),vec2(.36,.98),vUv)).rgb;
   vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.);
   // afunda: escurece rente aos pilares
   float fundo=smoothstep(.1,.42,vUv.x)*smoothstep(.9,.58,vUv.x);
@@ -83,12 +84,11 @@ export function Ronda({ cor, lateral }: { cor: Texture; lateral: Texture }) {
   const { pilares, nichos, mNicho } = useMemo(() => {
     const perfil: [number, number][] = [
       [0.064, -0.7], [0.064, -0.135], [0.068, -0.13], [0.068, -0.112], [0.058, -0.106], [0.061, -0.098], [0.061, -0.086], [0.049, -0.078],
-      [0.049, -0.07], [0.0455, 0.205], [0.052, 0.209], [0.052, 0.218], [0.0465, 0.223], [0.048, 0.235], [0.056, 0.262], [0.069, 0.285],
-      [0.073, 0.288], [0.073, 0.304], [0.06, 0.309], [0.06, 0.322], [0.064, 0.326], [0.064, 0.334], [0.052, 0.342], [0.052, 1.6],
+      [0.049, -0.07], [0.0455, 0.385], [0.052, 0.389], [0.052, 0.398], [0.0465, 0.403], [0.048, 0.415], [0.056, 0.442], [0.069, 0.465],
+      [0.073, 0.468], [0.073, 0.484], [0.06, 0.489], [0.06, 0.502], [0.064, 0.506], [0.064, 0.514], [0.052, 0.522], [0.052, 1.6],
     ];
-    const img = lateral.image as HTMLImageElement;
     const geo = new LatheGeometry(perfil.map(([r, y]) => new Vector2(r, y)), 40);
-    const pilares = new InstancedMesh(geo, new ShaderMaterial({ vertexShader: vertice, fragmentShader: fragPilar, uniforms: { ...luz, uCor: { value: lateral }, uArte: { value: new Vector2(img.width, img.height) } }, side: DoubleSide }), PILARES.length);
+    const pilares = new InstancedMesh(geo, new ShaderMaterial({ vertexShader: vertice, fragmentShader: fragPilar, uniforms: { ...luz, uCor: { value: lateral }, uArte: { value: new Vector2(ARTE.w, ARTE.h) } }, side: DoubleSide }), PILARES.length);
     const m = new Matrix4();
     PILARES.forEach((a, i) => pilares.setMatrixAt(i, m.makeTranslation(Math.sin(a) * RAIO, 0, -Math.cos(a) * RAIO)));
     pilares.frustumCulled = false;

@@ -4,7 +4,7 @@ import { DoubleSide, PlaneGeometry, ShaderMaterial, TextureLoader, Vector3, type
 import { noise3 } from '../../landing/scene/glsl';
 import { cena } from './estado';
 import { degrausGLSL, luz, luzGLSL } from './luz';
-import { CHAO } from './sala';
+import { NAVE } from './sala';
 
 const vertice = /* glsl */ `
 varying vec2 vUv;varying vec3 vP;
@@ -73,10 +73,12 @@ const pintar = (tex: Texture, frag: string, extra: Record<string, { value: numbe
 const VERDE = new Vector3(0.3, 1, 0.5);
 const CIANO = new Vector3(0.36, 0.95, 1);
 
-/** Sonata de pé atrás da escada: da altura de gente grande perto do órgão, com os pés no chão da sala */
-const SONATA = { x: 0.02, z: -1.76, alto: 0.38 };
-/** acima da mão que ela levanta */
-const NA_MAO = new Vector3(SONATA.x + 0.36 * 0.75 * SONATA.alto, CHAO + 0.93 * SONATA.alto, SONATA.z + 0.01);
+/** a coisa enche a nave, da escada à claraboia */
+const VULTO = { z: -1.55, alto: 1.08 };
+/** Sonata de pé no alto da escada: da altura de gente grande perto do órgão, com os pés no chão da sala */
+const SONATA = { x: 0.02, z: -1.5, alto: 0.32 };
+/** acima do orbe, na mão que ela levanta */
+const NA_MAO = new Vector3(SONATA.x + 0.27 * 0.75 * SONATA.alto, NAVE + 0.93 * SONATA.alto, SONATA.z + 0.01);
 
 /** a sombra de quem pisa no chão */
 const fragSombra = /* glsl */ `
@@ -114,7 +116,11 @@ export function Figuras({ base }: { base: string }) {
       r.current[nome]!.visible = tem > 0.004 || cena.aquecendo;
       return r.current[nome]!;
     };
-    mostra('vulto', c.vulto);
+    // na tela em pé sobra pouca altura acima do texto: a coisa encolhe para a máscara caber
+    const alto = VULTO.alto * (fecha < 0.9 ? 0.7 : 1);
+    const vulto = mostra('vulto', c.vulto);
+    vulto.scale.set((alto * 2) / 3, alto, 1);
+    vulto.position.y = NAVE + alto * 0.49;
     m.vulto.uniforms.uOlhos.value = c.olhos * c.vulto;
     mostra('sonata', c.sonata);
     mostra('sombra', c.sonata);
@@ -148,9 +154,9 @@ export function Figuras({ base }: { base: string }) {
   const guarda = (nome: string) => (el: Mesh | null) => void (r.current[nome] = el);
   return (
     <>
-      <mesh ref={guarda('vulto')} geometry={plano} material={m.vulto} position={[0, CHAO + 0.5, -1.72]} scale={[0.68, 1.02, 1]} renderOrder={2} />
-      <mesh ref={guarda('sonata')} geometry={plano} material={m.sonata} position={[SONATA.x, CHAO + SONATA.alto * 0.495, SONATA.z]} scale={[SONATA.alto * 0.75, SONATA.alto, 1]} renderOrder={4} />
-      <mesh ref={guarda('sombra')} geometry={plano} material={m.sombra} position={[SONATA.x - 0.01, CHAO + 0.004, SONATA.z]} rotation-x={-Math.PI / 2} scale={[0.26, 0.13, 1]} renderOrder={3} />
+      <mesh ref={guarda('vulto')} geometry={plano} material={m.vulto} position={[0, 0, VULTO.z]} renderOrder={2} />
+      <mesh ref={guarda('sonata')} geometry={plano} material={m.sonata} position={[SONATA.x, NAVE + SONATA.alto * 0.495, SONATA.z]} scale={[SONATA.alto * 0.75, SONATA.alto, 1]} renderOrder={4} />
+      <mesh ref={guarda('sombra')} geometry={plano} material={m.sombra} position={[SONATA.x - 0.01, NAVE + 0.006, SONATA.z]} rotation-x={-Math.PI / 2} scale={[0.26, 0.13, 1]} renderOrder={3} />
       <mesh ref={guarda('pedra')} geometry={plano} material={m.pedra} renderOrder={5} />
       <mesh ref={guarda('orbe')} geometry={plano} material={m.orbe} renderOrder={5} />
       <mesh ref={guarda('lampiao')} geometry={plano} material={m.lampiao} renderOrder={5} />

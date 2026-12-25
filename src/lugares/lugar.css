@@ -150,6 +150,15 @@
 .lg-tela.is-pega {
   cursor: grabbing;
 }
+/* o menu e o nome da parede ficam em cima da pintura mesmo com a sala virada */
+.lg-tela::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 5, 6, 0.62), rgba(5, 5, 6, 0) 13%), linear-gradient(0deg, rgba(5, 5, 6, 0.6), rgba(5, 5, 6, 0) 15%);
+}
 /* virada, o texto sai (deixa de ser is-on) e a sombra dele também */
 .lg-sombra {
   transition: opacity 0.6s;

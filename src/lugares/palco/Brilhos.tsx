@@ -63,11 +63,12 @@ const naParede = (paredes: Sala[], [lado, x, y]: [number, number, number], perto
   return noMundo(x, y, s.fundoEm(x, y) * perto, p, s.arte).applyAxisAngle(EIXO, -lado * QUARTO);
 };
 /** onde há uma vela acesa: [parede, x, y] na arte dela */
+const pares = (lado: number, pts: [number, number][]) => pts.flatMap(([d, y]) => (d ? [[lado, 768 - d, y], [lado, 768 + d, y]] : [[lado, 768, y]]) as [number, number, number][]);
 const VELAS: [number, number, number][] = [
-  ...[[30, 505], [75, 550], [140, 582], [163, 610], [630, 550], [585, 600]].map(([x, y]) => [0, x, y] as [number, number, number]),
-  ...[[325, 718], [261, 784], [168, 829]].flatMap(([d, y]) => [[1, 368 - d, y], [1, 368 + d, y]] as [number, number, number][]),
-  ...[[336, 742], [270, 809], [174, 856]].flatMap(([d, y]) => [[2, 368 - d, y], [2, 368 + d, y]] as [number, number, number][]),
-  ...[[221, 761], [159, 830]].flatMap(([d, y]) => [[3, 368 - d, y], [3, 368 + d, y]] as [number, number, number][]),
+  ...pares(0, [[327, 566], [235, 652], [52, 688]]),
+  ...pares(1, [[327, 566], [271, 606], [231, 641]]),
+  ...pares(2, [[327, 566], [275, 614]]),
+  ...pares(3, [[308, 484], [259, 578], [178, 628], [208, 672], [136, 668], [80, 674], [30, 602], [0, 582]]),
 ];
 export function Velas({ paredes }: { paredes: Sala[] }) {
   const uVelas = useRef({ value: 0 }).current;
@@ -123,11 +124,11 @@ export function Mao() {
 }
 
 /** O que espera do lado de fora: pares de olhos entre as colunas e, atrás, na porta aberta. Somem quando a luz chega perto. */
-// na nave, nenhum à esquerda de x 90: é onde fica o texto
+// na nave, nenhum à esquerda de x 640: é onde fica o texto
 const OLHOS: [number, number, number][] = [
-  ...[[96, 700], [150, 660], [196, 700], [548, 690], [596, 706], [640, 650], [566, 630], [688, 604], [700, 700], [742, 628]].map(([x, y]) => [0, x, y] as [number, number, number]),
-  ...[[318, 1040], [352, 1078], [392, 1052], [424, 1088], [336, 984], [402, 992], [370, 1016], [364, 930], [416, 944], [312, 1092], [384, 1106], [150, 1010], [96, 960], [590, 1020], [648, 966]].map(([x, y]) => [2, x, y] as [number, number, number]),
-  ...[[1, 120, 940], [1, 610, 930], [3, 130, 900], [3, 600, 920], [3, 368, 860]] as [number, number, number][],
+  ...[[648, 742], [905, 640], [930, 560], [886, 745], [945, 742], [990, 560], [1005, 748], [1062, 600], [1088, 762], [1160, 640], [1182, 770]].map(([x, y]) => [0, x, y] as [number, number, number]),
+  ...[[706, 812], [742, 846], [790, 822], [826, 852], [722, 772], [806, 778], [768, 796], [762, 720], [832, 734], [700, 852], [784, 860], [560, 790], [450, 744], [975, 800], [1090, 750]].map(([x, y]) => [2, x, y] as [number, number, number]),
+  ...[[1, 450, 745], [1, 1085, 752], [3, 440, 700], [3, 1095, 712], [3, 768, 640]] as [number, number, number][],
 ];
 export function Fora({ paredes }: { paredes: Sala[] }) {
   const n = OLHOS.length;
