@@ -68,7 +68,7 @@ Wide 3:2 format, no characters, no text, no frame.
 Use a imagem atual do lugar no vault como referência de aparência. As três camadas no mesmo chat. Para o site: hoje só jogadores têm camadas; usar cenário em camadas em outra seção é mudança de UI (leia `docs/ESTILO.md` antes e combine com o usuário).
 
 ## Montar (depois que o usuário manda)
-1. Olhe as imagens (Read) e diga o que ficou bom e o que falhou, antes de mexer. Amplie **cada mão** e conte os dedos; siga cada braço do ombro ao pulso; veja se peito e quadril apontam para o mesmo lado.
+1. Olhe as imagens (Read) e diga o que ficou bom e o que falhou, antes de mexer. Amplie **cada mão** e conte os dedos em voz alta, um por um: cinco com o polegar, e se só aparecem quatro, o polegar tem de estar mesmo atrás (já passou mão com seis). Dedo sobrando se apaga à mão; dedo faltando pede imagem nova; siga cada braço do ombro ao pulso; veja se peito e quadril apontam para o mesmo lado.
 2. NPC, vilão ou Filha: escreva uma receita em `scripts/nanquim.mjs` (ela chama os passos abaixo e fica versionada). Jogador: recorte à mão em `public/recortes/<id>/`:
    - Figura: `node scripts/recortar.mjs <img> public/recortes/<id>/figura.webp [tol] --ilhas`
      - `--ilhas` limpa fundo preso (vão de corrente, dentro do arco). Se abrir buraco em roupa clara, baixe a tolerância (ex. `30`) ou use `--ilhas=0.004` (só manchas grandes).
