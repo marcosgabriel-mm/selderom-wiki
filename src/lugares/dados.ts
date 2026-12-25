@@ -1,16 +1,30 @@
 import lugaresJson from '../../content/lugares.json';
-import type { NomeClima } from './palco/estado';
 
 export interface CenaLugar {
   /** id em content/linha-do-tempo.json: é a sessão dele que o corte de spoiler lê */
   evento: string;
-  clima: NomeClima;
+  /** um dos climas da casa (src/lugares/<id>/index.tsx) */
+  clima: string;
   titulo: string;
   texto: string;
   /** o que só se soube numa sessão mais tarde */
   depois?: { sessao: number; texto: string };
   com: string[];
   dica?: string;
+}
+/** A última cena: a sala vira sozinha para outra parede, e quem visita mexe em alguma coisa. */
+export interface FimLugar {
+  clima: string;
+  /** o nome dela na fila de velas */
+  rotulo: string;
+  titulo: string;
+  texto: string;
+  /** a igreja: a palavra do texto que o sol queima */
+  queima?: string;
+  dica?: string;
+  fecho: string;
+  /** continuação do fecho, só para quem já passou desta sessão */
+  depois?: { sessao: number; texto: string };
 }
 export interface Lugar {
   id: string;
@@ -25,8 +39,7 @@ export interface Lugar {
   /** o que há em cada parede: de frente, à direita, atrás e à esquerda */
   paredes: [string, string, string, string];
   cenas: CenaLugar[];
-  /** a última cena, no vitral: a chapa que quem visita abre e a palavra que o sol queima */
-  cupula?: { titulo: string; texto: string; queima: string; fecho: string };
+  fim: FimLugar;
 }
 
 export const lugares = new Map((lugaresJson.lugares as unknown as Lugar[]).map((l) => [l.id, l]));

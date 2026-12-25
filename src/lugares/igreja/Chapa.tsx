@@ -2,9 +2,12 @@ import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { AdditiveBlending, MathUtils, PlaneGeometry, ShaderMaterial, Vector2, Vector3, type Mesh } from 'three';
 import { noise3 } from '../../landing/scene/glsl';
-import { cena, volta } from './estado';
-import { degrausGLSL, luz, luzGLSL } from './luz';
-import { ARTE, noMundo, QUARTO, type Sala } from './sala';
+import { cena, volta } from '../palco/estado';
+import { degrausGLSL, luz, luzGLSL } from '../palco/luz';
+import { ARTE, noMundo, QUARTO, type Sala } from '../palco/sala';
+
+/** A chapa: aberta é o pedido de quem visita; abre e feixe andam de 0 a 1. Posições de -1 a 1 na tela. */
+export const sol = { aberta: false, abre: 0, feixe: 0, lenha: { x: -0.6, y: -0.3, meia: 0.04 }, vao: { x: 0, y: 0, alto: 0 } };
 
 /** O vão do vitral, em pixels da malha de parede-1: o meio, a meia largura, onde o arco começa a fechar, o pé, e o sol pintado no vidro. */
 const VAO = { x: 767.5, meia: 161, ombro: 396, topo: 214, pe: 820, sol: 562, z: 2.1 };
@@ -132,23 +135,23 @@ export function Chapa({ sala }: { sala: Sala }) {
   const aux = useMemo(() => ({ a: new Vector3(), b: new Vector2() }), []);
 
   useFrame(({ camera }, dt) => {
-    const s = cena.sol;
+    const s = sol;
     const c = cena.agora;
     const vai = cena.reduzido ? 1 : Math.min(dt, 0.05);
     s.abre = Math.max(0, Math.min(1, s.abre + (s.aberta ? vai / 2 : -vai / 1.5)));
     s.feixe = Math.max(0, Math.min(1, s.feixe + (s.aberta && s.abre > 0.4 ? vai / 1.1 : -vai / 0.35)));
     // longe desta cena o vitral está sempre descoberto
-    const fecha = suave(Math.max(0, (c.chapa - 0.5) * 2)) * (1 - suave(s.abre));
+    const fecha = suave(Math.max(0, (c.tampa - 0.5) * 2)) * (1 - suave(s.abre));
     m.uniforms.uFuro.value = 440 * (1 - fecha);
-    luz.uSol.value = c.chapa * suave(s.abre);
+    luz.uSol.value = c.tampa * suave(s.abre);
     // virou de costas para o vitral: o feixe ficou para trás
     const defronte = 1 - MathUtils.smoothstep(Math.abs(volta(cena.olhar - c.vira)), 0.15, 0.5);
-    mFeixe.uniforms.uFeixe.value = suave(s.feixe) * Math.max(0, c.chapa * 2 - 1) * defronte;
+    mFeixe.uniforms.uFeixe.value = suave(s.feixe) * Math.max(0, c.tampa * 2 - 1) * defronte;
     mFeixe.uniforms.uAte.value.set(s.lenha.x, s.lenha.y, s.lenha.meia);
     chapa.current!.visible = fecha > 0.003 || cena.aquecendo;
     feixe.current!.visible = mFeixe.uniforms.uFeixe.value > 0.003 || cena.aquecendo;
     // onde o vão aparece na tela: a página usa para o clique
-    if (c.chapa > 0.9) {
+    if (c.tampa > 0.9) {
       aux.a.copy(meio).project(camera);
       s.vao.x = aux.a.x;
       s.vao.y = aux.a.y;

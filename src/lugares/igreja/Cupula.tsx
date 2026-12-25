@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { sound } from '../lib/audio';
-import type { Lugar } from './dados';
-import { cena } from './palco/estado';
+import { sound } from '../../lib/audio';
+import type { UltimaCena } from '../casas';
+import { cena } from '../palco/estado';
+import { sol } from './Chapa';
 
 /** A última cena: a sala vira para o vitral, e uma chapa cobre o vidro. Aberta, o sol desce até as palavras e queima o que é madeira. */
-export function Cupula({ c, aqui, virado }: { c: NonNullable<Lugar['cupula']>; aqui: boolean; virado: boolean }) {
+export function Cupula({ c, aqui, virado }: UltimaCena) {
   const on = aqui && !virado;
   const [aberta, setAberta] = useState(false);
   const [queimou, setQueimou] = useState(false);
@@ -13,13 +14,13 @@ export function Cupula({ c, aqui, virado }: { c: NonNullable<Lugar['cupula']>; a
   // o feixe acaba na palavra: guarda onde ela está na tela, de -1 a 1
   const medir = useCallback(() => {
     const [a, b] = [lenha.current!.closest('.lg-tela')!, lenha.current!].map((x) => x.getBoundingClientRect());
-    Object.assign(cena.sol.lenha, { x: ((b.left + b.width / 2 - a.left) / a.width) * 2 - 1, y: 1 - ((b.top + b.height / 2 - a.top) / a.height) * 2, meia: (b.width * 0.56) / a.width });
+    Object.assign(sol.lenha, { x: ((b.left + b.width / 2 - a.left) / a.width) * 2 - 1, y: 1 - ((b.top + b.height / 2 - a.top) / a.height) * 2, meia: (b.width * 0.56) / a.width });
   }, []);
   const mexer = useCallback(() => {
-    const abre = !cena.sol.aberta;
+    const abre = !sol.aberta;
     if (abre) medir();
     sound.chapa(!abre);
-    cena.sol.aberta = abre;
+    sol.aberta = abre;
     setAberta(abre);
     if (abre) setQueimou(true);
   }, [medir]);
@@ -27,14 +28,14 @@ export function Cupula({ c, aqui, virado }: { c: NonNullable<Lugar['cupula']>; a
   // ao sair da cena a chapa volta a fechar, mas quem só olha em volta vê a sala com o sol dentro. O que queimou continua queimado
   useEffect(() => {
     if (aqui) return;
-    cena.sol.aberta = false;
+    sol.aberta = false;
     setAberta(false);
   }, [aqui]);
   useEffect(() => {
     if (!on) return;
     const tela = lenha.current!.closest<HTMLElement>('.lg-tela')!;
     const noVidro = (e: MouseEvent) => {
-      const { x, y, alto } = cena.sol.vao;
+      const { x, y, alto } = sol.vao;
       const [dx, dy] = [(e.clientX / innerWidth) * 2 - 1 - x, 1 - (e.clientY / innerHeight) * 2 - y];
       return !(e.target as Element).closest('a, button') && Math.abs(dy) < alto && Math.abs(dx * innerWidth) < alto * innerHeight * 0.37;
     };
@@ -53,9 +54,9 @@ export function Cupula({ c, aqui, virado }: { c: NonNullable<Lugar['cupula']>; a
     };
   }, [on, mexer, medir]);
 
-  const [antes, depois] = c.texto.split(c.queima);
+  const [antes, depois] = c.texto.split(c.queima!);
   return (
-    <article className={`lg-cena lg-cupula${on ? ' is-on' : ''}`} inert={!on}>
+    <article className={`lg-cena lg-ultima${on ? ' is-on' : ''}`} inert={!on}>
       <h2>{c.titulo}</h2>
       <p>
         {antes}

@@ -1,6 +1,6 @@
 import { useFrame } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
-import { AdditiveBlending, BufferAttribute, BufferGeometry, ShaderMaterial, Vector3, type IUniform } from 'three';
+import { AdditiveBlending, BufferAttribute, BufferGeometry, MathUtils, ShaderMaterial, Vector3, type IUniform } from 'three';
 import { cena } from './estado';
 import { degrausGLSL, luz, luzGLSL } from './luz';
 import { CHAO, noMundo, QUARTO, type Sala } from './sala';
@@ -10,7 +10,7 @@ const chama = /* glsl */ `varying float vA;varying vec3 vC;${degrausGLSL}
 void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,0.,d);gl_FragColor=vec4(vC*(degraus(a*a*a)+pow(a,14.)*.9)*vA,1.);}`;
 
 const EIXO = new Vector3(0, 1, 0);
-const pontos = (n: number, preencher: (i: number, p: Vector3) => [number, number, number, number]) => {
+export const pontos = (n: number, preencher: (i: number, p: Vector3) => [number, number, number, number]) => {
   const pos = new Float32Array(n * 3);
   const dado = new Float32Array(n * 4);
   const p = new Vector3();
@@ -23,10 +23,10 @@ const pontos = (n: number, preencher: (i: number, p: Vector3) => [number, number
   g.setAttribute('aD', new BufferAttribute(dado, 4));
   return g;
 };
-const material = (vertexShader: string, fragmentShader: string, extra: Record<string, IUniform> = {}) =>
+export const material = (vertexShader: string, fragmentShader: string, extra: Record<string, IUniform> = {}) =>
   new ShaderMaterial({ vertexShader, fragmentShader, uniforms: { ...luz, ...extra }, transparent: true, depthWrite: false, blending: AdditiveBlending });
-const cabeca = `attribute vec4 aD;uniform vec2 uTela;varying float vA;varying vec3 vC;${luzGLSL}`;
-const redondo = /* glsl */ `varying float vA;varying vec3 vC;
+export const cabeca = `attribute vec4 aD;uniform vec2 uTela;varying float vA;varying vec3 vC;${luzGLSL}`;
+export const redondo = /* glsl */ `varying float vA;varying vec3 vC;
 void main(){float d=length(gl_PointCoord-.5)*2.;float a=smoothstep(1.,0.,d);gl_FragColor=vec4(vC*(a*a*a+pow(a,14.)*.9)*vA,1.);}`;
 
 /** Poeira no ar: só existe onde bate luz. */
@@ -58,25 +58,41 @@ export function Poeira({ n }: { n: number }) {
 }
 
 /** Ponto [x, y] da arte da parede `lado`, encostado nela (perto < 1 traz para a frente), já virado para o lugar dela na roda. */
-const naParede = (paredes: Sala[], [lado, x, y]: [number, number, number], perto: number, p: Vector3) => {
+export const naParede = (paredes: Sala[], [lado, x, y]: Chama, perto: number, p: Vector3) => {
   const s = paredes[lado];
   return noMundo(x, y, s.fundoEm(x, y) * perto, p, s.arte).applyAxisAngle(EIXO, -lado * QUARTO);
 };
-/** onde há uma vela acesa: [parede, x, y] na arte dela */
-const pares = (lado: number, pts: [number, number][]) => pts.flatMap(([d, y]) => (d ? [[lado, 768 - d, y], [lado, 768 + d, y]] : [[lado, 768, y]]) as [number, number, number][]);
-const VELAS: [number, number, number][] = [
-  ...pares(0, [[327, 566], [235, 652], [52, 688]]),
-  ...pares(1, [[327, 566], [271, 606], [231, 641]]),
-  ...pares(2, [[327, 566], [275, 614]]),
-  ...pares(3, [[308, 484], [259, 578], [178, 628], [208, 672], [136, 668], [80, 674], [30, 602], [0, 582]]),
-];
-export function Velas({ paredes }: { paredes: Sala[] }) {
+/** onde há uma chama: [parede, x, y] na arte dela, e o tamanho (1 é uma vela) */
+export type Chama = [number, number, number, number?];
+/** Quanto cada ponto da parede recebe dos lampiões dela (x) e do lustre (y). Calculado uma vez, por vértice: no shader não custa nada. */
+export function banhar(paredes: Sala[], chamas: Chama[], lustre: Chama[]) {
+  const [luzEm, p] = [new Vector3(), new Vector3()];
+  paredes.forEach((s, lado) => {
+    const pos = s.geo.getAttribute('position') as BufferAttribute;
+    const luzes = new Float32Array(pos.count * 2);
+    const somar = (x: number, y: number, raio: number, canal: 0 | 1) => {
+      noMundo(x, y, s.fundoEm(x, y) * 0.93, luzEm, s.arte);
+      for (let i = 0; i < pos.count; i++) {
+        const d = p.fromBufferAttribute(pos, i).distanceTo(luzEm) / raio;
+        if (d < 2.6) luzes[i * 2 + canal] += (1 / (1 + d * d * 3.2)) * MathUtils.smoothstep(-d, -2.6, -0.4);
+      }
+    };
+    for (const [onde, x, y, tam = 1] of chamas) if (onde === lado) somar(x, y, 0.42 * tam, 0);
+    // de longe o lustre é uma luz só, no meio dos sete
+    const n = lustre.length;
+    somar(lustre.reduce((a, c) => a + c[1], 0) / n, lustre.reduce((a, c) => a + c[2], 0) / n + 40, 1.15, 1);
+    s.geo.setAttribute('aLuz', new BufferAttribute(luzes, 2));
+  });
+}
+/** pares iguais dos dois lados do meio da pintura */
+export const pares = (lado: number, pts: [number, number][]) => pts.flatMap(([d, y]) => (d ? [[lado, 768 - d, y], [lado, 768 + d, y]] : [[lado, 768, y]]) as Chama[]);
+export function Velas({ paredes, onde }: { paredes: Sala[]; onde: Chama[] }) {
   const uVelas = useRef({ value: 0 }).current;
   const [g, m] = useMemo(
     () => [
-      pontos(VELAS.length, (i, p) => {
-        naParede(paredes, VELAS[i], 0.96, p);
-        return [Math.random() * 6.28, 0.7 + Math.random() * 0.6, i % 6, 0];
+      pontos(onde.length, (i, p) => {
+        naParede(paredes, onde[i], 0.96, p);
+        return [Math.random() * 6.28, (0.7 + Math.random() * 0.6) * (onde[i][3] ?? 1), i % 6, 0];
       }),
       material(
         /* glsl */ `${cabeca} uniform float uVelas;
@@ -91,7 +107,7 @@ export function Velas({ paredes }: { paredes: Sala[] }) {
         { uVelas },
       ),
     ],
-    [paredes, uVelas],
+    [paredes, onde, uVelas],
   );
   // o halo é maior que a vela: sem isto a coluna da frente o cortaria com uma linha reta
   m.depthTest = false;
@@ -123,32 +139,27 @@ export function Mao() {
   return <points geometry={g} material={m} frustumCulled={false} renderOrder={8} />;
 }
 
-/** O que espera do lado de fora: pares de olhos entre as colunas e, atrás, na porta aberta. Somem quando a luz chega perto. */
-// na nave, nenhum à esquerda de x 640: é onde fica o texto
-const OLHOS: [number, number, number][] = [
-  ...[[648, 742], [905, 640], [930, 560], [886, 745], [945, 742], [990, 560], [1005, 748], [1062, 600], [1088, 762], [1160, 640], [1182, 770]].map(([x, y]) => [0, x, y] as [number, number, number]),
-  ...[[706, 812], [742, 846], [790, 822], [826, 852], [722, 772], [806, 778], [768, 796], [762, 720], [832, 734], [700, 852], [784, 860], [560, 790], [450, 744], [975, 800], [1090, 750]].map(([x, y]) => [2, x, y] as [number, number, number]),
-  ...[[1, 450, 745], [1, 1085, 752], [3, 440, 700], [3, 1095, 712], [3, 768, 640]] as [number, number, number][],
-];
-export function Fora({ paredes }: { paredes: Sala[] }) {
-  const n = OLHOS.length;
+const OSSO = new Vector3(0.95, 0.86, 0.72);
+/** O que espera do lado de fora: pares de olhos, em `onde`. Somem quando a luz chega perto. `cor` troca o osso por outra, e `foge` diz o quanto a luz precisa chegar perto. */
+export function Fora({ paredes, onde, cor = OSSO, foge = 1 }: { paredes: Sala[]; onde: Chama[]; cor?: Vector3; foge?: number }) {
+  const n = onde.length;
   const uFora = useRef({ value: 0 }).current;
   const [g, m] = useMemo(
     () => [
       pontos(n, (i, p) => {
-        naParede(paredes, OLHOS[i], 0.94, p);
-        // os da porta estão longe: um pouco maiores, senão somem
-        return [i * 2.4, 0.7 + ((i * 0.73) % 1) * 0.7, (i % 10) / 10, OLHOS[i][0] === 2 ? 2.1 : 1];
+        naParede(paredes, onde[i], 0.94, p);
+        // os que estão longe levam um tamanho maior, senão somem
+        return [i * 2.4, 0.7 + ((i * 0.73) % 1) * 0.7, (i % 10) / 10, onde[i][3] ?? 1];
       }),
       material(
-        /* glsl */ `${cabeca} uniform float uFora;varying float vG;
+        /* glsl */ `${cabeca} uniform float uFora,uFoge;uniform vec3 uCorOlho;varying float vG;
         void main(){
           vec4 v=viewMatrix*vec4(position+vec3(sin(uT*.31+aD.x)*.012,sin(uT*.23+aD.x)*.008,0.),1.);gl_Position=projectionMatrix*v;
           gl_PointSize=uTela.y*.036*aD.y*aD.w/max(.4,-v.z);
           // piscam cada par no seu tempo e fogem do lampião
           float pisca=smoothstep(.0,.04,abs(fract(uT*.11*aD.y+aD.x)-.5));
-          float foge=smoothstep(.28,.55,distance(normalize(uMaoEm),normalize(position)));
-          vG=pisca;vC=vec3(.95,.86,.72);vA=smoothstep(aD.z*.6,aD.z*.6+.4,uFora)*mix(1.,foge,uMao);
+          float foge=smoothstep(.28*uFoge,.55*uFoge,distance(normalize(uMaoEm),normalize(position)));
+          vG=pisca;vC=uCorOlho;vA=smoothstep(aD.z*.6,aD.z*.6+.4,uFora)*mix(1.,foge,uMao);
         }`,
         /* glsl */ `varying float vA;varying vec3 vC;varying float vG;
         void main(){
@@ -156,93 +167,11 @@ export function Fora({ paredes }: { paredes: Sala[] }) {
           float d=length(p*vec2(3.4,9.5/max(vG,.06)));
           gl_FragColor=vec4(vC*(smoothstep(1.,.55,d)+smoothstep(3.2,0.,d)*.16)*vA,1.);
         }`,
-        { uFora },
+        { uFora, uCorOlho: { value: cor }, uFoge: { value: foge } },
       ),
     ],
-    [n, uFora, paredes],
+    [n, uFora, paredes, onde, cor, foge],
   );
   useFrame(() => void (uFora.value = cena.agora.fora));
   return <points geometry={g} material={m} frustumCulled={false} renderOrder={6} />;
-}
-
-const RASTRO = 30;
-/** As almas saem do lampião girando até a claraboia. Uma delas não sobe: vai atrás de quem está olhando. */
-export function Almas({ n }: { n: number }) {
-  const uAlmas = useRef({ value: 0 }).current;
-  const [g, m] = useMemo(
-    () => [
-      pontos(n * RASTRO, (i, p) => {
-        const alma = Math.floor(i / RASTRO);
-        p.set(((alma * 0.618) % 1) * 6.28, (alma * 0.377) % 1, (alma * 0.731) % 1);
-        return [alma / n, (i % RASTRO) / RASTRO, 0, 0];
-      }),
-      material(
-        /* glsl */ `${cabeca} uniform float uAlmas;
-        void main(){
-          // uma em cada três dá a volta por fora dos pilares: é preciso virar para ver
-          float roda=step(.66,fract(aD.x*17.3));
-          float s=fract(uT*(.045+.03*position.z)*(1.-.45*roda)+aD.x)-aD.y*mix(.085,.036,roda);
-          float k=max(s,0.);
-          float abre=.02+.34*pow(k,.6)*(.45+.75*position.y);
-          float ang=position.x+k*(9.+5.*position.z)+uT*.12;
-          vec3 p=vec3(cos(ang)*abre,-.04+k*k*.95+k*.3,-1.2-.75*k+sin(ang)*abre*.75);
-          float ang2=position.x+k*4.5+uT*.1,raio=.42+.5*position.z;
-          p=mix(p,vec3(sin(ang2)*raio,-.22+k*(.7+.35*position.y),-cos(ang2)*raio),roda);
-          p.x+=sin(uT*.9+aD.x*40.+aD.y*2.)*.012;
-          vec4 v=viewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;
-          float cauda=1.-aD.y;
-          gl_PointSize=uTela.y*.038*(.3+.7*cauda)*(.6+position.z*.7)/max(.35,-v.z);
-          vC=mix(vec3(.22,.85,.95),vec3(.8,1.,1.),cauda*cauda);
-          vA=uAlmas*step(0.,s)*smoothstep(0.,.05,s)*smoothstep(1.,.75,s)*cauda*cauda*.3;
-        }`,
-        redondo,
-        { uAlmas },
-      ),
-    ],
-    [n, uAlmas],
-  );
-
-  // a que fica: um fio de pontos que corre atrás da mão
-  const N = 26;
-  const { fio, mFio } = useMemo(
-    () => ({
-      fio: pontos(N, (i, p) => {
-        p.set(0, 0, -1.1);
-        return [i / N, 0, 0, 0];
-      }),
-      mFio: material(
-        /* glsl */ `${cabeca} uniform float uAlmas;
-        void main(){
-          vec4 v=viewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;
-          float c=1.-aD.x;gl_PointSize=uTela.y*.075*(.25+.75*c)/max(.35,-v.z);
-          vC=mix(vec3(.3,.9,1.),vec3(1.,.98,.92),c);vA=uAlmas*c*c*(.85+.15*sin(uT*3.));
-        }`,
-        redondo,
-        { uAlmas },
-      ),
-    }),
-    [uAlmas],
-  );
-  const alvo = useMemo(() => new Vector3(), []);
-  useFrame((_, dt) => {
-    uAlmas.value = cena.agora.almas;
-    if (uAlmas.value < 0.01) return;
-    const a = fio.getAttribute('position') as BufferAttribute;
-    const p = a.array as Float32Array;
-    const t = luz.uT.value;
-    alvo.copy(luz.uMaoEm.value);
-    alvo.x += Math.sin(t * 1.9) * 0.035;
-    alvo.y += Math.cos(t * 1.4) * 0.03;
-    const k = Math.min(1, dt * 3.2);
-    for (let i = 0; i < 3; i++) p[i] += (alvo.getComponent(i) - p[i]) * k;
-    const segue = Math.min(1, dt * 26);
-    for (let i = N - 1; i > 0; i--) for (let e = 0; e < 3; e++) p[i * 3 + e] += (p[i * 3 - 3 + e] - p[i * 3 + e]) * segue;
-    a.needsUpdate = true;
-  });
-  return (
-    <>
-      <points geometry={g} material={m} frustumCulled={false} renderOrder={7} />
-      <points geometry={fio} material={mFio} frustumCulled={false} renderOrder={9} />
-    </>
-  );
 }

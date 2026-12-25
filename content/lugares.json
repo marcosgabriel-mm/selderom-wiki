@@ -1,5 +1,5 @@
 {
-  "$comment": "Lugares em que dá para entrar (/lugares/:id). A sala 3D sai de `node scripts/lugar.mjs <id>`. Cada cena usa um evento de content/linha-do-tempo.json (é ele que o corte de spoiler lê), um clima de src/lugares/palco/estado.ts e os ids de quem estava lá. paredes: o nome do que se vê de frente e ao virar para a direita, para trás e para a esquerda. Como criar um lugar: docs/CONTEUDO.md.",
+  "$comment": "Lugares em que dá para entrar (/lugares/:id). A sala 3D sai de `node scripts/lugar.mjs <id>`, e o que é só de um lugar mora em src/lugares/<id>/. Cada cena usa um evento de content/linha-do-tempo.json (é ele que o corte de spoiler lê), um clima do index.tsx do lugar (cada um uma vez só) e os ids de quem estava lá. paredes: o nome do que se vê de frente e ao virar para a direita, para trás e para a esquerda. Como criar um lugar: docs/CONTEUDO.md.",
   "lugares": [
     {
       "id": "igreja",
@@ -58,11 +58,64 @@
           "com": ["kael", "mike", "seraphina", "paimon"]
         }
       ],
-      "cupula": {
+      "fim": {
+        "clima": "cupula",
+        "rotulo": "Vitral",
         "titulo": "A Cúpula do Sol",
         "texto": "Este vidro junta os raios do sol até queimar madeira seca. Quando ninguém precisa dele, uma chapa de metal o cobre.",
         "queima": "madeira seca",
         "fecho": "Em Serentia os mortos são queimados pelo sol, num lugar chamado Palco Solar. Talvez seja aqui."
+      }
+    },
+    {
+      "id": "taverna",
+      "nome": "Taverna do Sol Nascente",
+      "onde": "Lys, Serentia",
+      "nota": "Historia/Serentia/Taverna do Sol Nascente.md",
+      "mapa": "serentia",
+      "abertura": "A casa de Rycard recebe de tudo, de quem perdeu no amor a quem só quer aproveitar a noite.",
+      "paredes": ["A janela", "O balcão", "A porta", "A lareira"],
+      "cenas": [
+        {
+          "evento": "a-primeira-taverna",
+          "clima": "noite",
+          "titulo": "Três estranhos numa escada",
+          "texto": "Bhalin chega a Lys com fome. Come, conhece Ryk, o dono, e o filho dele, Luca. Quando sobe para dormir, cruza com Mike e Kael nos degraus.",
+          "com": ["bhalin", "mike", "kael", "rycard", "luca"],
+          "dica": "Ryk e Luca estão no balcão, à sua direita."
+        },
+        {
+          "evento": "a-primeira-taverna",
+          "clima": "manha",
+          "titulo": "O dia começa aos gritos",
+          "texto": "Quem grita é Kael. Bhalin acorda com isso e conhece Annatar, um elfo que também cozinha. Mike e Kael saem, e os dois vão atrás. É assim que o grupo começa.",
+          "com": ["kael", "mike", "bhalin", "annatar"]
+        },
+        {
+          "evento": "a-ameaca-a-paimon",
+          "clima": "madrugada",
+          "titulo": "Panquecas e cerveja",
+          "texto": "Annatar pede as duas coisas e fica de conversa com o taverneiro. Paimon espera ao lado. Num beco, há pouco, Elise mostrou a ele uns olhos em chamas.",
+          "com": ["annatar", "paimon"],
+          "dica": "A porta está à sua direita."
+        },
+        {
+          "evento": "a-melodia-de-weisel",
+          "clima": "mesa",
+          "titulo": "As mesmas notas outra vez",
+          "texto": "Mike traz copiada a melodia que achou entalhada nas casas. Weisel está à mesa com Lucien Plena-Luz e manda o grupo perguntar do símbolo ao bibliotecário. No balcão, alguém pechincha com Rycard por um pedaço de madeira.",
+          "com": ["weisel", "lucien", "mike", "annatar", "rycard"],
+          "dica": "Há folhas no mural da porta."
+        }
+      ],
+      "fim": {
+        "clima": "palco",
+        "rotulo": "Alaúde",
+        "titulo": "Talvez a sua seja a próxima",
+        "texto": "Muita história já foi contada nesta casa, e muita canção já foi cantada. Agora ela está vazia. O alaúde ficou no palco, e cada nota acende um lampião.",
+        "dica": "Passe a mão pelas cordas.",
+        "fecho": "Quem toca até o fim da noite vê o sol que deu nome à casa.",
+        "depois": { "sessao": 5, "texto": "E o Maestro tem uma filha para cada uma dessas notas." }
       }
     }
   ]

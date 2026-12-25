@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
+import type { Casa } from './casas';
 
 const TABUAS = [0, 78, 160, 236, 322, 408];
 const RAIOS = Array.from({ length: 13 }, (_, i) => (i / 12 + 0.5) * Math.PI);
 
 /** Uma folha da porta. O sol entalhado fica metade em cada uma e se parte quando elas abrem. */
-function Folha({ lado }: { lado: 'esq' | 'dir' }) {
+function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
   return (
     <div className={`lg-folha is-${lado}`}>
       <svg viewBox="0 0 500 1000" preserveAspectRatio="xMaxYMid slice" aria-hidden>
@@ -28,6 +29,8 @@ function Folha({ lado }: { lado: 'esq' | 'dir' }) {
           <circle r="196" className="pt-disco" />
           <circle r="178" className="pt-linha" />
           {RAIOS.map((a, i) => {
+            // o sol nascente só tem os raios de cima; embaixo dele, a linha da terra
+            if (selo === 'nascente' && Math.sin(a) > -0.05) return null;
             const longe = i % 2 ? 150 : 172;
             const [s, c] = [Math.sin(a), Math.cos(a)];
             const p = (r: number, desvio: number) => `${(c * r - s * desvio).toFixed(1)} ${(s * r + c * desvio).toFixed(1)}`;
@@ -35,6 +38,14 @@ function Folha({ lado }: { lado: 'esq' | 'dir' }) {
           })}
           <circle r="74" className="pt-ferro" />
           <circle r="52" className="pt-linha" />
+          {selo === 'nascente' && (
+            <>
+              <path d="M-178 2A178 178 0 0 0 0 178V2Z" className="pt-disco" />
+              {[2, 42, 82].map((y) => (
+                <path key={y} d={`M${-Math.sqrt(178 ** 2 - y ** 2)} ${y}H0`} className="pt-raio" />
+              ))}
+            </>
+          )}
         </g>
         <g transform="translate(452 700)">
           <circle r="17" className="pt-ferro" />
@@ -45,8 +56,8 @@ function Folha({ lado }: { lado: 'esq' | 'dir' }) {
   );
 }
 
-/** As portas da igreja: fechadas enquanto a sala se ergue, abrem quando há o que ver. */
-export function Portas({ aberta, nome }: { aberta: boolean; nome: string }) {
+/** As portas do lugar: fechadas enquanto a sala se ergue, abrem quando há o que ver. */
+export function Portas({ aberta, nome, selo }: { aberta: boolean; nome: string; selo: Casa['selo'] }) {
   const [saiu, setSaiu] = useState(false);
   useEffect(() => {
     if (!aberta) return;
@@ -57,8 +68,8 @@ export function Portas({ aberta, nome }: { aberta: boolean; nome: string }) {
   return (
     <div className={`lg-portas${aberta ? ' is-aberta' : ''}`} role="status" aria-label={aberta ? undefined : `Abrindo ${nome}`}>
       <i className="lg-luzporta" />
-      <Folha lado="esq" />
-      <Folha lado="dir" />
+      <Folha lado="esq" selo={selo} />
+      <Folha lado="dir" selo={selo} />
       <i className="lg-fresta" />
     </div>
   );
