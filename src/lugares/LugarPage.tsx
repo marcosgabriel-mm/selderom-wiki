@@ -9,10 +9,11 @@ import { sound } from '../lib/audio';
 import type { SiteIndex, TempoEvento } from '../lib/content-types';
 import { noteIdFromPath } from '../lib/slug';
 import { allowed, useSpoiler } from '../lib/spoiler';
-import { Cupula } from './Cupula';
+import { casas } from './casas';
 import { lugares, type CenaLugar, type Lugar } from './dados';
-import { cena, type NomeClima } from './palco/estado';
+import { cena } from './palco/estado';
 import { Palco } from './palco/Palco';
+import { QUARTO } from './palco/sala';
 import { Portas } from './Portas';
 import { useVolta, Volta } from './Volta';
 import '../elenco/elenco.css';
@@ -25,7 +26,7 @@ const PASSO = 1.25;
 export default function LugarPage() {
   const { id = '' } = useParams();
   const l = lugares.get(id);
-  return l ? <Sala key={l.id} l={l} /> : <Navigate to="/mapa" replace />;
+  return l && casas[l.id] ? <Sala key={l.id} l={l} /> : <Navigate to="/mapa" replace />;
 }
 
 type CenaVista = Omit<CenaLugar, 'com'> & { ev: TempoEvento; com: Figurante[] };
@@ -64,6 +65,7 @@ function Sala({ l }: { l: Lugar }) {
   const [fora, setFora] = useState(false);
   const palco = useRef<HTMLElement>(null);
   const base = `/lugares/${l.id}`;
+  const casa = casas[l.id];
   const { lado, virado, pegou, virar, mao } = useVolta(aberta && !fora);
 
   const cenas = useMemo(
@@ -81,9 +83,13 @@ function Sala({ l }: { l: Lugar }) {
       }),
     [l, corte],
   );
-  const climas = useMemo<NomeClima[]>(() => ['porta', ...cenas.map((c) => c.clima), ...(l.cupula ? ['cupula' as const] : [])], [cenas, l]);
+  const nomes = useMemo(() => ['porta', ...cenas.map((c) => c.clima), l.fim.clima], [cenas, l]);
+  const climas = useMemo(() => nomes.map((n) => casa.climas[n]), [nomes, casa]);
   const total = climas.length;
-  const noVitral = climas[ativa] === 'cupula';
+  const noFim = ativa === total - 1;
+  // a cena pode olhar para outra parede: é a partir dela que se conta o giro
+  const [desvio, setDesvio] = useState(0);
+  const deFrente = Math.round((climas[ativa]?.vira ?? 0) / QUARTO) + (noFim ? desvio : 0);
 
   useLayoutEffect(() => {
     if (chegada !== 'POP') scrollTo(0, 0);
@@ -131,8 +137,8 @@ function Sala({ l }: { l: Lugar }) {
   }, [total]);
 
   useEffect(() => {
-    if (aberta) sound.lugar(climas[ativa] ?? 'porta');
-  }, [ativa, aberta, climas]);
+    if (aberta) sound.lugar(l.id, nomes[ativa] ?? 'porta');
+  }, [ativa, aberta, nomes, l]);
 
   const aprontou = useCallback(() => {
     sound.porta();
@@ -145,11 +151,11 @@ function Sala({ l }: { l: Lugar }) {
       <Topo elenco />
       <main>
         <section className="lg-palco" ref={palco} style={{ height: `${(total - 1) * PASSO * 100 + 100}vh` }}>
-          <div className={`lg-tela is-${climas[ativa] ?? 'porta'}${virado ? ' is-virada' : ''}${pegou ? ' is-pega' : ''}`} {...mao}>
-            <Palco base={base} climas={climas} aoAprontar={aprontou} parado={fora} />
+          <div className={`lg-tela is-${nomes[ativa] ?? 'porta'}${virado ? ' is-virada' : ''}${pegou ? ' is-pega' : ''}`} {...mao}>
+            <Palco base={base} casa={casa} climas={climas} aoAprontar={aprontou} parado={fora} />
             <div className="lg-sombra" aria-hidden />
 
-            <Volta paredes={l.paredes} lado={(lado + (noVitral ? 1 : 0)) % 4} virar={virar} />
+            <Volta paredes={l.paredes} lado={(((lado + deFrente) % 4) + 4) % 4} virar={virar} />
 
             <header className={`lg-cena lg-capa${ativa === 0 && aberta && !virado ? ' is-on' : ''}`} inert={ativa !== 0 || virado}>
               <p className="lg-onde">{l.onde}</p>
@@ -168,16 +174,16 @@ function Sala({ l }: { l: Lugar }) {
             </header>
 
             {cenas.map((c, i) => (
-              <Relato key={c.evento} c={c} index={index} on={ativa === i + 1 && !virado} />
+              <Relato key={c.clima} c={c} index={index} on={ativa === i + 1 && !virado} />
             ))}
 
-            {l.cupula && <Cupula c={l.cupula} aqui={noVitral} virado={virado} />}
+            <casa.Fim c={l.fim} aqui={noFim} virado={virado} corte={corte} aoVirar={setDesvio} />
 
             {total > 1 && (
               <nav className="lg-velas" aria-label="As noites deste lugar">
                 {cenas.map((c, i) => (
                   <button
-                    key={c.evento}
+                    key={c.clima}
                     type="button"
                     className={`${ativa > i ? 'is-acesa' : ''}${ativa === i + 1 ? ' is-on' : ''}`}
                     style={{ '--n': i } as CSSProperties}
@@ -191,16 +197,12 @@ function Sala({ l }: { l: Lugar }) {
                     </i>
                   </button>
                 ))}
-                {l.cupula && (
-                  <button type="button" className={`is-sol${noVitral ? ' is-on' : ''}`} onClick={() => ir(total - 1)} aria-label={l.cupula.titulo} aria-current={noVitral}>
-                    <span aria-hidden>Vitral</span>
-                    <svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden>
-                      <circle r="7.5" />
-                      <path d="M0 -7.5V7.5M-7.5 0H7.5M-5.3 -5.3L5.3 5.3M5.3 -5.3L-5.3 5.3" />
-                      <circle r="3" className="lg-miolo" />
-                    </svg>
-                  </button>
-                )}
+                <button type="button" className={`is-fim${noFim ? ' is-on' : ''}`} onClick={() => ir(total - 1)} aria-label={l.fim.titulo} aria-current={noFim}>
+                  <span aria-hidden>{l.fim.rotulo}</span>
+                  <svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden>
+                    {casa.icone}
+                  </svg>
+                </button>
               </nav>
             )}
           </div>
@@ -213,7 +215,7 @@ function Sala({ l }: { l: Lugar }) {
         </nav>
       </main>
       <div className="grain" aria-hidden />
-      <Portas aberta={aberta} nome={l.nome} />
+      <Portas aberta={aberta} nome={l.nome} selo={casa.selo} />
     </div>
   );
 }

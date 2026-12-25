@@ -16,18 +16,22 @@ export const luz = {
   /** 1 quando a sala está na cena da chapa: nenhuma claridade entra por cima */
   uTampa: { value: 0 },
   uSolEm: { value: new Vector3(2.3, 0.3, 0) },
+  /** a casa com luz própria: quanto brilham os lampiões das paredes, e cada um dos sete do lustre */
+  uLampioes: { value: 0 },
+  uLustre: { value: [0, 0, 0, 0, 0, 0, 0] },
   uTela: { value: new Vector2(1440, 900) },
 };
 export type Luz = typeof luz;
 
 export const luzGLSL = /* glsl */ `
-uniform float uT,uDia,uLua,uNevoa,uMao,uBrilho,uSol,uTampa;
+uniform float uT,uDia,uLua,uNevoa,uMao,uBrilho,uSol,uTampa,uLampioes,uLustre[7];
 uniform vec3 uSolEm,uMaoEm,uBrilhoEm,uBrilhoCor;
 const vec3 VELA=vec3(1.0,.74,.42);
 /** alcance de uma luz pequena: cheia por perto, morre em volta de r */
 float alcance(vec3 a,vec3 b,float r){float d=length(a-b)/r;return 1.0/(1.0+d*d*3.2)*smoothstep(2.6,.4,d);}
 /** o sol do vitral se espalha a partir do vidro: quanto mais aberto, mais longe chega */
 const vec3 OURO=vec3(1.,.83,.57);
+float lustre(){return (uLustre[0]+uLustre[1]+uLustre[2]+uLustre[3]+uLustre[4]+uLustre[5]+uLustre[6])/7.;}
 float solar(vec3 p){return uSol*smoothstep(uSol*6.6,uSol*6.6-5.8,distance(p,uSolEm));}
 `;
 

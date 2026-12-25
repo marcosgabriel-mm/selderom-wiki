@@ -1,16 +1,14 @@
 import { BufferAttribute, BufferGeometry, Vector3 } from 'three';
 
-/** Medidas das pinturas (iguais às de scripts/lugar.mjs): tamanho, ponto de fuga e distância focal, em pixels. */
-export const ARTE = { w: 1536, h: 1024, fx: 768, fy: 700, f: 920 };
+/** Medidas das pinturas (iguais às de scripts/lugar.mjs), em pixels: tamanho e distância focal. O ponto de fuga vem na malha de cada parede. */
+export const ARTE = { w: 1536, h: 1024, f: 920 };
 /** o trecho da pintura que enche a tela: a altura numa tela comum, a largura numa muito larga */
 export const QUADRO = { w: 1840, h: 920 };
 
 /** Ponto da arte (x, y em pixels) na profundidade z, no mundo. A câmera do pintor está na origem e olha para -z. */
-export const noMundo = (x: number, y: number, z: number, v = new Vector3(), { fx, fy } = ARTE as { fx: number; fy: number }) => v.set(((x - fx) / ARTE.f) * z, (-(y - fy) / ARTE.f) * z, -z);
-/** altura do chão da roda, no mundo: o pé da escada (y 945) está a 1,126 da câmera */
-export const CHAO = (-(945 - ARTE.fy) / ARTE.f) * 1.126;
-/** altura do chão da nave, no alto da escada, onde as figuras pisam (z de 1,3 a 1,7) */
-export const NAVE = -0.226;
+export const noMundo = (x: number, y: number, z: number, v: Vector3, { fx, fy }: { fx: number; fy: number }) => v.set(((x - fx) / ARTE.f) * z, (-(y - fy) / ARTE.f) * z, -z);
+/** altura do chão da roda, no mundo */
+export const CHAO = -0.3;
 
 export interface Sala {
   geo: BufferGeometry;

@@ -2,9 +2,8 @@ import { useFrame, useLoader } from '@react-three/fiber';
 import { useMemo, useRef } from 'react';
 import { DoubleSide, PlaneGeometry, ShaderMaterial, TextureLoader, Vector3, type Mesh, type Texture } from 'three';
 import { noise3 } from '../../landing/scene/glsl';
-import { cena } from './estado';
-import { degrausGLSL, luz, luzGLSL } from './luz';
-import { NAVE } from './sala';
+import { cena } from '../palco/estado';
+import { degrausGLSL, luz, luzGLSL } from '../palco/luz';
 
 const vertice = /* glsl */ `
 varying vec2 vUv;varying vec3 vP;
@@ -66,6 +65,8 @@ void main(){
   gl_FragColor=vec4(sqrt(s),a);
 }`;
 
+/** altura do chão da nave, no alto da escada, onde as figuras pisam (z de 1,3 a 1,7) */
+const NAVE = -0.226;
 const plano = new PlaneGeometry(1, 1);
 const pintar = (tex: Texture, frag: string, extra: Record<string, { value: number }>) =>
   new ShaderMaterial({ vertexShader: vertice, fragmentShader: frag, uniforms: { ...luz, uTex: { value: tex }, uTem: { value: 0 }, ...extra }, transparent: true, depthWrite: false, side: DoubleSide });

@@ -33,18 +33,30 @@ const MOTIFS: Record<string, Pattern> = {
   nico: { steps: [64, 67, 69, 72, 69, 67, 64, 62], bpm: 88, voice: 'harp', root: 40, gain: 0.7 },
 };
 
-/** O que se ouve dentro de um lugar em cada clima (src/lugares/palco/estado.ts). Sem entrada aqui, fica só o zumbido e o vento. */
-const LUGAR: Record<string, { root: number; pattern?: Pattern }> = {
-  porta: { root: 36, pattern: { steps: [60, null, 67, null, 72, null, 67, null, 65, null, 69, null, 64, null, 67, null], bpm: 46, voice: 'orgao', root: 36, gain: 0.7 } },
-  dia: { root: 36, pattern: { steps: [60, null, 67, null, 72, null, 67, null, 65, null, 69, null, 64, null, 67, null], bpm: 46, voice: 'orgao', root: 36, gain: 0.7 } },
-  noite: { root: 29 },
-  luta: { root: 28, pattern: { steps: [40, null, 40, 41, null, 40, null, 46], bpm: 104, voice: 'demon', root: 28, gain: 0.6 } },
-  // o Dó de Sonata, rachado
-  pedra: { root: 36, pattern: { steps: [60, null, 63, null, 60, null, 66, null], bpm: 58, voice: 'musicbox', root: 36, gain: 0.8, color: [2, 2, 2, 2, 2, 2, 2, 2] } },
-  queda: { root: 33, pattern: { steps: [60, null, null, null, 57, null, null, null], bpm: 44, voice: 'musicbox', root: 33, gain: 0.6, color: [2, 0, 0, 0, 1, 0, 0, 0] } },
-  /** a sala parada, com o vitral tampado */
-  cupula: { root: 31 },
-  almas: { root: 38, pattern: { steps: [62, 69, 74, 78, 81, 78, 74, 69], bpm: 66, voice: 'celesta', root: 38, gain: 0.75 } },
+/** O que se ouve dentro de cada lugar, em cada clima dele (src/lugares/<id>/index.tsx). Sem entrada aqui, fica só o zumbido e o vento. */
+const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>> = {
+  igreja: {
+    porta: { root: 36, pattern: { steps: [60, null, 67, null, 72, null, 67, null, 65, null, 69, null, 64, null, 67, null], bpm: 46, voice: 'orgao', root: 36, gain: 0.7 } },
+    dia: { root: 36, pattern: { steps: [60, null, 67, null, 72, null, 67, null, 65, null, 69, null, 64, null, 67, null], bpm: 46, voice: 'orgao', root: 36, gain: 0.7 } },
+    noite: { root: 29 },
+    luta: { root: 28, pattern: { steps: [40, null, 40, 41, null, 40, null, 46], bpm: 104, voice: 'demon', root: 28, gain: 0.6 } },
+    // o Dó de Sonata, rachado
+    pedra: { root: 36, pattern: { steps: [60, null, 63, null, 60, null, 66, null], bpm: 58, voice: 'musicbox', root: 36, gain: 0.8, color: [2, 2, 2, 2, 2, 2, 2, 2] } },
+    queda: { root: 33, pattern: { steps: [60, null, null, null, 57, null, null, null], bpm: 44, voice: 'musicbox', root: 33, gain: 0.6, color: [2, 0, 0, 0, 1, 0, 0, 0] } },
+    /** a sala parada, com o vitral tampado */
+    cupula: { root: 31 },
+    almas: { root: 38, pattern: { steps: [62, 69, 74, 78, 81, 78, 74, 69], bpm: 66, voice: 'celesta', root: 38, gain: 0.75 } },
+  },
+  // um alaúde de canto de sala: anima a casa cheia, vai sumindo de madrugada
+  taverna: {
+    porta: { root: 38, pattern: { steps: [62, 69, 66, 69, 64, 69, 67, 69, 62, 69, 66, 71, 69, null, 66, 64], bpm: 84, voice: 'harp', root: 38, gain: 0.6 } },
+    noite: { root: 38, pattern: { steps: [62, 66, 69, 66, 71, 69, 66, 64, 62, 66, 69, 74, 71, 69, 66, null], bpm: 104, voice: 'harp', root: 38, gain: 0.7 } },
+    manha: { root: 38, pattern: { steps: [62, 69, 66, 69, 64, 69, 67, 69, 62, 69, 66, 71, 69, null, 66, 64], bpm: 84, voice: 'harp', root: 38, gain: 0.6 } },
+    madrugada: { root: 33, pattern: { steps: [57, null, null, 60, null, null, 64, null, 62, null, null, null, 53, null, null, null], bpm: 58, voice: 'harp', root: 33, gain: 0.5 } },
+    // a escala que Mike achou no porão, sempre a mesma
+    mesa: { root: 36, pattern: { steps: [60, null, 64, null, 62, null, 67, null, 65, null, 69, null, null, null, null, null], bpm: 66, voice: 'musicbox', root: 36, gain: 0.6 } },
+    palco: { root: 33 },
+  },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
@@ -267,16 +279,33 @@ class SoundEngine {
   }
 
   // ---------------- dentro de um lugar ----------------
-  lugar(clima: string | null) {
-    const c = clima ? LUGAR[clima] : undefined;
+  lugar(id: string | null, clima = 'porta') {
+    const c = id ? LUGAR[id]?.[clima] : undefined;
     this.setPattern(c?.pattern ?? null);
     if (c) this.setRoot(c.root);
     if (!this.on || !this.ctx) return;
     const t = this.ctx.currentTime + 0.02;
+    if (id !== 'igreja') return;
     if (clima === 'noite') this.noise(t, 2.6, 'lowpass', 160, 50, 0.16);
     if (clima === 'luta') this.trovao();
     if (clima === 'cupula') this.chapa(true);
     if (clima === 'almas') this.noise(t, 3.4, 'bandpass', 500, 2600, 0.05, 1.4);
+  }
+
+  /** uma corda do alaúde da taverna: de Dó a Si */
+  alaude(i: number, forca = 1) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.note(SCALE[i] - 12, 'harp', t, 0.85 * forca);
+    this.note(SCALE[i], 'harp', t + 0.012, 0.4 * forca);
+  }
+  /** as sete soaram e o sol nasce */
+  amanhece() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.05;
+    [48, 55, 60, 64, 67, 72, 76].forEach((m, i) => this.note(m, 'harp', t + i * 0.16, 0.6));
+    this.note(48, 'pad', t + 0.4, 0.5);
+    this.note(64, 'pad', t + 1.2, 0.4);
   }
 
   /** a porta da igreja: tranca, dobradiça e o ar que sai */

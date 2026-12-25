@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
-import { CylinderGeometry, DoubleSide, InstancedMesh, LatheGeometry, Matrix4, ShaderMaterial, Vector2, type Texture } from 'three';
+import { CylinderGeometry, DoubleSide, InstancedMesh, LatheGeometry, Matrix4, ShaderMaterial, Vector2, Vector4, type Texture } from 'three';
+import { noise3 } from '../../landing/scene/glsl';
 import { degrausGLSL, luz, luzGLSL } from './luz';
+import type { Coluna } from '../casas';
 import { ARTE } from './sala';
 
 /**
@@ -40,24 +42,50 @@ vec3 acender(vec3 a,vec3 n,float claro){
   d=uBrilhoEm-vP;
   soma+=(a+.0012)*uBrilhoCor*degraus(alcance(uBrilhoEm,vP,.95))*(.3+.7*meia(max(dot(n,normalize(d)),0.)))*2.1*uBrilho;
   if(uSol>.001){d=normalize(uSolEm-vP);soma+=(a*1.3+.0015)*OURO*degraus(solar(vP))*(.06+1.5*meia(max(dot(n,d),0.)))*claro;}
+  // a luz da casa vem do meio da sala e de cima
+  soma+=a*vec3(1.,.84,.62)*(uLampioes*.5+lustre()*.62)*(.35+.65*meia(max(dot(n,normalize(vec3(-vP.x,.25,-vP.z))),0.)))*(1.-.6*max(desce,uSol));
   soma*=1.-uNevoa*smoothstep(.02,-.3,vP.y+.03*sin(vP.x*9.+uT*.35))*.75;
   return soma;
 }`;
 
-/** O pilar veste a coluna azul da própria pintura, a da beira esquerda de parede-1.webp (medidas em pixels dela; o meio da coluna é x 150). */
-const fragPilar = /* glsl */ `
+const n3 = (x: number) => (x < 0 ? `(${x.toFixed(4)})` : x.toFixed(4));
+/** as medidas da coluna viram duas funções: `onde` (y, x do meio e meia largura na pintura) e, no poste, a meia largura dele em cada altura */
+const medidas = ({ trechos, perfil }: Coluna) => /* glsl */ `
+vec4 onde(float y){
+${trechos.map(([a, b, pa, pb, x, l], i) => `  ${i < trechos.length - 1 ? `if(y<${n3(b)})` : ''}return vec4(mix(${n3(pa)},${n3(pb)},clamp((y-${n3(a)})/${n3(b - a)},0.,1.)),${n3(x)},${n3(l)},0.);`).join('\n')}
+}
+float meiaLargura(float y){
+${perfil.slice(1).map(([r, y], i, { length }) => `  ${i < length - 1 ? `if(y<${n3(y)})` : ''}return mix(${n3(perfil[i][0])},${n3(r)},clamp((y-${n3(perfil[i][1])})/${n3(Math.max(1e-4, y - perfil[i][1]))},0.,1.));`).join('\n')}
+}`;
+
+/** O pilar veste a coluna da própria pintura. */
+const fragPilar = (coluna: Coluna) => /* glsl */ `
+${coluna.quadrada ? noise3 : ''}
 uniform sampler2D uCor;uniform vec2 uArte;
 varying vec3 vEixo;
 ${comum}
-float trecho(float y,float a,float b,float pa,float pb){return mix(pa,pb,clamp((y-a)/(b-a),0.,1.));}
+${medidas(coluna)}
 void main(){
   vec3 n=normalize(vN);
   vec3 fora=normalize(vec3(vEixo.x,0.,vEixo.z)),lado=vec3(-fora.z,0.,fora.x);
   float y=vL.y,s=dot(vP-vEixo,lado)/.0475;
-  // cada altura do pilar tem o seu pedaço na pintura: plinto, base, fuste, capitel e arco
-  float py=y<-.106?trecho(y,-.32,-.106,948.,797.):y<-.07?trecho(y,-.106,-.07,794.,744.):y<.385?trecho(y,-.07,.385,740.,122.):y<.489?trecho(y,.385,.489,120.,14.):trecho(y,.489,1.6,700.,130.);
-  vec3 c=texture2D(uCor,vec2((150.+clamp(s*43.,-66.,66.))/uArte.x,1.-py/uArte.y)).rgb;
+  // cada altura do pilar tem o seu pedaço na pintura
+  vec4 pedaco=onde(y);
+  #ifdef QUADRADA
+  float de=(abs(vN.x)>abs(vN.z)?vL.z:vL.x)/meiaLargura(y);
+  // o pedaço de madeira se repete espelhado: esticado, o veio viraria borrão
+  float px=pedaco.y+(abs(fract(de*.55+.25)*2.-1.)*2.-1.)*pedaco.z;
+  #else
+  float px=pedaco.y+clamp(s*43.,-pedaco.z,pedaco.z);
+  #endif
+  vec3 c=texture2D(uCor,vec2(px/uArte.x,1.-pedaco.x/uArte.y)).rgb;
+  #ifdef QUADRADA
+  vec3 a=c*c*(.78+.2*snoise(vec3(de*7.,y*5.,vEixo.x*9.))+.14*snoise(vec3(de*26.,y*11.,vEixo.z*9.)));
+  // o contorno a nanquim da quina, e o fio de luz do lado de dentro dele
+  a*=mix(.16,1.,smoothstep(1.,.955,abs(de)))*(1.+.7*smoothstep(.06,.0,abs(abs(de)-.9)));
+  #else
   vec3 a=pow(c,vec3(2.35))*3.4;
+  #endif
   // o sol cai no meio da sala e pende para a nave: um lado do pilar acende, o outro afunda
   float frente=max(dot(n,normalize(-fora*.75+vec3(0.,.25,-.6))),0.);
   float beira=pow(1.-abs(dot(n,normalize(cameraPosition-vP))),3.);
@@ -69,35 +97,37 @@ void main(){
 
 /** Entre dois pilares vê-se a galeria de trás: um pedaço da mesma pintura, mais longe e mais escuro. */
 const fragNicho = /* glsl */ `
-uniform sampler2D uCor;
+uniform sampler2D uCor;uniform vec4 uTrecho;
 ${comum}
 void main(){
-  vec3 c=texture2D(uCor,mix(vec2(.158,.075),vec2(.36,.98),vUv)).rgb;
+  vec3 c=texture2D(uCor,mix(uTrecho.xy,uTrecho.zw,vUv)).rgb;
   vec3 n=normalize(vN)*(gl_FrontFacing?1.:-1.);
   // afunda: escurece rente aos pilares
   float fundo=smoothstep(.1,.42,vUv.x)*smoothstep(.9,.58,vUv.x);
   gl_FragColor=vec4(sqrt(acender(c*c,n,.62)*mix(.3,1.,fundo))+vec3(.0196,.0196,.0235),1.);
 }`;
 
-/** cor: a pintura da nave. lateral: a da direita, de onde sai a coluna. */
-export function Ronda({ cor, lateral }: { cor: Texture; lateral: Texture }) {
+export function Ronda({ cores, coluna }: { cores: Texture[]; coluna: Coluna }) {
   const { pilares, nichos, mNicho } = useMemo(() => {
-    const perfil: [number, number][] = [
-      [0.064, -0.7], [0.064, -0.135], [0.068, -0.13], [0.068, -0.112], [0.058, -0.106], [0.061, -0.098], [0.061, -0.086], [0.049, -0.078],
-      [0.049, -0.07], [0.0455, 0.385], [0.052, 0.389], [0.052, 0.398], [0.0465, 0.403], [0.048, 0.415], [0.056, 0.442], [0.069, 0.465],
-      [0.073, 0.468], [0.073, 0.484], [0.06, 0.489], [0.06, 0.502], [0.064, 0.506], [0.064, 0.514], [0.052, 0.522], [0.052, 1.6],
-    ];
-    const geo = new LatheGeometry(perfil.map(([r, y]) => new Vector2(r, y)), 40);
-    const pilares = new InstancedMesh(geo, new ShaderMaterial({ vertexShader: vertice, fragmentShader: fragPilar, uniforms: { ...luz, uCor: { value: lateral }, uArte: { value: new Vector2(ARTE.w, ARTE.h) } }, side: DoubleSide }), PILARES.length);
+    const { perfil, quadrada, parede, nicho } = coluna;
+    // o poste é um torno de quatro lados: a quina fica a raiz de dois da meia largura, e a normal é a da face
+    const torno = new LatheGeometry(perfil.map(([r, y]) => new Vector2(quadrada ? r * Math.SQRT2 : r, y)), quadrada ? 4 : 40, quadrada ? Math.PI / 4 : 0);
+    const geo = quadrada ? torno.toNonIndexed() : torno;
+    if (quadrada) geo.computeVertexNormals();
+    const pilares = new InstancedMesh(
+      geo,
+      new ShaderMaterial({ defines: quadrada ? { QUADRADA: 1 } : {}, vertexShader: vertice, fragmentShader: fragPilar(coluna), uniforms: { ...luz, uCor: { value: cores[parede] }, uArte: { value: new Vector2(ARTE.w, ARTE.h) } }, side: DoubleSide }),
+      PILARES.length,
+    );
     const m = new Matrix4();
     PILARES.forEach((a, i) => pilares.setMatrixAt(i, m.makeTranslation(Math.sin(a) * RAIO, 0, -Math.cos(a) * RAIO)));
     pilares.frustumCulled = false;
     // cilindro aberto: thetaStart 0 é +z e cresce para +x
-    const meio = (15 * Math.PI) / 180;
-    const nichos = new CylinderGeometry(1.15, 1.15, 1.72, 8, 1, true, -meio, meio * 2).translate(0, 0.42, 0);
-    const mNicho = new ShaderMaterial({ vertexShader: vertice, fragmentShader: fragNicho, uniforms: { ...luz, uCor: { value: cor } }, side: DoubleSide });
+    const meio = ((nicho.graus / 2) * Math.PI) / 180;
+    const nichos = new CylinderGeometry(nicho.raio, nicho.raio, 1.72, 8, 1, true, -meio, meio * 2).translate(0, 0.42, 0);
+    const mNicho = new ShaderMaterial({ vertexShader: vertice, fragmentShader: fragNicho, uniforms: { ...luz, uCor: { value: cores[nicho.parede] }, uTrecho: { value: new Vector4(...nicho.de, ...nicho.ate) } }, side: DoubleSide });
     return { pilares, nichos, mNicho };
-  }, [cor, lateral]);
+  }, [cores, coluna]);
   return (
     <>
       <primitive object={pilares} />
