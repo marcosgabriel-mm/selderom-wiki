@@ -37,6 +37,11 @@ node scripts/dev/engasgo.mjs parado http://localhost:4180/mapa --seg 40
 | FPS baixo contínuo com muitos pedaços repintados por quadro | `clip-path`, ou `opacity` dentro de filtro SVG, mudando com a rolagem | Mover camadas com `transform`; o que mora dentro do filtro muda em degraus (`--reflexo`, em `Daughters.tsx`) |
 | "recalculando estilo" em todo quadro | Variável CSS escrita na seção inteira | Escrever a variável no elemento que a usa |
 | Camada de tela cheia custando metade do quadro | `filter: blur()` no contêiner das pétalas | Borrar cada peça no próprio desenho, uma vez |
+| FPS cai de 60 para 48 quando a foto entra, sem quadro muito longo | `filter` (sombra, sépia, contorno) ou máscara numa foto que se move: a placa refaz o filtro a cada quadro, mesmo com ele parado. Embrulhar a foto num pai que se move não resolveu | Desenhar o efeito na imagem (`scripts/lib/assar.ts`, `src/lib/assado.ts`) e escurecer com uma camada preta por cima, só em `opacity` |
+| Brilho que pulsa pesando no quadro | `drop-shadow` animado (nota da pauta das Filhas) | Halo em degradê, só com `opacity` |
+| Trava na primeira vez de uma cena de CSS, sem WebGL | O navegador compila o shader de cada mistura no primeiro uso | Desenhar a cena quase invisível na tela de entrada (`Ensaio`, em `Daughters.tsx`). Efeito novo nas Filhas entra lá também |
+| Trava numa seção que não tem culpa | Outra seção se preparando à distância: o papiro do mapa compilava em cima do Nico. Descubra de quem é o canvas antes de mexer no efeito da seção | Esperar pausa com limite por **distância**, não por tempo (`pausa`, em `Papiro.tsx`) |
+| A espera por pausa solta o trabalho no meio da rolagem | Durante uma trava o relógio anda e a rolagem não: parecia pausa | `sossego()` só conta com quadro novo desenhado |
 | FPS cai com a página **parada** | Trabalho de fundo que não acaba (preparo dos mapas vizinhos) ou outro programa | `engasgo.mjs parado`; ritmo da pintura em `assar.ts`; `Vigia` em `MapPage.tsx` |
 | Troca de cidade ou abertura do mapa travada | Montar, compilar ou pintar na hora | `docs/MAPA.md`, seção "O que não pode voltar a acontecer" |
 | O 3D só aparece quando a rolagem para | O R3F só mede o canvas depois de 50 ms sem rolar | `resize={{ scroll: false, debounce: 0 }}` no `<Canvas>` |
@@ -46,6 +51,7 @@ node scripts/dev/engasgo.mjs parado http://localhost:4180/mapa --seg 40
 | Pico a cada item que aparece na rolagem | `useState` no observador redesenha a lista inteira, e a camada nasce na hora | Classe direto no elemento e `will-change` desde o começo (`Costura.tsx`: de 50 para 60 FPS) |
 
 ## 4. Já tentado, não ajudou
+- Pai que se move com a foto filtrada dentro: 139 contra 126 ms, nenhum ganho. O filtro tem de sair do CSS.
 - Decodificar o retrato vizinho antes (`img.decode()`): não melhorou a chegada e disputou com ela.
 - Compilar um material por vez **sem** esperar a pausa: some um dos engasgos, mas o maior shader sozinho ainda prende uns 200 ms.
 - Mudar a ordem dos triângulos do mapa: nenhum ganho.
@@ -53,12 +59,15 @@ node scripts/dev/engasgo.mjs parado http://localhost:4180/mapa --seg 40
 
 ## 5. Números para comparar
 GPU Intel integrada, produção, com o ritmo da tela. Pior quadro, primeira passagem:
-| Trecho | Antes | Em 24/12/2026 |
+| Trecho | Antes | Em 25/12/2026 |
 |---|---|---|
-| Mergulho das Filhas para os jogadores | 627 ms | 18 a 34 ms |
-| Chegada do Mike | 44 a 70 ms | 54 a 61 ms (**em aberto**) |
-| Troca Mike → Kael | 78 ms | 33 a 47 ms |
-| Chegada do papiro, rolando com pausas | 343 ms | 124 ms (**em aberto**) |
+| Primeira Filha | 220 ms, média de 48 | 26 a 30 ms, média de 17 |
+| Demais Filhas | 77 ms | 31 a 34 ms |
+| Mergulho das Filhas para os jogadores | 627 ms | 17 a 21 ms |
+| Chegada do Mike | 107 a 127 ms | 35 a 51 ms |
+| Troca Mike → Kael | 78 ms | 45 a 67 ms (**em aberto**) |
+| Último jogador (o papiro se preparava ali) | 366 a 399 ms | 49 a 66 ms |
+| Chegada do papiro, rolando sem parar | 138 ms | 133 ms (**em aberto**) |
 | Troca de cidade no mapa | 3 a 4 s parado | 17 a 29 ms, 1,5 s até abrir |
 | Abertura do `/mapa` | | 1,7 s; um quadro de 57 a 209 ms (**em aberto**) |
 | Mapa parado | 40 a 46 FPS | 59 a 60 FPS |

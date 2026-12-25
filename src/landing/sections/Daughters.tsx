@@ -1,7 +1,8 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import type { SiteIndex } from '../../lib/content-types';
+import { assado } from '../../lib/assado';
 import { music } from '../../lib/audio';
 import { extenso, maiuscula } from '../../lib/extenso';
 import { antagonistas, personagens, type Filha } from '../data';
@@ -49,7 +50,9 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
   const n = filhas.length;
   const section = useRef<HTMLElement>(null);
   const [active, setActive] = useState(-1);
-  const [local, setLocal] = useState(0);
+  /** quanto da filha atual já passou (0..1): muda a cada quadro, então não é estado */
+  const local = useRef(0);
+  const [passou, setPassou] = useState(false);
   const [hover, setHover] = useState<number | null>(null);
 
   useEffect(() => {
@@ -81,7 +84,7 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
         const chega = suave(0.55, 0.85, m).toFixed(4);
         agua.style.setProperty('--titulo', chega);
         titulo.style.setProperty('--titulo', chega);
-        // o reflexo clareia em degraus: cada mudança manda refazer a ondulação (filtro SVG) das sete
+        // o reflexo clareia em degraus: a variável recalcula o estilo das sete
         const degrau = Math.round(desce * 5) / 5;
         if (degrau !== reflexo) mundo.style.setProperty('--reflexo', String((reflexo = degrau)));
         if (antes < 0.4 && m >= 0.4) music.mergulho();
@@ -90,7 +93,8 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
 
         const pos = Math.min(x, retrato) - 1;
         const i = Math.min(n - 1, Math.floor(pos));
-        setLocal(gsap.utils.clamp(0, 1, pos - i));
+        local.current = gsap.utils.clamp(0, 1, pos - i);
+        setPassou(local.current > 0.35);
         setActive((prev) => {
           if (prev !== i) music.daughters(i, filhas);
           return i;
@@ -103,7 +107,7 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
     return () => st.kill();
   }, [n, filhas]);
 
-  const complete = active === n - 1 && local > 0.35;
+  const complete = active === n - 1 && passou;
   const known = filhas.filter((f) => f.revelado).length;
   const focus = active < 0 ? -1 : hover !== null && hover <= active ? hover : active;
   const focused = focus >= 0 ? filhas[focus] : null;
@@ -137,7 +141,9 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
             style={{ ['--foco' as string]: String(focoX) }}
           >
             <div className="portrait-light" />
-            <div className="portrait-water" aria-hidden />
+            <div className="portrait-water" aria-hidden>
+              <i />
+            </div>
             {filhas.map((f, i) => (
               <Figure
                 key={f.id}
@@ -146,9 +152,10 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
                 slot={SLOTS[i] ?? SLOTS[i % SLOTS.length]}
                 shown={i <= active}
                 current={i === active}
-                dissolve={i === active ? local * 0.42 : i < active ? 0.42 : 0}
+                local={local}
+                apagar={complete ? 0.18 : i === active || i === hover ? 0 : 0.38}
                 index={index}
-                onHover={(on) => setHover(on ? i : null)}
+                onHover={setHover}
               />
             ))}
             <div className="portrait-flash" />
@@ -186,19 +193,20 @@ export function Daughters({ index }: { index: SiteIndex | null }) {
         </header>
 
         <Petalas on={active >= 0} camada="front" />
-        <AguaFiltro />
       </div>
     </section>
   );
 }
 
-function Figure({
+/** memo: a rolagem só redesenha quem entrou, saiu ou mudou de foco */
+const Figure = memo(function Figure({
   filha,
   order,
   slot,
   shown,
   current,
-  dissolve,
+  local,
+  apagar,
   index,
   onHover,
 }: {
@@ -207,39 +215,46 @@ function Figure({
   slot: { x: number; row: 'front' | 'back' };
   shown: boolean;
   current: boolean;
-  dissolve: number;
+  local: RefObject<number>;
+  /** quanto a tinta escurece a figura fora de foco (só a morta usa: ela é um canvas; as outras escurecem no CSS) */
+  apagar: number;
   index: SiteIndex | null;
-  onHover: (on: boolean) => void;
+  onHover: (i: number | null) => void;
 }) {
   const media = mediaFor(index, filha.imagem);
   const src = filha.recorte ?? media?.src ?? null;
   const cutout = Boolean(filha.recorte || media?.alpha);
   const kind = !filha.revelado ? 'unknown' : filha.morto ? 'dead' : 'known';
   const href = filha.revelado && filha.nota ? `/wiki/${noteIdFromPath(filha.nota)}` : undefined;
-  const brilho = filha.brilho ? (
-    <img className="figure-brilho" src={filha.brilho} alt="" aria-hidden draggable={false} />
-  ) : null;
+  const peca = (nome: string, classe: string) => (
+    <img className={`is-folgada ${classe}`} src={assado(filha.id, nome)} alt="" aria-hidden draggable={false} />
+  );
+  const nome = filha.revelado ? filha.nome : 'Filha desconhecida';
 
   const body =
     kind === 'dead' && src ? (
-      <Dissolve src={src} progress={dissolve} active={current} />
-    ) : src ? (
+      <Dissolve src={src} local={local} active={current} passou={shown && !current} apagar={apagar} />
+    ) : filha.recorte ? (
       <>
-        <img src={src} alt={filha.revelado ? filha.nome : 'Filha desconhecida'} draggable={false} />
-        {brilho}
+        {kind === 'known' ? (
+          <img src={filha.recorte} alt={nome} draggable={false} />
+        ) : (
+          <>
+            <img className="is-folgada" src={assado(filha.id)} alt={nome} draggable={false} />
+            {peca('foco', 'figure-foco')}
+          </>
+        )}
+        {filha.brilho && <img className="figure-brilho" src={filha.brilho} alt="" aria-hidden draggable={false} />}
+        {peca('apaga', 'figure-apaga')}
       </>
+    ) : src ? (
+      <img src={src} alt={nome} draggable={false} />
     ) : (
       <Silhouette variant={order} />
     );
 
   // reflexo na água: a morta continua inteira ali, a água ainda lembra dela
-  const reflex =
-    cutout && src ? (
-      <div className="figure-reflex" aria-hidden>
-        <img src={src} alt="" draggable={false} />
-        {brilho}
-      </div>
-    ) : null;
+  const reflex = filha.recorte ? <img className="figure-reflex" src={assado(filha.id, 'reflexo')} alt="" aria-hidden draggable={false} /> : null;
 
   const cls = [
     'figure',
@@ -270,16 +285,48 @@ function Figure({
       style={style}
       href={href}
       tabIndex={shown ? 0 : -1}
-      onMouseEnter={() => onHover(true)}
-      onMouseLeave={() => onHover(false)}
-      onFocus={() => onHover(true)}
-      onBlur={() => onHover(false)}
+      onMouseEnter={() => onHover(order)}
+      onMouseLeave={() => onHover(null)}
+      onFocus={() => onHover(order)}
+      onBlur={() => onHover(null)}
     >
       {inner}
     </a>
   ) : (
-    <div className={cls} style={style} onMouseEnter={() => onHover(true)} onMouseLeave={() => onHover(false)}>
+    <div className={cls} style={style} onMouseEnter={() => onHover(order)} onMouseLeave={() => onHover(null)}>
       {inner}
+    </div>
+  );
+});
+
+/**
+ * Ensaio: a cena das Filhas desenhada quase invisível por cima da tela de entrada. A placa monta os programas
+ * de luz, água, pétalas, figura e mergulho ali, e não no meio da rolagem, quando cada um aparece pela primeira vez.
+ */
+export function Ensaio() {
+  const f = antagonistas.filhas.find((x) => x.recorte && !x.revelado);
+  return (
+    <div className="ensaio" aria-hidden>
+      <Petalas on camada="back" />
+      <div className="filhas-mundo">
+        <div className="portrait-frame">
+          <div className="portrait-light" />
+          <div className="portrait-water">
+            <i />
+          </div>
+          {f && (
+            <div className="figure row-front is-cutout kind-unknown is-shown is-current" style={{ left: '50%' }}>
+              <img className="figure-reflex" src={assado(f.id, 'reflexo')} alt="" />
+              <div className="figure-body">
+                <img className="is-folgada" src={assado(f.id)} alt="" />
+                <img className="is-folgada figure-apaga" src={assado(f.id, 'apaga')} alt="" />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      <Mergulho />
+      <Petalas on camada="front" />
     </div>
   );
 }
@@ -346,24 +393,17 @@ function Mergulho() {
   );
 }
 
-/** ondulação do reflexo (turbulência parada; quem se mexe é a luz da água) */
-function AguaFiltro() {
-  return (
-    <svg className="agua-defs" width="0" height="0" aria-hidden>
-      <filter id="filhas-agua" x="-5%" y="0" width="110%" height="100%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.07" numOctaves="2" seed="4" result="ruido" />
-        <feDisplacementMap in="SourceGraphic" in2="ruido" scale="16" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </svg>
-  );
-}
-
 function Staff({ filhas, active }: { filhas: Filha[]; active: number }) {
   const W = 1000;
   const gap = 14;
   const top = 30;
   return (
     <svg className="staff" viewBox={`0 0 ${W} 120`} preserveAspectRatio="none" aria-hidden>
+      <radialGradient id="nota-halo">
+        <stop offset="0.3" stopColor="#ece7dc" stopOpacity="0.5" />
+        <stop offset="0.6" stopColor="#ece7dc" stopOpacity="0.16" />
+        <stop offset="1" stopColor="#ece7dc" stopOpacity="0" />
+      </radialGradient>
       {[0, 1, 2, 3, 4].map((l) => (
         <line key={l} x1="0" x2={W} y1={top + l * gap} y2={top + l * gap} />
       ))}
@@ -380,6 +420,7 @@ function Staff({ filhas, active }: { filhas: Filha[]; active: number }) {
         return (
           <g key={f.id} className={cls} transform={`translate(${x} ${y})`}>
             {y > top + 4 * gap && <line className="ledger" x1="-14" x2="14" y1="0" y2="0" />}
+            <ellipse className="halo" rx="23" ry="20" />
             <ellipse rx="9" ry="6.2" transform="rotate(-20)" />
             {f.morto && <line className="strike" x1="-13" y1="9" x2="13" y2="-9" />}
             <text y={top + 4 * gap + 44 - y} textAnchor="middle">

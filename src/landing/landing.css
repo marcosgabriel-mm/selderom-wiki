@@ -342,10 +342,10 @@ canvas.webgl,
 }
 /* textos somem antes: a câmera olha para a água */
 .filhas-mundo > .filhas-head,
-.filhas-mundo > .filha-caption,
-.filhas-mundo > .portrait-note,
+.filhas-mundo > .filha-caption.is-on,
+.filhas-mundo > .portrait-note.is-on,
 .filhas-mundo > .staff {
-  filter: opacity(var(--textos, 1));
+  opacity: var(--textos, 1);
 }
 .mergulho {
   position: absolute;
@@ -441,22 +441,28 @@ canvas.webgl,
   margin: 0.4rem 0 0;
 }
 .filhas-head {
+  /* o título mora no tamanho e no lugar da legenda; na introdução ele só é ampliado (animar font-size refazia o layout a cada quadro) */
+  --h2: clamp(1.6rem, 2.6vw, 2.4rem);
+  --vezes: 2;
+  --sobra: calc(var(--h2) * 0.98 * (var(--vezes) - 1));
   position: absolute;
   left: 0;
   right: 0;
-  top: 50%;
+  top: 9vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: 0 8vw;
-  transform: translateY(-50%);
-  transition: top 1.2s var(--ease-out), transform 1.2s var(--ease-out);
+  transition: transform 1.2s var(--ease-out);
   pointer-events: none;
   z-index: 4;
 }
 .filhas-head h2 {
-  transition: font-size 1.2s var(--ease-out);
+  font-size: var(--h2);
+  white-space: nowrap;
+  transform-origin: 50% 0;
+  transition: transform 1.2s var(--ease-out);
 }
 .filhas-sub {
   max-width: 520px;
@@ -466,18 +472,19 @@ canvas.webgl,
   font-style: italic;
   font-size: 1.3rem;
   line-height: 1.35;
+  opacity: 0;
+  transform: translateY(var(--sobra));
   transition: opacity 0.8s var(--ease-out);
 }
-/* depois da introdução o título sobe e vira legenda do retrato */
-.filhas-head:not(.is-intro) {
-  top: 9vh;
-  transform: translateY(0);
+/* introdução: no meio da tela e grande; depois sobe e vira legenda do retrato */
+.filhas-head.is-intro {
+  transform: translateY(calc(41vh - 50% - var(--sobra) / 2));
 }
-.filhas-head:not(.is-intro) h2 {
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+.filhas-head.is-intro h2 {
+  transform: scale(var(--vezes));
 }
-.filhas-head:not(.is-intro) .filhas-sub {
-  opacity: 0;
+.filhas-head.is-intro .filhas-sub {
+  opacity: 1;
 }
 
 .portrait-frame {
@@ -516,22 +523,21 @@ canvas.webgl,
   overflow: hidden;
   pointer-events: none;
 }
-/* linhas de luz na água, descendo devagar */
-.portrait-water::after {
-  content: '';
+/* linhas de luz na água, descendo devagar; a máscara fica no filho parado dentro da camada, desenhada uma vez */
+.portrait-water i {
   position: absolute;
   inset: -18px 0 0;
+  animation: ondular 7s linear infinite;
+}
+.portrait-water i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: repeating-linear-gradient(180deg, transparent 0 8px, rgba(236, 231, 220, 0.045) 8px 9px);
   mask-image: radial-gradient(ellipse 50% 70% at 50% 0%, #000 20%, transparent 75%);
-  animation: ondular 7s linear infinite;
 }
 @keyframes ondular {
   to { transform: translateY(18px); }
-}
-.agua-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
 }
 
 .figure {
@@ -541,12 +547,12 @@ canvas.webgl,
   aspect-ratio: 3 / 4;
   transform: translate(-50%, 24px);
   opacity: 0;
-  filter: blur(10px) brightness(0.2);
+  /* sem filter na chegada nem na troca de foco: quem escurece é a .figure-apaga, por cima, só com opacity */
   transition:
     opacity 1.1s var(--ease-out) var(--d, 0s),
     transform 1.1s var(--ease-out) var(--d, 0s),
-    filter 1.4s var(--ease-out) var(--d, 0s),
     left 1.2s var(--ease-out);
+  will-change: transform, opacity;
   text-decoration: none;
   color: var(--bone);
   display: block;
@@ -564,17 +570,12 @@ canvas.webgl,
 .figure.is-shown {
   opacity: 1;
   transform: translate(-50%, 0);
-  filter: brightness(0.62) saturate(0.7);
-}
-.figure.row-back.is-shown {
-  filter: brightness(0.45) saturate(0.6);
 }
 .figure.is-current,
 .figure.is-shown:hover,
 .figure.is-shown:focus-visible,
 .figure.row-back.is-current,
 .figure.row-back.is-shown:hover {
-  filter: none;
   z-index: 3;
 }
 .figure.is-current {
@@ -607,26 +608,52 @@ canvas.webgl,
   object-fit: contain;
   object-position: bottom center;
 }
-/* desconhecida: tinta pura com luz fria por trás (o contorno é do site, não da imagem) */
-.figure.is-cutout.kind-unknown .figure-body img {
-  filter: brightness(0) drop-shadow(0 0 1px rgba(236, 231, 220, 0.5)) drop-shadow(0 -3px 14px rgba(236, 231, 220, 0.12));
+/* peças assadas (scripts/lib/assar.ts) têm 5% de folga em volta, para o brilho do contorno */
+.figure-body img.is-folgada {
+  position: absolute;
+  left: -5%;
+  top: -5%;
+  width: 110%;
+  height: 110%;
+  max-width: none;
 }
-.figure.is-cutout.kind-unknown.is-current .figure-body img,
-.figure.is-cutout.kind-unknown.is-shown:hover .figure-body img {
+/* tinta por cima: de saída quase preta, clareia quando a filha chega e fecha de novo quando sai do foco */
+.figure-body .figure-apaga {
+  opacity: 0.8;
+  transition: opacity 1.4s var(--ease-out) var(--d, 0s);
+  will-change: opacity;
+  pointer-events: none;
+}
+.figure.is-shown .figure-apaga {
+  opacity: 0.38;
+}
+.figure.row-back.is-shown .figure-apaga {
+  opacity: 0.55;
+}
+.figure.is-current .figure-apaga,
+.figure.row-back.is-current .figure-apaga,
+.figure.is-shown:is(:hover, :focus-visible) .figure-apaga {
+  opacity: 0;
+}
+/* desconhecida: tinta pura com luz fria por trás (o contorno é do site, não da imagem); em foco ele pisca em ciano */
+.figure.is-cutout.kind-unknown .figure-body img {
+  filter: none;
+}
+.figure-body .figure-foco {
+  opacity: 0;
+}
+.figure.is-current .figure-foco,
+.figure.is-shown:hover .figure-foco {
   animation: contorno 1.1s steps(2) infinite;
 }
 @keyframes contorno {
-  50% {
-    filter: brightness(0) drop-shadow(0 0 1px rgba(55, 248, 251, 0.55)) drop-shadow(0 -3px 14px rgba(55, 248, 251, 0.12));
-  }
+  50% { opacity: 1; }
 }
 /* olhos da Resonance: abrem, pulsam e piscam juntos */
 .figure-body .figure-brilho {
   position: absolute;
   inset: 0;
-  mix-blend-mode: screen;
   opacity: 0;
-  filter: drop-shadow(0 0 5px rgba(163, 36, 44, 0.9));
   pointer-events: none;
 }
 .figure.is-shown .figure-brilho {
@@ -643,39 +670,23 @@ canvas.webgl,
   89%, 91% { opacity: 0; }
   94% { opacity: 0.9; }
 }
-/* reflexo: a figura de cabeça para baixo na água, ondulada e apagando */
+/* reflexo: a metade de baixo da figura, já ondulada e apagando na imagem; aqui ela só vira de cabeça para baixo */
 .figure-reflex {
   position: absolute;
   left: 0;
-  right: 0;
   top: 100%;
-  height: 100%;
+  width: 100%;
+  height: 50%;
   transform: scaleY(-1);
   /* no mergulho as Filhas de cabeça para baixo ficam mais nítidas (vistas de dentro d'água) */
   opacity: calc(0.5 + var(--reflexo, 0) * 0.4);
-  mask-image: linear-gradient(to top, #000, rgba(0, 0, 0, 0.4) 22%, transparent 50%);
-  filter: url(#filhas-agua) blur(0.6px);
   pointer-events: none;
 }
-.figure-reflex img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: bottom center;
-}
-.figure.kind-unknown .figure-reflex img {
-  filter: brightness(0) drop-shadow(0 0 1px rgba(236, 231, 220, 0.4));
+.figure.kind-known:not(.is-current) .figure-reflex {
+  opacity: calc(0.36 + var(--reflexo, 0) * 0.4);
 }
 .figure.kind-dead .figure-reflex {
   opacity: calc(0.22 + var(--reflexo, 0) * 0.3);
-  filter: url(#filhas-agua) grayscale(1) blur(0.8px);
-}
-/* no reflexo o brilho fica parado: animar ali refaria a ondulação (filtro SVG) a cada quadro */
-.figure.is-shown .figure-reflex .figure-brilho {
-  animation: none;
-  opacity: 0.65;
 }
 /* lugar ainda vazio no retrato: só o contorno tracejado */
 .figure.is-vazio .sil-fill {
@@ -697,17 +708,40 @@ canvas.webgl,
   bottom: 0;
 }
 
+/* quase invisível, mas desenhado: com opacity 0 ou atrás de algo opaco, a placa pularia o ensaio */
+.ensaio {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  opacity: 0.012;
+  pointer-events: none;
+  --linha: 65vh;
+}
+/* a figura em foco aceita o mouse: aqui ela cobriria o botão de entrar */
+.ensaio * {
+  pointer-events: none !important;
+}
+.ensaio .portrait-light,
+.ensaio .portrait-water {
+  opacity: 1;
+}
+.ensaio .mergulho {
+  --desce: 0.5;
+  --fundo: 0.5;
+  --pc: var(--ink);
+}
+
 /* pétalas cor de sangue */
 .petalas {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0;
-  transition: opacity 2.4s var(--ease-out);
 }
-.petalas.is-on {
-  opacity: 1;
+/* cada pétala aparece sozinha: apagar o grupo inteiro compõe duas telas cheias a mais */
+.petalas:not(.is-on) .petala i {
+  opacity: 0;
 }
 .petalas.is-back {
   z-index: 1;
@@ -731,6 +765,7 @@ canvas.webgl,
   border-radius: 0 100% 0 100%;
   background: linear-gradient(140deg, color-mix(in srgb, var(--blood) 75%, var(--bone)), var(--blood) 45%, color-mix(in srgb, var(--blood) 45%, var(--ink)));
   opacity: 0.85;
+  transition: opacity 2.4s var(--ease-out);
   animation: virar var(--flip) ease-in-out infinite alternate;
 }
 /* as da frente são desfocadas uma por uma, no desenho: borrar a camada inteira custava metade do quadro */
@@ -806,8 +841,8 @@ canvas.webgl,
   6% { opacity: 0.85; }
   100% { opacity: 0; }
 }
-.filhas.is-complete .figure.is-shown {
-  filter: brightness(0.82) saturate(0.6) sepia(0.15);
+.filhas.is-complete .figure.is-shown .figure-apaga {
+  opacity: 0.18;
 }
 
 .filha-caption {
@@ -896,25 +931,35 @@ canvas.webgl,
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-.staff .note ellipse {
+.staff .note ellipse:not(.halo) {
   fill: none;
   stroke: rgba(236, 231, 220, 0.3);
   stroke-width: 1.6;
   vector-effect: non-scaling-stroke;
-  transition: fill 0.6s, stroke 0.6s, filter 0.6s;
+  transition: fill 0.6s, stroke 0.6s;
 }
-.staff .note.is-played ellipse {
+.staff .note.is-played ellipse:not(.halo) {
   stroke: rgba(236, 231, 220, 0.7);
 }
-.staff .note.is-played.is-known ellipse {
+.staff .note.is-played.is-known ellipse:not(.halo) {
   fill: rgba(236, 231, 220, 0.6);
 }
-.staff .note.is-active ellipse {
+.staff .note.is-active ellipse:not(.halo) {
   stroke: var(--bone);
   fill: var(--bone);
-  filter: drop-shadow(0 0 6px rgba(236, 231, 220, 0.8));
 }
-.staff .note.is-played.is-dead ellipse {
+/* brilho da nota que soa: degradê, e não filter (a sombra animada custava 30 ms por quadro na primeira filha) */
+.staff .note .halo,
+.staff .note.is-played .halo {
+  fill: url(#nota-halo);
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.staff .note.is-active .halo {
+  opacity: 1;
+}
+.staff .note.is-played.is-dead ellipse:not(.halo) {
   fill: var(--blood);
   stroke: var(--blood);
 }
@@ -1030,53 +1075,47 @@ canvas.webgl,
   background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), transparent 70%);
   z-index: -1;
 }
-.arch.has-cutout img {
+/* A peça é a camada que se move. A imagem vem "assada" (src/lib/assado.ts): sombra, sépia, desbotado e
+   esfumado já estão desenhados nela. Nada de filter aqui: a placa refaz a conta na chegada de cada retrato. */
+.arch.has-cutout .peca {
   position: absolute;
   left: 50%;
   bottom: 0;
   width: calc(118% * var(--escala, 1));
   height: calc(116% * var(--escala, 1));
-  object-fit: contain;
-  object-position: bottom center;
   transform: translate(calc(-50% + var(--mx, 0) * 16px), calc(var(--my, 0) * -10px)) scale(calc(1.02 - var(--local, 0) * 0.04));
-  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.45));
   transition: transform 0.25s linear;
-  /* camada própria: o filtro é desenhado uma vez e o parallax só move a textura */
   will-change: transform;
 }
-
-/* recorte cortado na borda da imagem: some aos poucos em vez de terminar numa linha reta */
-.arch.is-esfumado img:not(.camada) {
-  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 86%, transparent), linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-composite: intersect;
+.arch.has-cutout img {
+  display: block;
+  object-fit: contain;
+  object-position: bottom center;
+  transform: none;
 }
-.arch img.camada.is-esfumado {
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent), linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-  mask-composite: intersect;
+.arch.has-cutout img.assado {
+  position: absolute;
+  max-width: none;
+  object-fit: fill;
+  filter: none;
+  opacity: 1;
 }
 /* camadas de parallax (ex.: as flechas do Mike): andam mais que a figura e viajam com o scroll */
-.arch.has-cutout img.camada {
+.arch.has-cutout .peca.is-camada {
   bottom: auto;
   height: auto;
-  object-fit: fill;
+  pointer-events: none;
   transform:
     translate(calc(var(--mx, 0) * 16px * var(--prof, 1)), calc(var(--my, 0) * -10px * var(--prof, 1)))
     translate(calc((var(--local, 0.5) - 0.5) * var(--vx, 0)), calc((var(--local, 0.5) - 0.5) * var(--vy, 0)))
     rotate(var(--giro, 0deg));
-  filter: blur(var(--desfoque, 0)) drop-shadow(0 24px 30px rgba(0, 0, 0, 0.5));
-  pointer-events: none;
-  will-change: transform;
 }
-/* lembrança: a camada da frente desbota junto com a figura, mas guarda um pouco da cor */
-.status-ausente .arch.has-cutout img.camada {
-  filter: blur(var(--desfoque, 0)) saturate(0.55) brightness(0.9);
-  opacity: 0.85;
-}
-.status-morto .arch.has-cutout img.camada {
-  filter: blur(var(--desfoque, 0)) sepia(0.6) saturate(0.7) brightness(0.85);
+.arch.has-cutout .peca.is-camada img {
+  position: static;
+  height: auto;
 }
 @media (prefers-reduced-motion: reduce) {
-  .arch.has-cutout img.camada {
+  .arch.has-cutout .peca.is-camada {
     transform: rotate(var(--giro, 0deg));
   }
 }
@@ -1756,6 +1795,9 @@ canvas.webgl,
   .filhas-stage {
     --linha: 55vh;
   }
+  .filhas-head {
+    --vezes: 1.45;
+  }
   .portrait-frame {
     top: 19vh;
     width: 100vw;
@@ -1906,7 +1948,7 @@ canvas.webgl,
     transition-duration: 0.01s;
   }
   .petalas,
-  .portrait-water::after,
+  .portrait-water i,
   .mergulho-bolhas {
     display: none;
   }

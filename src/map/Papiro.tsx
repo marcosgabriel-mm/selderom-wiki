@@ -38,14 +38,31 @@ const NAVIOS: [number, number, number][] = [[560, 900, 0.3], [980, 1000, 3.2], [
 const BANDOS: [number, number, number, number][] = [[1.2, -2.2, 1.5, 1.7], [-4.6, 2.2, 1.4, 1.5], [3.4, 1.4, 1.7, 2.1]];
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/**
+ * Espera a rolagem parar para o trabalho que prende a placa. Quem não para nunca só paga a conta a `telas` daqui.
+ * O limite é a distância, não o tempo: um prazo de 2,5 s vencia em cima do último jogador e parava a página 0,4 s.
+ */
+async function pausa(el: Element, telas: number, segue: () => boolean) {
+  const longe = () => {
+    const r = el.getBoundingClientRect();
+    return r.top > innerHeight * telas || r.bottom < -innerHeight * telas;
+  };
+  while (segue() && longe() && !(await sossego(300)));
+}
+
 /** O mapa-múndi da landing: o mesmo papiro e a mesma maquete de /mapa, conduzidos pelo scroll. */
 export default function Papiro({ arte, passo, pinos, tela, ativo }: Props) {
   const [planta, setPlanta] = useState<PlantaViva | null>(null);
   const [visivel, setVisivel] = useState(false);
+  const tecido = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     let vivo = true;
     carregarPlanta('selderom', arte)
-      .then((p) => vivo && setPlanta(p))
+      // com a planta na mão a folha já compila o pincel e começa a ser pintada: três telas antes ainda dá tempo
+      .then(async (p) => {
+        if (tecido.current) await pausa(tecido.current, 3, () => vivo);
+        if (vivo) setPlanta(p);
+      })
       .catch(() => undefined); // sem o mapa, a seção segue só com a rede
     return () => {
       vivo = false;
@@ -53,6 +70,7 @@ export default function Papiro({ arte, passo, pinos, tela, ativo }: Props) {
   }, [arte]);
   return (
     <Canvas
+      ref={tecido}
       className="mundo-papiro"
       // sem isto o canvas só se mede quando a rolagem para por 50 ms: rolando sem parar, ele nascia na chegada
       resize={{ scroll: false, debounce: 0 }}
@@ -85,10 +103,8 @@ function Mesa({ planta, passo, pinos, tela, ativo, aoAprontar }: { planta: Plant
   naTela.current = ativo;
   useEffect(() => {
     let vivo = true;
-    // aproveita as pausas da rolagem para compilar; quem não para nunca espera até 2,5 s ao todo
-    const prazo = performance.now() + 2500;
     const calma = async () => {
-      if (!naTela.current) await sossego(Math.max(0, prazo - performance.now()));
+      if (!naTela.current) await pausa(gl.domElement, 2, () => vivo && !naTela.current);
       return !vivo ? 'nenhum' : naTela.current ? 'todos' : 'proximo';
     };
     void Promise.all([assado.pronto, compilar(gl, scene, camera, acervo, calma)]).then(() => {

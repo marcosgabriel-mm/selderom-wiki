@@ -11,11 +11,12 @@ import { antagonistas, personagens } from './data';
 import { Cursor } from './Cursor';
 import './landing.css';
 import { temLugar, vigiarLugar, voltarAoLugar } from './lugar';
+import { assado } from '../lib/assado';
 import { loadIndex, mediaFor, preloadImage } from './media';
 import { Scene } from './scene/Scene';
 import { sampleText, type TextSample } from './scene/sampleText';
 import { Chronicle } from './sections/Chronicle';
-import { Daughters } from './sections/Daughters';
+import { Daughters, Ensaio } from './sections/Daughters';
 import { Finale } from './sections/Finale';
 import { Loader } from './sections/Loader';
 import { Players } from './sections/Players';
@@ -84,8 +85,8 @@ export default function Landing() {
       );
       await Promise.all(
         [
-          ...personagens.map((p) => p.recorte),
-          ...antagonistas.filhas.flatMap((f) => [f.recorte, f.brilho]),
+          ...personagens.map((p) => p.recorte && assado(p.id)),
+          ...antagonistas.filhas.flatMap((f) => [f.recorte && (f.revelado ? f.recorte : assado(f.id)), f.brilho]),
         ]
           .filter((src): src is string => Boolean(src))
           .map((src) => preloadImage(src)),
@@ -239,6 +240,7 @@ export default function Landing() {
       <Cursor />
 
       <Loader phase={phase} progress={loaded} onEnter={enter} />
+      {phase !== 'entered' && <Ensaio />}
       {voltando && <div className="chegada" aria-hidden />}
 
       <header className="topbar">
