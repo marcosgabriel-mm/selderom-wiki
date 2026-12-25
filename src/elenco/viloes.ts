@@ -36,6 +36,8 @@ export interface FichaVilao {
   tituloFicou?: string;
   ficou: { id?: string; nome: string; sessao: number; texto: string }[];
   eco?: { frase: string; de: string };
+  /** a segunda imagem de cada nome, em pé no papel que fecha a página */
+  fecho?: { src: string; alt: string }[];
 }
 
 export const viloes = new Map((viloesJson.viloes as unknown as FichaVilao[]).map((v) => [v.id, v]));

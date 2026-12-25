@@ -733,6 +733,9 @@
 .vl-ficou .tr-rosto {
   display: inline-flex;
 }
+.vl-eco blockquote {
+  margin: 0;
+}
 .vl-eco {
   margin: 0;
   padding: 19vh 6vw 21vh;
@@ -752,6 +755,46 @@
   font-family: var(--font-display);
   font-size: 1.2rem;
   color: var(--ash);
+}
+
+/* a página fecha como abriu, em papel: a segunda imagem de cada nome, de pé, com a frase no meio */
+.vl-eco.tem-fecho {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 104vh;
+  min-height: 660px;
+  margin-top: 6vh;
+  padding: 9vw 0 0;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    linear-gradient(transparent 78%, rgba(5, 5, 6, 0.34)),
+    radial-gradient(ellipse 70% 90% at 50% 46%, #bdb7aa, var(--papel) 52%, #827e76);
+  clip-path: polygon(0 7vw, 100% 0, 100% 100%, 0 100%);
+}
+.tem-fecho blockquote {
+  max-width: 34vw;
+  margin-bottom: 12vh;
+}
+.tem-fecho cite {
+  color: #3f3c37;
+}
+.tem-fecho img {
+  position: absolute;
+  bottom: 2.4vh;
+  left: 50%;
+  width: auto;
+  height: calc(100% - 7vw - 4vh);
+  translate: -50% 0;
+}
+.tem-fecho.de-2 img {
+  left: 17.5vw;
+  height: calc(100% - 7vw - 9vh);
+}
+.tem-fecho.de-2 img:last-child {
+  left: 82vw;
 }
 
 /* janela baixa: o texto desce e a pauta sobe, para um não passar sobre o outro */
@@ -908,6 +951,39 @@
   }
   .vl-eco {
     padding: 13vh 6vw 14vh;
+  }
+  .vl-eco.tem-fecho {
+    align-items: start;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 100 / 168;
+    padding: 24vw 7vw 0;
+  }
+  .tem-fecho blockquote {
+    max-width: none;
+    margin: 0;
+  }
+  .tem-fecho.de-1 {
+    aspect-ratio: 100 / 160;
+  }
+  .tem-fecho img {
+    width: 98vw;
+    height: auto;
+  }
+  .tem-fecho.de-2 img {
+    left: 27vw;
+    width: 64vw;
+    height: auto;
+  }
+  .tem-fecho.de-2 img:last-child {
+    left: 73vw;
+  }
+}
+/* tablet: a frase cabe em uma linha, e a folha encurta para as duas não ficarem longe dela */
+@media (min-width: 600px) and (max-width: 900px) {
+  .vl-eco.tem-fecho.de-2 {
+    aspect-ratio: 100 / 146;
+    padding-top: 18vw;
   }
 }
 @media (prefers-reduced-motion: reduce) {
