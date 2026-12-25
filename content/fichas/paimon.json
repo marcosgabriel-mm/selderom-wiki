@@ -115,5 +115,10 @@
       "sessao": 57,
       "texto": "O rei o interrogou sobre a travessia e já sabia da perseguidora."
     }
-  ]
+  ],
+  "pose": {
+    "src": "/recortes/paimon/pose.webp",
+    "altura": 116,
+    "eixo": 47
+  }
 }
