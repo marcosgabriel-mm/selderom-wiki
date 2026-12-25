@@ -1,5 +1,5 @@
 import { PerformanceMonitor } from '@react-three/drei';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { Canvas } from '@react-three/fiber';
 import { Suspense, useEffect, useMemo, useState } from 'react';
 import { live } from '../store';
 import { Dust } from './Dust';
@@ -7,15 +7,7 @@ import { HeroParticles } from './HeroParticles';
 import { PlayerFx } from './fx/PlayerFx';
 import type { TextSample } from './sampleText';
 import { Trail } from './Trail';
-
-function TrailDriver({ trail }: { trail: Trail }) {
-  const { gl, size } = useThree();
-  useFrame((_, dt) => {
-    trail.pointer(live.mouse.px / size.width, 1 - live.mouse.py / size.height);
-    trail.update(gl, size.width / size.height, Math.min(dt, 0.05));
-  }, -1);
-  return null;
-}
+import { TrailDriver } from './TrailDriver';
 
 /** densidades de pixel possíveis, da mais nítida à mais leve; a qualidade adaptativa desce por elas */
 const DPRS = [1.75, 1.5, 1.25, 1, 0.75];

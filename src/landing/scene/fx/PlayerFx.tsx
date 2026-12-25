@@ -1,39 +1,14 @@
 import { Hud, PerspectiveCamera } from '@react-three/drei';
 import { useFrame, useThree } from '@react-three/fiber';
 import type { Object3D, Scene } from 'three';
-import { useEffect, useRef, useState, type ComponentType } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { sound } from '../../../lib/audio';
 import { espera, sossego } from '../../../lib/sossego';
-import { personagens, type FxId } from '../../data';
+import { personagens } from '../../data';
 import { live } from '../../store';
 import type { Trail } from '../Trail';
-import { Arrows } from './Arrows';
-import { HUD_FOV, HUD_Z, fxWeight, type FxProps } from './common';
-import { DemonFlame } from './DemonFlame';
-import { Embers } from './Embers';
-import { Gears } from './Gears';
-import { Gold } from './Gold';
-import { HellSmoke } from './HellSmoke';
-import { Shadows } from './Shadows';
-import { Spectral } from './Spectral';
-import { Spirits } from './Spirits';
-import { Water } from './Water';
-import { Wind } from './Wind';
-
-/** Registro de efeitos. Os que faltam caem no fallback (nada) até serem feitos. */
-const registry: Partial<Record<FxId, ComponentType<FxProps>>> = {
-  arrows: Arrows,
-  water: Water,
-  shadows: Shadows,
-  embers: Embers,
-  spectral: Spectral,
-  spirits: Spirits,
-  wind: Wind,
-  gold: Gold,
-  hellsmoke: HellSmoke,
-  demonflame: DemonFlame,
-  gears: Gears,
-};
+import { HUD_FOV, HUD_Z, fxWeight } from './common';
+import { registry } from './registro';
 
 /** Envelope de entrada/saída dentro da seção de um personagem (0..1). */
 function envelope(p: number) {
