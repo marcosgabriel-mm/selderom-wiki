@@ -12,6 +12,17 @@ const MARGEM_Z = 0.6;
 export const FAIXA = 4.2;
 export const FUNDO = 2.4;
 
+export interface Ferrovia {
+  /** um ponto a cada 3 px da arte, mais ou menos */
+  pts: [number, number][];
+  /** anel: o último ponto liga no primeiro */
+  fechada: boolean;
+  /** índices em `pts` onde há estação */
+  paradas: number[];
+  /** x, y, raio do trecho destruído; por linha cortada não passa trem */
+  corte?: [number, number, number];
+}
+
 export interface PlantaJson {
   w: number;
   h: number;
@@ -22,6 +33,8 @@ export interface PlantaJson {
   paredes: { alt: number; pts: [number, number][] }[];
   ruas: { l: number; pts: [number, number][] }[];
   trilhos: [number, number][] | null;
+  /** só no mundo: a linha do trem */
+  ferrovias?: Ferrovia[];
   /** só no mundo, onde a estrada cruza um rio: centro x, y, graus, vão */
   pontes?: [number, number, number, number][];
   /** só no mundo: x, y, tipo (0 vilarejo, 1 moinho, 2 farol, 3 vigia, 4 ruína, 5 cais), graus */

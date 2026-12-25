@@ -8,7 +8,7 @@
  *   selderom-chao.webp    máscaras: R água, G estrada, B lavoura (o valor é a faixa do plantio)
  *   selderom-relevo.webp  altura em 16 bits (R alto, G baixo), metade da resolução
  *   selderom.json         plantas [x, y, raio, tipo] (0 copa, 1 pinheiro, 2 morta, 3 arbusto, 4 pedra), casas soltas, estradas (ruas),
- *                         pontes [x, y, graus, vão] e lugares [x, y, tipo, graus] (0 vilarejo, 1 moinho, 2 farol, 3 vigia, 4 ruína, 5 cais)
+ *                         ferrovias { pts, fechada, paradas, corte }, pontes [x, y, graus, vão] e lugares [x, y, tipo, graus] (0 vilarejo, 1 moinho, 2 farol, 3 vigia, 4 ruína, 5 cais)
  * As coordenadas são em pixels da arte reduzida a 1600×1200.
  */
 import fs from 'node:fs/promises';
@@ -69,6 +69,19 @@ const ESTRADAS = [
   ['lys', 'iridil'], ['lys', 'volks'], ['iridil', 'arindor'], ['arindor', 'mirlana'], ['mirlana', 'krondur'], ['volks', 'winterfall'], ['winterfall', 'udarlon'], ['winterfall', 'vikinimar'], ['udarlon', 'grogomohoh'],
   ['yevh', 'winterfall'], ['yevh', 'keluna'], ['keluna', 'york'], ['york', 'arisiumar'], ['keluna', 'mirlana'], ['turvand', 'venetia'], ['venetia', 'ajula'], ['ajula', 'arindor'], ['lorvendur', 'valthenar'], ['valthenar', 'straglon'], ['straglon', 'turvand'],
   ['phaeris', 'kaelidus'], ['kaelidus', 'mayula'],
+];
+/**
+ * A ferrovia de Sorvine. O traçado é cenário; o que vem da campanha é que há trem de Mirlana para Arindor (S057)
+ * e que a linha de Krondur foi destruída (S033, S064). Consertaram? Ver docs/MAPA.md.
+ * `por`: por onde a linha passa. `paradas`: índices de `por`. `corte`: [x, y, raio] do trecho que falta.
+ */
+const FERROVIAS = [
+  {
+    fechada: true,
+    por: [[878, 730], [899, 718], [904, 697], [900, 674], [907, 653], [927, 643], [955, 645], [979, 628], [989, 602], [981, 573], [955, 555], [918, 549], [880, 554], [854, 574], [845, 600], [826, 621], [790, 628], [754, 632], [736, 650], [734, 678], [742, 704], [768, 718], [805, 720], [842, 726]],
+    paradas: [0, 6, 8, 19],
+  },
+  { fechada: false, por: [[884, 734], [891, 746], [893, 760], [891, 773], [887, 784]], paradas: [4], corte: [892, 762, 8] },
 ];
 
 const { data } = await sharp(ARTE).resize(W, H).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -325,6 +338,31 @@ for (const [de, ate] of ESTRADAS) {
   ruas.push({ l: 2, pts: pts.filter((_, i) => i % 3 === 0 || i === pts.length - 1).map(([x, y]) => [Math.round(x), Math.round(y)]) });
 }
 
+// ------------------------------------------------ ferrovias: curva macia (Catmull-Rom) com um ponto a cada 3 px
+const trilho = new Uint8Array(N); // o leito e uma folga de cada lado
+const ferrovias = FERROVIAS.map(({ fechada, por, paradas, corte }) => {
+  const n = por.length;
+  const em = (k) => (fechada ? por[(k + n) % n] : por[Math.min(n - 1, Math.max(0, k))]);
+  const fino = [];
+  for (let k = 0; k < (fechada ? n : n - 1); k++) {
+    const [a, b, c, d] = [em(k - 1), em(k), em(k + 1), em(k + 2)];
+    for (let t = 0; t < 1; t += 0.02) fino.push([0, 1].map((e) => 0.5 * (2 * b[e] + (c[e] - a[e]) * t + (2 * a[e] - 5 * b[e] + 4 * c[e] - d[e]) * t * t + (3 * b[e] - a[e] - 3 * c[e] + d[e]) * t * t * t)));
+  }
+  fino.push(em(fechada ? 0 : n - 1));
+  const total = fino.reduce((s, q, i) => s + (i ? Math.hypot(q[0] - fino[i - 1][0], q[1] - fino[i - 1][1]) : 0), 0);
+  const passo = total / Math.round(total / 3);
+  const pts = [fino[0]];
+  for (let i = 1, falta = passo; i < fino.length; i++) {
+    const d = Math.hypot(fino[i][0] - fino[i - 1][0], fino[i][1] - fino[i - 1][1]);
+    falta -= d;
+    if (falta <= 1e-6) pts.push(fino[i]), (falta += passo);
+  }
+  if (fechada) pts.length = Math.round(total / 3); // o último é o primeiro
+  for (const [x, y] of pts) for (let b = -6; b <= 6; b++) for (let a = -6; a <= 6; a++) if (a * a + b * b <= 36) trilho[Math.round(y + b) * W + Math.round(x + a)] = 1;
+  const perto = ([x, y]) => pts.reduce((m, q, i) => (Math.hypot(q[0] - x, q[1] - y) < Math.hypot(pts[m][0] - x, pts[m][1] - y) ? i : m), 0);
+  return { pts: pts.map((q) => q.map((v) => Number(v.toFixed(1)))), fechada, paradas: paradas.map((i) => perto(por[i])), ...(corte && { corte }) };
+});
+
 // ------------------------------------------------ lavouras: retalhos em volta das cidades
 const lavoura = new Uint8Array(N);
 Object.values(CIDADES).forEach(([cx, cy, tem], n) => {
@@ -343,7 +381,7 @@ Object.values(CIDADES).forEach(([cx, cy, tem], n) => {
         cel.push([i, 90 + Math.floor(hash(k, n + 5) * 3) * 50 + (Math.round(u) % 3 === 0 ? 0 : 25)]);
       }
     }
-    if (cel.some(([i]) => i < 0 || i >= N || costa[i] < 0.97 || rio[i] > 0.2 || estrada[i] || lavoura[i] || altura[i] > 0.42)) continue;
+    if (cel.some(([i]) => i < 0 || i >= N || costa[i] < 0.97 || rio[i] > 0.2 || estrada[i] || trilho[i] || lavoura[i] || altura[i] > 0.42)) continue;
     for (const [i, t] of cel) lavoura[i] = t;
   }
 });
@@ -418,7 +456,9 @@ for (const [x, y, tipo, g] of lugares) {
 }
 const vazio = new Set();
 for (const [x, y] of lugares) arvores.forEach((a, i) => Math.hypot(a[0] - x, a[1] - y) < 14 && vazio.add(i));
-const plantas = arvores.filter((_, i) => !vazio.has(i));
+const livreDeTrilho = ([x, y]) => !trilho[Math.round(y) * W + Math.round(x)];
+const plantas = arvores.filter((a, i) => !vazio.has(i) && livreDeTrilho(a));
+const moradas = casas.filter(livreDeTrilho);
 
 /** distância euclidiana exata (Felzenszwalb) de cada pixel de água (m >= 0,5) até a terra mais próxima */
 function distancia(m, w, h) {
@@ -467,12 +507,12 @@ await Promise.all([
   sharp(meia, { raw: { width: W / 2, height: H / 2, channels: 1 } }).webp({ quality: 94 }).toFile('public/mapas/selderom-costa.webp'),
   sharp(chao, { raw: { width: W, height: H, channels: 3 } }).webp({ lossless: true }).toFile('public/mapas/selderom-chao.webp'),
   gravarRelevo(altura, W, H, 'public/mapas/selderom-relevo.webp'),
-  fs.writeFile('public/mapas/selderom.json', JSON.stringify({ w: W, h: H, casas, arvores: plantas, paredes: [], ruas, trilhos: null, pontes, lugares })),
+  fs.writeFile('public/mapas/selderom.json', JSON.stringify({ w: W, h: H, casas: moradas, arvores: plantas, paredes: [], ruas, trilhos: null, ferrovias, pontes, lugares })),
 ]);
 let topo = 0;
 let fundo = 0;
 for (const a of altura) (topo = Math.max(topo, a)), (fundo = Math.min(fundo, a));
-console.log(`selderom: ${plantas.length} plantas e pedras, ${casas.length} casas soltas, ${lugares.length} lugares, ${ruas.length} estradas, ${pontes.length} pontes, topo ${topo.toFixed(2)}, fundo ${fundo.toFixed(2)}`);
+console.log(`selderom: ${plantas.length} plantas e pedras, ${moradas.length} casas soltas, ${lugares.length} lugares, ${ruas.length} estradas, ${pontes.length} pontes, ${ferrovias.length} ferrovias, topo ${topo.toFixed(2)}, fundo ${fundo.toFixed(2)}`);
 if (debug) {
   const o = Buffer.alloc(N * 3);
   for (let i = 0; i < N; i++) {
@@ -486,5 +526,6 @@ if (debug) {
   }
   const CORES = [[255, 0, 0], [255, 0, 255], [255, 255, 255], [0, 255, 0], [160, 90, 255], [255, 120, 0]];
   for (const [x, y, t] of lugares) for (let b = -3; b <= 3; b++) for (let a = -3; a <= 3; a++) o.set(CORES[t], ((y + b) * W + x + a) * 3);
+  for (const f of ferrovias) for (const [x, y] of f.pts) for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) o.set([255, 60, 60], ((Math.round(y) + b) * W + Math.round(x) + a) * 3);
   await sharp(o, { raw: { width: W, height: H, channels: 3 } }).png().toFile(debug);
 }
