@@ -13,8 +13,8 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `public/data/`, `public/media/` | JSON e mídia gerados | Só pelo `npm run content` (ficam no gitignore) |
 | `content/*.json` | Dados editáveis à mão: personagens, antagonistas, mapa, progresso, linha do tempo, regras do sync | Humano ou agente |
 | `content/mapas/`, `public/mapas/` | Arte das cidades e plantas 3D geradas por `scripts/{cidade,relevo,cratera}.mjs` (versionadas) | Só pelos scripts |
-| `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), recortes (`recortar.mjs`, `filhas.mjs`, `cartas.mjs`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`, `dev/engasgo.mjs`) | Agente |
-| `src/lib/` | Código compartilhado: contrato de dados (`content-types.ts`), som (`audio.ts`), anti-spoiler (`spoiler.ts`), slug, cliente do vault | Agente |
+| `scripts/` | Pipeline (`sync-vault.ts`, `build-content.ts`, `lib/`), retratos prontos da landing (`lib/assar.ts`), recortes (`recortar.mjs`, `filhas.mjs` para as silhuetas, `nanquim.mjs` com a receita de cada arte em nanquim, `cartas.mjs`), geração paga de arte pela API (`gerar.mjs`, chave fora do repositório; só com o ok do usuário e com `--teto`) e ferramentas de dev (`dev/shot.mjs`, `dev/sheet.mjs`, `dev/engasgo.mjs`) | Agente |
+| `src/lib/` | Código compartilhado: contrato de dados (`content-types.ts`), som (`audio.ts`), anti-spoiler (`spoiler.ts`), medidas dos retratos prontos (`assado.ts`), slug, cliente do vault | Agente |
 | `src/landing/` | A landing: cenas WebGL em `scene/`, efeitos dos jogadores em `scene/fx/`, seções em `sections/` | Agente |
 | `src/wiki/` | O wiki (abas, árvore, notas, grafo, canvas, busca) | Agente |
 | `src/ai/` | Painel de IA com chave do visitante (provedores em `providers/`) | Agente |
@@ -36,7 +36,8 @@ npx tsc -p tsconfig.json --noEmit         # typecheck do app
 npx tsc -p tsconfig.node.json --noEmit    # typecheck dos scripts
 node scripts/dev/shot.mjs <url> /tmp/x --size 1440x900 --steps "wait:5500;enter;scrollpx:1500;wait:1200;shot"
 node scripts/relevo.mjs    # planta do mapa-múndi; cidades: node scripts/cidade.mjs <id>; cratera: node scripts/cratera.mjs
-node scripts/lugar.mjs <id>   # sala 3D de um lugar, a partir da arte do vault (ex.: igreja)
+node scripts/lugar.mjs <id>   # sala 3D de um lugar, a partir das quatro pinturas no vault (ex.: igreja)
+node scripts/gerar.mjs <pasta do pers-wik|local-wik> <bloco> --teto=<US$>   # GASTA crédito do usuário: pergunte antes
 node scripts/dev/shot.mjs <url> /tmp/x --gpu --vsync --steps "..."   # com a placa de vídeo (WebGL pesado, engasgos)
 node scripts/dev/engasgo.mjs rolagem <url> --rastro   # onde e por que a rolagem trava (skill otimizar)
 node scripts/dev/ficha.mjs <id>   # página de um personagem inteira, em folhas de desktop e celular
@@ -57,7 +58,7 @@ node scripts/dev/sheet.mjs /tmp/folha.jpg /tmp/x-01.png /tmp/x-02.png   # folha 
 - Estado de frame (scroll, mouse, progresso) vive em objetos mutáveis (`src/landing/store.ts` → `live`), nunca em `useState` atualizado por frame.
 - WebGL: um canvas fixo e transparente na landing (`scene/Scene.tsx`). Os efeitos dos jogadores ficam num `Hud` com câmera própria (`scene/fx/`). Shaders em GLSL inline, ruído em `scene/glsl.ts`.
 - Respeite `live.tier` (`high` ou `low`) e `prefers-reduced-motion`. Orçamento de referência: 70 mil partículas no hero (high) ou 26 mil (low). Nada de pós-processamento pesado.
-- Na rolagem, só `transform` e `opacity` mudam por quadro, e a variável vai no elemento que a usa, nunca na seção (recalcula o estilo de tudo dentro). Não anime `filter: blur()`, `clip-path` nem nada dentro de um filtro SVG: cada um já travou a passagem das Filhas para os jogadores. Trabalho que prende a placa (compilar, primeiro desenho) acontece na tela de entrada ou espera a rolagem parar (`src/lib/sossego.ts`).
+- Na rolagem, só `transform` e `opacity` mudam por quadro, e a variável vai no elemento que a usa, nunca na seção (recalcula o estilo de tudo dentro). Foto na landing não leva `filter` nem máscara de CSS, nem parada: a placa refaz tudo a cada quadro. Sombra, sépia, contorno e reflexo já vêm desenhados na imagem (`public/media/assado/`, feita por `npm run content`); trocou recorte, `status`, `revelado` ou `morto`, rode de novo. Não anime `filter: blur()`, `clip-path` nem nada dentro de um filtro SVG: cada um já travou a passagem das Filhas para os jogadores. Trabalho que prende a placa (compilar, primeiro desenho) acontece na tela de entrada (`Ensaio`, em `Daughters.tsx`) ou espera a rolagem parar (`src/lib/sossego.ts`).
 - CSS por área (`landing.css`, `wiki/wiki.css`, `ai/ai.css`) usando os tokens de `src/styles/global.css`. Não invente cor fora da paleta.
 - Links internos com `<Link>` do react-router: navegar sem recarregar mantém o som tocando.
 - Página fora da landing tem ícone e botão de voltar (`Voltar`, em `src/lib/rota.tsx`). A landing guarda onde a pessoa estava (`src/landing/lugar.ts`) e devolve ao mesmo ponto. Ao trocar a URL à mão, use `history.replaceState(history.state, ...)`: com `null`, o botão perde o caminho.

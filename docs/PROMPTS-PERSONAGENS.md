@@ -194,7 +194,7 @@ Aparece inteira na seção dos detalhes de `/personagens/<id>`, com a cabeça pa
 | Kael | feito com `kael-em-pose-com-a-foice-no-ombro.png`: `44 --fino --luz=60 --ilhas=0.00002`, `vaos.mjs --tol=30 --min=8 --fora="120,190,220,120;285,505,100,175;590,570,130,130;640,790,110,390;330,20,370,200;540,1010,260,280"`, tom `--preto=0.02 --branco=0.86 --cor=1.18` |
 | Bhalin | feito com `bhalin-em-pose-com-a-frigideira-no-ombro.png`: `44 --fino --ilhas=0.00002`, `vaos.mjs --tol=62 --min=3 --fora="505,70,122,135;615,495,200,350;610,300,60,85;665,165,290,95;150,100,235,215;160,280,190,150;520,390,65,50;755,445,45,50;470,535,70,60;170,1250,240,120;715,1250,290,120;435,340,315,560;390,600,45,300;490,840,320,240" --fios="370,20,130,300;500,20,125,60;625,20,60,330;680,265,90,90;770,480,100,120"`, tom `--preto=0.04 --branco=0.94 --cor=1`, `.trim()` |
 | Annatar | feito com `annatar-em-pose-com-o-arco-e-as-folhas.png` (segunda tentativa, de frente): `28 --fino --ilhas=0.00004`, tom `--preto=0.07 --branco=0.95 --cor=1.2`, farelos com menos de 14 px apagados, cortado rente |
-| Paimon, Ophilia, Morgana, Za'drak, Nico | falta gerar (prompts em `pers-wik`) |
+| Paimon, Ophilia, Morgana, Za'drak, Nico | feitos em 25/12/2026 com as `img_sec` do `pers-wik`; receitas `<id>-pose` em `scripts/nanquim.mjs` |
 
 **Não peça corpo de costas com a cabeça virada:** a primeira do Annatar saiu deformada assim (roupa de frente com aljava de costas, tronco comprido, braço curto). Peito visível, de frente em três quartos. Arco, descreva inteiro: peça única, corda de ponta a ponta. Se sair deformado, gere em chat novo; no mesmo chat ele repete o erro.
 
@@ -262,12 +262,26 @@ Plain flat light grey background, no scenery, no floor, no cast shadow, no text,
 
 # Pasta `~/Documentos/pers-wik` (24/12/2026)
 
-O que falta gerar, uma pasta por personagem (`01-paimon` a `33-dama-do-lago`), cada uma com a referência e um `prompt.txt` de dois blocos: `img_principal` e `img_sec`. O usuário salva o resultado na mesma pasta com esses nomes (`img_principal.png`, `img_sec.png`) e avisa. A lista está no `LEIA-ME.txt` de lá.
+O que falta gerar, uma pasta por personagem (`01-paimon` a `35-resonance`), cada uma com a referência e um `prompt.txt` de dois blocos: `img_principal` e `img_sec`. O usuário salva o resultado na mesma pasta com esses nomes (`img_principal.png`, `img_sec.png`) e avisa. A lista está no `LEIA-ME.txt` de lá.
 
 **Quando ele passar a pasta:** monte o que existir e deixe o resto.
 - Jogador (`img_sec`): `pose.webp` e `pose` na ficha, como na tabela acima.
-- NPC (`img_principal`): recorte em `public/recortes/<id>/figura.webp`, `recorte` em `content/npcs.json`, busto em `scripts/cartas.mjs` e `busto` em `content/elenco.json` (modelo: `seraphina`).
+- NPC (`img_principal`): copie a arte para o vault, escreva a receita em `scripts/nanquim.mjs`, ponha `recorte` em `content/npcs.json`, busto em `scripts/cartas.mjs` e `busto` em `content/elenco.json` (modelos: `mia`, simples; `theo`, cabelo branco e sombra no chão; `weisel`, fumaça; `t-2`, metal da cor do fundo). Confira o recorte sobre um azul vivo: buraco em rosto, cabelo claro e metal não aparece sobre fundo escuro. **Feitos:** Seraphina; em 25/12/2026, Theo, Weisel, Mia, T-2, Mathew, Eddie, Mariah, Edgar, Lucien, Karl, Marcus, Rycard, Luca, Melissa e Wilhen. Rycard e Melissa usam a `img_sec`, porque os braços da `img_principal` saíram errados.
 - Vilão (`img_principal`: Struude, Maestro, Eris, Mordaem, Oros, Kromo): recorte em `public/recortes/<id>/figura.webp`, `arte` em `content/viloes.json` (`src`, `alt`, `altura` em vh, `x` em vw), que toma o lugar da inicial, e busto na carta como nos NPCs. A figura fica à direita, sobre papel claro, e age para a esquerda.
-- NPC e vilão (`img_sec`): a página de NPC ainda não tem lugar para a segunda imagem. Decidir quando chegarem as primeiras.
-- Elise (`img_principal`): troca `public/recortes/elise/figura.webp`, que hoje é uma ampliação da arte pequena do vault (`scripts/elise.mjs`). Realinhe o rosto em `content/viloes.json` (`duasCaras.papel.arte`: `altura`, `alturaCel`, `rosto`, e os `olhos`).
-- Quem não tem imagem no vault tem aparência inventada no prompt: confirme com o usuário antes de tratar como fato.
+- NPC e vilão (`img_sec`): já existem as de 06 a 22, 34 e 35, mas a página não tem lugar para a segunda imagem. Decisão do usuário.
+- Elise (`img_principal`): **feita em 25/12/2026**, receita em `scripts/nanquim.mjs`. Troca `public/recortes/elise/figura.webp`. Realinhe o rosto em `content/viloes.json` (`duasCaras.papel.arte`: `altura`, `alturaCel`, `rosto`, e os `olhos`).
+- Sonata (`img_principal`): **feita em 25/12/2026**, receita em `scripts/nanquim.mjs`. Troca `public/recortes/filhas/sonata.webp`, usado em quatro lugares: família das Filhas na landing, lâmina (`duasCaras.tinta.arte` em `content/viloes.json`, com o `rosto` realinhado ao da Elise), Igreja de Solis (`src/lugares/palco/Figuras.tsx`) e busto (`scripts/cartas.mjs`). Mantenha a tela de 1050×1400 com a figura apoiada no chão. Na lâmina, Elise é a metade esquerda e Sonata a direita: as duas precisam olhar de frente.
+- Resonance (`img_principal`): **feita em 25/12/2026**, receita em `scripts/nanquim.mjs`. Troca `public/recortes/filhas/resonance.webp` (mesma tela) e pede a camada dos olhos refeita (`resonance-brilho.webp`, só o vermelho). Realinhe `arte` em `content/viloes.json` e o busto.
+- Quem não tem imagem no vault (23 a 33) está **parado**: o usuário pediu as referências ao Mestre. Não gere pela aparência inventada no prompt.
+
+## Gerar pela API (`scripts/gerar.mjs`)
+Usa o crédito do usuário no OpenRouter: US$ 0,045 a 0,068 por imagem, uns 45 segundos. Só com o ok dele e com `--teto`. A chave e o registro de gastos moram em `~/.config/selderom/`.
+
+**Confira antes de montar, com zoom em cada mão.** O usuário achou estes erros a olho:
+- cintura virada para dois lados ao mesmo tempo (Mariah). Todo prompt já leva a linha de anatomia: peito, cintura e quadril num bloco só;
+- mão aberta com quatro dedos (Weisel) ou com palma e dorso misturados (Melissa);
+- braço sem cotovelo, saindo da cintura (Rycard com três canecas numa mão só). Peça uma coisa por mão.
+
+**Consertar uma mão sem refazer a arte** (Weisel e Melissa): recorte a região ampliada, ponha duas ou três na mesma folha 3:2, peça "return the same sheet, change only the fingers described" e cole de volta só a mão, com máscara de borda macia. Uma chamada conserta a folha toda e o resto do desenho não muda.
+
+**Fundo destas artes é bem liso:** na receita, `ilhas: true` abre os vãos já no recorte, `fora` protege cabelo claro e metal, `abre` limpa pontos exatos e `some` desfaz a beira direita (a corda do Eddie).
