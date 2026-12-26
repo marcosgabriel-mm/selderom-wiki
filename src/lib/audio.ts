@@ -87,6 +87,14 @@ const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>>
     devolve: { root: 36, pattern: { steps: [72, 76, 79, null, 77, 76, 74, null, 76, 79, 84, null, 83, 79, null, null], bpm: 78, voice: 'harp', root: 36, gain: 0.55 } },
     estrelas: { root: 31 },
   },
+  palacio: {
+    porta: { root: 38, pattern: { steps: [62, null, 69, null, 74, null, 69, null, 66, null, 71, null, 74, null, 78, null], bpm: 66, voice: 'harp', root: 38, gain: 0.5 } },
+    cinco: { root: 35, pattern: { steps: [66, null, 71, null, 74, null, 71, null, 64, null, 69, null, 73, null, 69, null], bpm: 58, voice: 'harp', root: 35, gain: 0.5 } },
+    // uma pavana: mesa comprida, talher de prata e todo mundo tentando se comportar
+    banquete: { root: 38, pattern: { steps: [62, 66, 69, null, 74, 73, 69, null, 67, 71, 74, null, 73, 69, 66, null], bpm: 92, voice: 'harpsichord', root: 38, gain: 0.45 } },
+    ceu: { root: 26 },
+    herois: { root: 33 },
+  },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
@@ -415,6 +423,33 @@ class SoundEngine {
     this.note(43, 'pad', t + 3, 0.55);
     [55, 62, 67, 71, 74, 78, 79, 83, 86].forEach((m, i) => this.note(m, 'harp', t + 4 + i * 0.42, 0.45));
     this.note(55, 'pad', t + 6.5, 0.45);
+  }
+
+  /** o palácio: o cinzel no mármore. Quanto menos pedra, mais agudo */
+  cinzel(tirada: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    const f = 1900 + tirada * 1300 + Math.random() * 500;
+    this.noise(t, 0.035, 'bandpass', f, f * 0.7, 0.13, 7);
+    this.noise(t + 0.02, 0.16, 'highpass', 3200, 5200, 0.018, 0.8);
+  }
+  /** a última pedra solta e cai em volta da estátua */
+  pedraPronta() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    for (let i = 0; i < 9; i++) this.noise(t + i * 0.09 + Math.random() * 0.05, 0.12, 'bandpass', 900 - i * 60 + Math.random() * 300, 300, 0.09, 2.4);
+    this.noise(t, 1.2, 'lowpass', 300, 70, 0.2);
+  }
+  /** ela atravessa o salão no próprio peso; os pedestais acendem, e o sol nasce no vidro */
+  pedraVai() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    this.noise(t, 3.4, 'lowpass', 130, 90, 0.26);
+    this.noise(t + 3.3, 0.35, 'lowpass', 260, 60, 0.3);
+    this.note(38, 'pad', t + 2.6, 0.5);
+    [50, 57, 62, 66, 69, 74, 78, 81].forEach((m, i) => this.note(m, i < 4 ? 'brass' : 'harp', t + 3.1 + i * 0.34, i < 4 ? 0.4 : 0.5));
+    this.note(62, 'orgao', t + 5.4, 0.55);
+    this.note(69, 'orgao', t + 5.5, 0.4);
   }
 
   /** a porta da igreja: tranca, dobradiça e o ar que sai */

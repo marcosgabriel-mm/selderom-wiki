@@ -289,6 +289,49 @@
         "fecho": "Lys foi construída na forma de uma constelação.",
         "assina": "Mike anotou assim: “Muita informação, meu cérebro derreteu.”"
       }
+    },
+    {
+      "id": "palacio",
+      "nome": "Palácio da Alvorada",
+      "onde": "Lys, Serentia",
+      "nota": "Historia/Serentia/Palácio da Alvorada.md",
+      "mapa": "serentia",
+      "abertura": "Mora aqui quem governa Serentia: a Deusa, ou quem fica no lugar dela.",
+      "paredes": ["O trono", "A varanda", "A porta", "Os heróis"],
+      "cenas": [
+        {
+          "evento": "a-constelacao-de-lys",
+          "clima": "cinco",
+          "titulo": "Antes das cinco",
+          "texto": "Marcus, do jeito dele, manda o grupo procurar o palácio. Ophilia rabisca até ter um plano genial. “Não deu certo...” Eles vêm assim mesmo, com hora para voltar. O que acharam aqui, ninguém anotou.",
+          "com": ["marcus", "ophilia", "mike"]
+        },
+        {
+          "evento": "a-voz-de-seraphina",
+          "clima": "banquete",
+          "quando": "No dia seguinte",
+          "titulo": "O banquete",
+          "texto": "Sonata caiu, e a Deusa da Luz convida o grupo para a mesa dela. Acharam roupa até para quem tem cauda. Paimon e Ophilia fazem reverência. Kael não faz.",
+          "com": ["paimon", "ophilia", "kael"]
+        },
+        {
+          "evento": "silver-a-campea",
+          "clima": "ceu",
+          "titulo": "O céu muda de cor",
+          "texto": "O coliseu fica em frente. Silver derrota Annatar, vence Kael e vira a Grande Campeã de Serentia. Weisel já tirou parte do grupo da arquibancada. Então o azul lá em cima acaba.",
+          "com": ["silver", "kael", "annatar", "weisel"]
+        }
+      ],
+      "fim": {
+        "clima": "herois",
+        "sessao": 19,
+        "rotulo": "Herói",
+        "titulo": "O próximo herói",
+        "texto": "No banquete, a Deusa fala de um campeonato para definir o próximo herói. No salão ao lado sobra um pedestal.",
+        "dica": "Escolha quem está na pedra, e tire a pedra.",
+        "fecho": "O pedestal tem dono.",
+        "depois": { "sessao": 21, "texto": "No campeonato, quem venceu foi Silver. Kael ficou em segundo." }
+      }
     }
   ]
 }
