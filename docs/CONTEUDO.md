@@ -73,13 +73,22 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 - Dois pinos do mapa entram nela: o dirigível em Mirlana (S024) e o que está na beira da cratera (S022).
 - Criação nossa, ainda sem o sim do usuário: o que há em cada parede, a sala do Weisel ser a mesma oficina, a roda e o gesto dela, o desenho das duas constelações, as falas soltas no ar, o vulto dentro do tubo e a subida até as estrelas. As falas e a frase do construtor são do vault, com a grafia de lá.
 
+**Quartel de Serentia** (`src/lugares/quartel/`, 25/12/2026; pinturas `quartel-de-lys-o-patio`, `-os-alvos`, `-o-portao` e `-a-forja`):
+- É um pátio a céu aberto, a primeira casa sem teto. `scripts/lib/quartel.mjs` prepara as pinturas antes da malha (`preparo` em `LUGARES`): nivela o horizonte das quatro em y=585, tira o céu para a máscara (verde), separa a grade do portão em `grade.webp`, guarda no azul a mancha da pancada e a rua atrás do portão, e no vermelho o fogo.
+- `tinta.ts` pinta o que muda: céu de noite, a Lua Letárgica com a coroa da Marca da Letargia, luar no chão com a sombra das barras, brasa na mancha. `Brasas.tsx` faz as brasas e a coluna de fumaça.
+- Fim: a grade caiu. `Portao.tsx` cuida do peso e da queda, `Grade.tsx` escuta a mão e o botão "Erguer", `grade.ts` guarda o estado. São dez dentes; ela para onde foi largada e só cai em "Soltar a grade". A lua sobe junto.
+- O nome no site é o da nota do vault ("Quartel de Serentia"). Os arquivos de imagem ficaram com `quartel-de-lys`.
+- Criação nossa, ainda sem o sim do usuário: o que há em cada lado do pátio, a mancha no chão, Mariah de pé no pátio (na S003 ela está no centro de operações), Mike nos alvos, Theo no telhado quando Kael acorda, a grade ter descido, os fogos na cidade e a forma da lua.
+
+**Campos que só alguns lugares usam:** `cenas[].quando` troca a hora quando a do evento é outra; `fim.sessao` esconde a última cena de quem ainda não chegou naquela sessão (obrigatório quando o texto dela conta algo que aconteceu); `fim.segue` liga a outro lugar e aparece junto com `fim.depois`. No clima, `agacha` abaixa a câmera (Kael no chão). Na coluna, `claro` levanta o pilar que saiu escuro demais.
+
 **Lugar novo** (passo a passo e armadilhas na skill `criar-lugar`):
 1. A arte precisa ser de dentro, de frente e com um ponto de fuga claro. Peça as quatro em 1536×1024, com o mesmo ponto de fuga.
 2. Descreva a profundidade em `LUGARES` (`scripts/lugar.mjs`): ponto de fuga, paredes, chão, fundo e as peças que saltam. `node scripts/lugar.mjs <id> --debug /tmp/x.png` mostra o mapa de profundidade.
-3. Crie `src/lugares/<id>/index.tsx` com a `Casa` dele e registre em `casas.ts`. A taverna é o modelo de sala com luz própria; a igreja, o de sala escura.
+3. Crie `src/lugares/<id>/index.tsx` com a `Casa` dele e registre em `casas.ts`. A taverna é o modelo de sala com luz própria; a igreja, o de sala escura; o quartel, o de lugar aberto.
 4. Cenas em `lugares.json` e `"lugar": "<id>"` no pino de `content/mapa.json` (é o que faz aparecer o "Entrar").
 
-**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa. As salas redondas 02 a 07 já têm as quatro paredes: a taverna e o Cria-Trilhas estão montados; quartel, biblioteca, palácio e Melissa esperam.
+**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa. As salas redondas 02 a 07 já têm as quatro paredes: a taverna, o Cria-Trilhas e o quartel estão montados; biblioteca, palácio e Melissa esperam.
 - `img_principal`: a sala vazia vista da porta, de frente. É a `arte` do lugar em `scripts/lugar.mjs`.
 - `img_sec`: uma coisa só, em fundo liso, que o lampião acha lá dentro. Recorte com `scripts/recortar.mjs`.
 - O que está em "Inventado por mim" no prompt não é fato do vault: confirme com o usuário antes de escrever no site.
