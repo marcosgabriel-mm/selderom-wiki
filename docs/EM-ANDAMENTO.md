@@ -78,12 +78,15 @@ Escolhida por mim depois do quartel.
 ## 11. Próxima sala
 Nenhum outro lugar tem as quatro paredes em `~/Documentos/local-wik`, e não há crédito para gerar. A série para aqui até o usuário gerar mais.
 
-## 12. O relicário (`/relicario/orbe-verde`)
+## 12. O relicário (`/relicario`)
 Pedido: itens importantes em 3D mais detalhado, no caminho dos jogos The Room, começando pelo orbe. Parar no primeiro objeto.
 - [x] Orbe verde modelado e assado no Blender, com os circuitos copiados da imagem da mesa; página, gesto dos anéis, abertura, textos, sons e portas (menu e página da Sonata).
 - [x] Mouse, dedo, botões e movimento reduzido; 1440×900, 390×844 e 1366×640; corte 5. 60 FPS parado, de perto, abrindo e aberto. Baixa 9 MB no computador e 5 MB no celular.
 - [ ] Ninguém ouviu os sons ainda.
-- [ ] Próximos, se ele gostar: o cristal e o anel da rainha. Receita em `docs/RELICARIO.md`.
+- [x] Orbe aprovado por ele em 26/12/2026 ("Ficou incrível"), com pedido de seguir com os outros.
+- [x] Pedra negra, lampião das almas, sinete da rainha e a vitrine. 60 FPS em todas as fases, pior quadro de 33 ms (medido só no computador).
+- [ ] Confirmar com ele: "cristal" é mesmo a pedra negra? E as invenções listadas em `docs/RELICARIO.md`.
+- [ ] Medir num celular de verdade.
 
 ## Combinado com o usuário em 25/12/2026
 Saiu e pediu para seguir sem parar, escolhendo sempre o mais recomendado; pode gerar imagem se precisar (o saldo atual não cobre a reserva do OpenRouter). Ele autorizou subir o que for ficando pronto, mesmo com algo quebrado, para ver de fora de casa: a cada passo, build, checagem de apelidos, commit, ramo e `main`.

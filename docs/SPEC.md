@@ -74,11 +74,14 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Clicar abre a pintura de perto, para passear com a rolagem ou com o dedo. Esc, o botão ou outro clique fecha.
 - O corte de spoiler cobre o quadro com um pano. Código em `src/artes/`; como criar outro em `docs/CONTEUDO.md`.
 
-## Relicário (`/relicario/:id`)
-- Os objetos importantes da campanha em 3D, no espírito dos jogos The Room: quase tudo escuro, um foco de luz e uma coisa só, que se pega, se gira e se abre. Hoje existe o **orbe verde**.
-- De longe, arrastar gira o orbe nas garras do suporte. Clicar no medalhão (ou "Mexer no medalhão") leva a câmera até ele.
+## Relicário (`/relicario` e `/relicario/:id`)
+- Os objetos importantes da campanha em 3D, no espírito dos jogos The Room: quase tudo escuro, um foco de luz e uma coisa só, que se pega, se gira e se abre. `/relicario` mostra os quatro lado a lado; dentro de cada um, uma fila de miniaturas leva aos outros.
+- **Orbe verde:** de longe, arrastar gira o orbe nas garras do suporte. Clicar no medalhão (ou "Mexer no medalhão") leva a câmera até ele.
 - De perto, os três anéis giram com o mouse, o dedo ou os botões (setas no teclado). A luz sai da pedra do meio e só passa de um anel para o outro quando os canais se encontram. Com os três no lugar, ela corre pelos circuitos, o orbe vira o medalhão para cima e se abre em seis pétalas, com o mecanismo dentro. "Fechar o orbe" desfaz tudo.
-- O corte de spoiler cobre o objeto antes da S012 e troca o texto final antes da S021. Como o modelo é feito e como criar outro: `docs/RELICARIO.md`.
+- **Pedra negra:** segurar a pedra por uns três segundos acende as rachaduras até ela se partir em lascas suspensas. No vão, duas luzes seguem o ponteiro. Soltar antes da hora apaga tudo.
+- **Lampião das almas:** balança na corrente com a mão e projeta os recortes na mesa. Puxar a portinhola solta as almas; uma fica.
+- **Sinete da rainha:** a cera cai na carta, arrastar o anel para baixo crava o selo, e a marca é a da face do próprio anel, espelhada.
+- O corte de spoiler cobre cada objeto antes da sessão dele e troca o texto final quando o desfecho vem depois. Como o modelo é feito e como criar outro: `docs/RELICARIO.md`.
 
 ## Personagens (`/personagens` e `/personagens/:id`)
 - **Elenco:** todos os personagens em cartas inclinadas, por grupo, com filtro (`?grupo=<id>`) e setas do teclado. Três artes: busto novo (`public/recortes/cartas/`), imagem antiga do vault, ou só a inicial. Filha não revelada é um arquivo de tinta pura: a arte real não vai para a carta.
