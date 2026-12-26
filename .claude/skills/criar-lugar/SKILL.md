@@ -28,7 +28,7 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 - Da segunda em diante: `same temple, same spot, same lens, same hour, same painting style. Now the camera turned 90 degrees to the right`.
 - Confira a altura do horizonte nas quatro antes de montar.
 - Com o ok do usuário para gastar, `scripts/gerar.mjs <pasta> img_direita --formato=3:2 --teto=<US$>` gera cada parede (a da frente primeiro; ela vai anexada nas outras).
-- Sem cota de imagem: a igreja viveu semanas com paredes provisórias, dobradas da arte do vault. O script está no git (`git show 0509412:scripts/lib/paredes.mjs`).
+- Falta uma parede só: monte uma provisória com as pinturas da própria sala (modelo: `lareira()` em `scripts/lib/rio.mjs`) e avise o usuário. Sem cota de imagem nenhuma: a igreja viveu semanas com paredes provisórias, dobradas da arte do vault. O script está no git (`git show 0509412:scripts/lib/paredes.mjs`).
 
 ## Montar
 1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura e teto do lugar; em cada parede, `chao` (pares `[y, z]`), `fundo`, `pecas` que saltam, `longe` (o que se vê pela porta ou janela) e `fixo` para parede reta que entortou. `node scripts/lugar.mjs <id> --debug /tmp/x.jpg` mostra a profundidade ao lado de cada pintura.

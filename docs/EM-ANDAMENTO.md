@@ -68,8 +68,15 @@ Escolhida por mim depois do quartel.
 - [ ] O som (arco, corda que solta, escuro) foi escrito, mas ninguém ouviu ainda.
 - Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
 
-## 10. Próxima sala: O Rio Fluente (S025 e S046)
-- [ ] Pinturas da frente, da direita e de trás em `~/Documentos/local-wik/22-taverna-rio-fluente`. Falta a da esquerda, e não há crédito para gerar.
+## 10. O Rio Fluente por dentro (`/lugares/rio-fluente`)
+- [x] Três cenas (S025, S026 e S046) e as quatro velas na água. Mouse, dedo e teclado, com e sem movimento; 1440×900, 390×844, 1366×640 e 2560×1080; paredes viradas; cortes 24, 25, 45 e 47; pino do mapa.
+- [x] 60 FPS parado, rolando, girando e soltando as velas, sem quadro acima de 25 ms.
+- [ ] **Falta a pintura da lareira.** A parede da esquerda é provisória; como trocar está em `docs/CONTEUDO.md`.
+- [ ] O som (rio, fogo, vela na água) foi escrito, mas ninguém ouviu ainda.
+- Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
+
+## 11. Próxima sala
+Nenhum outro lugar tem as quatro paredes em `~/Documentos/local-wik`, e não há crédito para gerar. A série para aqui até o usuário gerar mais.
 
 ## Combinado com o usuário em 25/12/2026
 Saiu e pediu para seguir sem parar, escolhendo sempre o mais recomendado; pode gerar imagem se precisar (o saldo atual não cobre a reserva do OpenRouter). Ele autorizou subir o que for ficando pronto, mesmo com algo quebrado, para ver de fora de casa: a cada passo, build, checagem de apelidos, commit, ramo e `main`.
