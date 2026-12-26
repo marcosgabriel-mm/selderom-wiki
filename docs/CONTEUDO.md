@@ -65,16 +65,33 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 - O corte de spoiler vale para as folhas do mural (S005) e para a frase das filhas no fim (`fim.depois`).
 - Criação nossa, ainda sem o sim do usuário: o que há em cada parede, o palco e o alaúde, as folhas com a melodia no mural, o par de olhos na rua (S004), Rycard como o taverneiro da S004 e o sol que deu nome à casa. Na S004 a nota do vault diz que Annatar leva Mike, mas quem narra a sessão é Paimon: o site segue a sessão.
 
+**O Cria-Trilhas** (`src/lugares/cria-trilhas/`, 25/12/2026; pinturas `cria-trilhas-a-janela`, `-a-maca`, `-o-corredor` e `-a-roda`):
+- É uma sala que voa. `tinta.ts` é o shader só dela, ligado ao das paredes pelo campo `tinta` da `Casa`: o céu atrás dos vidros anda, a roda gira, as runas acendem e o tubo tem água e um corpo. Quem escreve os números por quadro é `Maquina.tsx`.
+- A máscara `luz-n.webp` tem um terceiro canal, o azul, que é da casa: `ceu` (vidro), `runas` e `tubo` em `LUGARES`, no `scripts/lugar.mjs`.
+- Uma cena pode ter `falas` (as frases que o lampião acha no ar, S023) e a última pode ter `fecho` e `assina`. `saida` no lugar é o texto do último botão, para quem entrou sem ser pelo mapa.
+- Fim: a roda na mão de quem visita (`Leme.tsx` escuta a mão, `leme.ts` guarda o estado). Dezesseis runas acesas e o navio sobe até o céu com o leão e o morcego (`astros.ts`). "Pousar" devolve a noite. Dá para girar com o mouse, com o dedo e com o botão "Empurrar" pelo teclado.
+- Dois pinos do mapa entram nela: o dirigível em Mirlana (S024) e o que está na beira da cratera (S022).
+- Criação nossa, ainda sem o sim do usuário: o que há em cada parede, a sala do Weisel ser a mesma oficina, a roda e o gesto dela, o desenho das duas constelações, as falas soltas no ar, o vulto dentro do tubo e a subida até as estrelas. As falas e a frase do construtor são do vault, com a grafia de lá.
+
 **Lugar novo** (passo a passo e armadilhas na skill `criar-lugar`):
 1. A arte precisa ser de dentro, de frente e com um ponto de fuga claro. Peça as quatro em 1536×1024, com o mesmo ponto de fuga.
 2. Descreva a profundidade em `LUGARES` (`scripts/lugar.mjs`): ponto de fuga, paredes, chão, fundo e as peças que saltam. `node scripts/lugar.mjs <id> --debug /tmp/x.png` mostra o mapa de profundidade.
 3. Crie `src/lugares/<id>/index.tsx` com a `Casa` dele e registre em `casas.ts`. A taverna é o modelo de sala com luz própria; a igreja, o de sala escura.
 4. Cenas em `lugares.json` e `"lugar": "<id>"` no pino de `content/mapa.json` (é o que faz aparecer o "Entrar").
 
-**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa. As salas redondas 02 a 07 já têm as quatro paredes: a taverna está montada; quartel, biblioteca, palácio, Melissa e Cria-Trilhas esperam.
+**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa. As salas redondas 02 a 07 já têm as quatro paredes: a taverna e o Cria-Trilhas estão montados; quartel, biblioteca, palácio e Melissa esperam.
 - `img_principal`: a sala vazia vista da porta, de frente. É a `arte` do lugar em `scripts/lugar.mjs`.
 - `img_sec`: uma coisa só, em fundo liso, que o lampião acha lá dentro. Recorte com `scripts/recortar.mjs`.
 - O que está em "Inventado por mim" no prompt não é fato do vault: confirme com o usuário antes de escrever no site.
+
+## Quadros (`/artes`)
+`content/artes.json`. O de id `sorvine` também é a foto do grupo na landing, depois dos jogadores.
+- `sessao` é o corte de spoiler: antes dela o quadro fica debaixo de um pano, sem nome e sem baixar a imagem. `com` são os rostos ao lado, `porta` é para onde o botão leva e `descricao` é o que o leitor de tela diz.
+- Cada quadro é uma pilha de pinturas de `vault/Imagens/Geradas` (`quadro-<id>-*.png`). `node scripts/quadro.mjs <id> --ver=/tmp/x.jpg` recorta, limpa o fio claro da borda, afunda os pés na sombra e grava `public/artes/<id>/` (versionado).
+- Camada: `prof` é quanto ela anda com o mouse; `alto` e `largo` são `[largura, deslocamento do meio, topo]`, em % da largura do quadro em pé e em % da altura da tela deitada. Só o que vai para a landing precisa de `largo`.
+- **Mudou quem está ativo?** O quadro da landing é pintura: ele não se corrige sozinho como o resto. O texto conta os ativos pelos dados, mas a figura de quem saiu continua lá. Peça ou gere outra pintura do trio e rode o script.
+- Invenção nossa, dentro da liberdade dada pelo usuário: as poses, Sonata sobre o órgão com as cordas partidas e o céu rachado de Sorvine. Nico está no quadro do Arco II, mas entrou na sessão seguinte (S072): o texto diz isso.
+- Os originais, os prompts e as referências estão em `~/Documentos/arte-wik`.
 
 ## O que nunca entra no site
 - `Arquivos/`, PDFs e READMEs do vault.

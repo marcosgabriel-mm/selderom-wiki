@@ -49,6 +49,7 @@ node scripts/dev/engasgo.mjs parado http://localhost:4180/mapa --seg 40
 | Muitos programas novos ao montar algo | Mudou o número de luzes da cena | Clarão por uniforme, nunca `pointLight` a mais |
 | Efeito invisível que ainda custa | Peso zero, mas `visible` ligado (o pó do hero) | `visible = false` quando o peso chega a zero |
 | Pico a cada item que aparece na rolagem | `useState` no observador redesenha a lista inteira, e a camada nasce na hora | Classe direto no elemento e `will-change` desde o começo (`Costura.tsx`: de 50 para 60 FPS) |
+| Camada de imagem que não aparece nunca, com o arquivo já baixado | `decoding="async"` em imagem grande dentro de camada com `will-change`: pintada vazia fora da tela, o Chrome não volta para completar | `decoding="sync"` (`src/artes/Quadro.tsx`). Custa um quadro de uns 50 ms na chegada |
 
 ## 4. Já tentado, não ajudou
 - Pai que se move com a foto filtrada dentro: 139 contra 126 ms, nenhum ganho. O filtro tem de sair do CSS.
@@ -68,6 +69,8 @@ GPU Intel integrada, produção, com o ritmo da tela. Pior quadro, primeira pass
 | Troca Mike → Kael | 78 ms | 45 a 67 ms (**em aberto**) |
 | Último jogador (o papiro se preparava ali) | 366 a 399 ms | 49 a 66 ms |
 | Chegada do papiro, rolando sem parar | 138 ms | 133 ms (**em aberto**) |
+| Quadro do grupo (landing), seção inteira | | 60 FPS; um quadro de 49 ms quando os trios entram |
+| Chegada do papiro, rolando sem parar | 409 ms | 381 ms (**em aberto**) |
 | Troca de cidade no mapa | 3 a 4 s parado | 17 a 29 ms, 1,5 s até abrir |
 | Abertura do `/mapa` | | 1,7 s; um quadro de 57 a 209 ms (**em aberto**) |
 | Mapa parado | 40 a 46 FPS | 59 a 60 FPS |

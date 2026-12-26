@@ -34,13 +34,17 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura e teto do lugar; em cada parede, `chao` (pares `[y, z]`), `fundo`, `pecas` que saltam, `longe` (o que se vê pela porta ou janela) e `fixo` para parede reta que entortou. `node scripts/lugar.mjs <id> --debug /tmp/x.jpg` mostra a profundidade ao lado de cada pintura.
 2. `src/lugares/<id>/index.tsx` com a `Casa` (`casas.ts`): `climas`, `velas`, `coluna` (a que o pilar veste; `quadrada` para poste), `livre`, `Dentro`, `Fim`, `icone` e `selo`. Registre em `casas`. Nada do lugar entra em `palco/`.
 3. Climas partem de `NADA` (tudo número, a rolagem mistura), som de cada um em `LUGAR.<id>` (`src/lib/audio.ts`). Sala com fogo próprio: `fogos`, `vidros` e `rua` em `LUGARES` geram a máscara, e `lampioes` na casa a liga.
-4. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
+4. A pintura precisa se mexer (céu que anda, roda que gira, água)? É o campo `tinta` da `Casa`: um GLSL só dela dentro do shader das paredes, com `mover`, `apagar` e `acender`, e o canal azul de `luz-n.webp` como máscara. O modelo é `cria-trilhas/tinta.ts`; as contas por quadro ficam num componente que só escreve uniformes (`Maquina.tsx`).
+5. Gente na sala é `palco/Gente.tsx`: diga parede, x, distância, altura em metros e em que clima aparece.
+6. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
 
 ## Regras que evitam retrabalho
 - O estado de quadro mora em `cena` (`palco/estado.ts`) e é escrito pelo `Regente`. React só sabe da cena ativa, da parede e da chapa.
 - Tudo é desenhado uma vez atrás da porta fechada (`cena.aquecendo`). Peça nova que nasce invisível precisa entrar nessa conta e levar `frustumCulled={false}`: fora do quadro o three.js não a desenha, e o shader compila na chegada (a chapa parava 130 ms).
 - Halo e feixe não testam profundidade (`depthTest: false`), senão uma coluna os corta com linha reta.
 - Coisa perto (lampião do poste) ao lado de parede longe rasga quando a câmera entra. Emende numa rampa que caiba numa peça de madeira ou pedra (`beira`, em `scripts/lugar.mjs`) e segure o `passo` em torno de 0,4 na parede que tiver isso; `recua` negativo devolve a distância no celular.
+- Borrão comprido na cortina ou na cama da frente: a câmera entrou demais e a lateral da peça esticou. Baixe o `passo` para uns 0,2 e devolva a distância no celular com `recua` negativo. Olhe a cena em 2560×1080 também, que mostra mais das beiradas.
+- Botão que muda de sentido depois do gesto ("Empurrar" vira "Pousar"): espere a animação antes de aceitar o segundo toque, senão um Enter a mais desfaz tudo.
 - O que pende na frente de um vão (`longe`) precisa de peça própria no plano do vão, senão entorta no giro.
 - Gesto de passar a mão: a sala balança com o mouse, então guarde de que lado da coisa a mão está, em vez de cruzar só o trajeto. Teste com dedo de verdade (`Input.dispatchTouchEvent`), não só com o mouse.
 - `Array.map` com o mesmo objeto repetido divide o estado entre todos: as sete cordas já tiveram a mesma ponta.

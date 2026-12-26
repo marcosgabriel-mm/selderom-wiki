@@ -65,7 +65,15 @@ Dark fantasy environment illustration, ink linework with muted watercolor wash, 
 Single accent color: <cor da cena, ex. lampião #37f8fb só em detalhe>.
 Wide 3:2 format, no characters, no text, no frame.
 ```
-Use a imagem atual do lugar no vault como referência de aparência. As três camadas no mesmo chat. Para o site: hoje só jogadores têm camadas; usar cenário em camadas em outra seção é mudança de UI (leia `docs/ESTILO.md` antes e combine com o usuário).
+Use a imagem atual do lugar no vault como referência de aparência. As três camadas no mesmo chat. Para o site: hoje só jogadores e quadros têm camadas; usar cenário em camadas em outra seção é mudança de UI (leia `docs/ESTILO.md` antes e combine com o usuário).
+
+## Quadro de grupo (galeria e landing)
+Pôster em camadas: fundo, vilã enorme, trio de trás, trio da frente. O padrão está em `~/Documentos/arte-wik` (um `prompt.txt` por quadro) e em `docs/CONTEUDO.md` → Quadros.
+- **Uma imagem por camada, no máximo três pessoas em cada.** Com seis de uma vez o gerador troca roupa e perde dedo. Anexe o retrato de cada pessoa e diga quem é quem pela ordem.
+- Figura e vilã em fundo cinza liso; céu ou lugar em 2:3 ou 3:2 cheio. Sem texto na imagem: o nome do arco é do site.
+- Peça **mãos fechadas ou ocupadas** (arma, bolso, luva). Mão aberta foi onde faltou dedo nas duas vezes.
+- Corda, corrente e capa precisam acabar dentro do quadro, senão viram corte reto.
+- Receita em `QUADROS` (`scripts/quadro.mjs`): `recorte`, `pe` (onde a figura entra na sombra), `sombra` (a cor do pé), `tinta` (fumaça pintada em papel cinza), `poupa` (aro claro que é para ficar), `leve`. Confira a borda em zoom: o fio claro do papel vira pontilhado sobre fundo escuro.
 
 ## Montar (depois que o usuário manda)
 1. Olhe as imagens (Read) e diga o que ficou bom e o que falhou, antes de mexer. Amplie **cada mão** e conte os dedos em voz alta, um por um: cinco com o polegar, e se só aparecem quatro, o polegar tem de estar mesmo atrás (já passou mão com seis). Dedo sobrando se apaga à mão; dedo faltando pede imagem nova; siga cada braço do ombro ao pulso; veja se peito e quadril apontam para o mesmo lado.

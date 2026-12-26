@@ -27,6 +27,7 @@ Site da mesa de RPG **Selderom**: landing em scroll, parcialmente 3D, e um wiki 
 - `elenco.json`: grupos da página de personagens e quem não é jogador nem Filha.
 - `npcs.json`: página curta de cada NPC (abertura, cor, recorte e encontros com quem estava lá).
 - `viloes.json`: página dos vilões (O Desconhecido e os Rosas Negras): abertura, cenas em papel ou em tinta, o que ficou, frase final e, para quem viveu com dois nomes, as duas caras.
+- `artes.json`: os quadros da galeria, com as camadas de cada pintura, o texto, quem está nela e a sessão do corte de spoiler.
 - `lugares.json`: os lugares em que dá para entrar: abertura e, por cena, o acontecimento, o clima da sala, o texto e quem estava lá.
 - `fichas/<id>.json`: a página própria de um personagem. Existir o arquivo já liga a página.
 - `progresso.json`: arcos e o palpite da IA sobre o progresso da história.
@@ -36,9 +37,10 @@ Site da mesa de RPG **Selderom**: landing em scroll, parcialmente 3D, e um wiki 
 2. **Hero:** o nome em partículas. O mouse arrasta e desfaz as letras em pó preto, como a marca sombria, e elas se recompõem. O scroll faz a câmera entrar pelo "O".
 3. **Filhas do Maestro:** fundo preto total, num **retrato de família**. A cada scroll uma filha entra e fica: duas fileiras preenchidas do centro para fora, com uma pauta musical embaixo (uma nota para cada filha). Não revelada: silhueta e "???". Morta: a foto queima (dissolução em cinzas, que fica parada a meio caminho). Com o retrato completo, um flash de câmera e a legenda "Retrato incompleto".
 4. **Jogadores:** um por scroll, alternando esquerda e direita. Cada um tem cor de fundo e efeito próprios que reagem ao mouse. Ausentes e mortos ganham um filtro de memória, diferente do usado nos antagonistas.
-5. **Progresso da história:** linha do tempo por arco, sessões clicáveis e o palpite da IA.
-6. **Mundo:** um papiro que se desenrola com o scroll e ganha relevo, com nomes, rede de fios e voo até o grafo. A versão completa fica em `/mapa`.
-7. **Final:** grafo 3D do vault, com o convite "Explore os arquivos" levando a `/wiki`.
+5. **O grupo:** a cor do último jogador vira noite e um quadro se monta por camadas: o céu de Sorvine, Resonance, os dois trios de quem está ativo e o nome do arco. No fim o quadro inteiro encolhe até virar a noite em que o último jogador chegou, na linha do tempo. Leva a `/artes`.
+6. **Progresso da história:** linha do tempo por arco, sessões clicáveis e o palpite da IA.
+7. **Mundo:** um papiro que se desenrola com o scroll e ganha relevo, com nomes, rede de fios e voo até o grafo. A versão completa fica em `/mapa`.
+8. **Final:** grafo 3D do vault, com o convite "Explore os arquivos" levando a `/wiki`.
 
 Som procedural (WebAudio, `src/lib/audio.ts`): começa desligado, e a escolha "Entrar com som" fica salva. A página compõe uma trilha com o scroll: zumbido e vento no hero, o som de atravessar a marca ao entrar no O, a caixinha de música das Filhas (uma nota por filha; desconhecida soa abafada, morta soa rachada) e o tema de cada jogador. O som **continua** no wiki e no mapa, mais baixo, porque a navegação interna é SPA. Respeita `prefers-reduced-motion`. No celular a experiência é a mesma, com menos partículas.
 
@@ -50,13 +52,20 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Estrutura, scripts e regras de desempenho em `docs/MAPA.md`.
 
 ## Lugares (`/lugares/:id`)
-- Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existem a **Igreja de Solis** e a **Taverna do Sol Nascente**.
+- Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existem a **Igreja de Solis**, a **Taverna do Sol Nascente** e o dirigível **O Cria-Trilhas**.
 - A sala é a própria pintura do vault em relevo: uma malha de profundidade medida à mão, com a câmera andando por dentro. A rolagem passa pelas noites que o lugar viveu (dia, escuro, luta, a pedra, a queda, as almas), e cada uma tem luz, figuras, texto, rostos de quem estava lá e som próprios.
 - De noite, o mouse (ou o dedo) é o lampião: a coisa de pé só aparece onde a luz bate, e os olhos do lado de fora fogem dela. Sem mouse por 7 s, a luz passeia sozinha.
 - A sala é redonda: arrastar, as setas ou os botões viram para o vitral, a porta e a capela (`Volta.tsx`).
 - Cada lugar acaba num gesto de quem visita. Na igreja, a **Cúpula do Sol**: a sala vira sozinha para o vitral e uma chapa de metal em íris fecha sobre ele. O botão, ou um clique no vidro, abre a chapa: o sol entra pela sala inteira e o feixe queima as palavras "madeira seca" do texto. O que queimou não volta.
 - Na taverna, o **alaúde**: a casa está vazia e escura, com sete cordas do lustre ao palco. Passar o mouse ou o dedo por elas toca (os sete nomes das notas são botões, para o teclado), cada nota acende um lampião, e a sétima traz o sol. "Tocar outra" devolve a noite. A taverna tem quatro cenas: a escada e a manhã (S001), as panquecas (S004) e a mesa de Weisel (S005).
+- No Cria-Trilhas, a **roda**: girar acende as dezesseis runas, uma nota cada, e o navio sobe das nuvens até as estrelas, com as duas constelações da S013 na janela. "Pousar" desce. São seis cenas, da S005 à S029, e duas delas se passam em voo.
 - O corte de spoiler tira as cenas que ainda não aconteceram. Código em `src/lugares/`; como criar outro lugar em `docs/CONTEUDO.md`.
+
+## Galeria (`/artes`)
+- Um quadro por arco (Lys com Sonata, Sorvine com Resonance), um para os Exploradores e uma tela em branco para o Arco III.
+- Parede escura. A lâmpada de cada quadro acende quando ele chega à tela, e só depois que a pintura inteira carregou. As camadas andam com o mouse; no celular, com a rolagem.
+- Clicar abre a pintura de perto, para passear com a rolagem ou com o dedo. Esc, o botão ou outro clique fecha.
+- O corte de spoiler cobre o quadro com um pano. Código em `src/artes/`; como criar outro em `docs/CONTEUDO.md`.
 
 ## Personagens (`/personagens` e `/personagens/:id`)
 - **Elenco:** todos os personagens em cartas inclinadas, por grupo, com filtro (`?grupo=<id>`) e setas do teclado. Três artes: busto novo (`public/recortes/cartas/`), imagem antiga do vault, ou só a inicial. Filha não revelada é um arquivo de tinta pura: a arte real não vai para a carta.
