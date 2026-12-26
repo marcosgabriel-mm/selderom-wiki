@@ -17,7 +17,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { preparar } from './lib/quartel.mjs';
+import * as biblioteca from './lib/biblioteca.mjs';
+import * as quartel from './lib/quartel.mjs';
 
 const MESA = 'vault/Imagens/Mesa/';
 const GERADAS = 'vault/Imagens/Geradas/';
@@ -76,8 +77,75 @@ const ateOChao = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x) : z, y
 const beiraDePedra = (z) => dois(ateOChao(z), [[-20, -20], [195, -20], [195, 110], [168, 160], [168, 750], [146, 1000], [-20, 1040]], 6, { fixo: true });
 const arcada = (cx, l, topo, pe) => [[cx - l, pe], ...Array.from({ length: 13 }, (_, i) => [cx - l * Math.cos((i / 12) * Math.PI), topo + 96 - 96 * Math.sin((i / 12) * Math.PI)]), [cx + l, pe]];
 
+/** Biblioteca: um salão redondo com cúpula de vidro. O olho está a 1,5 m, e o ponto de fuga em 670 */
+const SALAO = 670;
+const noMarmore = (y) => (T.chao * 920) / (y - SALAO);
+/** a estante que foge para o fundo: 1/z em linha reta entre dois pontos [x, z] do lado esquerdo */
+const estante = ([x0, z0], [x1, z1]) => (x) => 1 / Math.max(0.1, 1 / z0 + ((1 / z1 - 1 / z0) * (x - x0)) / (x1 - x0));
+/** o que está em pé na beira pisa no chão: embaixo dele, a distância é a do mármore */
+const pisa = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z, y > SALAO + 30 ? noMarmore(y) : Infinity);
+
 const LUGARES = {
+  biblioteca: {
+    preparar: biblioteca.preparar,
+    fuga: [768, SALAO],
+    parede: 2400,
+    teto: 2400,
+    abobada: true,
+    paredes: [
+      {
+        arte: 'biblioteca-de-serentia-a-torre.png',
+        preparo: ['torre'],
+        fundo: 5.1,
+        chao: [[1024, noMarmore(1024)], [787, noMarmore(787)], [674, 3.75]],
+        pecas: [
+          // a torre é redonda: o meio dela é o que está mais perto
+          { z: (x) => 4.6 - 0.75 * Math.sqrt(clamp(1 - ((x - 768) / 194) ** 2)), borda: 8, pontos: [[577, 668], [577, 606], [600, 590], [600, 335], [582, 300], [594, 170], [646, 138], [650, 70], [768, 4], [886, 70], [890, 138], [942, 170], [954, 300], [936, 335], [936, 590], [960, 606], [960, 668]] },
+          ...dois(1.84, [[338, 600], [365, 566], [405, 574], [421, 640], [416, 728], [437, 745], [437, 852], [298, 852], [298, 735], [320, 720], [338, 640]], 7),
+          ...dois(pisa((x) => 1.02 + 0.28 * clamp(x / 345)), [[-20, 740], [30, 738], [84, 668], [168, 684], [240, 768], [310, 775], [345, 800], [345, 932], [300, 978], [150, 1004], [-20, 1004]], 8),
+        ],
+      },
+      {
+        arte: 'biblioteca-de-serentia-as-estrelas.png',
+        preparo: ['estrelas'],
+        fundo: 4.3,
+        chao: [[1024, noMarmore(1024)], [765, noMarmore(765)], [735, 3.9]],
+        // a carta é uma parede reta: é nela que se desenha
+        longe: { z: 3.9, borda: 10, pontos: [[480, 700], [480, 300], [540, 222], [768, 196], [996, 222], [1056, 300], [1056, 700]] },
+        pecas: [
+          { z: 3.5, borda: 6, pontos: [[522, 702], [560, 662], [716, 654], [722, 598], [745, 562], [768, 552], [791, 562], [814, 598], [820, 654], [976, 662], [1014, 702], [1014, 766], [522, 766]] },
+          ...dois(pisa(estante([268, 1.16], [490, 2.36])), [[185, 168], [245, 170], [268, 200], [412, 300], [490, 420], [490, 496], [476, 502], [476, 582], [490, 588], [490, 808], [268, 960], [185, 960]], 7, { fixo: true }),
+        ],
+      },
+      {
+        arte: 'biblioteca-de-serentia-a-porta.png',
+        preparo: ['porta'],
+        fundo: 4.24,
+        chao: [[1024, noMarmore(1024)], [748, noMarmore(748)]],
+        longe: { z: 4.9, borda: 5, pontos: [[722, 326], [816, 326], [816, 746], [722, 746]] },
+        pecas: [
+          ...dois(3.1, [[256, 652], [300, 690], [480, 690], [494, 652], [532, 690], [532, 770], [320, 794], [256, 720]], 7),
+          ...dois(pisa((x) => 1.02 + 0.12 * clamp(x / 225)), [[-20, 740], [40, 726], [170, 722], [228, 772], [228, 960], [130, 1000], [-20, 1000]], 8),
+          ...dois(1.2, [[230, 724], [284, 730], [284, 945], [222, 945], [222, 780]], 6),
+        ],
+      },
+      {
+        arte: 'biblioteca-de-serentia-o-balcao.png',
+        preparo: ['balcao'],
+        fundo: 4.9,
+        chao: [[1024, noMarmore(1024)], [785, noMarmore(785)], [682, 3.42]],
+        pecas: [
+          { z: 4.3, fixo: true, borda: 6, pontos: [[552, 362], [700, 356], [768, 312], [836, 356], [985, 362], [985, 600], [552, 600]] },
+          { z: 3.85, borda: 5, pontos: [[727, 516], [768, 498], [811, 516], [812, 590], [726, 590]] },
+          // o balcão, com o que há em cima dele: quem atende fica entre ele e a cadeira
+          { z: 3.45, fixo: true, borda: 4, pontos: [[495, 580], [534, 562], [538, 530], [602, 528], [622, 574], [634, 570], [632, 522], [672, 522], [674, 570], [684, 552], [720, 552], [724, 574], [746, 574], [750, 558], [836, 558], [842, 574], [856, 540], [878, 542], [884, 560], [900, 546], [934, 546], [934, 500], [908, 480], [908, 516], [848, 516], [862, 490], [890, 464], [930, 470], [946, 500], [944, 560], [958, 530], [1014, 532], [1024, 562], [1042, 582], [1042, 684], [495, 684]] },
+        ],
+      },
+    ],
+    gente: ['wilhen', 'wilhen:figura', 'mike'],
+  },
   quartel: {
+    preparar: quartel.preparar,
     fuga: [768, PATIO],
     // a céu aberto: nem parede nem teto fecham sozinhos, tudo é peça
     parede: 9000,
@@ -528,7 +596,7 @@ const malhas = await Promise.all(
     await fs.writeFile(`${saida}/malha${n ? `-${n}` : ''}.bin`, Buffer.from(malha.buffer));
     const cor = `${saida}/${n ? `parede-${n}` : 'cor'}.webp`;
     if (p.preparo) {
-      const r = await preparar(GERADAS + p.arte, ...p.preparo, saida);
+      const r = await L.preparar(GERADAS + p.arte, ...p.preparo, saida);
       const crua = { raw: { width: W, height: H, channels: 3 } };
       p.pronta = await sharp(r.cor, crua).png().toBuffer();
       await sharp(p.pronta).webp({ quality: 84, smartSubsample: true }).toFile(cor);
