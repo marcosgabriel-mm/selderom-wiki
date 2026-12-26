@@ -1,9 +1,10 @@
 # Relicário: objetos em 3D
 
-`/relicario` é a vitrine; `/relicario/:id`, a página de cada objeto. São quatro, na ordem de `content/relicario.json`:
+`/relicario` é a vitrine; `/relicario/:id`, a página de cada objeto. São cinco, na ordem de `content/relicario.json`:
 
 | Objeto | Pasta em `src/relicario/` | Script | Gesto |
 |---|---|---|---|
+| Luva do doutor (S005) | `luva/` | `luva.py` | repetir a frase das três pedras |
 | Orbe verde (S012) | `orbe/` | `orbe.py` | girar três anéis até a luz passar |
 | Pedra negra (S017) | `pedra/` | `cristal.py` | encostar a mão e esperar |
 | Lampião das almas (S019) | `lampiao/` | `lampiao.py` | puxar a portinhola |
@@ -27,7 +28,7 @@ node scripts/relicario.mjs orbe-verde /tmp/orbe                                 
 ```
 Blender 4.5 LTS, a versão portátil de blender.org (nesta máquina: `~/.local/opt/blender-4.5`, com atalho em `~/.local/bin/blender`).
 
-Cada objeto tem o seu script, com os mesmos três comandos: `cristal.py` vai para `pedra-negra`, `lampiao.py` para `lampiao-das-almas`, `sinete.py` para `sinete-da-rainha`. `mesa.py` faz o tampo vazio de `public/relicario/comum/`, usado pelos três novos.
+Cada objeto tem o seu script, com os mesmos três comandos: `cristal.py` vai para `pedra-negra`, `lampiao.py` para `lampiao-das-almas`, `sinete.py` para `sinete-da-rainha`, `luva.py` para `luva-do-doutor`. `mesa.py` faz o tampo vazio de `public/relicario/comum/`, usado por todos menos o orbe.
 
 - `oficina.py`: o que todo objeto usa: `Malha`, metais, vidro, madeira, luzes da prévia e as opções `--ver`, `--so=` e `--rapido`.
 - `campo.py`: ruído e células em numpy, para relevo calculado no espaço do objeto (sem emenda de uv).
@@ -35,6 +36,7 @@ Cada objeto tem o seu script, com os mesmos três comandos: `cristal.py` vai par
 - `cristal.py`: a pedra inteira partida em 38 lascas que se encaixam.
 - `sinete.py`: a serpente foi traçada por cima da foto. A altura da face sai também como mapa (`face_altura`), e é com ele que o site forma o selo na cera.
 - `lampiao.py`: seis chapas vazadas; a primeira é a portinhola, com o pivô na dobradiça. `folha_luz` é o recorte que o site projeta na mesa.
+- `luva.py`: o couro é um campo de distância (ossos com raio, fundidos) que o OpenVDB, que já vem no Blender, transforma em malha. As chapas são encostadas no couro por raio. `mao` é a mão inteira, um pouco menor que a luva: o site a desenha em luz. `luva.json` leva os ossos.
 - `orbe.py`: peças e materiais do orbe. Cada peça que se mexe é um objeto com o pivô no lugar certo. As engrenagens têm a conta de dentes certa: mudou uma, refaça a relação em `Orbe.tsx`.
 - `assar.py`: abre os uv e assa cada grupo de peças numa imagem (no orbe: `casca`, `med`, `mec`, `base`, `mesa`). Serve a qualquer objeto. Quina gasta e fresta traçam raios e custam caro: são assadas uma vez e reaproveitadas pelos outros mapas.
 - `relicario.mjs`: webp em dois tamanhos (computador e `p/` para celular), modelo comprimido e `pecas.json` com os pivôs.
@@ -48,6 +50,10 @@ Peça que some ou anda não pode estar perto na hora de assar: a sombra dela fic
 - `usaPronto` compila e desenha uma vez, atrás da cortina, tudo que começa escondido. Sem isso a cera travava 217 ms no primeiro clique.
 - Todo gesto tem botão equivalente, e o botão funciona pelo teclado.
 - Miniaturas da vitrine e da fila: com o `npm run dev` ligado, `node scripts/dev/vitrine.mjs http://localhost:5173 [ids]` fotografa os objetos para `public/relicario/vitrine/`.
+
+### Luva
+- `luva/ossos.ts` monta o esqueleto a partir de `pecas.json` e calcula os pesos no navegador. Osso em repouso tem giro zero, então o eixo de cada junta vale em qualquer espaço. As poses são três: `SOLTA`, `PUNHO` e `ABERTA`.
+- A pauta é uma conta só (`caminho`), escrita duas vezes em `materiais.ts`: em GLSL para desenhar e em TypeScript para saber onde a mão pega. Mudou uma, mude a outra.
 
 ### Orbe
 - `orbe/estado.ts` guarda o que muda por quadro; o React só sabe a fase.
@@ -66,9 +72,14 @@ Peça que some ou anda não pode estar perto na hora de assar: a sombra dela fic
 - **Fato (vault e imagem da mesa):** a pedra verde gravada, o medalhão, os circuitos e as duas faixas acesas; onde apareceu (S012), quem pegou e o sumiço com Paimon (entre a S019 e a S021).
 - **Inventado, a confirmar com o usuário:** o suporte; os anéis girarem; o orbe abrir; tudo o que há dentro (pétalas, engrenagens, a pedra lapidada); as runas, que não querem dizer nada; os sons. A página diz que nenhum relato conta de alguém que o tenha aberto.
 
+## Luva do doutor
+- **Fato:** o desenho (arte da mesa do Weisel): couro marrom rasgado no punho, três chapas pequenas, a chapa comprida com duas pedras e a das costas da mão com a terceira; o polegar de fora. As melodias entalhadas, "nunca iguais", e o compositor com oito filhas (S005). A cratera e o coma (S022 em diante).
+- **Pedido do Mestre:** ter a luva em 3D. O vault não a cita em texto: não se sabe para que serve nem se ela sobreviveu à explosão.
+- **Inventado:** as pedras tocarem, a mão de luz, a pauta dos cinco dedos, o cordão de trás, o mínimo de fora e os sons.
+
 ## Pedra negra
 - **Fato:** o cristal negro com violeta por dentro (arte da mesa); caiu de Skrarag na Igreja de Solis (S017); Sonata a usou; Struude a levou; é um fragmento do Tenebriun. As duas luzes brancas vêm da arte "O Tenebriun".
-- **Leitura a confirmar:** o usuário pediu "o cristal". No vault nenhum objeto tem esse nome; esta é a única coisa importante que é um cristal.
+- É o que a mesa chama de "o cristal" (confirmado pelo usuário em 26/12/2026), embora o vault não use esse nome.
 - **Inventado:** ela se partir, o vão com as duas luzes lá dentro e os sons.
 
 ## Lampião das almas

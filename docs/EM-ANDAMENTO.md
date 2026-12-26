@@ -85,7 +85,8 @@ Pedido: itens importantes em 3D mais detalhado, no caminho dos jogos The Room, c
 - [ ] Ninguém ouviu os sons ainda.
 - [x] Orbe aprovado por ele em 26/12/2026 ("Ficou incrível"), com pedido de seguir com os outros.
 - [x] Pedra negra, lampião das almas, sinete da rainha e a vitrine. 60 FPS em todas as fases, pior quadro de 33 ms (medido só no computador).
-- [ ] Confirmar com ele: "cristal" é mesmo a pedra negra? E as invenções listadas em `docs/RELICARIO.md`.
+- [x] Ele confirmou em 26/12/2026: "cristal" é a pedra negra e as invenções não contradizem a mesa.
+- [x] Luva do doutor Weisel, a pedido do Mestre. Ele disse que é o último objeto.
 - [ ] Medir num celular de verdade.
 
 ## Combinado com o usuário em 25/12/2026
