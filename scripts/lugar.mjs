@@ -18,6 +18,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import * as biblioteca from './lib/biblioteca.mjs';
+import * as misturas from './lib/misturas.mjs';
+import { velada } from './lib/velada.mjs';
 import * as palacio from './lib/palacio.mjs';
 import * as quartel from './lib/quartel.mjs';
 
@@ -70,6 +72,8 @@ const naAreia = (y) => 1 / areia(y);
 const CHAO_DO_PATIO = [[1024, naAreia(1024)], [690, naAreia(690)], [PATIO + 1, naAreia(PATIO + 1)]];
 /** um plano em pé que foge para o fundo: 1/z em dois pontos [x, y do pé dele] do lado esquerdo */
 const fuga = ([x0, y0], [x1, y1]) => (x) => 1 / (areia(y0) + ((areia(y1) - areia(y0)) * (x - x0)) / (x1 - x0));
+/** o mesmo, com a distância já dita: [x, z] em dois pontos do lado esquerdo */
+const fuga2 = ([x0, z0], [x1, z1]) => (x) => 1 / Math.max(1 / 6, 1 / z0 + ((1 / z1 - 1 / z0) * Math.max(0, x - x0)) / (x1 - x0));
 /** água de telhado: o beiral perto e a cumeeira longe */
 const agua = (y0, z0, y1, z1) => (_, y) => 1 / (1 / z0 + (1 / z1 - 1 / z0) * clamp((y - y0) / (y1 - y0)));
 /** O que está em pé na beira desce até o chão junto com ele: com o pé solto do chão, a dobra entre os dois esticava quando a câmera avança */
@@ -100,7 +104,91 @@ const banquete = (x, y) => {
   return 1 / mix(mix(Math.min(0.5, 0.5 - 0.00105 * (x - 380)), parede, 0.6), parede, smooth(20, 130, 736 - 0.065 * (x - 240) - y));
 };
 
+/** Misturas de Melissa: o ponto de fuga em 545. As estantes dos lados fogem para o fundo, e os balcões ficam na frente delas */
+const LOJA = 545;
+const naLoja = (y) => 331 / (y - LOJA);
+const deMadeira = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z, y > LOJA + 45 ? naLoja(y) : Infinity);
+const prateleira = estante([205, 1.12], [432, 1.82]);
+/** o balcão: a frente foge junto com ele; o tampo, e o que está em cima, recua até encostar na prateleira */
+const balcao = (frente, beira) => (x, y) => (y > beira(x) ? Math.min(frente(x), naLoja(y)) : Math.max(frente(x), Math.min(prateleira(x), 92 / Math.max(1, y - LOJA))));
+const PEDRA_DA_LOJA = (z) => dois(deMadeira(z), [[-20, -20], [205, -20], [205, 985], [-20, 1010]], 6, { fixo: true });
+const ESTANTES = dois(deMadeira((x) => prateleira(x)), [[205, -20], [434, -20], [434, 700], [205, 960]], 6, { fixo: true });
+/** o poste com o vaso, a hera e a lanterna, na ponta de cada estante */
+const POSTES_DA_LOJA = dois(1.95, [[425, 60], [500, 60], [500, 640], [436, 640], [436, 330], [405, 300], [405, 140]], 7);
+/** a porta da rua: o arco até a folha aberta */
+const DA_RUA = [[672, 706], [672, 440], [686, 398], [712, 366], [740, 351], [768, 347], [806, 354], [830, 376], [841, 402], [841, 706]];
+
 const LUGARES = {
+  misturas: {
+    preparar: misturas.preparar,
+    fuga: [768, LOJA],
+    parede: 760,
+    teto: 900,
+    abobada: true,
+    paredes: [
+      {
+        arte: 'misturas-de-melissa-a-loja.png',
+        preparo: ['frente'],
+        fundo: 2.55,
+        chao: [[1024, naLoja(1024)], [675, 2.55]],
+        pecas: [
+          ...PEDRA_DA_LOJA(1.12), ...ESTANTES, ...POSTES_DA_LOJA,
+          // o que está em cima do balcão e passa da estante: o destilador e os frascos da ponta
+          { z: 2.05, borda: 7, pontos: [[436, 460], [500, 450], [546, 480], [560, 520], [596, 540], [596, 604], [436, 612]] },
+          { z: balcao(fuga2([320, 1], [632, 2.02]), (x) => (x < 320 ? 655 : 655 - (58 * (x - 320)) / 312)), fixo: true, borda: 5, pontos: [[205, 614], [300, 604], [560, 592], [636, 590], [638, 704], [320, 962], [205, 968]] },
+          { z: deMadeira(1.7), borda: 7, pontos: [[974, 616], [990, 552], [1070, 540], [1090, 503], [1122, 503], [1118, 545], [1146, 556], [1150, 606], [1112, 650], [1112, 772], [972, 772]] },
+          { z: deMadeira(1.72), borda: 6, pontos: [[936, 650], [1000, 650], [1000, 754], [936, 754]] },
+          { z: deMadeira(1.36), borda: 6, pontos: [[1094, 660], [1150, 612], [1204, 640], [1206, 700], [1250, 710], [1250, 848], [1142, 848], [1140, 815], [1094, 808]] },
+        ],
+      },
+      {
+        arte: 'misturas-de-melissa-os-alambiques.png',
+        preparo: ['alambiques'],
+        fundo: 2.5,
+        chao: [[1024, naLoja(1024)], [677, 2.5]],
+        // o nicho dos alambiques é uma parede reta: é nela que o vidro corre
+        longe: { z: 2.72, borda: 9, pontos: [[528, 586], [528, 500], [545, 420], [590, 345], [660, 290], [768, 268], [876, 290], [946, 345], [991, 420], [1008, 500], [1008, 586]] },
+        pecas: [
+          ...PEDRA_DA_LOJA(1.12), ...ESTANTES, ...POSTES_DA_LOJA,
+          ...dois(balcao(fuga2([290, 1], [478, 1.68]), (x) => (x < 290 ? 632 : 632 - (34 * (x - 290)) / 188)), [[205, 612], [300, 604], [484, 588], [484, 740], [290, 962], [205, 968]], 5, { fixo: true }),
+          { z: 2.42, borda: 5, pontos: [[520, 586], [712, 586], [712, 604], [826, 604], [826, 586], [1016, 586], [1016, 676], [520, 676]] },
+        ],
+      },
+      {
+        arte: 'misturas-de-melissa-a-porta.png',
+        preparo: ['porta'],
+        fundo: 1.87,
+        chao: [[1024, naLoja(1024)], [722, 1.87]],
+        pecas: [
+          ...PEDRA_DA_LOJA(1.4),
+          // as duas vitrines são redondas: o meio delas vem para a sala
+          ...dois(deMadeira((x) => 1.87 - 0.36 * Math.sqrt(clamp(1 - ((x - 396) / 180) ** 2))), [[218, 160], [300, 148], [470, 158], [552, 200], [552, 590], [576, 610], [562, 736], [398, 772], [220, 768]], 7),
+          // a rua: calçada, casas e, no fim, a casa alta
+          { z: (x, y) => Math.min(7.2, 187 / Math.max(20, Math.abs(x - 768)), y > LOJA + 20 ? naLoja(y) : Infinity), fixo: true, borda: 5, pontos: DA_RUA },
+          { z: 1.85, borda: 4, pontos: [[748, 322], [788, 322], [790, 368], [768, 380], [748, 368]] },
+          { z: (x, y) => Math.min(1.9 - (0.26 * (x - 842)) / 76, y > LOJA + 60 ? naLoja(y) : Infinity), fixo: true, borda: 4, pontos: [[842, 722], [842, 408], [866, 352], [902, 324], [918, 330], [918, 746]] },
+        ],
+      },
+      {
+        arte: 'misturas-de-melissa-as-gavetas.png',
+        preparo: ['gavetas'],
+        fundo: 1.78,
+        chao: [[1024, naLoja(1024)], [786, 1.373]],
+        longe: { z: 1.9, borda: 7, pontos: [[624, 520], [624, 330], [660, 268], [768, 240], [876, 268], [912, 330], [912, 520]] },
+        pecas: [
+          ...PEDRA_DA_LOJA(1.4),
+          { z: deMadeira(1.42), fixo: true, borda: 4, pontos: [[207, 612], [1329, 612], [1329, 779], [207, 779]] },
+          { z: deMadeira(1.373), fixo: true, borda: 4, pontos: [[346, 610], [1192, 610], [1192, 788], [346, 788]] },
+        ],
+      },
+    ],
+    gente: ['melissa', 'melissa:figura', 'kael', 'mike', 'elise'],
+    recortes: [
+      { id: 'sapo', arte: 'sapo-de-costas-e-o-lampiao.png', caixa: [50, 450, 420, 420], altura: 380 },
+      { id: 'pulo', arte: 'sapo-de-costas-e-o-lampiao.png', caixa: [570, 90, 380, 800], altura: 720 },
+      { id: 'lampiao', arte: 'sapo-de-costas-e-o-lampiao.png', caixa: [1090, 90, 370, 790], altura: 640 },
+    ],
+  },
   palacio: {
     preparar: palacio.preparar,
     fuga: [768, SALAO_DO_SOL],
@@ -162,6 +250,7 @@ const LUGARES = {
     ],
     gente: ['mike', 'ophilia', 'paimon', 'kael'],
     herois: ['mike', 'kael', 'bhalin', 'annatar', 'paimon', 'ophilia', 'morgana', 'corvo', 'zadrak', 'nico'],
+    veladas: ['silver'],
   },
   biblioteca: {
     preparar: biblioteca.preparar,
@@ -740,6 +829,20 @@ for (const nome of L.gente ?? []) {
 
 // ---------------------------------------------------------------- quem pode virar estátua
 await Promise.all((L.herois ?? []).map((id) => palacio.heroi(id, `${saida}/heroi-${id}.webp`)));
+// quem ainda não tem retrato fica sob o pano
+for (const id of L.veladas ?? []) await velada(`${saida}/heroi-${id}.webp`);
+
+// ---------------------------------------------------------------- um pedaço de outra arte, de fundo liso
+if (L.recortes) {
+  const pasta = await fs.mkdtemp('/tmp/lugar-');
+  for (const { id: nome, arte, caixa: [left, top, width, height], altura } of L.recortes) {
+    const [de, para] = [`${pasta}/${nome}.png`, `${pasta}/${nome}.webp`];
+    await sharp(GERADAS + arte).extract({ left, top, width, height }).png().toFile(de);
+    execFileSync(process.execPath, ['scripts/recortar.mjs', de, para, '30', '--fino', '--ilhas=0.0004'], { stdio: ['ignore', 'ignore', 'inherit'] });
+    await sharp(await sharp(para).trim({ threshold: 4 }).toBuffer()).resize({ height: altura, withoutEnlargement: true }).webp({ quality: 86, alphaQuality: 90 }).toFile(`${saida}/${nome}.webp`);
+  }
+  await fs.rm(pasta, { recursive: true });
+}
 
 // ---------------------------------------------------------------- os objetos
 for (const o of L.objetos ?? []) {
