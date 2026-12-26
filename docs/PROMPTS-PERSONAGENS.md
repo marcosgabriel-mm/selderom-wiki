@@ -280,6 +280,7 @@ Usa o crédito do usuário no OpenRouter: US$ 0,045 a 0,068 por imagem, uns 45 s
 **Confira antes de montar, com zoom em cada mão.** O usuário achou estes erros a olho:
 - cintura virada para dois lados ao mesmo tempo (Mariah). Todo prompt já leva a linha de anatomia: peito, cintura e quadril num bloco só;
 - mão aberta com quatro dedos (Weisel) ou com palma e dorso misturados (Melissa);
+- corpo torcido com as pernas cruzadas (a primeira pose do Tivran). Peça as duas botas inteiras no chão, na largura do ombro, com cabeça, peito, quadril e joelhos no mesmo ângulo: "no twist at the waist or neck";
 - braço sem cotovelo, saindo da cintura (Rycard com três canecas numa mão só). Peça uma coisa por mão.
 
 **Consertar uma mão sem refazer a arte** (Weisel e Melissa): recorte a região ampliada, ponha duas ou três na mesma folha 3:2, peça "return the same sheet, change only the fingers described" e cole de volta só a mão, com máscara de borda macia. Uma chamada conserta a folha toda e o resto do desenho não muda.

@@ -53,6 +53,12 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 - O que pende na frente de um vão (`longe`) precisa de peça própria no plano do vão, senão entorta no giro.
 - Gesto de passar a mão: a sala balança com o mouse, então guarde de que lado da coisa a mão está, em vez de cruzar só o trajeto. Teste com dedo de verdade (`Input.dispatchTouchEvent`), não só com o mouse.
 - `Array.map` com o mesmo objeto repetido divide o estado entre todos: as sete cordas já tiveram a mesma ponta.
+- O que se vê por um vão (céu, rua, cidade) e passa por trás de sino, arco ou coluna: complete num arquivo só dele e projete pelo olhar (`fora.webp` no palácio, `ceu.webp` em Melissa). Na malha da parede ele estica na beira.
+- Coisa que só aparece com a luz perto (a bruma de Elise): teste com a luz em cima dela **também na tela em pé**. Lá a câmera recua (`recua`) e a mão pode não alcançar; `livre(c, emPe)` resolve.
+- Na tela em pé, confira se todo mundo que está em `com` aparece no quadro. `emPe` gira a cena para eles.
+- Nada clicável debaixo da faixa "olhar em volta" no celular: abaixe a cena com `baixa`.
+- Câmera no chão: `cena.desce` e `piso: true` na casa.
+- Crase dentro de comentário de GLSL fecha o texto do shader e derruba a página inteira.
 - Pedaço de parede vizinha atravessando pilar: ajuste o `discard` de `Nave.tsx`.
 - Texto sobre arte clara leva sombra própria.
 - Na tela em pé o texto fica embaixo e a faixa das paredes em cima: figura e brilho moram entre os dois.
