@@ -88,6 +88,14 @@ Object.assign(RECEITAS, {
   'morgana-pose': { arte: 'morgana-em-pose-com-a-moeda-e-o-florete.png', saida: 'public/recortes/morgana/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.08', '--branco=0.96', '--cor=1.5'] },
   'zadrak-pose': { arte: 'zadrak-em-pose-com-a-chama-no-dedo.png', saida: 'public/recortes/zadrak/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=0.84', '--cor=1.15'] },
   'nico-pose': { arte: 'nico-em-pose-com-o-cajado-nos-ombros.png', saida: 'public/recortes/nico/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=0.86', '--cor=1.2'] },
+  // Edbell, Ardyn e a Casa das Sombras
+  elric: { arte: 'elric-puxando-a-alavanca.png', tol: 26, ilhas: true, fora: '404,188,44,46', tom: ['--preto=0.05', '--branco=1', '--cor=1.1'] },
+  arlena: { arte: 'arlena-soltando-o-dirigivel.png', tol: 26, ilhas: true, tom: ['--preto=0.06', '--branco=1', '--cor=1.15'] },
+  arvelt: { arte: 'arvelt-com-o-cajado-e-a-mao-erguida.png', tol: 26, ilhas: true, fora: '400,310,190,200', tom: ['--preto=0.05', '--branco=1', '--cor=1.1'] },
+  tivran: { arte: 'tivran-chamando-pelo-beco.png', tol: 26, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.15'] },
+  'elric-pose': { arte: 'elric-com-o-relogio-aberto.png', saida: 'public/recortes/elric/pose.webp', tol: 26, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.1'] },
+  'arlena-pose': { arte: 'arlena-ajeitando-os-oculos.png', saida: 'public/recortes/arlena/pose.webp', tol: 26, ilhas: true, tom: ['--preto=0.06', '--branco=1', '--cor=1.15'] },
+  'arvelt-pose': { arte: 'arvelt-apoiado-no-cajado.png', saida: 'public/recortes/arvelt/pose.webp', tol: 26, ilhas: true, fora: '660,185,96,100', tom: ['--preto=0.05', '--branco=1', '--cor=1.1'] },
   // segunda imagem de quem não joga: a pessoa em paz (`outra`, em npcs.json)
   'seraphina-pose': { arte: 'seraphina-com-o-lampiao-e-a-cesta.png', saida: 'public/recortes/seraphina/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.06', '--branco=1', '--cor=1.15'] },
   'weisel-pose': { arte: 'weisel-ajustando-os-oculos.png', saida: 'public/recortes/weisel/pose.webp', tol: 30, ilhas: true, tom: ['--preto=0.05', '--branco=1', '--cor=1.25'] },
