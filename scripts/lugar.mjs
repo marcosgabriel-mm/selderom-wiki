@@ -115,8 +115,8 @@ const PEDRA_DA_LOJA = (z) => dois(deMadeira(z), [[-20, -20], [205, -20], [205, 9
 const ESTANTES = dois(deMadeira((x) => prateleira(x)), [[205, -20], [434, -20], [434, 700], [205, 960]], 6, { fixo: true });
 /** o poste com o vaso, a hera e a lanterna, na ponta de cada estante */
 const POSTES_DA_LOJA = dois(1.95, [[425, 60], [500, 60], [500, 640], [436, 640], [436, 330], [405, 300], [405, 140]], 7);
-/** a porta da rua: o arco até a folha aberta */
-const DA_RUA = [[672, 706], [672, 440], [686, 398], [712, 366], [740, 351], [768, 347], [806, 354], [830, 376], [841, 402], [841, 706]];
+/** a porta da rua: o arco até a folha aberta. O degrau de profundidade cai dentro do céu, que a sala redesenha (ceu.webp) */
+const DA_RUA = [[672, 706], [672, 456], [700, 416], [722, 388], [744, 371], [768, 365], [798, 370], [814, 384], [826, 396], [839, 416], [841, 446], [841, 706]];
 
 const LUGARES = {
   misturas: {
@@ -165,7 +165,7 @@ const LUGARES = {
           ...dois(deMadeira((x) => 1.87 - 0.36 * Math.sqrt(clamp(1 - ((x - 396) / 180) ** 2))), [[218, 160], [300, 148], [470, 158], [552, 200], [552, 590], [576, 610], [562, 736], [398, 772], [220, 768]], 7),
           // a rua: calçada, casas e, no fim, a casa alta
           { z: (x, y) => Math.min(7.2, 187 / Math.max(20, Math.abs(x - 768)), y > LOJA + 20 ? naLoja(y) : Infinity), fixo: true, borda: 5, pontos: DA_RUA },
-          { z: 1.85, borda: 4, pontos: [[748, 322], [788, 322], [790, 368], [768, 380], [748, 368]] },
+          { z: 1.85, borda: 4, pontos: [[732, 316], [804, 316], [806, 396], [730, 396]] },
           { z: (x, y) => Math.min(1.9 - (0.26 * (x - 842)) / 76, y > LOJA + 60 ? naLoja(y) : Infinity), fixo: true, borda: 4, pontos: [[842, 722], [842, 408], [866, 352], [902, 324], [918, 330], [918, 746]] },
         ],
       },

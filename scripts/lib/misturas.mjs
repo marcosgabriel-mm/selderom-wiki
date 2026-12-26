@@ -2,7 +2,8 @@
  * O preparo das pinturas da loja de Melissa, antes de scripts/lugar.mjs erguer a sala. A pintura não muda; só ganha a máscara:
  *  - vermelho: a chama e a lanterna;
  *  - verde: a claridade de fora (o vitral redondo, a rua pela porta e pelas vitrines);
- *  - azul: o que tem luz própria. É o líquido dos frascos e, na parede das gavetas, as borboletas nos potes.
+ *  - azul: o que tem luz própria. Na porta, dentro do arco, é o céu. É o líquido dos frascos e, na parede das gavetas, as borboletas nos potes.
+ * E ganha o céu da rua inteiro (ceu.webp): atrás do sino e do arco ele continua, e quem entra na loja o vê por trás dos dois.
  * Os três bulbos dos alambiques e o balão ficam fora da máscara: quem pinta o líquido deles é a sala (src/lugares/misturas/tinta.ts).
  * As coordenadas são as da pintura.
  */
@@ -49,10 +50,55 @@ const PAREDES = {
   },
 };
 
-export async function preparar(arquivo, qual) {
+/** o trecho da pintura que vira o céu: x, y, largura e altura */
+const CEU = [664, 336, 184, 152];
+async function ceu(px, arquivo, teto) {
+  const [X, Y, L, A] = CEU;
+  const cor = new Float32Array(L * A * 3);
+  const sabe = new Uint8Array(L * A);
+  for (let y = 0, i = 0; y < A; y++)
+    for (let x = 0; x < L; x++, i++) {
+      const [a, b] = [x + X, y + Y];
+      // longe do arco, do sino e dos telhados: é céu com certeza
+      sabe[i] = naRua(a, b - 6) && naRua(a - 6, b) && naRua(a + 6, b) && !(Math.abs(a - 768) < 30 && b < 390) && b < Math.min(...teto.slice(a - 4, a + 5)) - 3 ? 1 : 0;
+      for (let c = 0; c < 3; c++) cor[i * 3 + c] = px[(b * W + a) * 3 + c];
+    }
+  // o resto se preenche com a média de quem já é céu em volta, primeiro na mesma linha: nuvem é deitada
+  for (let i = 0; i < L * A; i++) {
+    if (sabe[i]) continue;
+    const [x, y] = [i % L, Math.floor(i / L)];
+    let [s, soma] = [0, [0, 0, 0]];
+    for (let dy = -26; dy <= 26; dy += 2)
+      for (let dx = -74; dx <= 74; dx++) {
+        const [a, b] = [x + dx, y + dy];
+        if (a < 0 || b < 0 || a >= L || b >= A || !sabe[b * L + a]) continue;
+        const w = 1 / (1 + (dx * dx) / 90 + (dy * dy) / 3) ** 2;
+        s += w;
+        for (let c = 0; c < 3; c++) soma[c] += cor[(b * L + a) * 3 + c] * w;
+      }
+    if (s) for (let c = 0; c < 3; c++) cor[i * 3 + c] = soma[c] / s;
+  }
+  await sharp(Buffer.from(cor.map((v) => clamp(v, 0, 255))), { raw: { width: L, height: A, channels: 3 } }).resize({ width: L * 3, kernel: 'cubic' }).webp({ quality: 86, smartSubsample: true }).toFile(arquivo);
+}
+
+/** até onde vai o céu em cada coluna: desce do arco até a primeira parede, telhado ou chaminé */
+function alturaDoCeu(px) {
+  const luz = (x, y) => [0, 1, 2].reduce((s, c) => s + px[(y * W + x) * 3 + c] * [0.3, 0.59, 0.11][c], 0) / 255;
+  return Array.from({ length: W }, (_, x) => {
+    let y = 350;
+    while (y < 400 && !naRua(x, y - 7)) y++;
+    if (Math.abs(x - 768) < 26) y = 392;
+    let escuro = 0;
+    for (; y < 548 && escuro < 3; y++) escuro = luz(x, y) < 0.335 ? escuro + 1 : 0;
+    return y - 3;
+  });
+}
+
+export async function preparar(arquivo, qual, saida) {
   const px = await sharp(arquivo).removeAlpha().raw().toBuffer();
   const mascara = Buffer.alloc(W * H * 3);
   const p = PAREDES[qual];
+  const teto = qual === 'porta' ? alturaDoCeu(px) : null;
   for (let y = 0, i = 0; y < 760; y++)
     for (let x = 0; x < W; x++, i += 3) {
       const [r, g, b] = [px[i], px[i + 1], px[i + 2]];
@@ -64,7 +110,10 @@ export async function preparar(arquivo, qual) {
       if (p.fora(x, y)) {
         mascara[i + 1] = 255;
         // os lampiões e as janelas da rua continuam acesos de noite
-if (qual === 'porta') mascara[i] = y < 574 && y > 480 ? 255 * smooth(0.5, 0.7, l) * smooth(36, 70, r - b) * smooth(0.68, 0.78, g / Math.max(1, r)) : 0;
+        if (teto) {
+          mascara[i] = y < 574 && y > 480 ? 255 * smooth(0.5, 0.7, l) * smooth(36, 70, r - b) * smooth(0.68, 0.78, g / Math.max(1, r)) : 0;
+          mascara[i + 2] = y < teto[x] ? 255 : 0;
+        }
         else mascara[i + 1] = 255 * smooth(0.42, 0.62, l);
         continue;
       }
@@ -78,5 +127,6 @@ if (qual === 'porta') mascara[i] = y < 574 && y > 480 ? 255 * smooth(0.5, 0.7, l
       // pela vitrine se vê a rua: o azul da tarde entre um frasco e outro
       if (p.vitrine && naCaixa(p.vitrine, x, y)) mascara[i + 1] = 255 * smooth(4, 26, b - r) * smooth(0.12, 0.3, l) * (1 - mascara[i + 2] / 255);
     }
+  if (qual === 'porta') await ceu(px, `${saida}/ceu.webp`, teto);
   return { cor: px, mascara };
 }

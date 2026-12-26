@@ -4,6 +4,7 @@ import { biblioteca } from './biblioteca';
 import { criaTrilhas } from './cria-trilhas';
 import type { FimLugar } from './dados';
 import { igreja } from './igreja';
+import { misturas } from './misturas';
 import type { Chama } from './palco/Brilhos';
 import type { Clima } from './palco/estado';
 import type { Sala } from './palco/sala';
@@ -21,6 +22,8 @@ export interface Coluna {
   quadrada?: boolean;
   /** a coluna pintada cabe inteira no pilar, de beira a beira, na cor dela (pedra clara). Sem isto, a pintura entra no tamanho em que está */
   inteira?: boolean;
+  /** pedra lisa: sem o veio de madeira nem o grão que o poste ganha */
+  lisa?: boolean;
   /** quanto clarear o pedaço da pintura que está na sombra; menos de 1 escurece a pedra clara */
   claro?: number;
   /** cada altura tem o seu pedaço: [altura de, até, y da pintura de, até, x do meio, meia largura], de baixo para cima */
@@ -63,7 +66,9 @@ export interface Casa {
   /** precisa de `lampioes`: é na máscara deles que ela se orienta */
   tinta?: Tinta;
   /** até onde vai a mão com o lampião antes de esbarrar em quem está de pé */
-  livre: (c: Clima) => number;
+  livre: (c: Clima, emPe: boolean) => number;
+  /** a câmera desce até o chão nesta casa: o ladrilho continua até debaixo de quem olha */
+  piso?: boolean;
   /** o que só existe neste lugar: gente, objetos, o que se mexe na última cena */
   Dentro: ComponentType<{ base: string; paredes: Sala[]; baixo: boolean }>;
   /** o texto e o gesto da última cena */
@@ -71,7 +76,7 @@ export interface Casa {
   /** o desenho dela na fila de velas */
   icone: ReactElement;
   /** o entalhe da porta */
-  selo: 'sol' | 'nascente' | 'leme' | 'grade' | 'estrela' | 'louro';
+  selo: 'sol' | 'nascente' | 'leme' | 'grade' | 'estrela' | 'louro' | 'frasco';
 }
 
-export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel, biblioteca, palacio };
+export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel, biblioteca, palacio, misturas };

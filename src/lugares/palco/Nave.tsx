@@ -48,7 +48,9 @@ ${tinta?.glsl ?? ''}
 #endif
 void main(){
   // a parede acaba atrás do pilar (36 graus, ou onde a casa disser): dali em diante é o vão entre os dois. E nada dela atravessa o pilar
+  #ifndef RENTE
   if(vLado>vLonge*CORTE||(vLado>vLonge*.53&&dot(vP.xz,vP.xz)<.44))discard;
+  #endif
   #ifdef TINTA
   vec2 onde=mover(vUv);
   #else
@@ -119,14 +121,14 @@ void main(){
   gl_FragColor=vec4(sqrt(soma)+vec3(.0196,.0196,.0235),1.);
 }`;
 
-/** Uma das paredes pintadas. giro: 0 é a nave; 1, 2 e 3 são as que aparecem ao virar para a direita. */
-export function Nave({ sala, cor, fogos, giro = 0, ceu = 0.1, tinta }: { sala: Sala; cor: Texture; fogos?: Texture; giro?: number; ceu?: number; tinta?: Tinta }) {
+/** Uma das paredes pintadas. giro: 0 é a nave; 1, 2 e 3 são as que aparecem ao virar para a direita. `rente`: é o piso debaixo de quem olha, que vai até o meio da sala. */
+export function Nave({ sala, cor, fogos, giro = 0, ceu = 0.1, tinta, rente = false }: { rente?: boolean; sala: Pick<Sala, 'geo'>; cor: Texture; fogos?: Texture; giro?: number; ceu?: number; tinta?: Tinta }) {
   const malha = useRef<Mesh>(null);
   const material = useMemo(() => {
     cor.wrapS = cor.wrapT = MirroredRepeatWrapping;
     cor.anisotropy = 4;
-    return new ShaderMaterial({ vertexShader: vertice, fragmentShader: fragmento(tinta), defines: { ...(fogos && { LAMPIOES: 1 }), ...(tinta && { TINTA: 1, PAREDE: giro }) }, uniforms: { ...luz, ...tinta?.uniforms, uCor: { value: cor }, uCeu: { value: ceu }, uFogos: { value: fogos ?? null } }, side: DoubleSide });
-  }, [cor, ceu, fogos, tinta, giro]);
+    return new ShaderMaterial({ vertexShader: vertice, fragmentShader: fragmento(tinta), defines: { ...(fogos && { LAMPIOES: 1 }), ...(tinta && { TINTA: 1, PAREDE: giro }), ...(rente && { RENTE: 1 }) }, uniforms: { ...luz, ...tinta?.uniforms, uCor: { value: cor }, uCeu: { value: ceu }, uFogos: { value: fogos ?? null } }, side: DoubleSide });
+  }, [cor, ceu, fogos, tinta, giro, rente]);
   // só desenha a parede que pode aparecer: de cada vez são uma ou duas das quatro
   useFrame(() => void (malha.current!.visible = cena.aquecendo || Math.abs(volta(cena.olhar - giro * QUARTO)) < 1.5));
   return <mesh ref={malha} geometry={sala.geo} material={material} rotation-y={-giro * QUARTO} frustumCulled={false} />;

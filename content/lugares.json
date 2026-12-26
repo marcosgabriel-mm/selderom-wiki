@@ -338,6 +338,50 @@
           "outro": "Esta estátua foi você quem quis. O campeonato, quem venceu foi Silver."
         }
       }
+    },
+    {
+      "id": "misturas",
+      "nome": "Misturas de Melissa",
+      "onde": "Lys, Serentia",
+      "nota": "Historia/Serentia/Misturas de Melissa.md",
+      "mapa": "serentia",
+      "abertura": "A loja de poções mais conhecida de Lys. Melissa faz tudo à mão, tem de tudo e cobra por isso.",
+      "paredes": ["A loja", "Alambiques", "A porta", "As gavetas"],
+      "cenas": [
+        {
+          "evento": "a-casa-vigiada",
+          "clima": "nariz",
+          "quando": "Naquele dia",
+          "titulo": "Foi uma parede",
+          "texto": "Kael chega com o nariz quebrado. No relato dele, foi uma parede. Entre parênteses, na mesma linha, foi um oficial que ele tinha insultado. Melissa conserta.",
+          "com": ["kael", "melissa", "mike"]
+        },
+        {
+          "evento": "a-casa-vigiada",
+          "clima": "perfumes",
+          "quando": "No balcão",
+          "titulo": "Cobrou caro",
+          "texto": "O nariz sai caro, e no relato Melissa vira “a gananciosa dona da loja”. Ela também conta o que sabe: Elise passou por ali e comprou perfumes.",
+          "com": ["melissa", "elise"],
+          "dica": "Leve a luz até a bruma."
+        },
+        {
+          "evento": "a-casa-vigiada",
+          "clima": "norte",
+          "quando": "Até a noite fechar",
+          "titulo": "Uma casa ao norte",
+          "texto": "As pistas estão numa casa ao norte. Kael acha Elise num telhado, de olho na casa da frente, e chama Mike e Annatar para subir. Quando escurece, ela some. Ficam as brasas.",
+          "com": ["elise", "kael", "mike", "annatar"]
+        }
+      ],
+      "fim": {
+        "clima": "sapo",
+        "rotulo": "Sapo",
+        "titulo": "Antes que se pergunte",
+        "texto": "Sim, há uma poção para transformar alguém em sapo. Quem escreveu sobre a loja respondeu antes da pergunta. A receita, não deixou.",
+        "dica": "Abra as três cores. Depois beba.",
+        "fecho": "Qualquer ordem dava em sapo. Quanto custa a volta, também não está escrito."
+      }
     }
   ]
 }

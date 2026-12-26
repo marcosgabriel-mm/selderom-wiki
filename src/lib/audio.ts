@@ -95,6 +95,14 @@ const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>>
     ceu: { root: 26 },
     herois: { root: 33 },
   },
+  // a loja borbulha: três tempos, um pouco tortos
+  misturas: {
+    porta: { root: 41, pattern: { steps: [65, null, 69, 72, null, 69, 64, null, 70, 72, null, 67], bpm: 88, voice: 'harp', root: 41, gain: 0.5 } },
+    nariz: { root: 41, pattern: { steps: [53, null, 60, null, 57, null, 52, null, 58, null, 55, null], bpm: 96, voice: 'marimba', root: 41, gain: 0.55 } },
+    perfumes: { root: 38, pattern: { steps: [74, null, null, 77, null, 81, null, null, 79, null, 76, null], bpm: 66, voice: 'celesta', root: 38, gain: 0.5 } },
+    norte: { root: 33, pattern: { steps: [69, null, null, null, 64, null, null, null, 65, null, null, null, null, null, null, null], bpm: 54, voice: 'musicbox', root: 33, gain: 0.45 } },
+    sapo: { root: 34 },
+  },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
@@ -452,6 +460,78 @@ class SoundEngine {
     this.note(69, 'orgao', t + 5.5, 0.4);
   }
 
+  /** uma bolha: seno curto que sobe de afinação */
+  private bolha(t: number, f0: number, forca = 0.035, dura = 0.09) {
+    const ctx = this.ctx!;
+    const o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(f0, t);
+    o.frequency.exponentialRampToValueAtTime(f0 * 2.4, t + dura * 0.78);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(forca, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dura);
+    o.connect(g).connect(this.master);
+    o.start(t);
+    o.stop(t + dura + 0.01);
+  }
+  /** a loja de Melissa: a cor `n` desce pelo vidro e pinga no balão */
+  derrama(n: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    this.noise(t, 1.9, 'bandpass', 700, 1700, 0.022, 2);
+    for (let i = 0; i < 12; i++) this.bolha(t + 0.1 + i * 0.14 + Math.random() * 0.08, 380 + i * 34 + Math.random() * 160, 0.022);
+    this.note([65, 69, 72][n % 3], 'celesta', t + 0.05, 0.5);
+    for (let i = 0; i < 7; i++) this.bolha(t + 2.1 + i * 0.16, 240 + n * 60 + Math.random() * 120, 0.03, 0.12);
+  }
+  /** três goles, cada um mais fundo */
+  gole() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    [0, 0.42, 0.86].forEach((d, i) => {
+      this.bolha(t + d, 190 - i * 28, 0.13, 0.16);
+      this.noise(t + d, 0.09, 'lowpass', 700, 180, 0.08);
+    });
+    this.noise(t + 1.3, 1.9, 'bandpass', 1500, 130, 0.07, 2);
+  }
+  /** croac: duas rajadas curtas, na garganta */
+  coaxo() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    const f = 300 + Math.random() * 50;
+    for (const [de, n, tom] of [[0, 7, 1], [0.27, 11, 0.84]])
+      for (let i = 0; i < n; i++) {
+        const quando = t + de + i * 0.021;
+        const forca = Math.sin(((i + 0.7) / (n + 0.4)) * Math.PI);
+        this.noise(quando, 0.017, 'bandpass', f * tom * 1.6, f * tom, 0.34 * forca, 5);
+        this.noise(quando, 0.014, 'bandpass', f * tom * 4.6, f * tom * 3.4, 0.09 * forca, 6);
+      }
+  }
+  /** o sapo volta ao chão */
+  pousa() {
+    if (!this.on || !this.ctx) return;
+    this.noise(this.ctx.currentTime + 0.005, 0.12, 'lowpass', 420, 90, 0.2);
+  }
+  /** moeda na madeira do balcão */
+  moedas(n: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    for (let i = 0; i < n; i++) {
+      const quando = t + i * 0.075 + (i ? Math.random() * 0.03 : 0);
+      const f = 4300 + Math.random() * 1500;
+      this.noise(quando, 0.09, 'bandpass', f, f * 0.94, 0.05, 22);
+      this.noise(quando + 0.012, 0.13, 'bandpass', f * 1.48, f * 1.44, 0.028, 26);
+    }
+  }
+  /** alguém some e deixa brasas */
+  brasas() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 1.5, 'bandpass', 2600, 420, 0.07, 0.9);
+    for (let i = 0; i < 14; i++) this.noise(t + 0.25 + Math.random() * 2.6, 0.02, 'highpass', 2600, 4200, 0.035);
+    this.note(45, 'pad', t + 0.2, 0.4);
+  }
+
   /** a porta da igreja: tranca, dobradiça e o ar que sai */
   porta() {
     if (!this.on || !this.ctx) return;
@@ -508,18 +588,7 @@ class SoundEngine {
     let bt = t + 0.22;
     for (let i = 0; i < 7; i++) {
       bt += 0.07 + Math.random() * 0.13;
-      const f0 = 300 + Math.random() * 500;
-      const o = ctx.createOscillator();
-      o.type = 'sine';
-      o.frequency.setValueAtTime(f0, bt);
-      o.frequency.exponentialRampToValueAtTime(f0 * 2.4, bt + 0.07);
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(0.0001, bt);
-      g.gain.exponentialRampToValueAtTime(0.035, bt + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, bt + 0.09);
-      o.connect(g).connect(this.master);
-      o.start(bt);
-      o.stop(bt + 0.1);
+      this.bolha(bt, 300 + Math.random() * 500);
     }
     // ouvido de dentro d'água: o filtro geral fecha e só reabre devagar
     const f = this.tone.frequency;

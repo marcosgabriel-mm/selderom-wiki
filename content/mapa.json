@@ -34,7 +34,7 @@
         { "id": "centro", "nome": "Centro Comercial", "x": 0.594, "y": 0.535, "nota": "Historia/Serentia/O Centro Comercial.md" },
         { "id": "taverna", "nome": "Taverna do Sol Nascente", "lugar": "taverna", "texto": "A casa de Rycard recebe de tudo, de quem perdeu no amor a quem só quer aproveitar a noite.", "x": 0.5, "y": 0.375, "nota": "Historia/Serentia/Taverna do Sol Nascente.md", "eventos": ["a-primeira-taverna", "a-ameaca-a-paimon"] },
         { "id": "quartel", "nome": "Quartel de Serentia", "lugar": "quartel", "x": 0.725, "y": 0.39, "nota": "Historia/Serentia/Quartel de Serentia.md", "eventos": ["a-casa-vigiada", "a-lua-letargica"] },
-        { "id": "melissa", "nome": "Misturas de Melissa", "x": 0.215, "y": 0.64, "nota": "Historia/Serentia/Misturas de Melissa.md" }
+        { "id": "melissa", "nome": "Misturas de Melissa", "lugar": "misturas", "x": 0.215, "y": 0.64, "nota": "Historia/Serentia/Misturas de Melissa.md", "eventos": ["a-casa-vigiada"] }
       ]
     },
     {
