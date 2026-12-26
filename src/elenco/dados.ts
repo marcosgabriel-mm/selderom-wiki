@@ -109,6 +109,8 @@ export interface FichaNpc {
   recorte?: { src: string; altura: number; x: number };
   /** a mesma pessoa em paz: espera pequena na beira do retrato e troca de lugar com a primeira no clique */
   outra?: { src: string; altura: number; x: number };
+  /** uma coisa da pessoa que existe em 3D: id no relicário e o que o link diz */
+  objeto?: { id: string; texto: string };
   encontros: { evento: string; texto: string; com: string[] }[];
 }
 export const npcs = new Map((npcsJson.npcs as FichaNpc[]).map((n) => [n.id, n]));

@@ -331,6 +331,9 @@
   text-decoration: none;
   color: color-mix(in oklab, var(--pa) 70%, var(--bone));
 }
+.np-link + .np-link {
+  margin-left: 30px;
+}
 .np-link span {
   display: inline-block;
   transition: transform 0.4s var(--ease-out);

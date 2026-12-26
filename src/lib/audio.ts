@@ -552,6 +552,52 @@ class SoundEngine {
     this.note(38, 'metal', t + 0.7, 0.45);
   }
 
+  /** uma pedra da luva: braço, pulso e mão, do grave ao agudo */
+  pedraDaLuva(i: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    const m = [62, 69, 74][i];
+    this.note(m, 'musicbox', t, 0.7);
+    this.note(m - 12, 'harp', t, 0.45);
+    this.noise(t, 0.05, 'bandpass', 2600, 1400, 0.03, 6);
+  }
+  /** a resposta saiu errada: o couro range e as pedras desafinam */
+  luvaErra() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    [49, 50, 56].forEach((m, i) => this.note(m, 'metal', t + i * 0.03, 0.3));
+    this.noise(t, 0.35, 'bandpass', 520, 240, 0.07, 5);
+  }
+  /** a mão fecha, o ar entra na luva e os cinco dedos soltam as cinco linhas */
+  luvaAcorda() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    for (let i = 0; i < 5; i++) this.noise(t + 0.15 + i * 0.11, 0.1, 'bandpass', 420 + i * 60, 260, 0.06, 7);
+    this.note(38, 'pad', t + 0.3, 0.6);
+    this.noise(t + 0.7, 1.6, 'bandpass', 300, 1900, 0.07, 1);
+    [64, 67, 71, 74, 77].forEach((m, i) => {
+      this.note(m, 'harp', t + 1.75 + i * 0.13, 0.55);
+      this.note(m, 'pad', t + 1.9 + i * 0.13, 0.16);
+    });
+    this.noise(t + 1.8, 2.6, 'highpass', 1500, 5600, 0.022);
+    [76, 79, 77, 74].forEach((m, i) => this.note(m, 'musicbox', t + 3.6 + i * 0.34, 0.45));
+  }
+  /** uma linha da pauta: as cinco notas que moram nela, de cima para baixo */
+  fioDaLuva(i: number, forca = 1) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    const m = [77, 74, 71, 67, 64][i];
+    this.note(m, 'harp', t, 0.6 * forca);
+    this.note(m + 12, 'musicbox', t, 0.16 * forca);
+  }
+  luvaDorme() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    [77, 74, 71, 67, 64].forEach((m, i) => this.note(m, 'harp', t + i * 0.07, 0.35));
+    this.noise(t + 0.2, 0.9, 'bandpass', 1500, 260, 0.05, 1);
+    this.note(38, 'pad', t + 0.4, 0.35);
+  }
+
   /** o quartel: o que explode em Elise */
   pancada() {
     if (!this.on || !this.ctx) return;

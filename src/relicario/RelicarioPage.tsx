@@ -10,6 +10,7 @@ import './relicario.css';
 type Peca = LazyExoticComponent<ComponentType<{ o: Objeto }>>;
 /** cada objeto traz a própria cena e o próprio gesto */
 const PECAS: Record<string, Peca> = {
+  'luva-do-doutor': lazy(() => import('./luva/PecaLuva')),
   'orbe-verde': lazy(() => import('./orbe/PecaOrbe')),
   'pedra-negra': lazy(() => import('./pedra/PecaPedra')),
   'sinete-da-rainha': lazy(() => import('./sinete/PecaSinete')),
@@ -40,7 +41,7 @@ function Vitrine({ corte }: { corte: number | null }) {
       <header>
         <p className="eyebrow">Relicário</p>
         <h1>O que passou de mão em mão</h1>
-        <p>Um saiu de um bolso, outro de um cofre, dois do corpo de quem caiu. {allowed(58, corte) && 'Nenhum está mais com a mesa. '}Aqui dá para pegar.</p>
+        <p>Um veio no braço do dono, um saiu de um bolso, outro de um cofre, dois do corpo de quem caiu. {allowed(58, corte) && 'Nenhum está com a mesa hoje. '}Aqui dá para pegar.</p>
       </header>
       <ul>
         {objetos.map((x) => {

@@ -48,6 +48,7 @@
       "recorte": { "src": "/recortes/weisel/figura.webp", "altura": 108, "x": 0 },
       "outra": { "src": "/recortes/weisel/pose.webp", "altura": 110, "x": 2 },
       "abertura": "Doutor da A.D.E. Fuma e bebe mais do que devia e estuda o Desconhecido. Foi ele quem primeiro ouviu música nos desaparecimentos.",
+      "objeto": { "id": "luva-do-doutor", "texto": "Pegar a luva" },
       "encontros": [
         {"evento": "mia-e-weisel", "com": ["mia"], "texto": "Conhece Mia numa das viagens dela e sobe a bordo do Cria-Trilhas."},
         {"evento": "a-melodia-de-weisel", "com": ["mike", "lucien"], "texto": "Liga a melodia do porão a um compositor, o Maestro. Na taverna, apresenta Lucien."},

@@ -2,6 +2,31 @@
   "$comment": "Objetos em 3D que se pegam na mão (/relicario/:id), na ordem da fila. O modelo sai do Blender (scripts/relicario/) e vai para public/relicario/<id>/ com `node scripts/relicario.mjs`. sessao: o corte de spoiler cobre o objeto antes dela. chega e fecha: os botões de encostar e de desfazer. aberto: o que se lê no fim; se a sessão dele passa do corte, entra o `antes`.",
   "objetos": [
     {
+      "id": "luva-do-doutor",
+      "nome": "A luva do doutor",
+      "curto": "A luva",
+      "sessao": 5,
+      "descricao": "Uma luva de couro marrom, da mão até quase o cotovelo, com chapas de cobre rebitadas e três pedras cianas. O polegar e o mínimo ficam de fora.",
+      "fechado": "Weisel a usa no braço direito. Ele anda atrás das melodias que alguém entalha na madeira das casas atacadas. Nenhum relato diz para que servem as pedras.",
+      "chega": "Encostar nas pedras",
+      "gesto": "As pedras tocam quatro notas. Responda na mesma ordem.",
+      "aberto": {
+        "titulo": "Cinco dedos, cinco linhas",
+        "sessao": 22,
+        "texto": "O doutor saiu da cratera queimado e, até onde se sabe, não acordou. As melodias que ele juntou nunca eram iguais. A que mora aqui é palpite de quem escreve. Passe a mão nas linhas.",
+        "antes": {
+          "titulo": "Cinco dedos, cinco linhas",
+          "texto": "As melodias que ele encontra nunca são iguais. Diz que vêm de um compositor e das oito filhas dele. A que mora aqui é palpite de quem escreve. Passe a mão nas linhas."
+        }
+      },
+      "fecha": "Calar a luva",
+      "porta": {
+        "para": "/personagens/weisel",
+        "texto": "De quem ela é",
+        "sessao": 5
+      }
+    },
+    {
       "id": "orbe-verde",
       "nome": "O orbe verde",
       "curto": "O orbe",

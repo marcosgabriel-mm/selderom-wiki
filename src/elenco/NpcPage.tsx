@@ -76,6 +76,11 @@ export function NpcPage({ ficha }: { ficha: FichaNpc }) {
                 Ler a ficha <span aria-hidden>→</span>
               </Link>
             )}
+            {ficha.objeto && (
+              <Link className="np-link" to={`/relicario/${ficha.objeto.id}`}>
+                {ficha.objeto.texto} <span aria-hidden>→</span>
+              </Link>
+            )}
           </header>
           {encontros.length > 0 && <Tear encontros={encontros} index={index} morto={f.status === 'morto'} />}
         </div>

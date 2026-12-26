@@ -14,6 +14,9 @@
 .rl-palco[data-mao='fechada'] {
   cursor: grabbing;
 }
+.rl-palco[data-mao='solta'] {
+  cursor: default;
+}
 .rl-palco[data-mao='aponta'] {
   cursor: pointer;
 }
@@ -192,6 +195,29 @@
   outline-offset: 3px;
 }
 
+/* a frase da luva: uma marca por nota certa */
+.rl-frase {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.rl-frase span {
+  display: flex;
+  gap: 9px;
+}
+.rl-frase i {
+  width: 9px;
+  height: 7px;
+  border: 1px solid rgba(236, 231, 220, 0.55);
+  border-radius: 50%;
+  transform: rotate(-20deg);
+  transition: background 0.3s, border-color 0.3s;
+}
+.rl-frase i.is-certa {
+  border-color: var(--soul);
+  background: var(--soul);
+}
+
 /* segurar: o fundo do botão enche com a resposta */
 .rl-segura {
   position: relative;
@@ -310,7 +336,7 @@
 }
 .rl-vitrine ul {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 2px;
   margin: 6vh 0 0;
   padding: 0;
@@ -435,6 +461,13 @@
   .rl-vitrine ul {
     grid-template-columns: 1fr 1fr;
     margin-inline: -4vw;
+  }
+  /* são cinco: o primeiro toma a largura toda */
+  .rl-vitrine li:first-child {
+    grid-column: 1 / -1;
+  }
+  .rl-vitrine li:first-child :is(img, i) {
+    aspect-ratio: 1;
   }
   .rl-vitrine img {
     opacity: 0.8;
