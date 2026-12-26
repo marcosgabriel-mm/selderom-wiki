@@ -2,7 +2,7 @@
 
 Anotação de passagem: o que está no meio do caminho, para retomar sem a conversa. Atualize ao avançar; apague o item quando ele for para a `main`.
 
-Última atualização: 25/12/2026. Ramo `feat/lugares`. Tudo o que está marcado abaixo já foi para a `main`.
+Última atualização: 26/12/2026. Ramo `feat/lugares`. Tudo o que está marcado abaixo já foi para a `main`.
 
 ## 1. O Cria-Trilhas por dentro (`/lugares/cria-trilhas`)
 Pedido: "sobe o que temos e começa outra, pode ser qualquer uma".
@@ -62,9 +62,14 @@ Escolhida por mim depois do quartel.
 ## 8. Personagens novos
 - [x] Elric, Arlena, Arvelt e Tivran no catálogo, com as duas fotos. Tivran foi refeito (a pose saiu torta).
 
-## 9. Próxima sala: Torre de Vesirion
-- [ ] As quatro paredes estão em `~/Documentos/local-wik/15-torre-de-vesirion`. Fatos na S054 (esgoto), S055 (violinos e partitura) e S056.
-- Depois dela, o Rio Fluente (S025 e S046), que ainda não tem a parede da esquerda.
+## 9. Torre de Vesirion por dentro (`/lugares/torre`)
+- [x] Três cenas (S054 e S055), a porta-violino, a pedra, o escuro e o olho direito. Mouse, dedo e botão, com e sem movimento; 1440×900, 390×844, 1366×640 e 2560×1080; paredes viradas; cortes 53 a 56; pino do mapa.
+- [x] 60 FPS parado, rolando, girando e no gesto inteiro, sem quadro acima de 25 ms.
+- [ ] O som (arco, corda que solta, escuro) foi escrito, mas ninguém ouviu ainda.
+- Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
+
+## 10. Próxima sala: O Rio Fluente (S025 e S046)
+- [ ] Pinturas da frente, da direita e de trás em `~/Documentos/local-wik/22-taverna-rio-fluente`. Falta a da esquerda, e não há crédito para gerar.
 
 ## Combinado com o usuário em 25/12/2026
 Saiu e pediu para seguir sem parar, escolhendo sempre o mais recomendado; pode gerar imagem se precisar (o saldo atual não cobre a reserva do OpenRouter). Ele autorizou subir o que for ficando pronto, mesmo com algo quebrado, para ver de fora de casa: a cada passo, build, checagem de apelidos, commit, ramo e `main`.

@@ -52,7 +52,7 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Estrutura, scripts e regras de desempenho em `docs/MAPA.md`.
 
 ## Lugares (`/lugares/:id`)
-- Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existem a **Igreja de Solis**, a **Taverna do Sol Nascente**, o dirigível **O Cria-Trilhas**, o **Quartel de Serentia**, a **Biblioteca de Serentia**, o **Palácio da Alvorada** e as **Misturas de Melissa**.
+- Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existem a **Igreja de Solis**, a **Taverna do Sol Nascente**, o dirigível **O Cria-Trilhas**, o **Quartel de Serentia**, a **Biblioteca de Serentia**, o **Palácio da Alvorada**, as **Misturas de Melissa** e a **Torre de Vesirion**.
 - A sala é a própria pintura do vault em relevo: uma malha de profundidade medida à mão, com a câmera andando por dentro. A rolagem passa pelas noites que o lugar viveu (dia, escuro, luta, a pedra, a queda, as almas), e cada uma tem luz, figuras, texto, rostos de quem estava lá e som próprios.
 - De noite, o mouse (ou o dedo) é o lampião: a coisa de pé só aparece onde a luz bate, e os olhos do lado de fora fogem dela. Sem mouse por 7 s, a luz passeia sozinha.
 - A sala é redonda: arrastar, as setas ou os botões viram para o vitral, a porta e a capela (`Volta.tsx`).
@@ -63,6 +63,7 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Na biblioteca, a **carta das estrelas**: a mão liga nove estrelas e aparece o leão, com o Sol; liga mais sete e aparece o morcego, com a Lua. A tinta dos quatro se solta e vira a planta de Lys, com as casas em que se entra. "Apagar o céu" recomeça. O relógio da torre marca a hora de quem visita. São três cenas, da S005 e da S013.
 - No palácio, o **próximo herói**: um bloco de mármore e um pedestal vazio. Escolhe-se alguém, tira-se a pedra com a mão ou com "Martelar", e a estátua vai para o nicho. O pedestal é da Silver, que aparece coberta por um pano. São três cenas, da S013 à S021.
 - Na loja de Melissa, a **poção**: abrir as três cores e beber. Quem visita vira sapo, a câmera desce ao chão, e dá para pular e olhar em volta até "Pagar a volta". São três cenas, todas da S003.
+- Na torre de Vesirion, a **porta-violino**: a partitura está escrita nas cinco cordas, e quem visita passa o arco de um lado ao outro na altura da nota acesa (mouse, dedo ou o botão). Na oitava nota as cordas soltam, as folhas abrem e a câmera chega à soleira. "Pegar a pedra" apaga tudo, e o olho abre só do lado direito. São três cenas, da S054 e da S055.
 - O corte de spoiler tira as cenas que ainda não aconteceram, e a última também, quando ela conta uma sessão (`fim.sessao`). Código em `src/lugares/`; como criar outro lugar em `docs/CONTEUDO.md`.
 
 ## Galeria (`/artes`)

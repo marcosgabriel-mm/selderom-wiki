@@ -49,6 +49,7 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 - Borrão comprido na cortina ou na cama da frente: a câmera entrou demais e a lateral da peça esticou. Baixe o `passo` para uns 0,2 e devolva a distância no celular com `recua` negativo. Olhe a cena em 2560×1080 também, que mostra mais das beiradas.
 - A última cena conta algo que aconteceu? Ponha `fim.sessao`: sem ele, quem está atrás na história lê o spoiler. Teste com o corte antes e depois da sessão.
 - Pilar pintado na beira da parede precisa ficar na profundidade da parede e presa ao chão (`ateOChao`): perto da câmera ele estica quando ela entra.
+- Cena de noite com a câmera perto: `dia` acima de 0 ainda joga faixas retas na parede do fundo. Ponha `tampa: 1` e acenda só o que importa com uma luz redonda na `tinta` (`uFoco`, na torre). Mesa que passa rente à câmera estica: escureça-a no `apagar`.
 - Botão que muda de sentido depois do gesto ("Empurrar" vira "Pousar"): espere a animação antes de aceitar o segundo toque, senão um Enter a mais desfaz tudo.
 - O que pende na frente de um vão (`longe`) precisa de peça própria no plano do vão, senão entorta no giro.
 - Gesto de passar a mão: a sala balança com o mouse, então guarde de que lado da coisa a mão está, em vez de cruzar só o trajeto. Teste com dedo de verdade (`Input.dispatchTouchEvent`), não só com o mouse.
