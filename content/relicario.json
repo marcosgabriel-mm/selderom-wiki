@@ -1,12 +1,14 @@
 {
-  "$comment": "Objetos em 3D que se pegam na mão (/relicario/:id). O modelo sai do Blender (scripts/relicario/) e vai para public/relicario/<id>/ com `node scripts/relicario.mjs`. sessao: o corte de spoiler cobre o objeto antes dela. passos: o que se lê em cada momento do gesto; com `sessao`, o passo some se ela passa do corte e entra o `antes`.",
+  "$comment": "Objetos em 3D que se pegam na mão (/relicario/:id), na ordem da fila. O modelo sai do Blender (scripts/relicario/) e vai para public/relicario/<id>/ com `node scripts/relicario.mjs`. sessao: o corte de spoiler cobre o objeto antes dela. chega e fecha: os botões de encostar e de desfazer. aberto: o que se lê no fim; se a sessão dele passa do corte, entra o `antes`.",
   "objetos": [
     {
       "id": "orbe-verde",
       "nome": "O orbe verde",
+      "curto": "O orbe",
       "sessao": 12,
       "descricao": "Uma esfera de pedra verde coberta de runas, com linhas acesas que saem de um medalhão de metal, apoiada em três garras de bronze.",
       "fechado": "Estava nas ruínas, debaixo de névoa verde. Kael e Mike correram para ele e bateram numa parede de vidro. Sonata, do outro lado, só precisou estender a mão.",
+      "chega": "Mexer no medalhão",
       "gesto": "Os anéis giram. A luz sai do meio e só passa por onde o caminho está inteiro.",
       "aberto": {
         "titulo": "Ninguém viu quem levou",
@@ -17,7 +19,83 @@
           "texto": "Karl o quer, e Sonata também queria. Nenhum relato diz que alguém chegou a abri-lo: o que há aqui dentro é palpite de quem escreve."
         }
       },
-      "porta": { "para": "/personagens/sonata", "texto": "Quem o guardou no bolso", "sessao": 18 }
+      "fecha": "Fechar o orbe",
+      "porta": {
+        "para": "/personagens/sonata",
+        "texto": "Quem o guardou no bolso",
+        "sessao": 18
+      }
+    },
+    {
+      "id": "pedra-negra",
+      "nome": "A pedra negra",
+      "curto": "A pedra",
+      "sessao": 17,
+      "descricao": "Um cristal negro de vidro escorrido, em pé na própria ponta. Lá dentro há fumaça violeta e duas luzes brancas.",
+      "fechado": "Skrarag caiu na Igreja de Solis e deixou isto no chão. Kael correu para ela. Sonata se pôs no caminho, usou a pedra e voltou mais forte.",
+      "chega": "Chegar perto",
+      "gesto": "Encoste a mão e espere. Ela demora a responder.",
+      "aberto": {
+        "titulo": "Um pedaço do Tenebriun",
+        "sessao": 18,
+        "texto": "Do Tenebriun nasceram as almas. Struude, de máscara, levou este pedaço antes que alguém o alcançasse, e no caderno o chama de ponte para o Desconhecido. O que há dentro dele é palpite de quem escreve.",
+        "antes": {
+          "titulo": "Ainda não tem nome",
+          "texto": "Ninguém na igreja soube dizer o que era. O que há dentro dela é palpite de quem escreve."
+        }
+      },
+      "fecha": "Juntar a pedra",
+      "porta": {
+        "para": "/lugares/igreja",
+        "texto": "Onde ela caiu",
+        "sessao": 17
+      }
+    },
+    {
+      "id": "lampiao-das-almas",
+      "nome": "O lampião das almas",
+      "curto": "O lampião",
+      "sessao": 19,
+      "descricao": "Um lampião de ferro com seis chapas vazadas, espinhos nas quinas e um gancho no alto, pendurado numa corrente. A luz ciana de dentro desenha os recortes na mesa.",
+      "fechado": "Ficou no chão da igreja quando o corpo de Sonata se desfez. Paimon não quis encostar. Kael agarrou antes de pensar.",
+      "chega": "Chegar na portinhola",
+      "gesto": "Puxe a chapa para a esquerda. O que está dentro também empurra.",
+      "aberto": {
+        "titulo": "Uma delas parou diante do Mike",
+        "sessao": 19,
+        "texto": "Era Seraphina, a mãe dele. Disse que está viva, que ele precisa se apressar e que há pouco tempo. Não disse onde está. Quem abriu o lampião na igreja foi a mulher que curava os feridos."
+      },
+      "fecha": "Fechar a portinhola",
+      "porta": {
+        "para": "/personagens/seraphina",
+        "texto": "Quem falou com ele",
+        "sessao": 19
+      }
+    },
+    {
+      "id": "sinete-da-rainha",
+      "nome": "O sinete da rainha",
+      "curto": "O sinete",
+      "sessao": 41,
+      "descricao": "Um anel de prata riscada com a face em hexágono. Nela, uma serpente enrolada sobre raios, da cabeça erguida até a cauda fina.",
+      "fechado": "Era para ser um anel roubado de madrugada, numa missão simples. Morgana o viu na mão do Corvo e ficou em choque: é a autoridade da rainha de Krondur.",
+      "chega": "Selar uma carta",
+      "gesto": "A cera já está na carta. Baixe o anel até o fundo.",
+      "aberto": {
+        "titulo": "Vale o que estiver escrito",
+        "sessao": 58,
+        "texto": "Kromo ofereceu prata e duas pérolas por ele. O braço direito da rainha veio buscá-lo e não levou. O anel se perdeu na viagem de trem, e ninguém sabe com quem está. A carta é invenção de quem escreve.",
+        "antes": {
+          "titulo": "Vale o que estiver escrito",
+          "texto": "Está com o Corvo. Quem tem o anel manda em nome da rainha, e já há quem ande atrás dele. A carta é invenção de quem escreve."
+        }
+      },
+      "fecha": "Derreter o selo",
+      "porta": {
+        "para": "/linha-do-tempo",
+        "texto": "O dia do cofre",
+        "sessao": 41
+      }
     }
   ]
 }

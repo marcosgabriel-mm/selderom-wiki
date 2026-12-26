@@ -1,22 +1,12 @@
-import { Color, DoubleSide, LinearSRGBColorSpace, MeshStandardMaterial, ShaderMaterial, SRGBColorSpace, Vector2, type Texture } from 'three';
+import { Color, DoubleSide, MeshStandardMaterial, ShaderMaterial, Vector2 } from 'three';
+import type { Mapas } from '../comum/modelo';
+import { ESCURO } from '../comum/Sala';
 
 /** o verde do orbe: só existe nas cenas dele */
 export const VERDE = new Color('#19e58c');
-/** a cor do escuro, antes do tone mapping: o tampo acaba nela */
-export const FUNDO = new Color('#151517');
 const VERDE_CLARO = new Color('#7dffd0');
 
-export type Mapas = Record<string, Texture>;
 export const NOMES = ['casca_cor', 'casca_normal', 'casca_sup', 'casca_luz', 'mec_cor', 'mec_normal', 'mec_sup', 'mec_luz', 'med_cor', 'med_normal', 'med_sup', 'med_luz', 'base_cor', 'base_normal', 'base_sup', 'mesa_cor', 'mesa_normal', 'mesa_sup'];
-
-export function arruma(t: Mapas, anisotropia: number) {
-  for (const [nome, tex] of Object.entries(t)) {
-    tex.flipY = false;
-    tex.colorSpace = nome.endsWith('_cor') ? SRGBColorSpace : LinearSRGBColorSpace;
-    tex.anisotropy = anisotropia;
-    tex.needsUpdate = true;
-  }
-}
 
 const pele = (t: Mapas, k: string, normal = 1) =>
   new MeshStandardMaterial({
@@ -64,7 +54,7 @@ export const suporte = (t: Mapas) => pele(t, 'base');
 export function tampo(t: Mapas) {
   const m = pele(t, 'mesa', 0.8);
   m.onBeforeCompile = (s) => {
-    s.uniforms.uFundo = { value: FUNDO };
+    s.uniforms.uFundo = { value: ESCURO };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vChao;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvChao = (modelMatrix * vec4(position, 1.0)).xz;');
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vChao;uniform vec3 uFundo;')

@@ -426,6 +426,132 @@ class SoundEngine {
     this.note(33, 'metal', t + 1.9, 0.6);
   }
 
+  // ---------------- a pedra negra ----------------
+  private zumbe: { os: OscillatorNode[]; g: GainNode } | null = null;
+  /** a mão encosta: um grave que sobe devagar e bate contra si mesmo; `de` é quanto ela já tinha respondido */
+  pedraResponde(de: number, dura: number) {
+    if (!this.on || !this.ctx) return;
+    this.pedraCala();
+    const ctx = this.ctx;
+    const t = ctx.currentTime + 0.01;
+    const falta = Math.max(0.1, (1 - de) * dura);
+    const g = ctx.createGain();
+    const f = ctx.createBiquadFilter();
+    f.type = 'lowpass';
+    f.frequency.setValueAtTime(90 + 500 * de, t);
+    f.frequency.exponentialRampToValueAtTime(900, t + falta);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.05 + 0.1 * de, t + 0.25);
+    g.gain.exponentialRampToValueAtTime(0.2, t + falta);
+    f.connect(g).connect(this.master);
+    const os = [41.2, 43.1, 82.9, 123.4].map((hz, i) => {
+      const o = ctx.createOscillator();
+      o.type = i > 1 ? 'triangle' : 'sawtooth';
+      o.frequency.setValueAtTime(hz * (1 + 0.12 * de), t);
+      o.frequency.exponentialRampToValueAtTime(hz * 1.12, t + falta);
+      const v = ctx.createGain();
+      v.gain.value = [0.6, 0.6, 0.35, 0.16][i];
+      o.connect(v).connect(f);
+      o.start(t);
+      o.stop(t + falta + 1.5);
+      return o;
+    });
+    this.zumbe = { os, g };
+  }
+  pedraCala() {
+    if (!this.zumbe || !this.ctx) return;
+    const t = this.ctx.currentTime;
+    const { os, g } = this.zumbe;
+    this.zumbe = null;
+    g.gain.cancelScheduledValues(t);
+    g.gain.setTargetAtTime(0.0001, t, 0.12);
+    for (const o of os) o.stop(t + 0.8);
+  }
+  /** parte sem estrondo: estala, o ar some e fica uma nota sem nome */
+  pedraParte() {
+    this.pedraCala();
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    for (let i = 0; i < 22; i++) this.noise(t + Math.pow(i / 22, 1.7) * 1.8, 0.05, 'bandpass', 2400 + Math.random() * 3600, 1500, 0.09 * (1 - i / 30), 9);
+    this.noise(t, 0.5, 'lowpass', 500, 40, 0.4);
+    this.noise(t + 0.4, 4.5, 'lowpass', 70, 200, 0.24);
+    this.note(28, 'demon', t + 0.3, 0.45);
+    [88, 95, 87, 94].forEach((m, i) => this.note(m, 'celesta', t + 1 + i * 0.62, 0.22));
+    this.note(40, 'pad', t + 1.4, 0.6);
+    this.note(46, 'pad', t + 2.9, 0.4);
+  }
+  /** a quebra ao contrário */
+  pedraJunta() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 2.6, 'bandpass', 180, 1700, 0.08, 0.8);
+    for (let i = 0; i < 18; i++) this.noise(t + 2.6 - Math.pow(i / 18, 1.6) * 1.7, 0.04, 'bandpass', 2200 + Math.random() * 3000, 1500, 0.07, 9);
+    this.noise(t + 2.6, 0.3, 'lowpass', 420, 50, 0.4);
+  }
+
+  // ---------------- o sinete ----------------
+  /** a cera cai grossa no papel */
+  ceraCai() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.75;
+    this.noise(t, 1.7, 'lowpass', 340, 210, 0.09);
+    for (let i = 0; i < 6; i++) this.bolha(t + 0.1 + i * 0.26 + Math.random() * 0.1, 150 + Math.random() * 90, 0.03, 0.12);
+  }
+  /** o metal entra na cera */
+  ceraCede() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    this.noise(t, 0.5, 'lowpass', 620, 170, 0.14, 2);
+    this.bolha(t + 0.05, 110, 0.04, 0.2);
+  }
+  /** o fundo: a mesa responde e a prata canta */
+  selo() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    this.noise(t, 0.22, 'lowpass', 380, 50, 0.5);
+    this.note(29, 'marimba', t, 0.7);
+    this.noise(t + 0.55, 0.16, 'bandpass', 900, 2100, 0.05, 2);
+    [74, 81, 86].forEach((m, i) => this.note(m, 'celesta', t + 0.7 + i * 0.05, 0.3));
+    [50, 57, 62, 65].forEach((m, i) => this.note(m, 'harpsichord', t + 1.5 + i * 0.16, 0.4));
+    this.note(38, 'pad', t + 1.5, 0.5);
+  }
+
+  // ---------------- o lampião das almas ----------------
+  /** o elo morde o gancho quando ele volta */
+  corrente() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.05;
+    for (let i = 0; i < 5; i++) this.noise(t + i * 0.09 + Math.random() * 0.05, 0.035, 'bandpass', 2600 + Math.random() * 1400, 1800, 0.05, 9);
+    this.note(45, 'metal', t + 0.1, 0.14);
+  }
+  /** ferro velho cedendo um dedo */
+  dobradica() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    for (let i = 0; i < 4; i++) this.noise(t + i * 0.05 + Math.random() * 0.02, 0.06, 'bandpass', 620 + i * 90 + Math.random() * 160, 480, 0.06, 15);
+  }
+  /** a porta bate, o ar sai e cada alma leva uma nota; a última fica sozinha */
+  almasSaem() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.1, 'bandpass', 1900, 900, 0.16, 5);
+    this.note(41, 'metal', t, 0.4);
+    this.noise(t + 0.1, 5, 'bandpass', 420, 2100, 0.1, 0.8);
+    this.note(38, 'pad', t + 0.2, 0.6);
+    [62, 65, 69, 74, 77, 81, 76, 69, 72, 77, 84, 81, 86].forEach((m, i) => this.note(m, 'harp', t + 0.3 + i * 0.27, 0.42));
+    this.note(45, 'pad', t + 2.4, 0.5);
+    this.noise(t + 3.6, 3.5, 'highpass', 1800, 5200, 0.025);
+    [74, 77, 76, 69].forEach((m, i) => this.note(m, 'musicbox', t + 6 + i * 0.62, 0.6));
+    this.note(50, 'pad', t + 6, 0.45);
+  }
+  lampiaoFecha() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.dobradica();
+    this.noise(t + 0.7, 0.2, 'lowpass', 900, 110, 0.3);
+    this.note(38, 'metal', t + 0.7, 0.45);
+  }
+
   /** o quartel: o que explode em Elise */
   pancada() {
     if (!this.on || !this.ctx) return;

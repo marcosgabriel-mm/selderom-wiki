@@ -1,7 +1,5 @@
 import { Quaternion } from 'three';
-
-/** longe: gira na mão · perto: a câmera encosta no medalhão · aberto: vale desde que começa a abrir */
-export type Fase = 'longe' | 'perto' | 'aberto';
+import type { Fase } from '../comum/Palco';
 
 /** passo da catraca dos anéis */
 export const DENTE = Math.PI / 12;

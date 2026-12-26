@@ -1,33 +1,14 @@
-import { Environment, Lightformer } from '@react-three/drei';
-import { useFrame, useLoader, useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
-import {
-  AdditiveBlending,
-  CanvasTexture,
-  Group,
-  MathUtils,
-  Matrix4,
-  Mesh,
-  Quaternion,
-  Vector3,
-  type MeshStandardMaterial,
-  type Object3D,
-  type PerspectiveCamera,
-  type PointLight,
-  type SpotLight,
-  type Sprite,
-  TextureLoader,
-} from 'three';
-import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { AdditiveBlending, Group, MathUtils, Matrix4, Mesh, Quaternion, Vector3, type MeshStandardMaterial, type PerspectiveCamera, type PointLight, type SpotLight, type Sprite } from 'three';
+import { halo, liso, pivos, TG, usaMapas, usaModelo, type Pecas } from '../comum/modelo';
+import { Reflexo } from '../comum/Sala';
 import { DURACAO, orbe } from './estado';
-import { arruma, esmalte, metal, NOMES, pedra, pedraDoMeio, suporte, tampo, VERDE, type Mapas } from './materiais';
+import { esmalte, metal, NOMES, pedra, pedraDoMeio, suporte, tampo, VERDE } from './materiais';
 
-const BASE = '/relicario/orbe-verde';
-export interface Pecas {
+export interface PecasDoOrbe extends Pecas {
   /** matriz 3x3, por colunas: a pose em que o orbe está na arte da mesa */
   pose: number[];
-  pecas: Record<string, { p: number[]; q: number[]; giro?: number }>;
 }
 
 type Luzes = Record<'vidro' | 'canal', MeshStandardMaterial[]>;
@@ -38,12 +19,6 @@ const Z = new Vector3(0, 0, 1);
 const PERTO = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(X, Z, new Vector3(0, -1, 0)));
 /** aberto, o miolo olha para cima e um pouco para a frente: as pétalas passam por cima das garras */
 const ABERTO = new Quaternion().setFromAxisAngle(X, MathUtils.degToRad(24)).multiply(new Quaternion().setFromAxisAngle(Y, MathUtils.degToRad(-60)));
-const TG = Math.tan(MathUtils.degToRad(15));
-
-const liso = (x: number) => {
-  const k = MathUtils.clamp(x, 0, 1);
-  return k * k * k * (k * (k * 6 - 15) + 10);
-};
 /** trecho [a, b] do relógio da abertura, de 0 a 1 */
 const trecho = (a: number, b: number) => liso((orbe.t - a) / (b - a));
 const chega = (de: number, para: number, vel: number, dt: number) => MathUtils.damp(de, para, vel, dt);
@@ -52,28 +27,12 @@ const brilha = (ms: MeshStandardMaterial[], forca: number) => {
   for (const x of ms) x.emissiveIntensity = forca;
 };
 
-function halo() {
-  const c = document.createElement('canvas');
-  c.width = c.height = 128;
-  const g = c.getContext('2d')!;
-  const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  r.addColorStop(0, 'rgba(255,255,255,1)');
-  r.addColorStop(0.18, 'rgba(255,255,255,.42)');
-  r.addColorStop(0.5, 'rgba(255,255,255,.09)');
-  r.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = r;
-  g.fillRect(0, 0, 128, 128);
-  return new CanvasTexture(c);
-}
-
-export function Orbe({ leve, dados, onPronto }: { leve: boolean; dados: Pecas; onPronto: () => void }) {
+export function Orbe({ leve, dados, onPronto }: { leve: boolean; dados: PecasDoOrbe; onPronto: () => void }) {
   const { gl, camera, scene, size } = useThree();
-  const gltf = useLoader(GLTFLoader, `${BASE}/modelo.glb`, (l) => l.setMeshoptDecoder(MeshoptDecoder));
-  const texturas = useLoader(TextureLoader, NOMES.map((n) => `${BASE}/${leve ? 'p/' : ''}${n}.webp`));
+  const gltf = usaModelo('orbe-verde');
+  const t = usaMapas('orbe-verde', NOMES, leve);
 
   const m = useMemo(() => {
-    const t: Mapas = Object.fromEntries(NOMES.map((n, i) => [n, texturas[i]]));
-    arruma(t, leve ? 4 : 8);
     const casca = pedra(t);
     const metais = { mec: metal(t, 'mec'), med: metal(t, 'med') };
     const pe = suporte(t);
@@ -83,30 +42,10 @@ export function Orbe({ leve, dados, onPronto }: { leve: boolean; dados: Pecas; o
     const luzes: Record<string, Luzes> = {};
     const raiz = new Group();
     const mundo = new Group();
-    const pivos: Record<string, Group> = {};
-    const D = new Matrix4();
-    for (const no of [...gltf.scene.children]) procura(no);
-    function procura(no: Object3D) {
-      const d = dados.pecas[no.name];
-      if (!d) {
-        for (const f of [...no.children]) procura(f);
-        return;
-      }
-      // a compressão embutiu escala e deslocamento na matriz da peça: ficam num grupo por dentro do pivô
-      const pivo = new Group();
-      pivo.name = no.name;
-      pivo.position.fromArray(d.p);
-      pivo.quaternion.fromArray(d.q);
-      pivo.updateMatrix();
-      const dentro = no.clone(true);
-      dentro.updateMatrix();
-      D.copy(pivo.matrix).invert().multiply(dentro.matrix);
-      dentro.matrixAutoUpdate = false;
-      dentro.matrix.copy(D);
-      pivo.add(dentro);
-      pivos[no.name] = pivo;
-      const grupo = no.name.startsWith('selo') ? 'selo' : no.name;
-      dentro.traverse((o) => {
+    const P = pivos(gltf.scene, dados);
+    for (const [peca, pivo] of Object.entries(P)) {
+      const grupo = peca.startsWith('selo') ? 'selo' : peca;
+      pivo.traverse((o) => {
         if (!(o instanceof Mesh)) return;
         const inteiro = (o.material as { name: string }).name;
         const k = inteiro.startsWith('med_') ? 'med' : 'mec';
@@ -119,22 +58,21 @@ export function Orbe({ leve, dados, onPronto }: { leve: boolean; dados: Pecas; o
           o.material = luzes[grupo][nome][k === 'mec' ? 0 : 1];
         } else if (nome === 'nucleo') {
           o.material = nucleo;
-          nucleo.uniforms.uEscala.value = no.scale.x;
-        }
-        else if (nome === 'madeira' || nome === 'bronze') o.material = pe;
+          nucleo.uniforms.uEscala.value = pivo.children[0].scale.x;
+        } else if (nome === 'madeira' || nome === 'bronze') o.material = pe;
         else if (nome === 'mesa') o.material = mesa;
         else o.material = metais[k];
       });
-      (no.name === 'mesa' || no.name === 'suporte' ? mundo : raiz).add(pivo);
+      (peca === 'mesa' || peca === 'suporte' ? mundo : raiz).add(pivo);
     }
-    const giros = Object.fromEntries(Object.entries(pivos).map(([k, v]) => [k, v.quaternion.clone()]));
+    const giros = Object.fromEntries(Object.entries(P).map(([k, v]) => [k, v.quaternion.clone()]));
     const petalas = [0, 1, 2, 3, 4, 5].map((k) => {
       const f = dados.pecas[`petala_${k}`].giro!;
       // no Blender o eixo da dobradiça é (-sen, cos, 0); aqui o y de lá virou -z
-      return { eixo: new Vector3(-Math.sin(f), 0, -Math.cos(f)), peca: pivos[`petala_${k}`], selo: pivos[`selo_${k}`] };
+      return { eixo: new Vector3(-Math.sin(f), 0, -Math.cos(f)), peca: P[`petala_${k}`], selo: P[`selo_${k}`] };
     });
-    return { casca, nucleo, luzes, raiz, mundo, pivos, giros, petalas, materiais: [casca.m, metais.mec, metais.med, pe, mesa, nucleo, ...Object.values(luzes).flatMap((l) => [...l.vidro, ...l.canal])] };
-  }, [gltf, texturas, dados, leve]);
+    return { casca, nucleo, luzes, raiz, mundo, pivos: P, giros, petalas, materiais: [casca.m, metais.mec, metais.med, pe, mesa, nucleo, ...Object.values(luzes).flatMap((l) => [...l.vidro, ...l.canal])] };
+  }, [gltf, t, dados]);
 
   const foto = useMemo(() => {
     const p = dados.pose;
@@ -320,14 +258,7 @@ export function Orbe({ leve, dados, onPronto }: { leve: boolean; dados: Pecas; o
       <spotLight ref={chave} position={[2.9, 4.6, 4.2]} angle={0.5} penumbra={0.9} intensity={0} color="#ffe3c2" castShadow={!leve} shadow-mapSize={[1024, 1024]} shadow-bias={-0.0003} shadow-normalBias={0.02} shadow-radius={6} />
       <pointLight ref={dentro} color={VERDE} intensity={0} distance={3.2} decay={2} />
       <pointLight ref={embaixo} position={[0.35, -1.02, 0.75]} color={VERDE} intensity={0} distance={2.6} decay={2} />
-      <Environment resolution={leve ? 128 : 256} frames={1}>
-        <color attach="background" args={['#050607']} />
-        <Lightformer form="rect" intensity={5} color="#ffd6a0" position={[4, 5, 3]} scale={[2.2, 3.4, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={2.6} color="#b9d4e6" position={[-6, 2.5, -3]} scale={[1.2, 7, 1]} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={1.5} color="#ffe6c4" position={[-4, 1, 5]} scale={[3, 1.2, 1]} target={[0, 0, 0]} />
-        <Lightformer form="ring" intensity={1.2} color="#ffd9ad" position={[0, 7, 0]} scale={2.4} target={[0, 0, 0]} />
-        <Lightformer form="rect" intensity={0.35} color="#8a6a48" position={[0, -5, 0]} scale={[10, 10, 1]} target={[0, 0, 0]} />
-      </Environment>
+      <Reflexo leve={leve} />
       <primitive object={m.raiz} />
       <primitive object={m.mundo} />
       <sprite ref={brilho} renderOrder={5}>
