@@ -38,8 +38,8 @@ const climas = {
   corredor: { ...NADA, dia: 0.75, velas: 0.8, teto: 0.3, passo: 0.5, vira: 2 * QUARTO, recua: 0.1, corredor: 1 },
   papeis: { ...NADA, tampa: 1, velas: 1, teto: 0.5, runas: 0.35, passo: 0.7, horizonte: 0.3, mao: 0.7, vira: 3 * QUARTO, recua: 0.2, papeis: 1 },
   maca: { ...NADA, tampa: 1, lua: 0.3, velas: 0.6, passo: 0.75, mao: 0.4, brilho: 1, vira: 5 * QUARTO, recua: 0.6, tubo: 1, corpo: 1, maca: 1 },
-  // em voo: quase encostado na janela
-  voo: { ...NADA, dia: 0.9, velas: 0.3, teto: 0.6, passo: 0.8, vira: 4 * QUARTO, recua: -0.7, vento: 1, corpo: 1, voo: 1 },
+  // em voo: longe o bastante para as camas da frente não esticarem; em pé, encosta na janela
+  voo: { ...NADA, dia: 0.9, velas: 0.3, teto: 0.6, passo: 0.2, vira: 4 * QUARTO, recua: -0.5, vento: 1, corpo: 1, voo: 1 },
   falas: { ...NADA, lua: 0.8, velas: 0.18, passo: 0.3, mao: 1, vira: 4 * QUARTO, escuro: 1, vento: 0.5, corpo: 1, falas: 1 },
   vazio: { ...NADA, tampa: 1, lua: 0.6, velas: 0.4, passo: 0.6, mao: 0.4, brilho: 0.45, vira: 5 * QUARTO, emPe: 0.05, recua: 0.55, tubo: 0.5, corpo: 1, escuro: 0.6, vazio: 1 },
   leme: { ...NADA, lua: 0.4, velas: 0.12, passo: 0.9, mao: 0.8, vira: 7 * QUARTO, recua: 0.1, escuro: 1, corpo: 1, leme: 1 },
