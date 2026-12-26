@@ -28,7 +28,7 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 - Da segunda em diante: `same temple, same spot, same lens, same hour, same painting style. Now the camera turned 90 degrees to the right`.
 - Confira a altura do horizonte nas quatro antes de montar.
 - Com o ok do usuário para gastar, `scripts/gerar.mjs <pasta> img_direita --formato=3:2 --teto=<US$>` gera cada parede (a da frente primeiro; ela vai anexada nas outras).
-- Falta uma parede só: monte uma provisória com as pinturas da própria sala (modelo: `lareira()` em `scripts/lib/rio.mjs`) e avise o usuário. Sem cota de imagem nenhuma: a igreja viveu semanas com paredes provisórias, dobradas da arte do vault. O script está no git (`git show 0509412:scripts/lib/paredes.mjs`).
+- Falta uma parede só: monte uma provisória com as pinturas da própria sala (modelo: `lareira()` em `git show 55f40e1:scripts/lib/rio.mjs`) e avise o usuário. Sem cota de imagem nenhuma: a igreja viveu semanas com paredes provisórias, dobradas da arte do vault. O script está no git (`git show 0509412:scripts/lib/paredes.mjs`).
 
 ## Montar
 1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura e teto do lugar; em cada parede, `chao` (pares `[y, z]`), `fundo`, `pecas` que saltam, `longe` (o que se vê pela porta ou janela) e `fixo` para parede reta que entortou. `node scripts/lugar.mjs <id> --debug /tmp/x.jpg` mostra a profundidade ao lado de cada pintura.
@@ -40,6 +40,7 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 6. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
 
 ## Regras que evitam retrabalho
+- Mesa e cadeira vistas de perto: um plano só, com o chão entre os pés. Se a peça segue o chão, os pés derretem. Confira a gente contra a mobília daquela pintura, não só contra o metro.
 - Objeto pendurado rente à beira de uma peça perto (o lampião ao lado da estante) entra no polígono da peça. Entre a peça perto e a parede longe sempre estica alguma coisa: que seja parede lisa, nunca a ponta de um móvel.
 - Texto que aparece no meio de uma animação nasce com `opacity: 0.004`, não zero: com zero, o navegador só desenha as letras e a sombra na hora (133 ms na biblioteca).
 - O estado de quadro mora em `cena` (`palco/estado.ts`) e é escrito pelo `Regente`. React só sabe da cena ativa, da parede e da chapa.

@@ -71,7 +71,7 @@ Escolhida por mim depois do quartel.
 ## 10. O Rio Fluente por dentro (`/lugares/rio-fluente`)
 - [x] Três cenas (S025, S026 e S046) e as quatro velas na água. Mouse, dedo e teclado, com e sem movimento; 1440×900, 390×844, 1366×640 e 2560×1080; paredes viradas; cortes 24, 25, 45 e 47; pino do mapa.
 - [x] 60 FPS parado, rolando, girando e soltando as velas, sem quadro acima de 25 ms.
-- [ ] **Falta a pintura da lareira.** A parede da esquerda é provisória; como trocar está em `docs/CONTEUDO.md`.
+- [x] A pintura da lareira, que o usuário mandou depois, no lugar da parede provisória.
 - [ ] O som (rio, fogo, vela na água) foi escrito, mas ninguém ouviu ainda.
 - Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
 
