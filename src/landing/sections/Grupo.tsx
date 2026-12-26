@@ -29,7 +29,11 @@ export function Grupo() {
   const ultimo = personagens[personagens.length - 1];
 
   useEffect(() => {
+    // guardados aqui: ao sair da página o React solta as refs antes de parar este laço
     const el = secao.current!;
+    const tela = palco.current!;
+    const pintura = quadro.current!;
+    const letras = texto.current!;
     const prog = document.getElementById('progresso')!;
     const nt = prog.querySelector<HTMLElement>('.progresso-noite')!;
     const alvo = prog.querySelector<HTMLElement>(`.tick[data-s="${ultimo.primeiraSessao}"]`);
@@ -42,7 +46,7 @@ export function Grupo() {
       const perto = r.top <= 0.5 && r.bottom > 0;
       if (perto !== m.visto) {
         m.visto = perto;
-        palco.current!.style.visibility = perto ? 'visible' : 'hidden';
+        tela.style.visibility = perto ? 'visible' : 'hidden';
       }
       if (perto) {
         const p = Math.min(1, -r.top / Math.max(1, r.height - vh));
@@ -51,11 +55,11 @@ export function Grupo() {
         m.x += (live.mouse.x * solto - m.x) * 0.07;
         m.y += (live.mouse.y * solto - m.y) * 0.07;
         if (p > 0.985) m.x = m.y = 0;
-        mover(quadro.current!, QUADRO, m.x, m.y, Math.min(1, p / 0.86));
+        mover(pintura, QUADRO, m.x, m.y, Math.min(1, p / 0.86));
         const t = suave(0.6, 0.72, p) * (1 - suave(0.9, 0.98, p));
-        texto.current!.style.opacity = t.toFixed(3);
-        texto.current!.style.transform = `translate3d(0,${((1 - suave(0.6, 0.74, p)) * 4).toFixed(2)}vh,0)`;
-        texto.current!.inert = t < 0.5;
+        letras.style.opacity = t.toFixed(3);
+        letras.style.transform = `translate3d(0,${((1 - suave(0.6, 0.74, p)) * 4).toFixed(2)}vh,0)`;
+        letras.inert = t < 0.5;
         if (m.p >= 0 && m.p < 0.4 && p >= 0.4) music.grupo();
         m.p = p;
       }
@@ -65,11 +69,11 @@ export function Grupo() {
       if (!noite) {
         if (m.noite) nt.style.opacity = '0';
         m.noite = false;
-        palco.current!.style.opacity = d > 0 ? '0' : '1';
+        tela.style.opacity = d > 0 ? '0' : '1';
         return;
       }
       m.noite = true;
-      palco.current!.style.opacity = '0';
+      tela.style.opacity = '0';
       const pr = prog.getBoundingClientRect();
       // posição do traço sem o transform da animação de entrada (offset* ignora transform)
       const base = (alvo?.offsetParent as HTMLElement | null)?.getBoundingClientRect() ?? pr;
