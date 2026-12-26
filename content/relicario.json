@@ -1,0 +1,23 @@
+{
+  "$comment": "Objetos em 3D que se pegam na mão (/relicario/:id). O modelo sai do Blender (scripts/relicario/) e vai para public/relicario/<id>/ com `node scripts/relicario.mjs`. sessao: o corte de spoiler cobre o objeto antes dela. passos: o que se lê em cada momento do gesto; com `sessao`, o passo some se ela passa do corte e entra o `antes`.",
+  "objetos": [
+    {
+      "id": "orbe-verde",
+      "nome": "O orbe verde",
+      "sessao": 12,
+      "descricao": "Uma esfera de pedra verde coberta de runas, com linhas acesas que saem de um medalhão de metal, apoiada em três garras de bronze.",
+      "fechado": "Estava nas ruínas, debaixo de névoa verde. Kael e Mike correram para ele e bateram numa parede de vidro. Sonata, do outro lado, só precisou estender a mão.",
+      "gesto": "Os anéis giram. A luz sai do meio e só passa por onde o caminho está inteiro.",
+      "aberto": {
+        "titulo": "Ninguém viu quem levou",
+        "texto": "Estava com Paimon quando sumiu, e estavam todos juntos. Karl nunca recebeu o que exigiu. Nenhum relato diz que alguém chegou a abri-lo: o que há aqui dentro é palpite de quem escreve.",
+        "sessao": 21,
+        "antes": {
+          "titulo": "Ainda não se sabe para que serve",
+          "texto": "Karl o quer, e Sonata também queria. Nenhum relato diz que alguém chegou a abri-lo: o que há aqui dentro é palpite de quem escreve."
+        }
+      },
+      "porta": { "para": "/personagens/sonata", "texto": "Quem o guardou no bolso", "sessao": 18 }
+    }
+  ]
+}

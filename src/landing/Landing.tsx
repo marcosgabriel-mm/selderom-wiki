@@ -262,6 +262,7 @@ export default function Landing() {
         <nav>
           <Link to="/personagens">Personagens</Link>
           <Link to="/artes">Galeria</Link>
+          <Link to="/relicario">Relicário</Link>
           <Link to="/wiki">Wiki</Link>
           <Link to="/linha-do-tempo">Linha do tempo</Link>
           <Link to="/mapa">Mapa</Link>

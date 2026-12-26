@@ -28,6 +28,7 @@ Site da mesa de RPG **Selderom**: landing em scroll, parcialmente 3D, e um wiki 
 - `npcs.json`: página curta de cada NPC (abertura, cor, recorte e encontros com quem estava lá).
 - `viloes.json`: página dos vilões (O Desconhecido e os Rosas Negras): abertura, cenas em papel ou em tinta, o que ficou, frase final e, para quem viveu com dois nomes, as duas caras.
 - `artes.json`: os quadros da galeria, com as camadas de cada pintura, o texto, quem está nela e a sessão do corte de spoiler.
+- `relicario.json`: os objetos em 3D: nome, textos de cada momento, sessão e a porta de saída.
 - `lugares.json`: os lugares em que dá para entrar: abertura e, por cena, o acontecimento, o clima da sala, o texto e quem estava lá.
 - `fichas/<id>.json`: a página própria de um personagem. Existir o arquivo já liga a página.
 - `progresso.json`: arcos e o palpite da IA sobre o progresso da história.
@@ -72,6 +73,12 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Parede escura. A lâmpada de cada quadro acende quando ele chega à tela, e só depois que a pintura inteira carregou. As camadas andam com o mouse; no celular, com a rolagem.
 - Clicar abre a pintura de perto, para passear com a rolagem ou com o dedo. Esc, o botão ou outro clique fecha.
 - O corte de spoiler cobre o quadro com um pano. Código em `src/artes/`; como criar outro em `docs/CONTEUDO.md`.
+
+## Relicário (`/relicario/:id`)
+- Os objetos importantes da campanha em 3D, no espírito dos jogos The Room: quase tudo escuro, um foco de luz e uma coisa só, que se pega, se gira e se abre. Hoje existe o **orbe verde**.
+- De longe, arrastar gira o orbe nas garras do suporte. Clicar no medalhão (ou "Mexer no medalhão") leva a câmera até ele.
+- De perto, os três anéis giram com o mouse, o dedo ou os botões (setas no teclado). A luz sai da pedra do meio e só passa de um anel para o outro quando os canais se encontram. Com os três no lugar, ela corre pelos circuitos, o orbe vira o medalhão para cima e se abre em seis pétalas, com o mecanismo dentro. "Fechar o orbe" desfaz tudo.
+- O corte de spoiler cobre o objeto antes da S012 e troca o texto final antes da S021. Como o modelo é feito e como criar outro: `docs/RELICARIO.md`.
 
 ## Personagens (`/personagens` e `/personagens/:id`)
 - **Elenco:** todos os personagens em cartas inclinadas, por grupo, com filtro (`?grupo=<id>`) e setas do teclado. Três artes: busto novo (`public/recortes/cartas/`), imagem antiga do vault, ou só a inicial. Filha não revelada é um arquivo de tinta pura: a arte real não vai para a carta.

@@ -389,6 +389,43 @@ class SoundEngine {
     this.note(53, 'pad', t + 5, 0.45);
   }
 
+  /** relicário: um dente de anel de metal; `n` de 0 (fora) a 2 (dentro) */
+  dente(n: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    this.noise(t, 0.035, 'bandpass', 2300 + n * 700, 1400, 0.1, 7);
+    this.note(50 + n * 5, 'marimba', t, 0.12);
+  }
+  /** a luz atravessa mais um trecho do caminho */
+  trecho(n: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    this.noise(t, 0.2, 'lowpass', 420, 90, 0.2);
+    this.note([52, 59, 64, 71][Math.min(3, n - 1)], 'celesta', t + 0.03, 0.8);
+  }
+  /** o orbe: a luz corre, ele se vira, a trava solta e as pétalas descem */
+  orbeAbre() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.05;
+    this.noise(t + 0.2, 3, 'bandpass', 300, 2400, 0.05, 1.2);
+    [52, 55, 59, 62, 66, 67, 71].forEach((m, i) => this.note(m, 'celesta', t + 0.4 + i * 0.34, 0.45));
+    this.noise(t + 1.6, 2, 'lowpass', 130, 60, 0.26);
+    this.noise(t + 3.7, 0.4, 'lowpass', 700, 70, 0.34);
+    this.note(33, 'metal', t + 3.7, 0.7);
+    for (let i = 0; i < 16; i++) this.noise(t + 4.5 + i * 0.15, 0.04, 'bandpass', 1500 + (i % 3) * 300, 900, 0.07, 7);
+    this.noise(t + 4.5, 2.6, 'lowpass', 240, 90, 0.18);
+    this.note(40, 'pad', t + 4.4, 0.6);
+    [64, 71, 76, 83].forEach((m, i) => this.note(m, 'harp', t + 6.2 + i * 0.22, 0.5));
+    this.note(52, 'pad', t + 6.4, 0.5);
+  }
+  orbeFecha() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.02;
+    for (let i = 0; i < 9; i++) this.noise(t + i * 0.14, 0.04, 'bandpass', 1700 - i * 80, 900, 0.07, 7);
+    this.noise(t + 1.9, 0.5, 'lowpass', 520, 60, 0.34);
+    this.note(33, 'metal', t + 1.9, 0.6);
+  }
+
   /** o quartel: o que explode em Elise */
   pancada() {
     if (!this.on || !this.ctx) return;

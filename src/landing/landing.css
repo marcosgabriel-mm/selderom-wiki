@@ -1936,7 +1936,8 @@ canvas.webgl,
     white-space: nowrap;
   }
   /* a galeria tem porta própria no quadro do grupo, logo abaixo; no celular o menu fica com quatro */
-  .topbar nav a[href='/artes'] {
+  .topbar nav a[href='/artes'],
+  .topbar nav a[href='/relicario'] {
     display: none;
   }
   .filha-caption {

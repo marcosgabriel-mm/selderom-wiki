@@ -24,6 +24,7 @@ Site da mesa de RPG **Selderom**. É uma landing parcialmente 3D com scroll narr
 | `src/elenco/` | Elenco (`/personagens`, grade de cartas) e página de cada personagem (`/personagens/:id`). Dados em `content/elenco.json`, `content/fichas/<id>.json` (quem joga), `content/npcs.json` (página curta dos NPCs; a segunda arte troca em `Troca.tsx`) e `content/viloes.json` (página de papel e tinta dos vilões) | Agente |
 | `src/lugares/` | Lugares em que se entra (`/lugares/:id`: Igreja de Solis, Taverna do Sol Nascente, O Cria-Trilhas, Quartel de Serentia, Biblioteca de Serentia, Palácio da Alvorada, Misturas de Melissa, Torre de Vesirion e O Rio Fluente): a sala 3D em `palco/` (redonda: quatro pinturas e um anel de pilares, igual para todos), o giro (`Volta.tsx`), as portas e uma pasta por lugar (`igreja/`, `taverna/`, `cria-trilhas/`, `quartel/`, `biblioteca/`, `palacio/`, `misturas/`, `torre/`, `rio-fluente/`) com climas, figuras e a última cena, registrada em `casas.ts`. Dados em `content/lugares.json`, arte em `public/lugares/<id>/` gerada por `scripts/lugar.mjs` (versionada) | Agente |
 | `src/artes/` | Galeria (`/artes`) e o quadro em camadas (`Quadro.tsx`) que a landing reaproveita em `sections/Grupo.tsx`. Dados em `content/artes.json`, arte em `public/artes/<id>/` gerada por `scripts/quadro.mjs` (versionada) | Agente |
+| `src/relicario/` | Relicário (`/relicario/:id`): um objeto da campanha em 3D, que gira na mão, chega perto e se abre. Uma pasta por objeto (`orbe/`), dados em `content/relicario.json`. O modelo é feito por código no Blender (`scripts/relicario/`) e convertido por `scripts/relicario.mjs` para `public/relicario/<id>/` (versionado). Leia `docs/RELICARIO.md` antes de mexer | Agente |
 | `docs/` | Especificação e guias | Agente, sempre atualizado |
 
 ## Comandos
@@ -38,6 +39,7 @@ node scripts/dev/shot.mjs <url> /tmp/x --size 1440x900 --steps "wait:5500;enter;
 node scripts/relevo.mjs    # planta do mapa-múndi; cidades: node scripts/cidade.mjs <id>; cratera: node scripts/cratera.mjs
 node scripts/lugar.mjs <id>   # sala 3D de um lugar, a partir das quatro pinturas no vault (ex.: taverna)
 node scripts/quadro.mjs <id>  # camadas de um quadro da galeria, a partir das pinturas no vault (ex.: sorvine)
+blender -b --factory-startup -P scripts/relicario/orbe.py -- /tmp/orbe && node scripts/relicario.mjs orbe-verde /tmp/orbe   # objeto 3D do relicário
 node scripts/gerar.mjs <pasta do pers-wik|local-wik|arte-wik> <bloco> --teto=<US$>   # GASTA crédito do usuário: pergunte antes
 node scripts/dev/shot.mjs <url> /tmp/x --gpu --vsync --steps "..."   # com a placa de vídeo (WebGL pesado, engasgos)
 node scripts/dev/engasgo.mjs rolagem <url> --rastro   # onde e por que a rolagem trava (skill otimizar)

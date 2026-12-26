@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from 'react';
-import { Navigate, useNavigationType } from 'react-router-dom';
+import { Link, Navigate, useNavigationType } from 'react-router-dom';
 import { antagonistas } from '../landing/data';
 import { loadIndex } from '../landing/media';
 import { sound } from '../lib/audio';
@@ -91,7 +91,7 @@ export function VilaoPage({ v }: { v: FichaVilao }) {
                   <svg viewBox="0 0 40 90" width={40} height={90} aria-hidden>
                     <path d={PONTAS[i % PONTAS.length]} />
                   </svg>
-                  <h3>{x.nome}</h3>
+                  <h3>{x.objeto ? <Link to={`/relicario/${x.objeto}`}>{x.nome}</Link> : x.nome}</h3>
                   <p>{x.texto}</p>
                   {x.f && <Rosto f={x.f} index={index} />}
                 </li>

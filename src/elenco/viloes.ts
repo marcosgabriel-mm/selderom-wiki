@@ -34,7 +34,8 @@ export interface FichaVilao {
   linha: { lado: Lado; evento: string; com: string[]; texto: string }[];
   fim: { evento: string; com: string[]; texto: string; morte?: boolean };
   tituloFicou?: string;
-  ficou: { id?: string; nome: string; sessao: number; texto: string }[];
+  /** objeto: id no relicário (`/relicario/:id`), quando a coisa existe em 3D */
+  ficou: { id?: string; nome: string; objeto?: string; sessao: number; texto: string }[];
   eco?: { frase: string; de: string };
   /** a segunda imagem de cada nome, em pé no papel que fecha a página */
   fecho?: { src: string; alt: string }[];

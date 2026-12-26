@@ -722,6 +722,15 @@
   font-size: 1.9rem;
   line-height: 1;
 }
+.vl-ficou h3 a {
+  text-decoration-color: var(--blood);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: color 0.3s;
+}
+.vl-ficou h3 a:hover {
+  color: var(--soul);
+}
 .vl-ficou p {
   margin: 0 auto 1.2rem;
   max-width: 21em;

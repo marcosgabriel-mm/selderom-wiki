@@ -13,6 +13,7 @@ const ElencoPage = lazy(() => import('./elenco/ElencoPage'));
 const PersonagemPage = lazy(() => import('./elenco/PersonagemPage'));
 const LugarPage = lazy(() => import('./lugares/LugarPage'));
 const ArtesPage = lazy(() => import('./artes/ArtesPage'));
+const RelicarioPage = lazy(() => import('./relicario/RelicarioPage'));
 const OpenRouterCallback = lazy(() => import('./ai/OpenRouterCallback'));
 
 startFpsMeter();
@@ -31,6 +32,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/personagens/:id" element={<PersonagemPage />} />
           <Route path="/lugares/:id" element={<LugarPage />} />
           <Route path="/artes" element={<ArtesPage />} />
+          <Route path="/relicario/:id?" element={<RelicarioPage />} />
           <Route path="/ia/callback" element={<OpenRouterCallback />} />
           <Route path="*" element={<Landing />} />
         </Routes>

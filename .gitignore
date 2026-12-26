@@ -7,3 +7,4 @@ public/media
 .DS_Store
 .playwright-mcp
 *.tsbuildinfo
+__pycache__

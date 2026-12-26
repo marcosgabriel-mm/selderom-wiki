@@ -38,7 +38,7 @@
       ],
       "fim": {"evento": "a-queda-de-sonata", "com": ["theo"], "texto": "O corpo se desfaz. Elise era Sonata o tempo todo, e a mesa só entendeu depois.", "morte": true},
       "ficou": [
-        {"id": "paimon", "nome": "O orbe verde", "sessao": 21, "texto": "Estava com Paimon quando sumiu. Estavam todos juntos, e ninguém viu quem levou."},
+        {"id": "paimon", "nome": "O orbe verde", "objeto": "orbe-verde", "sessao": 21, "texto": "Estava com Paimon quando sumiu. Estavam todos juntos, e ninguém viu quem levou."},
         {"id": "struude", "nome": "A pedra negra", "sessao": 18, "texto": "Um mascarado a pegou e foi embora. Era Struude, e a pedra era um pedaço do Tenebriun."},
         {"id": "seraphina", "nome": "O lampião", "sessao": 19, "texto": "Estava cheio de almas. A Deusa da Luz o abriu, e uma delas era a mãe do Mike."}
       ],
