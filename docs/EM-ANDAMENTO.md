@@ -49,9 +49,26 @@ Escolhida por mim depois do quartel.
 - [x] Docs.
 - Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
 
+## 6. O Palácio da Alvorada por dentro (`/lugares/palacio`)
+- [x] Três cenas (S013, S019 e S021) e o pedestal dos heróis. Testado com mouse, dedo e teclado, nos tamanhos de sempre.
+- [x] Correção do usuário: quem venceu o torneio foi a **Silver**, não o Kael. O pedestal é dela.
+- [ ] Imagem da Silver: não há crédito. O prompt está pronto em `~/Documentos/pers-wik/30-silver`. Até lá, estátua coberta por um pano.
+
+## 7. Misturas de Melissa por dentro (`/lugares/misturas`)
+- [x] Três cenas (S003), a poção e o sapo. Mouse, dedo, teclado e movimento reduzido; 1440×900, 390×844, 820×1180, 1366×640 e 2560×1080; corte 2; pino do mapa.
+- [x] 60 FPS parado, rolando, girando e no gesto inteiro, sem quadro acima de 25 ms.
+- [ ] O som foi escrito, mas ninguém ouviu ainda.
+
+## 8. Personagens novos
+- [x] Elric, Arlena, Arvelt e Tivran no catálogo, com as duas fotos. Tivran foi refeito (a pose saiu torta).
+
+## 9. Próxima sala: Torre de Vesirion
+- [ ] As quatro paredes estão em `~/Documentos/local-wik/15-torre-de-vesirion`. Fatos na S054 (esgoto), S055 (violinos e partitura) e S056.
+- Depois dela, o Rio Fluente (S025 e S046), que ainda não tem a parede da esquerda.
+
 ## Combinado com o usuário em 25/12/2026
 Saiu e pediu para seguir sem parar, escolhendo sempre o mais recomendado; pode gerar imagem se precisar (o saldo atual não cobre a reserva do OpenRouter). Ele autorizou subir o que for ficando pronto, mesmo com algo quebrado, para ver de fora de casa: a cada passo, build, checagem de apelidos, commit, ramo e `main`.
 Ordem: terminar a galeria, validar o Cria-Trilhas, `npm run build` e checagem de apelidos, docs e skills, relato final.
 
 ## Dinheiro das imagens
-O usuário autorizou gastar ("pode gastar"). Limite da chave: US$ 6. Cada imagem sai por uns US$ 0,05 a 0,06. O OpenRouter reserva US$ 0,72 por chamada, então com menos que isso de saldo ele recusa: sobram poucas. Gerar uma por vez com `scripts/gerar.mjs <pasta> <bloco> --formato=3:2 --teto=6`. Conte os dedos em zoom antes de montar.
+**Acabou.** O usuário pôs o último dólar em 25/12/2026 ("Esse é o ultimo") e o OpenRouter passou a recusar tudo com 402, mesmo com uns US$ 0,73 no extrato: ele reserva mais do que isso por chamada. Tentativa recusada não custa nada, mas não adianta insistir. Imagem nova só se o usuário gerar ou puser crédito.
