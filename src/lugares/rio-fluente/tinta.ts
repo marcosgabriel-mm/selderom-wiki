@@ -80,10 +80,10 @@ vec2 mover(vec2 uv){
   #if PAREDE==3
   // o ar em cima do fogo treme
   vec2 px=naArte(uv);
-  if(abs(px.x-768.)<78.&&px.y>588.&&px.y<692.){
-    float k=smoothstep(78.,50.,abs(px.x-768.))*smoothstep(588.,612.,px.y)*smoothstep(692.,668.,px.y);
-    px.x+=k*(1.5*sin(px.y*.19+uT*6.3)+.9*sin(px.y*.41+uT*9.7));
-    px.y+=k*1.4*sin(px.x*.23+uT*7.9);
+  if(abs(px.x-772.)<52.&&px.y>556.&&px.y<632.){
+    float k=smoothstep(52.,34.,abs(px.x-772.))*smoothstep(556.,574.,px.y)*smoothstep(632.,614.,px.y);
+    px.x+=k*(1.1*sin(px.y*.19+uT*6.3)+.6*sin(px.y*.41+uT*9.7));
+    px.y+=k*1.*sin(px.x*.23+uT*7.9);
     return vec2(px.x,TELA.y-px.y)/TELA;
   }
   #endif
@@ -124,7 +124,7 @@ vec3 acender(vec3 soma,vec3 a,vec3 marca,vec2 uv,vec3 p){
     #endif
     soma=mix(soma,fora*mix(.35,1.,smoothstep(.55,1.,marca.g)),marca.g);
   }
-  #elif PAREDE==0
+  #else
   if(marca.g>.004){vec3 c=texture2D(uCor,uv).rgb;c*=c;soma=mix(soma,c*(.35+uLua),marca.g);}
   #endif
   #if PAREDE!=1
@@ -134,7 +134,7 @@ vec3 acender(vec3 soma,vec3 a,vec3 marca,vec2 uv,vec3 p){
     #elif PAREDE==2
     vec2 perto=(px-vec2(768.,560.))/vec2(300.,300.);
     #else
-    vec2 perto=(px-vec2(768.,650.))/vec2(330.,330.);
+    vec2 perto=(px-vec2(772.,600.))/vec2(270.,250.);
     #endif
     float forca=PAREDE==3?.95+.05*sin(uT*7.3)+.04*sin(uT*11.9):1.;
     soma+=a*vec3(1.,.76,.5)*degraus(.6*forca*smoothstep(1.,0.,dot(perto,perto)))*uFoco*(1.-marca.g);

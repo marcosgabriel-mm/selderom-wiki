@@ -182,15 +182,22 @@ const LUGARES = {
         ],
       },
       {
-        // provisória: ver scripts/lib/rio.mjs
-        arte: 'taverna-rio-fluente-a-porta.png',
+        arte: 'taverna-rio-fluente-a-lareira.png',
         preparo: ['lareira'],
-        fundo: 3.5,
-        chao: [[1024, naLaje(1024)], [704, naLaje(704)]],
+        fundo: 6,
+        teto: 1700,
+        chao: [[1024, naLaje(1024)], [665, 6]],
         pecas: [
-          ...POSTE_DO_CAIS, ...MESA_DO_CAIS,
-          { z: 3.2, borda: 6, pontos: [[676, 236], [860, 236], [872, 330], [906, 424], [944, 448], [966, 510], [966, 540], [942, 548], [940, 692], [958, 696], [958, 718], [578, 718], [578, 696], [598, 692], [594, 548], [570, 540], [570, 510], [592, 448], [630, 424], [664, 330]] },
-          ...dois(deLaje(3.1), [[332, 594], [424, 594], [432, 616], [498, 618], [498, 712], [424, 720], [334, 712]], 5),
+          // o poste e a mesa são os das outras paredes, desenhados um pouco mais para fora; à direita a mão-francesa é mais comprida
+          { z: 1.55, borda: 7, fixo: true, pontos: [[-20, -20], [176, -20], [176, 86], [252, 46], [266, 72], [204, 138], [176, 220], [176, 700], [-20, 700]] },
+          { z: 1.55, borda: 7, fixo: true, pontos: [[1556, -20], [1130, -20], [1090, 48], [1096, 72], [1200, 142], [1300, 224], [1360, 300], [1360, 700], [1556, 700]] },
+          ...dois(1.6, [[160, 268], [240, 268], [258, 326], [250, 398], [206, 398], [192, 330], [176, 372], [160, 372]], 5),
+          ...dois(deLaje(1.12), [[-20, 640], [64, 640], [86, 614], [112, 614], [128, 692], [200, 698], [260, 720], [260, 766], [306, 776], [306, 956], [236, 1000], [232, 1020], [-20, 1040]], 7, { fixo: true }),
+          { z: deLaje(5.4), borda: 6, pontos: [[262, 300], [286, 300], [566, 506], [586, 500], [608, 512], [610, 668], [568, 668], [262, 424]] },
+          { z: 5.6, borda: 6, pontos: [[718, 306], [820, 306], [854, 492], [902, 498], [902, 528], [892, 532], [892, 654], [642, 654], [646, 530], [646, 498], [686, 492]] },
+          // a mesa, a cadeira e o lampião ao lado ficam num plano só, com o chão entre os pés delas: seguindo a laje, os pés derretiam
+          { z: 5.25, borda: 5, pontos: [[804, 590], [872, 588], [876, 562], [898, 562], [902, 586], [908, 566], [908, 502], [950, 502], [956, 536], [1004, 536], [1004, 688], [902, 688], [826, 680], [804, 612]] },
+          { z: deLaje(4.75), borda: 5, pontos: [[1178, 342], [1244, 342], [1242, 684], [1176, 684]] },
         ],
       },
     ],
@@ -881,7 +888,7 @@ function chaoEm(pontos, y) {
 function campo(p, x, y) {
   const lado = Math.abs(x - L.fuga[0]) / L.parede;
   const acima = y < L.fuga[1];
-  const alto = acima ? (L.fuga[1] - y) / L.teto : chaoEm(p.chao, y);
+  const alto = acima ? (L.fuga[1] - y) / (p.teto ?? L.teto) : chaoEm(p.chao, y);
   const e = 5 + 7 * smooth(L.fuga[1] - 90, L.fuga[1] + 30, y); // a abóbada é redonda, o rodapé é quina
   // o casco é um cilindro deitado: acima do olho, a distância até o eixo já é a profundidade
   const volta = L.abobada && acima ? Math.hypot(lado, alto) : (lado ** e + alto ** e) ** (1 / e);

@@ -4,16 +4,11 @@
  *  - verde: a noite de fora (os três arcos do rio, a porta aberta, as janelas do balcão);
  *  - azul: o fogo da lareira, que se mexe.
  * E faz dois arquivos, `rio.webp` e `rua.webp`: o que se vê pelos arcos e pela porta, completo atrás do que tapa, para ficar lá longe.
- *
- * A PAREDE DA LAREIRA É PROVISÓRIA. A quarta pintura nunca foi gerada (não havia crédito): ela é a parede da porta, espelhada e
- * fechada com o reboco dela mesma, com a lareira da Taverna do Sol Nascente. Quando `taverna-rio-fluente-a-lareira.png` existir em
- * vault/Imagens/Geradas, troque a `arte` em LUGARES, tire `lareira` daqui e acerte as caixas de fogo.
  * As coordenadas são as da pintura.
  */
 import sharp from 'sharp';
 
 const [W, H] = [1536, 1024];
-const G = 'vault/Imagens/Geradas/';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, x) => {
   const t = clamp((x - a) / (b - a));
@@ -25,14 +20,14 @@ const cru = (data, width, height, channels = 3) => sharp(data, { raw: { width, h
 const ler = (arquivo) => sharp(arquivo).removeAlpha().raw().toBuffer();
 
 const LUSTRE = [600, 84, 936, 262];
-/** os dois lampiões das mesas de perto são os mesmos em toda parede; os dos postes, só nas duas primeiras */
+/** os dois lampiões das mesas de perto são os mesmos em toda parede, menos na da lareira; os dos postes, só nas duas primeiras */
 const MESAS = [[134, 648, 182, 712], [1392, 648, 1440, 712]];
 const POSTES = pares([[212, 340, 270, 426]]);
 const PAREDES = {
   balcao: { fogos: [LUSTRE, ...MESAS, ...POSTES, ...pares([[384, 444, 420, 492], [464, 506, 486, 532], [546, 508, 574, 536], [680, 494, 708, 528], [242, 594, 262, 616], [416, 586, 432, 604]])], vidros: pares([[210, 440, 328, 598], [402, 514, 442, 584], [492, 520, 528, 582]]) },
   rio: { fogos: [LUSTRE, ...MESAS, ...POSTES, ...pares([[422, 468, 456, 506], [634, 466, 666, 504], [628, 576, 654, 618], [262, 578, 284, 614], [408, 578, 430, 612]]), [1, 1, 2, 2]], vidros: [] },
   porta: { fogos: [...MESAS, ...pares([[424, 392, 474, 462]])], vidros: [] },
-  lareira: { fogos: [...MESAS.map(([a, b, c, d]) => [W - c, b, W - a, d]), ...pares([[424, 392, 474, 462]]), [596, 440, 692, 512], [846, 440, 944, 512]], vidros: [] },
+  lareira: { fogos: [LUSTRE, [78, 648, 122, 716], [1416, 648, 1468, 716], [200, 318, 248, 384], [1288, 318, 1338, 384], [348, 556, 370, 590], [611, 518, 633, 552], [917, 518, 939, 552], [876, 572, 897, 596], [1150, 446, 1178, 480]], vidros: [[1244, 430, 1356, 596]] },
 };
 
 /** os três arcos sobre o rio: meio, meia largura, onde a curva começa e o alto dela */
@@ -47,7 +42,7 @@ export const RIO = [430, 330, 676, 276];
 export const RUA = [580, 330, 376, 336];
 
 export async function preparar(arquivo, qual, saida) {
-  const px = qual === 'lareira' ? await lareira(arquivo) : await ler(arquivo);
+  const px = await ler(arquivo);
   const p = PAREDES[qual];
   if (qual === 'rio') {
     const antes = Buffer.from(px);
@@ -66,7 +61,7 @@ export async function preparar(arquivo, qual, saida) {
       if (naCaixa(p.vidros, x, y)) mascara[i + 1] = 255 * Math.max(smooth(8, 30, b - r), smooth(0.4, 0.6, l));
       if (qual === 'rio' && ARCOS.some((a) => noArco(a, x, y))) mascara[i + 1] = 255;
       if (qual === 'porta' && naPorta(x, y)) mascara[i + 1] = 255 * (naCaixa(FRADES, x, y) ? smooth(26, 44, b - r) : 1);
-      if (qual === 'lareira' && y > 570 && y < 706 && Math.abs(x - 768) < 104) mascara[i + 2] = 255 * smooth(0.34, 0.7, l) * smooth(30, 80, r - b) * smooth(104, 84, Math.abs(x - 768));
+      if (qual === 'lareira' && y > 562 && y < 636 && Math.abs(x - 772) < 58) mascara[i + 2] = 255 * smooth(0.34, 0.7, l) * smooth(30, 80, r - b) * smooth(58, 44, Math.abs(x - 772));
     }
   if (qual === 'rio') await completar(px, RIO, (x, y) => ARCOS.some((a) => noArco(a, x, y, 4)) && !naCaixa([NA_MESA], x, y), `${saida}/rio.webp`);
   if (qual === 'porta') await completar(px, RUA, (x, y) => naPorta(x, y, 4) && !naCaixa(FRADES, x, y), `${saida}/rua.webp`, [649, 887]);
@@ -111,74 +106,4 @@ async function completar(px, [X, Y, L, A], sabe, arquivo, dobra = null) {
     }
   }
   await cru(out, L, A).resize({ width: L * 2, kernel: 'lanczos3' }).sharpen({ sigma: 0.8 }).webp({ quality: 88, smartSubsample: true }).toFile(arquivo);
-}
-
-/** A quarta parede, provisória: a da porta com o vão fechado e a lareira da outra taverna no meio */
-async function lareira(arquivo) {
-  const base = await sharp(arquivo).removeAlpha().flop().raw().toBuffer();
-  const px = Buffer.from(base);
-  const vai = (t, n) => (t % (2 * n) < n ? t % (2 * n) : 2 * n - 1 - (t % (2 * n))); // vai e volta, sem emenda
-  const de = (x, y, sx, sy, k, claro = 1) => {
-    for (let c = 0; c < 3; c++) {
-      const i = (y * W + x) * 3 + c;
-      px[i] = clamp(px[i] + (base[(sy * W + sx) * 3 + c] * claro - px[i]) * k, 0, 255);
-    }
-  };
-  const reboco = (x, y, k, claro) => de(x, y, 198 + vai(Math.abs(x - 546), 78), 420 + vai(Math.abs(y - 390), 262), k, claro);
-  for (let y = 236; y < 722; y++)
-    for (let x = 546; x < 990; x++) {
-      const beira = Math.min(x - 546, 989 - x);
-      // a placa e o ferro dela saem; a viga atrás segue até o meio, e a mão-francesa fica
-      if (y < 292) {
-        if (beira > 76) reboco(x, y, smooth(76, 82, beira), 1.25);
-      } else if (y < 327) {
-        if (beira > 80) de(x, y, 566 + vai(x - 628, 58), y, smooth(80, 86, beira));
-      } else if (y > 388 || beira > 15) reboco(x, y, smooth(0, 5, y > 388 ? beira : beira - 15), 1.5 - 0.34 * smooth(330, 700, y));
-    }
-  // a lareira: do meio (769,5) e do pé (763) dela para o meio e o pé daqui, 1,3 vez maior
-  const [X, Y, L, A, k] = [610, 436, 320, 328, 1.3];
-  const outra = await ler(`${G}taverna-do-sol-nascente-a-lareira.png`);
-  const peca = Buffer.alloc(L * A * 4);
-  const forma = await mascaraDe([[698, 436], [846, 436], [872, 520], [884, 545], [904, 552], [904, 603], [922, 603], [922, 625], [906, 632], [901, 742], [916, 744], [916, 763], [623, 763], [623, 744], [639, 742], [634, 632], [618, 625], [618, 603], [638, 603], [638, 552], [657, 545], [668, 520]], 1.2);
-  for (let y = 0; y < A; y++)
-    for (let x = 0; x < L; x++) {
-      const [a, b] = [x + X, y + Y];
-      // onde havia a bandeira de Serentia, a pedra dos dois lados se espelha
-      let s = a;
-      if (b < 512 && a > 735 && a < 808) s = a < 771 ? 735 - (a - 736) : 808 + (807 - a);
-      const i = (y * L + x) * 4;
-      for (let c = 0; c < 3; c++) peca[i + c] = clamp(outra[(b * W + s) * 3 + c] * [0.98, 0.93, 0.86][c], 0, 255);
-      peca[i + 3] = forma[b * W + a];
-    }
-  const lado = [Math.round(L * k), Math.round(A * k)];
-  const grande = await cru(peca, L, A, 4).resize(...lado, { kernel: 'lanczos3' }).sharpen({ sigma: 1 }).png().toBuffer();
-  const [ex, ey] = [Math.round(768 + (X - 769.5) * k), Math.round(718 + (Y - 763) * k)];
-  // a chaminé sobe até a viga: as pedras de cima, espelhadas e um pouco mais estreitas
-  const topo = await sharp(await sharp(grande).extract({ left: Math.round((698 - X) * k), top: 2, width: Math.round(148 * k), height: ey - 230 }).flip().png().toBuffer()).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let i = 3; i < topo.data.length; i += 4) topo.data[i] = 255;
-  const alto = await cru(topo.data, topo.info.width, topo.info.height, 4).png().toBuffer();
-  // o quadro pendurado na chaminé é o próprio rio, visto pelo arco do meio
-  const tela = await sharp(`${G}taverna-rio-fluente-o-rio.png`).extract({ left: 694, top: 470, width: 146, height: 92 }).resize(156, 98).modulate({ brightness: 1.05, saturation: 0.75 }).toBuffer();
-  const moldura = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="190" height="136"><rect x="6" y="8" width="180" height="124" fill="#000" opacity=".4"/><rect x="3" y="3" width="180" height="122" fill="#5a3519" stroke="#120a06" stroke-width="3"/><path d="M4 4H182L172 13H14Z" fill="#8a5a30"/><path d="M4 4V124L14 115V13Z" fill="#74481f"/><rect x="14" y="13" width="158" height="102" fill="#120a06"/></svg>`);
-  const viga = await cru(px, W, H).extract({ left: 540, top: 196, width: 456, height: 40 }).png().toBuffer();
-  const pronta = await cru(px, W, H)
-    .composite([
-      { input: sombra(ex, ey) },
-      { input: alto, left: ex + Math.round((698 - X) * k), top: 232 },
-      { input: grande, left: ex, top: ey },
-      { input: moldura, left: 675, top: 268 },
-      { input: tela, left: 690, top: 283 },
-      { input: viga, left: 540, top: 196 },
-      { input: calor(), blend: 'soft-light' },
-    ])
-    .removeAlpha()
-    .raw()
-    .toBuffer();
-  return pronta;
-}
-/** a chaminé pesa na parede, e o fogo deita no chão */
-const sombra = (x, y) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><filter id="b"><feGaussianBlur stdDeviation="9"/></filter></defs><path filter="url(#b)" d="M${x + 96} 236H${x + 326}L${x + 372} ${y + 140}L${x + 420} ${y + 220}V${y + 432}H${x - 4}V${y + 220}L${x + 44} ${y + 140}Z" fill="#0c0704" opacity=".62"/></svg>`);
-const calor = () => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(768 716) scale(330 210)"><stop offset="0" stop-color="#ffb45a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient></defs><rect y="716" width="${W}" height="308" fill="url(#g)"/></svg>`);
-async function mascaraDe(pontos, macio) {
-  return sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}"/><polygon points="${pontos.map((q) => q.join(',')).join(' ')}" fill="#fff"/></svg>`)).blur(macio).extractChannel(0).raw().toBuffer();
 }

@@ -22,22 +22,22 @@ const climas = {
   porta: { ...NADA, dia: 0.3, velas: 1, lua: 0.6 },
   balcao: { ...NADA, dia: 0.03, tampa: 1, velas: 0.8, lua: 0.8, passo: 1.45, horizonte: 0.25, mao: 0.6, recua: 0.55, emPe: 0.06, baixa: -0.07, foco: 0.85, balcao: 1 },
   poste: { ...NADA, dia: 0.03, tampa: 1, velas: 0.6, lua: 0.9, passo: 1.2, horizonte: 0.25, mao: 0.5, vira: 2 * QUARTO, recua: 0.3, baixa: -0.07, foco: 0.35, poste: 1 },
-  lareira: { ...NADA, dia: 0.02, tampa: 1, velas: 0.22, lua: 0.5, passo: 1, horizonte: 0.25, mao: 0.55, vira: -QUARTO, recua: 0.5, emPe: 0.02, baixa: -0.07, foco: 0.8, lareira: 1 },
+  lareira: { ...NADA, dia: 0.02, tampa: 1, velas: 0.3, lua: 0.8, passo: 2.7, horizonte: 0.27, mao: 0.5, vira: -QUARTO, recua: 1, baixa: -0.07, foco: 0.8, lareira: 1 },
   luzes: { ...NADA, dia: 0.02, tampa: 1, velas: 0.45, lua: 1, passo: 3.6, horizonte: 0.36, mao: 0.35, vira: QUARTO, recua: 0.4, luzes: 1 },
 } satisfies Record<string, Clima>;
 
 /** a mesma chama dos dois lados da pintura */
 const dois = (l: number, pts: [number, number][]) => pts.flatMap(([x, y]) => [[l, x, y], [l, 1536 - x, y]] as Chama[]);
-const LUSTRE: Chama[] = [[619, 164], [649, 130], [708, 107], [828, 107], [886, 130], [917, 164]].flatMap(([x, y]) => [0, 1].map((l) => [l, x, y, 0.5] as Chama));
+const LUSTRE: Chama[] = [[619, 164], [649, 130], [708, 107], [828, 107], [886, 130], [917, 164]].flatMap(([x, y]) => [0, 1, 3].map((l) => [l, x, y, 0.5] as Chama));
 const velas: Chama[] = [
   ...LUSTRE,
   // a roda de pilares passa na frente destes: iluminam a parede, sem halo (o tamanho negativo)
-  ...[0, 1, 2].flatMap((l) => [[l, 157, 682, -1], [l, 1415, 682, -1]] as Chama[]), [3, 121, 682, -1], [3, 1379, 682, -1],
+  ...[0, 1, 2].flatMap((l) => [[l, 157, 682, -1], [l, 1415, 682, -1]] as Chama[]), [3, 99, 682, -1], [3, 1441, 682, -1], [3, 224, 350, -1], [3, 1313, 350, -1],
   ...[0, 1].flatMap((l) => [[l, 241, 388, -1], [l, 1295, 388, -1]] as Chama[]),
   ...dois(0, [[402, 470]]), ...dois(0, [[694, 512], [560, 522]]),
   ...dois(1, [[440, 487], [650, 485]]), [1, 640, 597, 0.7], [1, 768, 597, 0.7], [1, 896, 597, 0.7],
   ...dois(2, [[448, 430]]),
-  ...dois(3, [[448, 430]]), [3, 640, 470, 0.7], [3, 896, 470, 0.7], [3, 768, 650, 1.7],
+  [3, 622, 536, 0.5], [3, 928, 536, 0.5], [3, 886, 584, 0.5], [3, 358, 574, 0.6], [3, 1164, 464, 0.6], [3, 770, 602, 1.1],
 ];
 const LUA = new Vector3(0.6, 0.72, 1);
 /** quem esteve aqui, por cena */
@@ -48,8 +48,9 @@ const GENTE: Pessoa[] = [
   { quem: 'mike', quando: 'balcao', lado: 0, x: 884, z: 4, metros: 1.8, corpo: 1, espelho: true },
   { quem: 'annatar', quando: 'balcao', lado: 0, x: 922, z: 4.3, metros: 1.85, corpo: 1, espelho: true },
   { quem: 'mike', quando: 'poste', lado: 2, x: 722, z: 3.4, metros: 1.8, corpo: 1, contra: true },
-  { quem: 'mike', quando: 'lareira', lado: 3, x: 660, z: 2.75, metros: 1.8, corpo: 1 },
-  { quem: 'paimon', quando: 'lareira', lado: 3, x: 888, z: 2.6, metros: 1.85, corpo: 1, espelho: true },
+  // nesta pintura a mobília é maior do que nas outras: a gente acompanha a cadeira e a lareira, não o metro
+  { quem: 'mike', quando: 'lareira', lado: 3, x: 694, z: 4.55, metros: 2.75, corpo: 1 },
+  { quem: 'paimon', quando: 'lareira', lado: 3, x: 846, z: 4.35, metros: 2.75, corpo: 1, espelho: true },
 ];
 
 function Dentro({ base, paredes }: { base: string; paredes: Sala[]; baixo: boolean }) {
