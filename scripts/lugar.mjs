@@ -18,6 +18,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 import * as biblioteca from './lib/biblioteca.mjs';
+import * as palacio from './lib/palacio.mjs';
 import * as quartel from './lib/quartel.mjs';
 
 const MESA = 'vault/Imagens/Mesa/';
@@ -85,7 +86,78 @@ const estante = ([x0, z0], [x1, z1]) => (x) => 1 / Math.max(0.1, 1 / z0 + ((1 / 
 /** o que está em pé na beira pisa no chão: embaixo dele, a distância é a do mármore */
 const pisa = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z, y > SALAO + 30 ? noMarmore(y) : Infinity);
 
+/** Palácio: o ponto de fuga em 655, e as naves dos lados fogem para o fundo */
+const SALAO_DO_SOL = 655;
+const noOuro = (y) => 331 / (y - SALAO_DO_SOL);
+/** o que está em pé no salão pisa nele */
+const deOuro = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z, y > SALAO_DO_SOL + 45 ? noOuro(y) : Infinity);
+/** a coluna e a estátua da beira, que os pilares da roda tapam quase sempre */
+const beiraDoSol = dois(deOuro(1.72), [[-20, -20], [214, -20], [206, 70], [186, 130], [186, 360], [218, 380], [204, 480], [204, 660], [216, 690], [228, 862], [-20, 862]], 8);
+
 const LUGARES = {
+  palacio: {
+    preparar: palacio.preparar,
+    fuga: [768, SALAO_DO_SOL],
+    parede: 1560,
+    teto: 2000,
+    abobada: true,
+    paredes: [
+      {
+        arte: 'palacio-da-alvorada-o-trono.png',
+        preparo: ['trono'],
+        fundo: 5.6,
+        chao: [[1024, noOuro(1024)], [733, noOuro(733)], [666, 4.95]],
+        pecas: [
+          { z: 4.75, borda: 6, pontos: [[620, 668], [620, 530], [690, 470], [768, 402], [846, 470], [916, 530], [916, 668]] },
+          ...dois(3.9, [[400, 482], [424, 488], [430, 506], [438, 488], [450, 492], [446, 520], [442, 545], [438, 565], [442, 590], [443, 622], [440, 636], [448, 652], [444, 700], [378, 700], [380, 636], [384, 600], [382, 560], [391, 530], [385, 502], [390, 488]], 4),
+          // as mesas correm para o fundo com o salão
+          ...dois(deOuro((x) => Math.max(2, 1 / (0.5 - 0.00105 * (x - 380)))), [[228, 644], [300, 640], [306, 612], [330, 606], [350, 622], [360, 644], [440, 660], [452, 640], [466, 632], [480, 644], [486, 668], [512, 666], [530, 684], [552, 668], [566, 664], [574, 676], [585, 662], [596, 676], [604, 702], [628, 706], [630, 736], [395, 824], [246, 824]], 6),
+          ...beiraDoSol,
+        ],
+      },
+      {
+        arte: 'palacio-da-alvorada-a-varanda.png',
+        preparo: ['varanda'],
+        fundo: 4.3,
+        chao: [[1024, noOuro(1024)], [776, noOuro(776)], [716, 4.3]],
+        pecas: [
+          // o céu e a cidade não estão nesta malha: a parede tem três vãos, e o que se vê por eles é fora.webp (scripts/lib/palacio.mjs)
+          ...beiraDoSol,
+        ],
+      },
+      {
+        arte: 'palacio-da-alvorada-a-porta.png',
+        preparo: ['porta'],
+        fundo: 2.75,
+        chao: [[1024, noOuro(1024)], [776, 2.75]],
+        pecas: [
+          // o corredor: chão, colunas e abóbada fogem até o jardim
+          { z: (x, y) => Math.min(8, 591 / Math.max(20, Math.abs(x - 768)), y > SALAO_DO_SOL + 20 ? noOuro(y) : Infinity, y < SALAO_DO_SOL - 60 ? 1085 / (SALAO_DO_SOL - y) : Infinity), fixo: true, borda: 5, pontos: [[602, 752], [602, 352], [650, 322], [768, 304], [886, 322], [934, 352], [934, 752]] },
+          // o chão entre as folhas segue liso até o corredor, sem o arredondado do rodapé: é nele que a sombra de quem chega se deita
+          { z: (_, y) => noOuro(y), fixo: true, borda: 5, pontos: [[604, 744], [932, 744], [1040, 784], [1190, 860], [1190, 1040], [346, 1040], [346, 860], [496, 784]] },
+          // as folhas abertas da porta
+          ...dois((x) => 1 / Math.max(0.281, 0.368 - 0.000713 * (x - 480)), [[464, 778], [464, 204], [492, 204], [552, 244], [603, 350], [603, 750], [490, 778]], 5, { fixo: true }),
+          ...dois(deOuro(2.42), [[240, 362], [262, 354], [284, 360], [289, 384], [300, 372], [312, 360], [330, 372], [345, 414], [338, 436], [322, 446], [316, 480], [302, 486], [314, 545], [310, 600], [314, 645], [320, 668], [332, 676], [328, 700], [328, 794], [341, 808], [341, 834], [276, 850], [204, 850], [202, 672], [206, 655], [212, 600], [224, 530], [236, 470], [230, 440], [232, 380]], 5),
+          ...dois(deOuro(1.72), [[-20, -20], [214, -20], [206, 70], [186, 130], [186, 660], [198, 690], [206, 860], [-20, 862]], 8),
+        ],
+      },
+      {
+        arte: 'palacio-da-alvorada-os-herois.png',
+        preparo: ['herois'],
+        fundo: 5.1,
+        chao: [[1024, noOuro(1024)], [724, 4.6], [694, 4.95]],
+        pecas: [
+          { z: 4.8, borda: 6, pontos: [[648, 722], [654, 424], [700, 440], [768, 378], [836, 440], [882, 424], [888, 722]] },
+          { z: 5.35, fixo: true, borda: 5, pontos: [[712, 694], [712, 540], [736, 504], [768, 484], [800, 504], [824, 540], [824, 694]] },
+          { z: 5.05, fixo: true, borda: 4, pontos: [[732, 696], [732, 638], [804, 638], [804, 696]] },
+          // os heróis, em duas filas que correm até o nicho
+          ...dois(deOuro((x) => Math.max(1.6, 1 / Math.max(0.217, 0.571 - 0.000805 * (x - 200)))), [[-20, -20], [206, -20], [230, 70], [430, 140], [560, 236], [640, 330], [654, 480], [654, 724], [500, 772], [310, 838], [196, 850], [-20, 862]], 9, { fixo: true }),
+        ],
+      },
+    ],
+    gente: ['mike', 'ophilia', 'paimon', 'kael'],
+    herois: ['mike', 'kael', 'bhalin', 'annatar', 'paimon', 'ophilia', 'morgana', 'corvo', 'zadrak', 'nico'],
+  },
   biblioteca: {
     preparar: biblioteca.preparar,
     fuga: [768, SALAO],
@@ -660,6 +732,9 @@ for (const nome of L.gente ?? []) {
   const [quem, pose = 'pose'] = nome.split(':');
   await sharp(await sharp(`public/recortes/${quem}/${pose}.webp`).trim({ threshold: 4 }).toBuffer()).resize({ height: 620 }).webp({ quality: 84, alphaQuality: 88 }).toFile(`${saida}/${nome.replace(':', '-')}.webp`);
 }
+
+// ---------------------------------------------------------------- quem pode virar estátua
+await Promise.all((L.herois ?? []).map((id) => palacio.heroi(id, `${saida}/heroi-${id}.webp`)));
 
 // ---------------------------------------------------------------- os objetos
 for (const o of L.objetos ?? []) {
