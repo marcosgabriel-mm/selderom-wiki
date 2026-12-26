@@ -11,17 +11,6 @@ import time
 import bpy
 import numpy as np
 
-#: em qual imagem cada material cai; o núcleo não tem textura, é o shader do site
-DESTINO = {'casca': 'casca', 'madeira': 'base', 'bronze': 'base', 'mesa': 'mesa'}
-#: peças repetidas usam o uv (e a pintura) da primeira
-GEMEAS = {'petala_0': [f'petala_{k}' for k in range(1, 6)], 'planeta_0': ['planeta_1', 'planeta_2'], 'pinhao_0': [f'pinhao_{k}' for k in range(1, 6)]}
-#: quantos texels por área cada peça merece: o medalhão é visto de perto
-PESO = {'moldura': 1.0, 'anel_a': 0.9, 'anel_b': 0.9, 'anel_c': 0.9, 'petala_0': 0.62, 'bacia': 0.4, 'placa': 1.0, 'sol': 1.2, 'planeta_0': 1.4, 'coroa': 1.2, 'pinhao_0': 1.4} | {f'selo_{k}': 1.5 for k in range(6)}
-
-
-def destino(nome):
-    return 'med' if nome.startswith('med_') else DESTINO.get(nome, 'mec')
-
 
 def seleciona(obs):
     bpy.ops.object.select_all(action='DESELECT')
@@ -30,13 +19,13 @@ def seleciona(obs):
     bpy.context.view_layer.objects.active = obs[0]
 
 
-def abre_uv(obs, pesos, margem):
-    """abre as faces que não são da casca, acerta a densidade de cada peça e empacota tudo junto"""
+def abre_uv(obs, pesos, margem, livre):
+    """abre as faces dos materiais livres (os outros trazem uv próprio), acerta a densidade de cada peça e empacota tudo junto"""
     seleciona(obs)
     for o in obs:
         nomes = [m.name for m in o.data.materials]
         me = o.data
-        sel = np.array([destino(nomes[p.material_index]) in ('mec', 'base') for p in me.polygons])
+        sel = np.array([livre(nomes[p.material_index]) for p in me.polygons])
         me.polygons.foreach_set('select', sel)
         vs, es = np.zeros(len(me.vertices), bool), np.zeros(len(me.edges), bool)
         for p in me.polygons:
@@ -71,34 +60,40 @@ def abre_uv(obs, pesos, margem):
     bpy.ops.object.mode_set(mode='OBJECT')
 
 
-def copia_uv(de, para):
+def copia_uv(de, para, livre):
     a, b = de.data, para.data
     assert len(a.loops) == len(b.loops), (de.name, para.name)
     nomes = [m.name for m in b.materials]
     ua, ub = a.uv_layers[0].data, b.uv_layers[0].data
     for p in b.polygons:
-        if nomes[p.material_index] != 'casca':
+        if livre(nomes[p.material_index]):
             for i in p.loop_indices:
                 ub[i].uv = ua[i].uv
 
 
-def tudo(saida, cena, pecas, MAT, desenho, rapido):
+def tudo(saida, nome, cena, pecas, MAT, rapido, lados, destino=None, abre=(), proprias=(), gemeas=None, peso=None, luz=(), sem=()):
+    """
+    lados: {imagem: (largura, altura)} · destino(material) -> imagem · abre: [(peças, margem)] que dividem uma imagem
+    proprias: imagens cujo uv já vem pronto · gemeas: {peça: [cópias]} · luz: imagens com máscara de brilho
+    sem: peças e materiais que o site desenha sozinho, sem textura
+    """
     q = 4 if rapido else 1
-    lados = {'casca': (4096 // q, 2048 // q), 'mec': (3072 // q, 3072 // q), 'med': (2048 // q, 2048 // q), 'base': (2048 // q, 2048 // q), 'mesa': (1024 // q, 1024 // q)}
-    irmas = {n for v in GEMEAS.values() for n in v}
-    unicas = [o for n, o in pecas.items() if n not in irmas and n not in ('nucleo', 'suporte', 'mesa')]
-    abre_uv(unicas, PESO, 0.0016)
-    abre_uv([pecas['suporte']], {}, 0.003)
-    for de, para in GEMEAS.items():
+    lados = {k: (w // q, h // q) for k, (w, h) in lados.items()}
+    destino = destino or (lambda _: next(iter(lados)))
+    livre = lambda m: m not in sem and destino(m) not in proprias
+    for obs, margem in abre:
+        abre_uv(obs, peso or {}, margem, livre)
+    for de, para in (gemeas or {}).items():
         for n in para:
-            copia_uv(pecas[de], pecas[n])
+            copia_uv(pecas[de], pecas[n], livre)
 
     cena.cycles.use_denoising = False
     cena.render.bake.margin = max(4, 16 // q)
     cena.render.bake.use_clear = False
-    casca = [o for n, o in pecas.items() if n.startswith('petala') or n == 'bacia']
-    alvo_obs = list(dict.fromkeys(unicas + casca + [pecas['suporte'], pecas['mesa']]))
-    usados = [m for n, m in MAT.items() if n != 'nucleo']
+    irmas = {n for v in (gemeas or {}).values() for n in v}
+    # a cópia que tem uv próprio (a casca de cada pétala) também é assada
+    alvo_obs = [o for n, o in pecas.items() if n not in sem and (n not in irmas or any(destino(m.name) in proprias for m in o.data.materials))]
+    usados = [m for n, m in MAT.items() if n not in sem]
 
     def assa(passe, amostras, tipo='EMIT', srgb=False, fundo=(0, 0, 0, 1), menor=1):
         ims = {}
@@ -149,33 +144,26 @@ def tudo(saida, cena, pecas, MAT, desenho, rapido):
     # brilho do esmalte: só a máscara, em cinza
     for m in usados:
         m.passes['cor'] = m.passes['brilho'] if m.mat.name.endswith(('vidro', 'canal')) else (0, 0, 0)
-    luz = assa('cor', 4)
-    for k in ('casca', 'base', 'mesa'):
-        bpy.data.images.remove(luz.pop(k))
-    for k in luz:
-        luz[k].name = f'{k}_luz'
-    prontos.append(luz)
+    if luz:
+        brilhos = assa('cor', 4)
+        for k in brilhos:
+            brilhos[k].name = f'{k}_luz'
+        prontos.append({k: v for k, v in brilhos.items() if k in luz})
     for grupo in prontos:
         for im in grupo.values():
             im.filepath_raw = os.path.join(saida, f'{im.name}.png')
             im.file_format = 'PNG'
             im.save()
-    # a luz dos circuitos vem direto do desenho: linha, halo e a hora em que ela chega
-    h, w = desenho['linha'].shape
-    v = np.ones((h, w, 4), np.float32)
-    v[..., 0], v[..., 1] = desenho['linha'], desenho['halo']
-    v[..., 2] = np.where(desenho['halo'] > 0.004, desenho['tempo'], 0)
-    im = bpy.data.images.new('casca_luz', w, h, alpha=False, is_data=True)
-    im.pixels.foreach_set(v.ravel())
-    im.filepath_raw, im.file_format = os.path.join(saida, 'casca_luz.png'), 'PNG'
-    im.save()
+    exporta(saida, nome, MAT)
 
+
+def exporta(saida, nome, MAT):
     # no arquivo final cada material é só um nome; as texturas o site põe
     for m in MAT.values():
         m.t.nodes.clear()
         m.mat.use_nodes = False
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.gltf(
-        filepath=os.path.join(saida, 'orbe.glb'), export_format='GLB', use_selection=False, export_yup=True, export_apply=False,
+        filepath=os.path.join(saida, f'{nome}.glb'), export_format='GLB', use_selection=False, export_yup=True, export_apply=False,
         export_materials='EXPORT', export_image_format='NONE', export_extras=True, export_tangents=False, export_animations=False, export_cameras=False, export_lights=False,
     )

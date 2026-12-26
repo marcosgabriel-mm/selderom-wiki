@@ -22,35 +22,42 @@ const raiz = path.resolve(import.meta.dirname, '..');
 const destino = path.join(raiz, 'public/relicario', id);
 fs.mkdirSync(path.join(destino, 'p'), { recursive: true });
 
-/** largura no computador e no celular; `casca_luz` guarda números, não cor: não pode perder nada */
-const LADOS = { casca: [4096, 2048], mec: [2048, 1024], med: [2048, 1024], base: [2048, 1024], mesa: [1024, 512] };
-const jeito = (peca, tipo) => (peca === 'casca' && tipo === 'luz' ? { lossless: true, effort: 5 } : { quality: tipo === 'cor' ? 82 : tipo === 'normal' ? 78 : 74, smartSubsample: true, effort: 5 });
+/** largura no computador e no celular; o resto usa o padrão */
+const LADOS = { casca: [4096, 2048], mesa: [1024, 512], carta: [1536, 768] };
+/** `casca_luz` e `face_altura` guardam números, não cor: não podem perder nada */
+const NUMEROS = ['casca_luz', 'face_altura'];
+const jeito = (nome, tipo) => (NUMEROS.includes(nome) ? { lossless: true, effort: 5 } : { quality: nome === 'cristal_normal' ? 90 : tipo === 'cor' ? 82 : tipo === 'normal' ? 78 : 74, smartSubsample: true, effort: 5 });
 await Promise.all(
   fs
     .readdirSync(origem)
-    .filter((f) => /^(casca|mec|med|base|mesa)_(cor|normal|sup|luz)\.png$/.test(f))
+    .filter((f) => /^[a-z]+_(cor|normal|sup|luz|altura)\.png$/.test(f))
     .flatMap((f) => {
-      const [peca, tipo] = f.slice(0, -4).split('_');
-      return LADOS[peca].map((lado, i) =>
+      const nome = f.slice(0, -4);
+      const [peca, tipo] = nome.split('_');
+      return (LADOS[peca] ?? [2048, 1024]).map((lado, i) =>
         sharp(path.join(origem, f), { limitInputPixels: false })
           .removeAlpha()
           .resize({ width: lado, withoutEnlargement: true })
-          .webp(jeito(peca, tipo))
-          .toFile(path.join(destino, i ? 'p' : '', `${peca}_${tipo}.webp`)),
+          .webp(jeito(nome, tipo))
+          .toFile(path.join(destino, i ? 'p' : '', `${nome}.webp`)),
       );
     }),
 );
 
+// só mapas (a mesa em comum): não há modelo
+const glb = fs.readdirSync(origem).find((f) => f.endsWith('.glb'));
+if (!glb) process.exit(0);
+
 // a compressão mexe na matriz de cada peça; os pivôs de verdade são lidos antes dela
-const cru = fs.readFileSync(path.join(origem, 'orbe.glb'));
+const cru = fs.readFileSync(path.join(origem, glb));
 const gltf = JSON.parse(cru.subarray(20, 20 + cru.readUInt32LE(12)).toString());
 const curto = (v) => v.map((x) => +x.toFixed(5));
 const pecas = Object.fromEntries(
   gltf.nodes.filter((n) => n.mesh !== undefined).map((n) => [n.name, { p: curto(n.translation ?? [0, 0, 0]), q: curto(n.rotation ?? [0, 0, 0, 1]), ...(n.extras?.giro !== undefined && { giro: +n.extras.giro.toFixed(5) }) }]),
 );
-const extra = JSON.parse(fs.readFileSync(path.join(origem, 'orbe.json'), 'utf8'));
+const extra = JSON.parse(fs.readFileSync(path.join(origem, glb.replace('.glb', '.json')), 'utf8'));
 fs.writeFileSync(path.join(destino, 'pecas.json'), JSON.stringify({ ...extra, pecas }));
-execFileSync('npx', ['-y', '@gltf-transform/cli@4.5.1', 'meshopt', path.join(origem, 'orbe.glb'), path.join(destino, 'modelo.glb'), '--level', 'medium', '--quantize-texcoord', '16'], { stdio: 'inherit' });
+execFileSync('npx', ['-y', '@gltf-transform/cli@4.5.1', 'meshopt', path.join(origem, glb), path.join(destino, 'modelo.glb'), '--level', 'medium', '--quantize-texcoord', '16'], { stdio: 'inherit' });
 
 const peso = (dir) => fs.readdirSync(dir).filter((f) => f.includes('.')).reduce((s, f) => s + fs.statSync(path.join(dir, f)).size, 0) / 1e6;
 console.log(`computador ${peso(destino).toFixed(1)} MB · celular ${(peso(path.join(destino, 'p')) + fs.statSync(path.join(destino, 'modelo.glb')).size / 1e6).toFixed(1)} MB`);
