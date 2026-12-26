@@ -31,6 +31,15 @@ Pedido: uma página com artes de "quadro": a do primeiro arco com a **Sonata**, 
 - [x] As camadas usam `decoding="sync"`: com `async`, o Chrome às vezes deixava a camada vazia para sempre.
 - [x] FPS (60), 1366×640, 2560×1080, movimento reduzido, as três portas e a volta ao mesmo ponto. Link no mapa e na linha do tempo. Docs.
 
+## 4. O Quartel de Serentia por dentro (`/lugares/quartel`)
+Escolhido por mim depois do Cria-Trilhas ("pode ser qualquer uma").
+- [x] Pátio, quatro cenas (S003 e S014), a grade do portão, lua, fumaça, som, textos, ícone, porta e pino no mapa. Código em `src/lugares/quartel/`, preparo das pinturas em `scripts/lib/quartel.mjs`.
+- [x] Grade testada com mouse, dedo e teclado: sobe, para onde foi largada, cai de novo.
+- [x] Conferido em 1440×900, 390×844, 1366×640, 2560×1080, movimento reduzido, paredes viradas, cortes 2, 3, 13, 14 e 15 e pelo pino do mapa.
+- [x] 60 FPS parado, girando, rolando e na última cena, sem quadro acima de 25 ms. As outras três salas ficaram idênticas.
+- [x] Docs.
+- Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
+
 ## Combinado com o usuário em 25/12/2026
 Saiu e pediu para seguir sem parar, escolhendo sempre o mais recomendado; pode gerar imagem se precisar (o saldo atual não cobre a reserva do OpenRouter). Ele autorizou subir o que for ficando pronto, mesmo com algo quebrado, para ver de fora de casa: a cada passo, build, checagem de apelidos, commit, ramo e `main`.
 Ordem: terminar a galeria, validar o Cria-Trilhas, `npm run build` e checagem de apelidos, docs e skills, relato final.

@@ -35,6 +35,7 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 2. `src/lugares/<id>/index.tsx` com a `Casa` (`casas.ts`): `climas`, `velas`, `coluna` (a que o pilar veste; `quadrada` para poste), `livre`, `Dentro`, `Fim`, `icone` e `selo`. Registre em `casas`. Nada do lugar entra em `palco/`.
 3. Climas partem de `NADA` (tudo número, a rolagem mistura), som de cada um em `LUGAR.<id>` (`src/lib/audio.ts`). Sala com fogo próprio: `fogos`, `vidros` e `rua` em `LUGARES` geram a máscara, e `lampioes` na casa a liga.
 4. A pintura precisa se mexer (céu que anda, roda que gira, água)? É o campo `tinta` da `Casa`: um GLSL só dela dentro do shader das paredes, com `mover`, `apagar` e `acender`, e o canal azul de `luz-n.webp` como máscara. O modelo é `cria-trilhas/tinta.ts`; as contas por quadro ficam num componente que só escreve uniformes (`Maquina.tsx`).
+   Lugar aberto: o modelo é `quartel/` (céu na máscara verde, `CORTE` no shader para a beira das paredes, domo de céu atrás). Pinturas com horizontes diferentes, ou com uma peça que precisa sair do lugar (a grade), passam por um `preparo` antes da malha (`scripts/lib/quartel.mjs`).
 5. Gente na sala é `palco/Gente.tsx`: diga parede, x, distância, altura em metros e em que clima aparece.
 6. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
 
@@ -44,6 +45,8 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 - Halo e feixe não testam profundidade (`depthTest: false`), senão uma coluna os corta com linha reta.
 - Coisa perto (lampião do poste) ao lado de parede longe rasga quando a câmera entra. Emende numa rampa que caiba numa peça de madeira ou pedra (`beira`, em `scripts/lugar.mjs`) e segure o `passo` em torno de 0,4 na parede que tiver isso; `recua` negativo devolve a distância no celular.
 - Borrão comprido na cortina ou na cama da frente: a câmera entrou demais e a lateral da peça esticou. Baixe o `passo` para uns 0,2 e devolva a distância no celular com `recua` negativo. Olhe a cena em 2560×1080 também, que mostra mais das beiradas.
+- A última cena conta algo que aconteceu? Ponha `fim.sessao`: sem ele, quem está atrás na história lê o spoiler. Teste com o corte antes e depois da sessão.
+- Pilar pintado na beira da parede precisa ficar na profundidade da parede e presa ao chão (`ateOChao`): perto da câmera ele estica quando ela entra.
 - Botão que muda de sentido depois do gesto ("Empurrar" vira "Pousar"): espere a animação antes de aceitar o segundo toque, senão um Enter a mais desfaz tudo.
 - O que pende na frente de um vão (`longe`) precisa de peça própria no plano do vão, senão entorta no giro.
 - Gesto de passar a mão: a sala balança com o mouse, então guarde de que lado da coisa a mão está, em vez de cruzar só o trajeto. Teste com dedo de verdade (`Input.dispatchTouchEvent`), não só com o mouse.
