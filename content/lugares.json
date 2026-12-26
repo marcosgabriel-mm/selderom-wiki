@@ -330,7 +330,13 @@
         "texto": "No banquete, a Deusa fala de um campeonato para definir o próximo herói. No salão ao lado sobra um pedestal.",
         "dica": "Escolha quem está na pedra, e tire a pedra.",
         "fecho": "O pedestal tem dono.",
-        "depois": { "sessao": 21, "texto": "No campeonato, quem venceu foi Silver. Kael ficou em segundo." }
+        "campea": {
+          "quem": "silver",
+          "sessao": 21,
+          "texto": "É de Silver: foi ela quem venceu.",
+          "fecho": "A Grande Campeã de Serentia. Kael ficou em segundo. O rosto dela fica sob o pano até alguém contar como é.",
+          "outro": "Esta estátua foi você quem quis. O campeonato, quem venceu foi Silver."
+        }
       }
     }
   ]

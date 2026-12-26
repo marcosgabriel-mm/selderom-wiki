@@ -33,6 +33,8 @@ export interface FimLugar {
   assina?: string;
   /** continuação do fecho, só para quem já passou desta sessão */
   depois?: { sessao: number; texto: string };
+  /** o palácio: de quem é o pedestal, a partir da sessão em que se soube. `texto` continua o da cena; `fecho` é o dela, `outro` é o de qualquer outra estátua */
+  campea?: { quem: string; sessao: number; texto: string; fecho: string; outro: string };
   /** a história continua em outro lugar: aparece junto com o `depois` */
   segue?: { lugar: string; texto: string };
 }

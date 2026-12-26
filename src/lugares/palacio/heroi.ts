@@ -1,8 +1,8 @@
 import { DataTexture, LinearFilter, RedFormat } from 'three';
 import { sound } from '../../lib/audio';
 
-/** quem tem estátua pronta: os jogadores (`herois`, em scripts/lugar.mjs) */
-export const HEROIS = ['mike', 'kael', 'bhalin', 'annatar', 'paimon', 'ophilia', 'morgana', 'corvo', 'zadrak', 'nico'];
+/** quem tem estátua pronta: a campeã, coberta por um pano, e os jogadores (`veladas` e `herois`, em scripts/lugar.mjs) */
+export const HEROIS = ['silver', 'mike', 'kael', 'bhalin', 'annatar', 'paimon', 'ophilia', 'morgana', 'corvo', 'zadrak', 'nico'];
 /** O bloco, em medidas do mundo: largura e altura. A estátua cabe dentro dele e vai com ele até o nicho */
 export const BLOCO = { l: 0.62, a: 0.84 };
 /** onde ele espera, no meio do salão, e onde fica o pedestal vazio: distância e altura do pé (y da pintura no fundo) */
@@ -17,7 +17,7 @@ textura.minFilter = textura.magFilter = LinearFilter;
 textura.unpackAlignment = 1;
 textura.needsUpdate = true;
 
-const GUARDADO = 'selderom:heroi';
+const GUARDADO = 'selderom:pedestal';
 const ler = () => {
   try {
     const id = localStorage.getItem(GUARDADO);
@@ -30,7 +30,7 @@ const ler = () => {
 /** A estátua. Fora do React: quem desenha é Pedra.tsx, quem mexe é Escolha.tsx. */
 export const heroi = {
   /** quem está dentro do bloco, e quem já ocupa o nicho */
-  quem: HEROIS[0],
+  quem: HEROIS[1],
   nicho: ler(),
   /** quanto da pedra já saiu (0 a 1) */
   tirada: 0,

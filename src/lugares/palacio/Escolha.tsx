@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { figurante, nomeCurto, noCorte } from '../../elenco/dados';
-import { allowed } from '../../lib/spoiler';
 import type { UltimaCena } from '../casas';
 import { bloco, heroi, HEROIS, martelar, raspar } from './heroi';
 
@@ -26,13 +25,16 @@ export function Escolha({ c, aqui, virado, corte, aoVirar }: UltimaCena) {
     };
     return () => void (heroi.avisar = null);
   }, []);
-  // cada visita acha outra pessoa dentro da pedra
+  // o pedestal é de quem venceu, para quem já sabe quem foi
+  const dona = c.campea && gente.some((g) => g.id === c.campea!.quem) ? c.campea : null;
+  // cada bloco novo traz outra pessoa dentro da pedra
   const sortear = () => {
     const fora = gente.filter((g) => g.id !== heroi.nicho && g.id !== heroi.quem);
     const de = fora.length ? fora : gente;
     if (de.length) bloco(de[Math.floor(Math.random() * de.length)].id);
   };
-  useEffect(sortear, [gente]); // eslint-disable-line react-hooks/exhaustive-deps
+  // o primeiro bloco é o da campeã, até ela estar no lugar dela
+  useEffect(() => (dona && heroi.nicho !== dona.quem ? bloco(dona.quem) : sortear()), [gente]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => aoVirar(0), [aoVirar]);
   // quem sai com a estátua pronta acha um bloco novo na volta
   useEffect(() => {
@@ -62,7 +64,9 @@ export function Escolha({ c, aqui, virado, corte, aoVirar }: UltimaCena) {
         <h2>{c.titulo}</h2>
         <div className="lg-duas">
           <div className={feita ? '' : 'is-on'} inert={feita}>
-            <p>{c.texto}</p>
+            <p>
+              {c.texto} {dona?.texto}
+            </p>
             {c.dica && <p className="lg-dica">{c.dica}</p>}
             <div className="lg-nomes" role="group" aria-label="Quem está dentro da pedra">
               {gente.map((g) => (
@@ -82,8 +86,7 @@ export function Escolha({ c, aqui, virado, corte, aoVirar }: UltimaCena) {
             <p className="lg-palavra" aria-live="polite">
               {feita && nome}
             </p>
-            <p>{c.fecho}</p>
-            {c.depois && allowed(c.depois.sessao, corte) && <p className="lg-assina">{c.depois.texto}</p>}
+            <p>{dona ? (quem === dona.quem ? dona.fecho : dona.outro) : c.fecho}</p>
             {/* o foco chega aqui assim que a pedra cai: um Enter a mais não pode desfazer a estátua */}
             <button type="button" className="btn" ref={outro} onClick={() => heroi.luz > 0.6 && sortear()}>
               Outro bloco

@@ -132,7 +132,7 @@ export async function preparar(arquivo, qual, saida) {
 // ---------------------------------------------------------------- as estátuas
 /** a pedra das estátuas do salão, da linha de nanquim ao fio de luz */
 const PEDRA = [[0, [44, 36, 34]], [0.2, [96, 82, 76]], [0.45, [160, 143, 132]], [0.68, [205, 190, 177]], [0.88, [236, 225, 212]], [1, [250, 243, 233]]];
-const pedra = (t) => {
+export const pedra = (t) => {
   for (let k = 1; k < PEDRA.length; k++)
     if (t <= PEDRA[k][0]) {
       const [[a, x], [b, y]] = [PEDRA[k - 1], PEDRA[k]];
