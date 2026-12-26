@@ -14,7 +14,7 @@ const ids = pedidos.length ? pedidos : JSON.parse(fs.readFileSync(path.join(raiz
 const destino = path.join(raiz, 'public/relicario/vitrine');
 fs.mkdirSync(destino, { recursive: true });
 /** meio da foto redonda, em fração da imagem, e o lado dela em fração da largura */
-const MIOLO = { 'orbe-verde': [0.47, 0.44, 0.62], 'pedra-negra': [0.5, 0.4, 0.62], 'sinete-da-rainha': [0.4, 0.4, 0.62], 'lampiao-das-almas': [0.5, 0.48, 0.6] };
+const MIOLO = { 'luva-do-doutor': [0.5, 0.42, 0.5], 'orbe-verde': [0.47, 0.44, 0.62], 'pedra-negra': [0.5, 0.4, 0.62], 'sinete-da-rainha': [0.4, 0.4, 0.62], 'lampiao-das-almas': [0.5, 0.48, 0.6] };
 const exe = ['/opt/google/chrome/chrome', '/usr/bin/google-chrome', '/usr/bin/chromium'].find((p) => fs.existsSync(p));
 const nav = await chromium.launch({ headless: true, executablePath: exe, args: ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist'] });
 await Promise.all(
