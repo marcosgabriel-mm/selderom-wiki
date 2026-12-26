@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { preparar } from './lib/quartel.mjs';
 
 const MESA = 'vault/Imagens/Mesa/';
 const GERADAS = 'vault/Imagens/Geradas/';
@@ -60,7 +61,101 @@ const roda = (cx, cy, r, n = 28) => Array.from({ length: n }, (_, i) => [cx + r 
 const RUNAS_DO_TETO = [[722, 14, 814, 110], [752, 124, 784, 264]];
 const vidrosDe = (lista) => lista.flatMap(([d, y, l, a]) => [[768 - d - l, y - a, 768 - d + l, y + a], [768 + d - l, y - a, 768 + d + l, y + a]]);
 
+/** Quartel: pátio aberto, com o olho a 1,5 m. Até 3,15 o chão é o de verdade; dali em diante o pintor alongou o pátio, e aqui ele encurta */
+const PATIO = 585;
+const areia = (y) => (y > 690 ? (y - PATIO) / 331 : 0.317 + (y - 690) * 0.001708); // 1/z
+const naAreia = (y) => 1 / areia(y);
+const CHAO_DO_PATIO = [[1024, naAreia(1024)], [690, naAreia(690)], [PATIO + 1, naAreia(PATIO + 1)]];
+/** um plano em pé que foge para o fundo: 1/z em dois pontos [x, y do pé dele] do lado esquerdo */
+const fuga = ([x0, y0], [x1, y1]) => (x) => 1 / (areia(y0) + ((areia(y1) - areia(y0)) * (x - x0)) / (x1 - x0));
+/** água de telhado: o beiral perto e a cumeeira longe */
+const agua = (y0, z0, y1, z1) => (_, y) => 1 / (1 / z0 + (1 / z1 - 1 / z0) * clamp((y - y0) / (y1 - y0)));
+/** O que está em pé na beira desce até o chão junto com ele: com o pé solto do chão, a dobra entre os dois esticava quando a câmera avança */
+const ateOChao = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x) : z, y > PATIO + 40 ? naAreia(y) : Infinity);
+/** O pilar pintado na beira fica no fundo, na distância do muro de que sai: perto, ele esticava a parede inteira quando a câmera avança. A roda de pilares passa na frente dele. */
+const beiraDePedra = (z) => dois(ateOChao(z), [[-20, -20], [195, -20], [195, 110], [168, 160], [168, 750], [146, 1000], [-20, 1040]], 6, { fixo: true });
+const arcada = (cx, l, topo, pe) => [[cx - l, pe], ...Array.from({ length: 13 }, (_, i) => [cx - l * Math.cos((i / 12) * Math.PI), topo + 96 - 96 * Math.sin((i / 12) * Math.PI)]), [cx + l, pe]];
+
 const LUGARES = {
+  quartel: {
+    fuga: [768, PATIO],
+    // a céu aberto: nem parede nem teto fecham sozinhos, tudo é peça
+    parede: 9000,
+    teto: 9000,
+    paredes: [
+      {
+        arte: 'quartel-de-lys-o-patio.png',
+        preparo: ['patio', 25],
+        fundo: 7,
+        chao: CHAO_DO_PATIO,
+        longe: { z: 5.9, borda: 6, pontos: [[708, 440], [832, 440], [832, 588], [708, 588]] },
+        pecas: [
+          ...beiraDePedra(fuga([225, 668], [480, 625])),
+          // a muralha da cidade e a torre
+          { z: 6.4, borda: 6, pontos: [[290, 90], [380, 90], [380, 236], [700, 172], [1016, 166], [1370, 194], [1370, 300], [240, 300], [290, 230]] },
+          // o alojamento: a parede, o telhado e o frontão
+          { z: 4.85, fixo: true, borda: 6, pontos: [[470, 350], [1066, 350], [1066, 622], [832, 622], [832, 438], [708, 438], [708, 622], [470, 622]] },
+          { z: agua(362, 4.7, 257, 5.5), fixo: true, borda: 6, pontos: [[376, 248], [1160, 248], [1200, 364], [336, 364]] },
+          { z: 4.6, borda: 6, pontos: [[768, 268], [894, 355], [862, 372], [862, 436], [674, 436], [674, 372], [642, 355]] },
+          ...dois(4.5, [[626, 385], [664, 385], [664, 612], [626, 612]], 5),
+          // os muros dos lados
+          ...dois(fuga([225, 668], [480, 625]), [[150, 200], [196, 222], [262, 224], [266, 276], [312, 304], [371, 304], [374, 350], [398, 363], [438, 363], [441, 384], [455, 392], [455, 400], [484, 400], [484, 626], [225, 670], [150, 684]], 6, { fixo: true }),
+          // os bonecos ficam no muro e no chão, sem peça própria: soltos, deixavam rastro na parede de trás
+          ...dois(ateOChao(2.9), [[104, 470], [196, 490], [216, 620], [262, 872], [150, 940], [96, 640]], 7),
+        ],
+      },
+      {
+        arte: 'quartel-de-lys-os-alvos.png',
+        preparo: ['alvos', -13],
+        fundo: 7,
+        chao: CHAO_DO_PATIO,
+        pecas: [
+          ...beiraDePedra(fuga([403, 684], [594, 630])),
+          { z: 6, borda: 6, pontos: [[165, 178], [1371, 178], [1371, 326], [165, 326]] },
+          { z: 5.25, fixo: true, borda: 6, pontos: [[590, 390], [946, 390], [946, 616], [590, 616]] },
+          { z: agua(402, 5, 324, 5.9), fixo: true, borda: 6, pontos: [[330, 323], [1206, 323], [1100, 404], [436, 404]] },
+          { z: 5, borda: 5, pontos: [[460, 402], [1076, 402], [1076, 432], [460, 432]] },
+          ...dois(fuga([403, 684], [594, 630]), [[150, 205], [180, 222], [350, 326], [607, 497], [607, 636], [403, 688], [150, 740]], 6, { fixo: true }),
+          ...dois(ateOChao(2.1), [[222, 620], [240, 600], [300, 600], [306, 670], [312, 740], [300, 826], [240, 826]], 7),
+          ...dois(ateOChao(2), [[96, 470], [180, 470], [212, 600], [264, 846], [150, 905], [96, 620]], 7),
+        ],
+      },
+      {
+        arte: 'quartel-de-lys-o-portao.png',
+        preparo: ['portao', -25],
+        fundo: 7,
+        chao: CHAO_DO_PATIO,
+        pecas: [
+          ...beiraDePedra(3.5),
+          { z: 3.6, fixo: true, borda: 6, pontos: [[150, 160], [262, 160], [262, 134], [322, 134], [322, 160], [488, 160], [488, 44], [1048, 44], [1048, 160], [1214, 160], [1214, 134], [1274, 134], [1274, 160], [1386, 160], [1386, 674], [150, 674]] },
+          ...dois(3.4, [[486, 44], [586, 44], [586, 200], [566, 672], [500, 672]], 6),
+          // o que se vê pelo vão: a rua entre as casas, subindo até o templo. Menor que o arco, para a dobra cair no céu e não na pedra
+          { z: (x, y) => 1 / Math.max(0.138, y > PATIO ? areia(y) : 0, 0.138 + 0.072 * clamp((Math.abs(x - 768) - 23) / 120)), fixo: true, borda: 5, pontos: [[628, 662], ...Array.from({ length: 25 }, (_, i) => [768 - 137 * Math.cos((i / 24) * Math.PI), 367 - 109 * Math.sin((i / 24) * Math.PI)]), [908, 662]] },
+          // as folhas da porta, abertas para dentro
+          ...dois((x) => 3.3 + 0.28 * clamp((x - 541) / 74), [[540, 320], [616, 362], [616, 660], [540, 676]], 5),
+          ...dois(3.15, [[316, 500], [415, 446], [514, 500], [496, 676], [342, 676]], 6),
+          ...dois(3.2, [[165, 470], [215, 484], [290, 410], [326, 410], [326, 600], [264, 680], [165, 676]], 7),
+        ],
+      },
+      {
+        arte: 'quartel-de-lys-a-forja.png',
+        preparo: ['forja', 25],
+        fundo: 7,
+        chao: CHAO_DO_PATIO,
+        pecas: [
+          ...beiraDePedra(3.25),
+          { z: 6.4, borda: 6, pontos: [[290, 90], [380, 90], [380, 236], [700, 172], [1016, 166], [1370, 194], [1370, 300], [240, 300], [290, 230]] },
+          { z: 3.35, fixo: true, borda: 6, pontos: [[150, 270], [240, 240], [240, 340], [1300, 340], [1300, 240], [1386, 270], [1386, 684], [150, 684]] },
+          { z: agua(346, 3.2, 268, 4), fixo: true, borda: 6, pontos: [[240, 266], [1300, 266], [1340, 346], [198, 346]] },
+          ...[[319, 84], [540, 86], [768, 94], [996, 86], [1218, 84]].map(([cx, l]) => ({ z: (_, y) => 1 / Math.max(1 / 4.1, y > 640 ? areia(y) : 0), fixo: true, borda: 6, pontos: arcada(cx, l, 396, 684) })),
+          // o poço, redondo
+          { z: (x) => 2.62 - 0.32 * Math.sqrt(clamp(1 - ((x - 768) / 92) ** 2)), borda: 6, pontos: [[678, 628], [858, 628], [858, 700], [912, 716], [860, 732], [676, 732], [626, 716], [678, 700]] },
+          { z: 2.5, borda: 6, pontos: [[768, 448], [870, 516], [838, 526], [838, 632], [820, 632], [820, 530], [716, 530], [716, 632], [698, 632], [698, 526], [666, 516]] },
+        ],
+      },
+    ],
+    gente: ['kael', 'mike', 'mariah', 'elise', 'theo:figura', 'theo', 'weisel', 'mathew', 't-2'],
+  },
   'cria-trilhas': {
     fuga: [768, NAVIO],
     parede: 950,
@@ -431,7 +526,16 @@ const malhas = await Promise.all(
     malha.set([nx, ny, PASSO, 0, W, H, ...L.fuga]);
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) malha[8 + j * nx + i] = Math.round(clamp(campo(p, i * PASSO, j * PASSO) / 4) * 65535);
     await fs.writeFile(`${saida}/malha${n ? `-${n}` : ''}.bin`, Buffer.from(malha.buffer));
-    await sharp(await semSol(p)).resize(W, H, { fit: 'fill' }).webp({ quality: 84, smartSubsample: true }).toFile(`${saida}/${n ? `parede-${n}` : 'cor'}.webp`);
+    const cor = `${saida}/${n ? `parede-${n}` : 'cor'}.webp`;
+    if (p.preparo) {
+      const r = await preparar(GERADAS + p.arte, ...p.preparo, saida);
+      const crua = { raw: { width: W, height: H, channels: 3 } };
+      p.pronta = await sharp(r.cor, crua).png().toBuffer();
+      await sharp(p.pronta).webp({ quality: 84, smartSubsample: true }).toFile(cor);
+      await gravarMascara(r.mascara, `${saida}/luz-${n}.webp`);
+      return malha;
+    }
+    await sharp(await semSol(p)).resize(W, H, { fit: 'fill' }).webp({ quality: 84, smartSubsample: true }).toFile(cor);
     if (p.fogos) await mascara(p, `${saida}/luz-${n}.webp`);
     return malha;
   }),
@@ -475,12 +579,18 @@ async function mascara(p, arquivo) {
       if (noAnel || caixa(p.runas, x, y)) out[i + 2] = 255 * smooth(noAnel ? 0.5 : 0.46, noAnel ? 0.68 : 0.62, l);
       if (p.tubo) out[i + 2] = Math.max(out[i + 2], 255 * smooth(0, 5, dentro(p.tubo, x, y)) * smooth(34, 8, data[i] - data[i + 2]));
     }
-  await sharp(out, { raw: { width: W, height: H, channels: 3 } }).blur(0.8).resize(W / 2, H / 2).webp({ quality: 88, smartSubsample: true }).toFile(arquivo);
+  await gravarMascara(out, arquivo);
+}
+function gravarMascara(rgb, arquivo) {
+  return sharp(rgb, { raw: { width: W, height: H, channels: 3 } }).blur(0.8).resize(W / 2, H / 2).webp({ quality: 88, smartSubsample: true }).toFile(arquivo);
 }
 
 // ---------------------------------------------------------------- a gente do lugar
-for (const quem of L.gente ?? [])
-  await sharp(await sharp(`public/recortes/${quem}/pose.webp`).trim({ threshold: 4 }).toBuffer()).resize({ height: 620 }).webp({ quality: 84, alphaQuality: 88 }).toFile(`${saida}/${quem}.webp`);
+for (const nome of L.gente ?? []) {
+  // 'theo:figura' é a outra pose da página dele
+  const [quem, pose = 'pose'] = nome.split(':');
+  await sharp(await sharp(`public/recortes/${quem}/${pose}.webp`).trim({ threshold: 4 }).toBuffer()).resize({ height: 620 }).webp({ quality: 84, alphaQuality: 88 }).toFile(`${saida}/${nome.replace(':', '-')}.webp`);
+}
 
 // ---------------------------------------------------------------- os objetos
 for (const o of L.objetos ?? []) {
@@ -524,7 +634,7 @@ if (iDebug >= 0) {
     const px = Buffer.alloc(nx * ny);
     for (let k = 0; k < px.length; k++) px[k] = clamp((malha[8 + k] / 65535) * 4 * 0.75) * 255;
     const prof = await sharp(px, { raw: { width: nx, height: ny, channels: 1 } }).resize(768, 512, { fit: 'fill' }).toColourspace('srgb').png().toBuffer();
-    cel.push({ input: prof, left: (n % 2) * 1536, top: (n >> 1) * 512 }, { input: await sharp(GERADAS + L.paredes[n].arte).resize(768, 512).png().toBuffer(), left: (n % 2) * 1536 + 768, top: (n >> 1) * 512 });
+    cel.push({ input: prof, left: (n % 2) * 1536, top: (n >> 1) * 512 }, { input: await sharp(L.paredes[n].pronta ?? GERADAS + L.paredes[n].arte).resize(768, 512).png().toBuffer(), left: (n % 2) * 1536 + 768, top: (n >> 1) * 512 });
   }
   await sharp({ create: { width: 3072, height: 1024, channels: 3, background: '#6b6760' } }).composite(cel).jpeg({ quality: 90 }).toFile(path.resolve(resto[iDebug + 1]));
 }
