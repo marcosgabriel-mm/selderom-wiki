@@ -81,6 +81,7 @@ Nenhum outro lugar tem as quatro paredes em `~/Documentos/local-wik`, e não há
 ## 12. O relicário (`/relicario/orbe-verde`)
 Pedido: itens importantes em 3D mais detalhado, no caminho dos jogos The Room, começando pelo orbe. Parar no primeiro objeto.
 - [x] Orbe verde modelado e assado no Blender, com os circuitos copiados da imagem da mesa; página, gesto dos anéis, abertura, textos, sons e portas (menu e página da Sonata).
+- [x] Mouse, dedo, botões e movimento reduzido; 1440×900, 390×844 e 1366×640; corte 5. 60 FPS parado, de perto, abrindo e aberto. Baixa 9 MB no computador e 5 MB no celular.
 - [ ] Ninguém ouviu os sons ainda.
 - [ ] Próximos, se ele gostar: o cristal e o anel da rainha. Receita em `docs/RELICARIO.md`.
 
