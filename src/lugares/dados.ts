@@ -28,6 +28,8 @@ export interface FimLugar {
   /** a igreja: a palavra do texto que o sol queima */
   queima?: string;
   dica?: string;
+  /** a torre: o que se vê quando a porta cede, antes do fecho */
+  abre?: string;
   fecho: string;
   /** de quem é o fecho, quando ele é uma frase dita */
   assina?: string;

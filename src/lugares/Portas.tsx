@@ -50,7 +50,7 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             </>
           )}
           {RAIOS.map((a, i) => {
-            if (selo === 'leme' || selo === 'grade' || selo === 'estrela' || selo === 'louro' || selo === 'frasco') return null;
+            if (selo !== 'sol' && selo !== 'nascente') return null;
             // o sol nascente só tem os raios de cima; embaixo dele, a linha da terra
             if (selo === 'nascente' && Math.sin(a) > -0.05) return null;
             const longe = i % 2 ? 150 : 172;
@@ -80,6 +80,17 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
               <path d="M0 -52L-13 -16H-46L-20 6L-30 44L0 22Z" className="pt-raio" />
             </>
           )}
+          {selo === 'cordas' && (
+            // as cinco cordas da porta de Vesirion, duas e meia em cada folha, e o ouvido do violino
+            <>
+              <path d="M0 -150C-62 -150 -104 -112 -104 -66C-104 -40 -84 -34 -72 -14C-62 4 -70 22 -88 34C-112 50 -122 74 -122 98C-122 134 -78 156 0 156V144C-70 144 -110 126 -110 98C-110 78 -100 58 -80 44C-56 28 -48 4 -60 -20C-72 -42 -92 -44 -92 -68C-92 -104 -56 -138 0 -138Z" className="pt-raio" />
+              <path d="M-54 14a8 8 0 1 0 -7 13c12 -2 6 34 0 52a9 9 0 1 0 -12 9c18 4 20 -24 22 -42c2 -14 5 -28 -3 -32Z" className="pt-ferro" />
+              {[0, 17, 34].map((x) => (
+                <path key={x} d={`M${-x} -128V126`} className="pt-raio" />
+              ))}
+              <path d="M0 118H-44L-52 134H0Z" className="pt-raio" />
+            </>
+          )}
           {selo === 'frasco' && (
             // o balão da alquimista: vidro, rolha e a poção até a metade, com três bolhas
             <>
@@ -104,7 +115,8 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
           ) : (
             selo !== 'estrela' &&
             selo !== 'louro' &&
-            selo !== 'frasco' && (
+            selo !== 'frasco' &&
+            selo !== 'cordas' && (
               <>
                 <circle r="74" className="pt-ferro" />
                 <circle r="52" className="pt-linha" />

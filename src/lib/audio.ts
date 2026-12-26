@@ -4,7 +4,7 @@
  * jogador). Módulo único: continua tocando ao navegar entre landing, wiki e mapa.
  */
 type Listener = (on: boolean) => void;
-type Voice = 'musicbox' | 'harp' | 'pad' | 'marimba' | 'harpsichord' | 'brass' | 'celesta' | 'metal' | 'demon' | 'orgao';
+type Voice = 'musicbox' | 'harp' | 'pad' | 'marimba' | 'harpsichord' | 'brass' | 'celesta' | 'metal' | 'demon' | 'orgao' | 'violino';
 
 export type Scene = 'hero' | 'filhas' | 'jogadores' | 'fim' | 'wiki' | 'mapa' | 'lugar';
 
@@ -102,6 +102,15 @@ const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>>
     perfumes: { root: 38, pattern: { steps: [74, null, null, 77, null, 81, null, null, 79, null, 76, null], bpm: 66, voice: 'celesta', root: 38, gain: 0.5 } },
     norte: { root: 33, pattern: { steps: [69, null, null, null, 64, null, null, null, 65, null, null, null, null, null, null, null], bpm: 54, voice: 'musicbox', root: 33, gain: 0.45 } },
     sapo: { root: 34 },
+  },
+  // madrugada numa torre: cravo ao longe, e um violino que não acerta
+  torre: {
+    porta: { root: 31, pattern: { steps: [55, null, 62, null, 58, null, 62, null, 53, null, 60, null, 57, null, 60, null], bpm: 60, voice: 'harp', root: 31, gain: 0.45 } },
+    janela: { root: 31, pattern: { steps: [67, null, null, null, 70, null, null, null, 65, null, null, null, null, null, null, null], bpm: 54, voice: 'celesta', root: 31, gain: 0.5 } },
+    corredor: { root: 26, pattern: { steps: [43, null, null, 43, null, null, null, null, 41, null, null, 41, null, null, null, null], bpm: 72, voice: 'marimba', root: 26, gain: 0.5 } },
+    // o tema do Kael, desafinado
+    violinos: { root: 34, pattern: { steps: [58, null, 61, null, 65, null, 64, null, null, null, null, null, null, null, null, null], bpm: 66, voice: 'violino', root: 34, gain: 0.7, color: [2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0] } },
+    partitura: { root: 31 },
   },
 };
 
@@ -530,6 +539,42 @@ class SoundEngine {
     this.noise(t, 1.5, 'bandpass', 2600, 420, 0.07, 0.9);
     for (let i = 0; i < 14; i++) this.noise(t + 0.25 + Math.random() * 2.6, 0.02, 'highpass', 2600, 4200, 0.035);
     this.note(45, 'pad', t + 0.2, 0.4);
+  }
+
+  /** a porta da torre: uma nota inteira da partitura, com o arco */
+  arco(midi: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.note(midi, 'violino', t, 1.1);
+    this.note(midi - 12, 'violino', t + 0.02, 0.4);
+  }
+  /** o arco fora da nota: corda e breu, sem som de música */
+  raspa() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.32, 'bandpass', 1300, 1700, 0.05, 6);
+    this.note(43, 'violino', t, 0.3, 2);
+  }
+  /** a última nota: o acorde fica no ar, as cordas soltam uma a uma e as folhas cedem */
+  cede() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.35;
+    [43, 55, 62, 67, 70].forEach((m, i) => this.note(m, 'violino', t + i * 0.09, 0.6));
+    [79, 74, 70, 67, 62].forEach((m, i) => this.note(m, 'harp', t + 0.75 + i * 0.13, 0.5));
+    this.noise(t + 1, 3.4, 'lowpass', 120, 210, 0.24);
+    for (let i = 0; i < 12; i++) this.noise(t + 1.1 + i * 0.16 + Math.random() * 0.06, 0.06, 'bandpass', 340 + i * 18, 260, 0.045, 12);
+    this.note(31, 'pad', t + 2, 0.6);
+    [86, 91, 98].forEach((m, i) => this.note(m, 'celesta', t + 3.4 + i * 0.5, 0.3));
+  }
+  /** a mão fecha na pedra e tudo apaga: um baque, e o zumbido de quem bateu a cabeça */
+  escuro() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.005;
+    this.noise(t, 0.2, 'lowpass', 900, 60, 0.5);
+    this.noise(t + 0.05, 2.2, 'lowpass', 150, 34, 0.4);
+    this.note(24, 'demon', t, 0.7);
+    [0.9, 1.25, 2.1, 2.45, 3.4, 3.75].forEach((d) => this.noise(t + d, 0.13, 'lowpass', 110, 46, 0.3));
+    this.note(103, 'celesta', t + 0.3, 0.18);
   }
 
   /** a porta da igreja: tranca, dobradiça e o ar que sai */
@@ -1049,6 +1094,41 @@ class SoundEngine {
         mod.start(t);
         car.stop(t + 0.8);
         mod.stop(t + 0.8);
+        break;
+      }
+      case 'violino': {
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = Math.min(5200, f * 5.5);
+        const caixa = ctx.createBiquadFilter();
+        caixa.type = 'peaking';
+        caixa.frequency.value = 520;
+        caixa.gain.value = 5;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.05, t + 0.09);
+        g.gain.setTargetAtTime(0.036, t + 0.12, 0.2);
+        g.gain.setTargetAtTime(0.0001, t + 0.62, 0.16);
+        lp.connect(caixa).connect(g).connect(out);
+        // o vibrato só começa depois que a nota firma
+        const mao = ctx.createOscillator();
+        mao.frequency.value = 5.6;
+        const quanto = ctx.createGain();
+        quanto.gain.setValueAtTime(0, t);
+        quanto.gain.linearRampToValueAtTime(14, t + 0.4);
+        mao.connect(quanto);
+        for (const det of [-3, 4]) {
+          const o = ctx.createOscillator();
+          o.type = 'sawtooth';
+          o.frequency.value = f;
+          o.detune.value = det;
+          quanto.connect(o.detune);
+          o.connect(lp);
+          o.start(t);
+          o.stop(t + 1.5);
+        }
+        mao.start(t);
+        mao.stop(t + 1.5);
         break;
       }
       case 'orgao': {

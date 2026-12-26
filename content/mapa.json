@@ -42,7 +42,7 @@
       "nome": "Mirlana",
       "pinos": [
         { "id": "polaris", "nome": "Instituto de Polaris", "x": 0.4035, "y": 0.286, "destaque": true, "texto": "Um castelo murado no alto da mata, com jardim, fonte e uma estrada só para chegar." },
-        { "id": "vesirion", "nome": "Torre de Vesirion", "x": 0.3945, "y": 0.65, "destaque": true, "nota": "Personagens/Rei Vesirion.md", "sessao": 57, "texto": "O rei governa Mirlana há uns duzentos anos. A torre leva o nome dele e já foi invadida pelo esgoto.", "eventos": ["reinado-de-vesirion", "o-esgoto-da-torre", "a-partitura", "a-adaga-e-o-clone"] },
+        { "id": "vesirion", "lugar": "torre", "nome": "Torre de Vesirion", "x": 0.3945, "y": 0.65, "destaque": true, "nota": "Personagens/Rei Vesirion.md", "sessao": 57, "texto": "O rei governa Mirlana há uns duzentos anos. A torre leva o nome dele e já foi invadida pelo esgoto.", "eventos": ["reinado-de-vesirion", "o-esgoto-da-torre", "a-partitura", "a-adaga-e-o-clone"] },
         { "id": "copo", "nome": "O Copo da Meia-Noite", "x": 0.5836, "y": 0.704, "texto": "Na beira do lago de baixo, com um deque sobre a água e a placa sempre acesa." },
         { "id": "mansao", "nome": "Mansão Serenar", "x": 0.4633, "y": 0.5444, "texto": "Três alas, uma torre e a margem do lago de cima. A fábrica, do outro lado da água, tem o mesmo sobrenome." },
         { "id": "fabrica", "nome": "Fábrica Serenar", "x": 0.59, "y": 0.6125, "texto": "Dois galpões cercados por muro, na ponta em que o lago de cima acaba. A água passa pelo meio." },

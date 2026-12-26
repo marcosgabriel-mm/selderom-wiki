@@ -22,6 +22,7 @@ import * as misturas from './lib/misturas.mjs';
 import { velada } from './lib/velada.mjs';
 import * as palacio from './lib/palacio.mjs';
 import * as quartel from './lib/quartel.mjs';
+import * as torre from './lib/torre.mjs';
 
 const MESA = 'vault/Imagens/Mesa/';
 const GERADAS = 'vault/Imagens/Geradas/';
@@ -118,7 +119,78 @@ const POSTES_DA_LOJA = dois(1.95, [[425, 60], [500, 60], [500, 640], [436, 640],
 /** a porta da rua: o arco até a folha aberta. O degrau de profundidade cai dentro do céu, que a sala redesenha (ceu.webp) */
 const DA_RUA = [[672, 706], [672, 456], [700, 416], [722, 388], [744, 371], [768, 365], [798, 370], [814, 384], [826, 396], [839, 416], [841, 446], [841, 706]];
 
+/** Torre de Vesirion: o ponto de fuga em 691. As estantes são a própria parede do lado, a 1,04 do meio */
+const TORRE = 691;
+const naTorre = (y) => 331 / (y - TORRE);
+const deTorre = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z, y > TORRE + 22 ? naTorre(y) : Infinity);
+const PEDRA_DA_TORRE = dois(deTorre(1.48), [[-20, -20], [200, -20], [200, 684], [217, 700], [217, 912], [-20, 940]], 6, { fixo: true });
+const ESTANTE_DA_TORRE = (fim, topo) => dois(deTorre((x) => 957 / Math.max(150, 768 - x)), [[200, -20], [342, -20], [342, 90], [416, topo], [470, topo + 130], [fim, topo + 200], [fim, 790], [400, 826], [245, 892], [200, 912]], 6, { fixo: true });
+
 const LUGARES = {
+  torre: {
+    preparar: torre.preparar,
+    fuga: [768, TORRE],
+    parede: 1100,
+    teto: 3200,
+    abobada: true,
+    paredes: [
+      {
+        arte: 'torre-de-vesirion-a-porta.png',
+        preparo: ['porta'],
+        fundo: 7,
+        chao: [[1024, naTorre(1024)], [738, naTorre(738)]],
+        // a porta é uma parede reta: é nela que as cordas tremem e as folhas abrem
+        longe: { z: 6.9, borda: 8, pontos: [[630, 742], [630, 440], [690, 350], [846, 350], [906, 440], [906, 742]] },
+        pecas: [
+          ...PEDRA_DA_TORRE, ...ESTANTE_DA_TORRE(522, 180),
+          ...dois(deTorre((x) => (x < 540 ? 2.67 : 1 / (1 / 2.67 + ((1 / 4.3 - 1 / 2.67) * (x - 540)) / 90))), [[416, 706], [438, 596], [486, 596], [500, 662], [552, 668], [554, 620], [590, 620], [592, 686], [632, 694], [630, 770], [606, 808], [540, 818], [415, 818]], 5),
+          { z: 1.5, borda: 6, pontos: [[1026, 716], [1056, 624], [1110, 604], [1172, 620], [1158, 726], [1112, 732], [1110, 846], [1162, 904], [1098, 928], [1026, 908], [1080, 846], [1082, 732]] },
+        ],
+      },
+      {
+        arte: 'torre-de-vesirion-o-corredor.png',
+        preparo: ['corredor'],
+        fundo: 4.2,
+        chao: [[1024, naTorre(1024)], [770, 4.19]],
+        pecas: [
+          ...PEDRA_DA_TORRE, ...ESTANTE_DA_TORRE(522, 180),
+          // o corredor: chão, colunas e abóbada fogem até o salão
+          { z: (x, y) => Math.min(10, 828 / Math.max(20, Math.abs(x - 768)), y > TORRE + 20 ? naTorre(y) : Infinity, y < TORRE - 60 ? 1642 / (TORRE - y) : Infinity), fixo: true, borda: 5, pontos: [[628, 772], [628, 400], [650, 350], [700, 312], [768, 298], [836, 312], [886, 350], [908, 400], [908, 772]] },
+          { z: 2.4, borda: 6, pontos: [[966, 714], [1002, 700], [1002, 640], [1036, 594], [1070, 640], [1070, 700], [1112, 714], [1060, 742], [1052, 780], [1090, 822], [1036, 838], [988, 822], [1022, 780], [1018, 742]] },
+        ],
+      },
+      {
+        arte: 'torre-de-vesirion-a-janela.png',
+        preparo: ['janela'],
+        fundo: 4.8,
+        chao: [[1024, naTorre(1024)], [760, 4.79]],
+        longe: { z: 4.8, borda: 8, pontos: [[508, 680], [508, 230], [560, 130], [650, 60], [768, 20], [886, 60], [976, 130], [1028, 230], [1028, 680]] },
+        pecas: [
+          ...dois(deTorre(1.6), [[-20, -20], [248, -20], [240, 60], [240, 676], [260, 700], [264, 886], [-20, 930]], 6, { fixo: true }),
+          ...dois(deTorre((x) => 1 / (0.48 - (0.263 * (x - 270)) / 215)), [[240, 266], [330, 312], [410, 346], [426, 400], [428, 536], [460, 540], [464, 662], [488, 676], [488, 764], [264, 860], [240, 860]], 6, { fixo: true }),
+          { z: 4.55, fixo: true, borda: 5, pontos: [[480, 680], [1056, 680], [1056, 762], [480, 762]] },
+        ],
+      },
+      {
+        arte: 'torre-de-vesirion-os-violinos.png',
+        preparo: ['violinos'],
+        fundo: 6.5,
+        // o fim do chão o pintor alongou: aqui ele encurta
+        chao: [[1024, naTorre(1024)], [770, 4.19], [716, 6.2]],
+        longe: { z: 6.2, borda: 8, pontos: [[614, 718], [614, 440], [690, 400], [768, 348], [846, 400], [922, 440], [922, 718]] },
+        pecas: [
+          ...PEDRA_DA_TORRE, ...ESTANTE_DA_TORRE(472, 180),
+          ...dois(4.7, [[476, 244], [524, 244], [524, 764], [476, 764]], 5),
+          ...dois(deTorre((x) => (x < 350 ? 1.96 : 1 / (1 / 1.96 + ((1 / 3.04 - 1 / 1.96) * (x - 350)) / 125))), [[240, 690], [258, 612], [304, 620], [312, 658], [398, 654], [398, 576], [450, 576], [450, 676], [478, 682], [478, 800], [350, 866], [243, 864]], 5),
+          ...dois(5.9, [[560, 518], [606, 518], [610, 718], [558, 718]], 5),
+          { z: 4.1, borda: 5, pontos: [[697, 624], [738, 612], [775, 660], [746, 674], [746, 740], [774, 772], [738, 778], [702, 772], [730, 740], [730, 674], [706, 670]] },
+          { z: 4.15, borda: 5, pontos: [[780, 698], [848, 698], [848, 772], [780, 772]] },
+        ],
+      },
+    ],
+    gente: ['kael', 'mike', 'morgana'],
+    depois: torre.pedra,
+  },
   misturas: {
     preparar: misturas.preparar,
     fuga: [768, LOJA],
@@ -831,6 +903,8 @@ for (const nome of L.gente ?? []) {
 await Promise.all((L.herois ?? []).map((id) => palacio.heroi(id, `${saida}/heroi-${id}.webp`)));
 // quem ainda não tem retrato fica sob o pano
 for (const id of L.veladas ?? []) await velada(`${saida}/heroi-${id}.webp`);
+
+await L.depois?.(saida);
 
 // ---------------------------------------------------------------- um pedaço de outra arte, de fundo liso
 if (L.recortes) {

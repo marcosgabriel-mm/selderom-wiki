@@ -382,6 +382,52 @@
         "dica": "Abra as três cores. Depois beba.",
         "fecho": "Qualquer ordem dava em sapo. Quanto custa a volta, também não está escrito."
       }
+    },
+    {
+      "id": "torre",
+      "nome": "Torre de Vesirion",
+      "onde": "Mirlana",
+      "nota": "Personagens/Rei Vesirion.md",
+      "mapa": "mirlana",
+      "saida": "Voltar para Mirlana",
+      "abertura": "Uma biblioteca no alto da torre do rei. Tem livro, tem violino e tem uma porta sem maçaneta.",
+      "aberturaDepois": { "sessao": 57, "texto": "Vesirion diz que reina há uns duzentos anos." },
+      "paredes": ["A porta", "O corredor", "A janela", "Os violinos"],
+      "cenas": [
+        {
+          "evento": "o-esgoto-da-torre",
+          "clima": "janela",
+          "titulo": "Vieram por baixo",
+          "texto": "Decidiram roubar uma pedra que tem um rei envolvido. O plano entra pelo esgoto, e demora. Za'drak se mostra bem racista no caminho. Paimon e ele ficam lá embaixo, atrás de uma saída segura.",
+          "com": ["paimon", "zadrak"]
+        },
+        {
+          "evento": "a-partitura",
+          "clima": "corredor",
+          "titulo": "Saímos da privada",
+          "texto": "É assim que Kael começa o relato. Do banheiro, os três caem num salão imenso e escolhem um corredor. No fim dele há uma porta, e atrás da porta, os livros.",
+          "com": ["kael", "mike", "morgana"]
+        },
+        {
+          "evento": "a-partitura",
+          "clima": "violinos",
+          "quando": "Na biblioteca",
+          "titulo": "Kael toca, e nada",
+          "texto": "A outra porta não abre do jeito normal. Procurando, eles acham papéis com notas. Kael tenta no violino. Nada acontece.",
+          "com": ["kael", "morgana"]
+        }
+      ],
+      "fim": {
+        "clima": "partitura",
+        "sessao": 55,
+        "rotulo": "Porta",
+        "titulo": "Outra folha",
+        "texto": "Acham mais um papel, e quem toca agora é Morgana. A pauta tem cinco linhas. A porta tem cinco cordas.",
+        "dica": "Passe o arco na nota acesa, de um lado para o outro.",
+        "abre": "Kael sente que o que vieram buscar está ali no meio. Procura um alarme e não acha. Mike e Morgana deixam para ele o “privilégio” de pegar.",
+        "fecho": "Tudo escuro. Kael acorda no chão, só enxergando do lado direito, com uma pedra enorme em cima.",
+        "depois": { "sessao": 56, "texto": "Do lado de fora, Morgana já está com o rei de Mirlana. Ele não pergunta nada. Manda que o sigam." }
+      }
     }
   ]
 }

@@ -914,6 +914,100 @@
   }
 }
 
+/* ============ A última cena da torre: a porta de cinco cordas ============ */
+/* a porta é pintura; isto é só onde o arco passa. Torre.tsx põe em cima dela a cada quadro */
+.lg-porta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  cursor: none;
+  touch-action: none;
+}
+.lg-arco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+.lg-arco path {
+  fill: none;
+  stroke-linecap: round;
+}
+.lg-arco .is-crina {
+  stroke: #e9dcc0;
+  stroke-width: 1.7;
+  opacity: 0.9;
+}
+.lg-arco .is-tinta {
+  stroke: #0b0807;
+  stroke-width: 6;
+}
+.lg-arco .is-vara {
+  stroke: #8d4a26;
+  stroke-width: 3.2;
+}
+.lg-arco .is-talao {
+  fill: #1a1310;
+  stroke: #c79c6a;
+  stroke-width: 1;
+}
+.lg-tres > .lg-cedeu {
+  align-self: start;
+  text-shadow: 0 0 18px var(--ink), 0 0 5px var(--ink);
+}
+.lg-tela.is-partitura .lg-cedeu.is-on {
+  transition: opacity 1.4s 3.4s;
+}
+.lg-tela.is-partitura .lg-aurora.is-on {
+  transition: opacity 1.6s 1.2s;
+}
+/* tudo escuro de uma vez; depois só o olho direito abre, com a pedra na frente */
+.lg-breu {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lg-breu::before,
+.lg-breu::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.003;
+}
+.lg-breu::before {
+  background: linear-gradient(90deg, #050506 45%, rgba(5, 5, 6, 0.94) 48%, rgba(5, 5, 6, 0) 60%);
+}
+.lg-breu::after {
+  background: #050506;
+  transition: opacity 2.6s ease-in-out;
+}
+.lg-breu.is-cego::before {
+  opacity: 1;
+}
+.lg-breu.is-on::after {
+  opacity: 1;
+  transition: none;
+}
+.lg-breu img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  height: 62%;
+  object-fit: contain;
+  object-position: right bottom;
+  opacity: 0.003;
+}
+.lg-breu.is-cego img {
+  opacity: 1;
+}
 .lg-saidas {
   display: flex;
   flex-wrap: wrap;
@@ -951,6 +1045,14 @@
   }
 }
 @media (max-width: 900px) {
+  /* na tela em pé a pedra fica acima do texto, e a base dela some no escuro */
+  .lg-breu img {
+    width: 78%;
+    height: auto;
+    bottom: 35%;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
   .lg-sombra {
     background:
       linear-gradient(0deg, var(--ink) 12%, rgba(5, 5, 6, 0.86) 34%, rgba(5, 5, 6, 0) 58%),
@@ -1072,7 +1174,10 @@
   .lg-tela.is-grade .lg-aurora.is-on,
   .lg-tela.is-estrelas .lg-aurora.is-on,
   .lg-tela.is-herois .lg-aurora.is-on,
-  .lg-tela.is-sapo .lg-aurora.is-on {
+  .lg-tela.is-sapo .lg-aurora.is-on,
+  .lg-tela.is-partitura .lg-cedeu.is-on,
+  .lg-tela.is-partitura .lg-aurora.is-on,
+  .lg-breu::after {
     transition: opacity 0.15s;
   }
 }
