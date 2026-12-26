@@ -8,9 +8,9 @@ Anotação de passagem: o que está no meio do caminho, para retomar sem a conve
 Pedido: "sobe o que temos e começa outra, pode ser qualquer uma".
 - [x] Sala, seis cenas, roda de runas, céu, som, textos, ícone e porta. Código em `src/lugares/cria-trilhas/`.
 - [x] Roda testada com mouse, dedo e teclado (16 de 16 runas), sem erro no console.
-- [ ] Conferir de novo as cenas depois dos últimos ajustes, paredes viradas, 1366×640, 2560×1080, movimento reduzido, corte de spoiler (4, 5, 13, 22).
-- [ ] FPS (skill `otimizar`) e comparação da igreja e da taverna: `palco/Nave.tsx` e `palco/Gente.tsx` mudaram para os três.
-- [ ] Docs: `CONTEUDO.md`, `SPEC.md`, `ESTILO.md`, `AGENTS.md`, skill `criar-lugar`.
+- [x] Conferido em 1440×900, 390×844, 1366×640, 2560×1080, movimento reduzido, paredes viradas, cortes 4, 5, 13, 22 e 71 e pelos dois pinos do mapa. Câmera do voo recuada.
+- [x] 60 FPS parado, girando, rolando e na última cena. Igreja e taverna idênticas às de antes.
+- [x] Docs.
 - Inventado, a confirmar com o usuário: o que há em cada parede, a sala do Weisel ser a mesma oficina, a roda e o gesto, o desenho das constelações, o vulto no tubo, a subida até o céu estrelado.
 
 ## 2. Quadro do grupo na landing (depois dos jogadores)
@@ -20,7 +20,7 @@ Pedido: uma foto do grupo todo, **só com os ativos**, a **Resonance** enorme po
 - [x] No vault, em camadas em `public/artes/sorvine/` (`node scripts/quadro.mjs sorvine`), seção em `src/landing/sections/Grupo.tsx`. No fim o quadro encolhe até a noite da chegada do Nico, no Progresso.
 - [x] Visto em 1440×900, 390×844, 1366×640, 2560×1080 e movimento reduzido. Sem erro no console.
 - [x] FPS (produção): 60 na seção inteira; um quadro de 49 ms na primeira entrada dos trios. A parada de uns 400 ms na chegada do papiro já existia (409 ms antes, 381 agora).
-- [ ] Docs.
+- [x] Docs.
 - O nome do arco é texto do site: "Arco II, Sorvine". Nico entrou na S072, logo depois do arco: o texto precisa dizer isso.
 
 ## 3. Galeria (`/artes`)
@@ -29,7 +29,7 @@ Pedido: uma página com artes de "quadro": a do primeiro arco com a **Sonata**, 
 - [x] Artes dos Exploradores com o Cria-Trilhas em `~/Documentos/arte-wik/03-os-exploradores` (Weisel, Mia, Eddie, Mathew e T-2).
 - [x] Página em `src/artes/` (dados em `content/artes.json`): lâmpada que acende, paralaxe, lupa em `<dialog>`, pano quando o corte de spoiler esconde, tela em branco do Arco III. Link nos menus e no quadro da landing.
 - [x] As camadas usam `decoding="sync"`: com `async`, o Chrome às vezes deixava a camada vazia para sempre.
-- [ ] FPS da galeria, 1366×640, movimento reduzido, portas (igreja, linha do tempo, dirigível) e volta ao mesmo ponto. Links "Galeria" no mapa e na linha do tempo. Docs.
+- [x] FPS (60), 1366×640, 2560×1080, movimento reduzido, as três portas e a volta ao mesmo ponto. Link no mapa e na linha do tempo. Docs.
 
 ## Combinado com o usuário em 25/12/2026
 Saiu e pediu para seguir sem parar, escolhendo sempre o mais recomendado; pode gerar imagem se precisar (o saldo atual não cobre a reserva do OpenRouter). Ele autorizou subir o que for ficando pronto, mesmo com algo quebrado, para ver de fora de casa: a cada passo, build, checagem de apelidos, commit, ramo e `main`.
