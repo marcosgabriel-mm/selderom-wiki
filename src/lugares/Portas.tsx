@@ -5,6 +5,11 @@ const TABUAS = [0, 78, 160, 236, 322, 408];
 const RAIOS = Array.from({ length: 13 }, (_, i) => (i / 12 + 0.5) * Math.PI);
 /** a roda do dirigível: oito raios e dezesseis runas, metade em cada folha */
 const RODA = Array.from({ length: 9 }, (_, i) => i * 22.5);
+/** a estrela de oito pontas entalhada nas portas da biblioteca: de cima até embaixo, pelo lado esquerdo */
+const ESTRELA = Array.from({ length: 9 }, (_, i) => {
+  const [a, r] = [(i * Math.PI) / 8, i % 2 ? 44 : i % 4 ? 112 : 170];
+  return `${(-Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`;
+});
 
 /** Uma folha da porta. O sol entalhado fica metade em cada uma e se parte quando elas abrem. */
 function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
@@ -42,7 +47,7 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             </>
           )}
           {RAIOS.map((a, i) => {
-            if (selo === 'leme' || selo === 'grade') return null;
+            if (selo === 'leme' || selo === 'grade' || selo === 'estrela') return null;
             // o sol nascente só tem os raios de cima; embaixo dele, a linha da terra
             if (selo === 'nascente' && Math.sin(a) > -0.05) return null;
             const longe = i % 2 ? 150 : 172;
@@ -50,6 +55,15 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             const p = (r: number, desvio: number) => `${(c * r - s * desvio).toFixed(1)} ${(s * r + c * desvio).toFixed(1)}`;
             return <path key={a} d={`M${p(84, -11)}L${p(longe, 0)}L${p(84, 11)}Z`} className="pt-raio" />;
           })}
+          {selo === 'estrela' && (
+            <>
+              <circle r="126" className="pt-linha" />
+              <path d={`M${ESTRELA.join('L')}Z`} className="pt-raio" />
+              {[1, 3, 5, 7].map((i) => (
+                <circle key={i} cx={-Math.sin((i * Math.PI) / 8) * 126} cy={-Math.cos((i * Math.PI) / 8) * 126} r="7" className="pt-cravo" />
+              ))}
+            </>
+          )}
           {selo === 'grade' ? (
             // a grade do portão: três barras e meia em cada folha, com os dentes para baixo
             <>
@@ -61,10 +75,12 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
               ))}
             </>
           ) : (
-            <>
-              <circle r="74" className="pt-ferro" />
-              <circle r="52" className="pt-linha" />
-            </>
+            selo !== 'estrela' && (
+              <>
+                <circle r="74" className="pt-ferro" />
+                <circle r="52" className="pt-linha" />
+              </>
+            )
           )}
           {selo === 'nascente' && (
             <>

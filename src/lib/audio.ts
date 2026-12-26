@@ -78,6 +78,15 @@ const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>>
     acorda: { root: 31, pattern: { steps: [55, null, null, null, null, 58, null, null, 54, null, null, null, null, null, null, null], bpm: 48, voice: 'musicbox', root: 31, gain: 0.5 } },
     grade: { root: 28 },
   },
+  // sala de leitura: o relógio da torre marca, e quase ninguém fala
+  biblioteca: {
+    porta: { root: 36, pattern: { steps: [72, null, 67, null, 72, null, 67, null, 76, null, 67, null, 74, null, 67, null], bpm: 60, voice: 'harp', root: 36, gain: 0.45 } },
+    balcao: { root: 33, pattern: { steps: [69, null, 64, null, 69, null, 64, null, 72, null, 64, null, 71, null, 63, null], bpm: 60, voice: 'marimba', root: 33, gain: 0.5 } },
+    // alguém espera do lado de fora, e só o relógio responde
+    escada: { root: 31, pattern: { steps: [67, null, null, null, 62, null, null, null], bpm: 60, voice: 'marimba', root: 31, gain: 0.4 } },
+    devolve: { root: 36, pattern: { steps: [72, 76, 79, null, 77, 76, 74, null, 76, 79, 84, null, 83, 79, null, null], bpm: 78, voice: 'harp', root: 36, gain: 0.55 } },
+    estrelas: { root: 31 },
+  },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
@@ -381,6 +390,31 @@ class SoundEngine {
     [64, 67, 71, 75, 76].forEach((m, i) => this.note(m, 'musicbox', t + 1 + i * 0.55, 0.55));
     this.note(52, 'pad', t + 2.4, 0.45);
     this.note(28, 'demon', t + 3.6, 0.35);
+  }
+
+  /** a carta da biblioteca: cada estrela ligada sobe um grau */
+  estrela(n: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.note([62, 64, 66, 69, 71][n % 5] + 12 * Math.floor(n / 5) - (n > 9 ? 12 : 0), 'celesta', t, 0.55);
+    this.noise(t, 0.12, 'bandpass', 5200, 7400, 0.012, 3);
+  }
+  /** o leão inteiro: o Sol dele acende */
+  figura() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.1;
+    this.note(38, 'pad', t, 0.5);
+    [62, 66, 69, 74].forEach((m, i) => this.note(m, 'harp', t + 0.3 + i * 0.13, 0.5));
+  }
+  /** o morcego fecha, a tinta se solta da parede e a cidade se monta */
+  cidade() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.1;
+    [57, 60, 64].forEach((m, i) => this.note(m, 'musicbox', t + i * 0.24, 0.5));
+    this.noise(t + 3, 5, 'bandpass', 900, 5200, 0.035, 0.8);
+    this.note(43, 'pad', t + 3, 0.55);
+    [55, 62, 67, 71, 74, 78, 79, 83, 86].forEach((m, i) => this.note(m, 'harp', t + 4 + i * 0.42, 0.45));
+    this.note(55, 'pad', t + 6.5, 0.45);
   }
 
   /** a porta da igreja: tranca, dobradiça e o ar que sai */

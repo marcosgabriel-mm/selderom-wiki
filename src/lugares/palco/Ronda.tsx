@@ -76,7 +76,7 @@ void main(){
   // o pedaço de madeira se repete espelhado: esticado, o veio viraria borrão
   float px=pedaco.y+(abs(fract(de*.55+.25)*2.-1.)*2.-1.)*pedaco.z;
   #else
-  float px=pedaco.y+clamp(s*43.,-pedaco.z,pedaco.z);
+  ${coluna.inteira ? 'float px=pedaco.y+clamp(s*.0475/meiaLargura(y),-1.,1.)*pedaco.z;' : 'float px=pedaco.y+clamp(s*43.,-pedaco.z,pedaco.z);'}
   #endif
   vec3 c=texture2D(uCor,vec2(px/uArte.x,1.-pedaco.x/uArte.y)).rgb;
   #ifdef QUADRADA
@@ -84,7 +84,7 @@ void main(){
   // o contorno a nanquim da quina, e o fio de luz do lado de dentro dele
   a*=mix(.16,1.,smoothstep(1.,.955,abs(de)))*(1.+.7*smoothstep(.06,.0,abs(abs(de)-.9)));
   #else
-  vec3 a=pow(c,vec3(2.35))*3.4;
+  vec3 a=${coluna.inteira ? 'c*c' : 'pow(c,vec3(2.35))*3.4'}*${n3(coluna.claro ?? 1)};
   #endif
   // o sol cai no meio da sala e pende para a nave: um lado do pilar acende, o outro afunda
   float frente=max(dot(n,normalize(-fora*.75+vec3(0.,.25,-.6))),0.);
