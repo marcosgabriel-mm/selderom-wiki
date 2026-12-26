@@ -107,7 +107,7 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 
 **O Rio Fluente** (`src/lugares/rio-fluente/`, 26/12/2026; pinturas `taverna-rio-fluente-o-balcao`, `-o-rio`, `-a-porta` e `-a-lareira`):
 - Fatos: S024 (Morgana indica a taverna), S025 (Theo está lá e não gosta de ver Kael; Paimon e Morgana pegaram um trem), S026 (do bar à estação e de volta; o velho bêbado; Mike ajuda os eletricistas com um poste) e S046 (Paimon chega pela pérola e só acha Mike; Corvo vem com cavalos e sem Kael). `fim.sessao` é 46 e `depois` é 48.
-- A pintura da lareira chegou por último, no mesmo dia, e a parede provisória saiu (está no git: `git show 55f40e1:scripts/lib/rio.mjs`). A mobília dela é maior do que a das outras: por isso Mike e Paimon têm `metros: 2.75` ali, e o teto da parede é próprio (`teto` na parede, em `LUGARES`).
+- A pintura da lareira chegou por último, no mesmo dia, e a parede provisória saiu (está no git: `git show a4255b2:scripts/lib/rio.mjs`). A mobília dela é maior do que a das outras: por isso Mike e Paimon têm `metros: 2.75` ali, e o teto da parede é próprio (`teto` na parede, em `LUGARES`).
 - **Inventado, a confirmar com o usuário:** o que há em cada parede; qual poste Mike conserta, e ele aparecer pela porta; onde cada um está de pé; os quatro barcos com vela, e a do Kael não ir embora. Também é dedução que a "taverna de Mirlana" da S046 e o "bar" da S026 sejam o Rio Fluente.
 - O rio e a rua são `rio.webp` e `rua.webp`, projetados pelo olhar atrás dos vãos. A conta está em dois lugares, `paisagem` em `tinta.ts` e `naPaisagem` em `cais.ts`: mudou uma, mude a outra, senão a vela cai fora da mão.
 
