@@ -914,6 +914,44 @@
   }
 }
 
+/* ============ A última cena do Rio Fluente: a vela que a mão leva até a água ============ */
+.lg-barco {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  will-change: transform;
+}
+.lg-barco path,
+.lg-barco rect {
+  stroke: #120a06;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.lg-barco .is-brilho {
+  fill: #ffb45a;
+  opacity: 0.16;
+}
+.lg-barco .is-casco {
+  fill: #c9a878;
+}
+.lg-barco .is-sombra {
+  fill: #7d5c39;
+  stroke: none;
+}
+.lg-barco .is-cera {
+  fill: #ead9b4;
+}
+.lg-barco .is-chama {
+  fill: #ffe9b8;
+  stroke: #e08a2e;
+}
+
 /* ============ A última cena da torre: a porta de cinco cordas ============ */
 /* a porta é pintura; isto é só onde o arco passa. Torre.tsx põe em cima dela a cada quadro */
 .lg-porta {

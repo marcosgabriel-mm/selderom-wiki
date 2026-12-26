@@ -428,6 +428,49 @@
         "fecho": "Tudo escuro. Kael acorda no chão, só enxergando do lado direito, com uma pedra enorme em cima.",
         "depois": { "sessao": 56, "texto": "Do lado de fora, Morgana já está com o rei de Mirlana. Ele não pergunta nada. Manda que o sigam." }
       }
+    },
+    {
+      "id": "rio-fluente",
+      "nome": "O Rio Fluente",
+      "onde": "Mirlana",
+      "nota": "Resumos/Resumo da Sessão 025.md",
+      "mapa": "mirlana",
+      "saida": "Voltar para Mirlana",
+      "abertura": "A taverna na beira da água, a que Morgana indicou no primeiro dia. Quem chega senta. Quem não chega, alguém espera.",
+      "paredes": ["O balcão", "O rio", "A porta", "A lareira"],
+      "cenas": [
+        {
+          "evento": "a-taverna-rio-fluente",
+          "clima": "balcao",
+          "titulo": "Theo já estava aqui",
+          "texto": "O segundo lugar no torneio deixou Kael famoso, e a rua inteira quer ver. No balcão está um velho conhecido. Ophilia se anima toda. Theo vê Kael e fecha a cara. Paimon e Morgana não estão: pegaram um trem.",
+          "com": ["kael", "theo", "ophilia", "mike", "annatar"]
+        },
+        {
+          "evento": "o-poste-de-mirlana",
+          "clima": "poste",
+          "titulo": "Mike conserta um poste",
+          "texto": "Do bar para a estação, da estação para o bar, e ninguém sabe do trem. Annatar arrasta Ophilia até um velho que fede a bebida e não diz coisa com coisa. Mike, pelo menos, ajuda os eletricistas a acender uma luz.",
+          "com": ["mike", "annatar", "ophilia"]
+        },
+        {
+          "evento": "a-fuga-de-krondur",
+          "clima": "lareira",
+          "titulo": "Perto da meia-noite",
+          "texto": "Em Krondur, Mike deu a cada um uma pérola de transporte. Paimon usa a dele e sai aqui dentro, na taverna em que conheceu Corvo. Só Mike está esperando.",
+          "com": ["paimon", "mike"]
+        }
+      ],
+      "fim": {
+        "clima": "luzes",
+        "sessao": 46,
+        "rotulo": "Rio",
+        "titulo": "Falta um",
+        "texto": "Corvo chega depois, com cavalos. Kael não vem com ele. Paimon já pensa no pior.",
+        "dica": "Leve uma vela até a água, uma por pessoa.",
+        "fecho": "Três descem com a corrente. A de Kael para no meio do rio. Ninguém fica para ver: eles montam e vão para o lago.",
+        "depois": { "sessao": 48, "texto": "Dois dias depois, Kael aparece nas Ruínas de Alaria. A lâmina dele atravessa Paimon pelas costas." }
+      }
     }
   ]
 }

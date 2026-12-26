@@ -22,6 +22,7 @@ import * as misturas from './lib/misturas.mjs';
 import { velada } from './lib/velada.mjs';
 import * as palacio from './lib/palacio.mjs';
 import * as quartel from './lib/quartel.mjs';
+import * as rio from './lib/rio.mjs';
 import * as torre from './lib/torre.mjs';
 
 const MESA = 'vault/Imagens/Mesa/';
@@ -126,7 +127,75 @@ const deTorre = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z,
 const PEDRA_DA_TORRE = dois(deTorre(1.48), [[-20, -20], [200, -20], [200, 684], [217, 700], [217, 912], [-20, 940]], 6, { fixo: true });
 const ESTANTE_DA_TORRE = (fim, topo) => dois(deTorre((x) => 957 / Math.max(150, 768 - x)), [[200, -20], [342, -20], [342, 90], [416, topo], [470, topo + 130], [fim, topo + 200], [fim, 790], [400, 826], [245, 892], [200, 912]], 6, { fixo: true });
 
+/** Rio Fluente: o ponto de fuga em 610. O salão é largo: os lados são postes e mesas, e a parede de verdade fica lá atrás */
+const CAIS = 610;
+const naLaje = (y) => 331 / (y - CAIS);
+const deLaje = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z, y > CAIS + 40 ? naLaje(y) : Infinity);
+/** o poste de perto e a mão-francesa dele; a mesa redonda com os três bancos */
+const POSTE_DO_CAIS = dois(1.55, [[-20, -20], [176, -20], [176, 190], [300, 88], [430, 52], [440, 92], [330, 160], [236, 262], [196, 380], [192, 700], [-20, 700]], 7, { fixo: true });
+const MESA_DO_CAIS = dois(deLaje(1.12), [[-20, 660], [50, 650], [60, 640], [190, 622], [192, 692], [300, 700], [338, 722], [338, 764], [398, 774], [400, 948], [292, 1012], [-20, 1040]], 7, { fixo: true });
+const LAMPIAO_DO_CAIS = dois(1.6, [[166, 308], [256, 304], [274, 350], [262, 436], [218, 436], [208, 352], [166, 404]], 5);
+
 const LUGARES = {
+  'rio-fluente': {
+    preparar: rio.preparar,
+    fuga: [768, CAIS],
+    parede: 2500,
+    teto: 1050,
+    paredes: [
+      {
+        arte: 'taverna-rio-fluente-o-balcao.png',
+        preparo: ['balcao'],
+        fundo: 6,
+        chao: [[1024, naLaje(1024)], [668, naLaje(668)]],
+        pecas: [
+          ...POSTE_DO_CAIS, ...MESA_DO_CAIS, ...LAMPIAO_DO_CAIS,
+          ...dois(deLaje(2.96), [[320, 330], [394, 330], [394, 426], [424, 430], [424, 498], [394, 498], [396, 726], [320, 726]], 5),
+          { z: 4.75, borda: 10, pontos: [[470, 340], [560, 306], [768, 288], [976, 306], [1068, 340], [1060, 470], [980, 500], [768, 492], [556, 500], [476, 470]] },
+          { z: deLaje(4.6), borda: 6, pontos: [[500, 588], [1036, 588], [1032, 664], [900, 684], [636, 684], [506, 664]] },
+        ],
+      },
+      {
+        arte: 'taverna-rio-fluente-o-rio.png',
+        preparo: ['rio'],
+        fundo: 6,
+        chao: [[1024, naLaje(1024)], [665, 6]],
+        longe: { z: 6, borda: 10, pontos: [[440, 660], [440, 390], [1096, 390], [1096, 660]] },
+        pecas: [
+          ...POSTE_DO_CAIS, ...MESA_DO_CAIS, ...LAMPIAO_DO_CAIS,
+          ...dois(deLaje(2.96), [[320, 330], [394, 330], [396, 726], [320, 726]], 5),
+          // o tampo foge até a parede: o que está em cima dele fica junto dela, e a câmera chega perto sem esticar lampião
+          { z: deLaje((x, y) => 1 / mix(1 / 5.9, 1 / 4.4, smooth(621, 642, y))), borda: 5, pontos: [[516, 604], [1020, 604], [1020, 690], [516, 690]] },
+        ],
+      },
+      {
+        arte: 'taverna-rio-fluente-a-porta.png',
+        preparo: ['porta'],
+        fundo: 3.5,
+        // a rua é outra pintura, lá longe (rua.webp): aqui o vão fica no plano da parede, para o arco não rasgar
+        chao: [[1024, naLaje(1024)], [704, naLaje(704)]],
+        longe: { z: 3.6, borda: 6, pontos: [[600, 700], [600, 380], [936, 380], [936, 700]] },
+        pecas: [
+          ...POSTE_DO_CAIS, ...MESA_DO_CAIS,
+          ...dois(deLaje((x) => 1 / (1 / 3.15 + ((1 / 3.6 - 1 / 3.15) * (x - 552)) / 90)), [[552, 402], [600, 420], [642, 462], [642, 700], [556, 718]], 5),
+          ...dois(deLaje(3.1), [[332, 594], [424, 594], [432, 616], [498, 618], [498, 712], [424, 720], [334, 712]], 5),
+        ],
+      },
+      {
+        // provisória: ver scripts/lib/rio.mjs
+        arte: 'taverna-rio-fluente-a-porta.png',
+        preparo: ['lareira'],
+        fundo: 3.5,
+        chao: [[1024, naLaje(1024)], [704, naLaje(704)]],
+        pecas: [
+          ...POSTE_DO_CAIS, ...MESA_DO_CAIS,
+          { z: 3.2, borda: 6, pontos: [[676, 236], [860, 236], [872, 330], [906, 424], [944, 448], [966, 510], [966, 540], [942, 548], [940, 692], [958, 696], [958, 718], [578, 718], [578, 696], [598, 692], [594, 548], [570, 540], [570, 510], [592, 448], [630, 424], [664, 330]] },
+          ...dois(deLaje(3.1), [[332, 594], [424, 594], [432, 616], [498, 618], [498, 712], [424, 720], [334, 712]], 5),
+        ],
+      },
+    ],
+    gente: ['kael', 'ophilia', 'mike', 'annatar', 'theo', 'paimon', 'corvo'],
+  },
   torre: {
     preparar: torre.preparar,
     fuga: [768, TORRE],

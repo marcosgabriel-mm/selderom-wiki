@@ -112,6 +112,14 @@ const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>>
     violinos: { root: 34, pattern: { steps: [58, null, 61, null, 65, null, 64, null, null, null, null, null, null, null, null, null], bpm: 66, voice: 'violino', root: 34, gain: 0.7, color: [2, 0, 2, 0, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0] } },
     partitura: { root: 31 },
   },
+  // uma valsa de beira de rio: a casa cheia, depois quase ninguém
+  'rio-fluente': {
+    porta: { root: 38, pattern: { steps: [62, null, 69, 65, null, 69, 60, null, 67, 64, null, 67], bpm: 80, voice: 'harp', root: 38, gain: 0.5 } },
+    balcao: { root: 38, pattern: { steps: [62, 65, 69, 74, null, 69, 60, 64, 67, 72, null, 67], bpm: 104, voice: 'marimba', root: 38, gain: 0.55 } },
+    poste: { root: 41, pattern: { steps: [65, null, null, 72, null, null, 69, null, null, 67, null, null], bpm: 72, voice: 'musicbox', root: 41, gain: 0.45 } },
+    lareira: { root: 26, pattern: { steps: [50, null, null, null, 57, null, null, null, 53, null, null, null], bpm: 56, voice: 'harp', root: 26, gain: 0.5 } },
+    luzes: { root: 38 },
+  },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
@@ -594,6 +602,17 @@ class SoundEngine {
     for (let i = 0; i < 12; i++) this.noise(t + i * 0.12, 0.03, 'bandpass', 2600, 2200, 0.05, 6);
     if (fecha) this.noise(t + 1.6, 0.3, 'lowpass', 300, 80, 0.25);
     else this.note(72, 'orgao', t + 1.2, 0.8);
+  }
+
+  /** o Rio Fluente: a vela toca a água e leva uma nota. A quarta, a de Kael, fica sem resposta */
+  vela(i: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.drop();
+    this.noise(t + 0.03, 1.4, 'lowpass', 520, 180, 0.07);
+    const notas = [[62, 69], [65, 72], [69, 74], [61]][i] ?? [62];
+    notas.forEach((m, k) => this.note(m, 'harp', t + 0.12 + k * 0.22, 0.6));
+    this.note(notas[0] - 12, 'pad', t + 0.2, 0.35);
   }
 
   // ---------------- gota d'água (efeito do Mike) ----------------

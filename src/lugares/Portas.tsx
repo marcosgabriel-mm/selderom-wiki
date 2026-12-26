@@ -102,6 +102,18 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
               ))}
             </>
           )}
+          {selo === 'rio' && (
+            // o arco da ponte, a corrente embaixo dela e meio barco em cada folha
+            <>
+              <path d="M-170 -40C-120 -92 -60 -112 0 -112V-86C-46 -86 -92 -66 -122 -24H-170Z" className="pt-raio" />
+              <path d="M-170 -58C-120 -110 -60 -130 0 -130" className="pt-linha" />
+              <path d="M0 14H-44L-66 -4L-48 44H0Z" className="pt-raio" />
+              <path d="M0 -62C-12 -44 -16 -32 -12 -22Q-8 -12 0 -12Z" className="pt-raio" />
+              {[70, 102, 134].map((y, i) => (
+                <path key={y} d={`M0 ${y}q-18 -14 -36 0t-36 0t-36 0${i < 2 ? 't-36 0' : ''}`} className="pt-linha" />
+              ))}
+            </>
+          )}
           {selo === 'grade' ? (
             // a grade do portão: três barras e meia em cada folha, com os dentes para baixo
             <>
@@ -116,7 +128,8 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             selo !== 'estrela' &&
             selo !== 'louro' &&
             selo !== 'frasco' &&
-            selo !== 'cordas' && (
+            selo !== 'cordas' &&
+            selo !== 'rio' && (
               <>
                 <circle r="74" className="pt-ferro" />
                 <circle r="52" className="pt-linha" />

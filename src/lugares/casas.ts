@@ -11,6 +11,7 @@ import type { Sala } from './palco/sala';
 import { palacio } from './palacio';
 import { quartel } from './quartel';
 import { taverna } from './taverna';
+import { rioFluente } from './rio-fluente';
 import { torre } from './torre';
 
 /** O pilar da roda: a forma dele e de que pedaço das pinturas sai a textura. */
@@ -77,7 +78,7 @@ export interface Casa {
   /** o desenho dela na fila de velas */
   icone: ReactElement;
   /** o entalhe da porta */
-  selo: 'sol' | 'nascente' | 'leme' | 'grade' | 'estrela' | 'louro' | 'frasco' | 'cordas';
+  selo: 'sol' | 'nascente' | 'leme' | 'grade' | 'estrela' | 'louro' | 'frasco' | 'cordas' | 'rio';
 }
 
-export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel, biblioteca, palacio, misturas, torre };
+export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel, biblioteca, palacio, misturas, torre, 'rio-fluente': rioFluente };
