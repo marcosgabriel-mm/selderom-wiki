@@ -39,6 +39,10 @@
     { "id": "silver", "grupo": "estrada", "nome": "Silver", "papel": "Grande Campeã", "nota": "Personagens/Silver.md", "imagem": "", "desde": 21 },
     { "id": "vesirion", "grupo": "estrada", "nome": "Rei Vesirion", "papel": "Rei de Mirlana", "nota": "Personagens/Rei Vesirion.md", "imagem": "", "desde": 57 },
     { "id": "albedo", "grupo": "estrada", "nome": "Albedo", "papel": "Informante de Krondur", "nota": "Personagens/Albedo.md", "imagem": "", "desde": 29 },
-    { "id": "dama-do-lago", "grupo": "estrada", "nome": "Dama do Lago", "curto": "Dama do Lago", "papel": "Aparece em sonhos", "nota": "Personagens/Dama do Lago.md", "imagem": "", "desde": 45 }
+    { "id": "dama-do-lago", "grupo": "estrada", "nome": "Dama do Lago", "curto": "Dama do Lago", "papel": "Aparece em sonhos", "nota": "Personagens/Dama do Lago.md", "imagem": "", "desde": 45 },
+    { "id": "elric", "grupo": "estrada", "nome": "Elric von Strass", "papel": "Inventor de Edbell", "nota": "", "imagem": "", "busto": "/recortes/cartas/elric.webp", "desde": 64 },
+    { "id": "arlena", "grupo": "estrada", "nome": "Arlena Voska", "papel": "Engenheira de Edbell", "nota": "", "imagem": "", "busto": "/recortes/cartas/arlena.webp", "desde": null },
+    { "id": "arvelt", "grupo": "estrada", "nome": "Maester Arvelt", "curto": "Arvelt", "papel": "Mão direita da rainha", "nota": "", "imagem": "", "busto": "/recortes/cartas/arvelt.webp", "desde": 62 },
+    { "id": "tivran", "grupo": "estrada", "nome": "Tivran Grell", "papel": "Guia da Casa das Sombras", "nota": "", "imagem": "", "busto": "/recortes/cartas/tivran.webp", "desde": null }
   ]
 }

@@ -227,6 +227,43 @@
       "encontros": [
         {"evento": "a-moeda-no-lago", "com": ["morgana"], "texto": "Morgana faz sua pergunta e joga a moeda. Sobre a água aparece uma Sorvine em miniatura."}
       ]
+    },
+    {
+      "id": "elric",
+      "cor": "#1b2127",
+      "acento": "#d9a35b",
+      "recorte": { "src": "/recortes/elric/figura.webp", "altura": 110, "x": 0 },
+      "outra": { "src": "/recortes/elric/pose.webp", "altura": 110, "x": 0 },
+      "abertura": "Foi um dos alunos mais brilhantes da geração dele. A mecânica era só metade do assunto: ele acha que a indústria pode refazer o mundo, e que o futuro é de quem controlar as engrenagens.",
+      "encontros": [
+        { "evento": "a-maquina-de-elric", "com": ["corvo"], "texto": "Avisa que o teletransportador é experimental e conta os riscos. O que alimenta a máquina, ele admite não saber. O grupo vai assim mesmo, e Corvo chega sem um braço." }
+      ]
+    },
+    {
+      "id": "arlena",
+      "cor": "#1b2127",
+      "acento": "#d9a35b",
+      "recorte": { "src": "/recortes/arlena/figura.webp", "altura": 110, "x": 0 },
+      "outra": { "src": "/recortes/arlena/pose.webp", "altura": 110, "x": 0 },
+      "abertura": "Um professor da Academia de Mirlana a aceitou como aprendiz antes da idade. Ela aprendeu depressa. Os engenheiros mais velhos da cidade logo souberam o nome dela.",
+      "encontros": []
+    },
+    {
+      "id": "arvelt",
+      "recorte": { "src": "/recortes/arvelt/figura.webp", "altura": 110, "x": 0 },
+      "outra": { "src": "/recortes/arvelt/pose.webp", "altura": 110, "x": 0 },
+      "abertura": "Mão direita da rainha de Krondur. O resto da ficha está em branco.",
+      "encontros": [
+        { "evento": "a-drenagem-do-sonho", "com": ["corvo"], "texto": "Numa torre dentro do sonho, fala de uma doença degenerativa. Corvo junta as peças." }
+      ]
+    },
+    {
+      "id": "tivran",
+      "cor": "#2a0a0e",
+      "acento": "#a3242c",
+      "recorte": { "src": "/recortes/tivran/figura.webp", "altura": 110, "x": 0 },
+      "abertura": "Ganhou uma chance de se redimir: guiar quem acaba de chegar pelas partes mais perigosas do mercado de Krondur. No fim do serviço está a liberdade dele.",
+      "encontros": []
     }
   ]
 }
