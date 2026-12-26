@@ -311,80 +311,80 @@
 }
 
 /* ---------- a vitrine ---------- */
+/* três por duas: o título mora na primeira casa e as cinco peças nas outras */
 .rl-vitrine {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8vh clamp(36px, 5.5vw, 110px);
+  max-width: 1720px;
   min-height: 100dvh;
-  padding: 17vh 6vw 9vh;
+  margin: 0 auto;
+  padding: 15vh 6vw 12vh;
 }
 .rl-vitrine header {
-  max-width: 44rem;
+  align-self: center;
 }
 .rl-vitrine h1 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(2.6rem, 5vw, 5rem);
+  font-size: clamp(2.6rem, 3.8vw, 4rem);
   line-height: 0.95;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .rl-vitrine header p:not(.eyebrow) {
   max-width: 34rem;
-  margin: 1.2rem 0 0;
+  margin: 1.4rem 0 0;
   line-height: 1.65;
   color: var(--bone-dim);
   text-wrap: pretty;
 }
 .rl-vitrine ul {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2px;
-  margin: 6vh 0 0;
-  padding: 0;
+  display: contents;
+  list-style: none;
+}
+.rl-vitrine li {
   list-style: none;
 }
 .rl-vitrine li a {
-  position: relative;
   display: block;
-  overflow: hidden;
   color: inherit;
+  text-align: center;
   text-decoration: none;
-  background: #060607;
 }
 .rl-vitrine img,
 .rl-vitrine i {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  opacity: 0.62;
-  transform: scale(1.02);
+  aspect-ratio: 1;
+  opacity: 0.8;
   transition: opacity 0.7s, transform 1.4s var(--ease-out);
+}
+/* coberta pelo corte de spoiler: só o vulto do pano */
+.rl-vitrine i {
+  background: radial-gradient(ellipse 34% 40% at 50% 54%, rgba(236, 231, 220, 0.1), rgba(236, 231, 220, 0.03) 62%, transparent 100%);
 }
 .rl-vitrine a:is(:hover, :focus-visible) img {
   opacity: 1;
-  transform: scale(1.07);
+  transform: scale(1.05);
 }
 .rl-vitrine a:focus-visible {
   outline: 2px solid var(--soul);
-  outline-offset: -2px;
+  outline-offset: 10px;
 }
 .rl-vitrine h2 {
-  position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 46px;
-  margin: 0;
+  margin: 0.9rem 0 0;
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: clamp(1.6rem, 2.1vw, 2.3rem);
-  line-height: 1;
-  text-shadow: 0 0 18px var(--ink);
+  font-size: clamp(1.5rem, 2vw, 2.1rem);
+  line-height: 1.05;
+  text-wrap: balance;
 }
 .rl-vitrine li span {
-  position: absolute;
-  left: 22px;
-  bottom: 20px;
+  display: block;
+  margin-top: 0.7rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   letter-spacing: 0.16em;
@@ -456,26 +456,17 @@
 }
 @media (max-width: 900px) {
   .rl-vitrine {
+    grid-template-columns: 1fr 1fr;
+    gap: 52px 22px;
     padding-top: 13vh;
   }
-  .rl-vitrine ul {
-    grid-template-columns: 1fr 1fr;
-    margin-inline: -4vw;
-  }
-  /* são cinco: o primeiro toma a largura toda */
+  /* são cinco: a primeira peça toma a largura toda, embaixo do título */
+  .rl-vitrine header,
   .rl-vitrine li:first-child {
     grid-column: 1 / -1;
   }
-  .rl-vitrine li:first-child :is(img, i) {
-    aspect-ratio: 1;
-  }
   .rl-vitrine img {
-    opacity: 0.8;
-  }
-  .rl-vitrine h2,
-  .rl-vitrine li span {
-    left: 14px;
-    right: 10px;
+    opacity: 0.92;
   }
 }
 @media (prefers-reduced-motion: reduce) {

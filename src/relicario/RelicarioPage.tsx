@@ -49,7 +49,7 @@ function Vitrine({ corte }: { corte: number | null }) {
           return (
             <li key={x.id}>
               <Link to={`/relicario/${x.id}`} className={visto ? undefined : 'is-coberto'}>
-                {visto ? <img src={`/relicario/vitrine/${x.id}.webp`} alt="" width={720} height={960} /> : <i aria-hidden />}
+                {visto ? <img src={`/relicario/vitrine/${x.id}.webp`} alt="" width={800} height={800} /> : <i aria-hidden />}
                 <h2>{visto ? x.nome : 'Coberto'}</h2>
                 <span>Sessão {x.sessao}</span>
               </Link>

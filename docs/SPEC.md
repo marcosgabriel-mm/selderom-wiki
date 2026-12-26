@@ -75,7 +75,7 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - O corte de spoiler cobre o quadro com um pano. Código em `src/artes/`; como criar outro em `docs/CONTEUDO.md`.
 
 ## Relicário (`/relicario` e `/relicario/:id`)
-- Os objetos importantes da campanha em 3D, no espírito dos jogos The Room: quase tudo escuro, um foco de luz e uma coisa só, que se pega, se gira e se abre. `/relicario` mostra os cinco lado a lado; dentro de cada um, uma fila de miniaturas leva aos outros.
+- Os objetos importantes da campanha em 3D, no espírito dos jogos The Room: quase tudo escuro, um foco de luz e uma coisa só, que se pega, se gira e se abre. `/relicario` é uma grade de três por duas, com o título na primeira casa e as cinco peças nas outras, cada uma solta no escuro e com o nome embaixo; dentro de cada um, uma fila de miniaturas leva aos outros.
 - **Luva do doutor:** as três pedras tocam quatro notas; quem visita repete tocando nas pedras (ou nos botões). A luva fecha o punho, abre a mão, a mão que falta aparece em luz e dos cinco dedos saem as cinco linhas de uma pauta que contorna a luva. Atravessar uma linha com o mouse ou o dedo a faz vibrar e soar; as teclas de 1 a 5 também. Errou, ela encolhe e toca de novo.
 - **Orbe verde:** de longe, arrastar gira o orbe nas garras do suporte. Clicar no medalhão (ou "Mexer no medalhão") leva a câmera até ele.
 - De perto, os três anéis giram com o mouse, o dedo ou os botões (setas no teclado). A luz sai da pedra do meio e só passa de um anel para o outro quando os canais se encontram. Com os três no lugar, ela corre pelos circuitos, o orbe vira o medalhão para cima e se abre em seis pétalas, com o mecanismo dentro. "Fechar o orbe" desfaz tudo.

@@ -49,7 +49,7 @@ Peça que some ou anda não pode estar perto na hora de assar: a sombra dela fic
 - `comum/`: `Sala.tsx` (reflexo, tampo da mesa, enquadramento), `modelo.ts` (carregar modelo e mapas, achar os pivôs) e `Palco.tsx` (texto, botões e fases). As fases são `longe`, `perto` e `aberto`.
 - `usaPronto` compila e desenha uma vez, atrás da cortina, tudo que começa escondido. Sem isso a cera travava 217 ms no primeiro clique.
 - Todo gesto tem botão equivalente, e o botão funciona pelo teclado.
-- Miniaturas da vitrine e da fila: com o `npm run dev` ligado, `node scripts/dev/vitrine.mjs http://localhost:5173 [ids]` fotografa os objetos para `public/relicario/vitrine/`.
+- Miniaturas da vitrine e da fila: com o `npm run dev` ligado, `node scripts/dev/vitrine.mjs http://localhost:5173 [ids]` fotografa os objetos para `public/relicario/vitrine/`. A foto da vitrine tem fundo transparente e a peça inteira, com folga: objeto novo precisa de uma linha em `QUADRO` e outra em `MIOLO`. Com um sexto objeto a grade deixa de fechar em três por duas: repense o arranjo.
 
 ### Luva
 - `luva/ossos.ts` monta o esqueleto a partir de `pecas.json` e calcula os pesos no navegador. Osso em repouso tem giro zero, então o eixo de cada junta vale em qualquer espaço. As poses são três: `SOLTA`, `PUNHO` e `ABERTA`.
