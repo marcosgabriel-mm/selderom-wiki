@@ -711,6 +711,7 @@ export default function TimelinePage() {
         <Voltar />
         <nav className="tl-nav">
           <Link to="/personagens">Personagens</Link>
+          <Link to="/artes">Galeria</Link>
           <Link to="/wiki">Wiki</Link>
           <Link to="/mapa">Mapa</Link>
           <SoundToggle />

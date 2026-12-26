@@ -875,7 +875,8 @@
 
 /* no celular o cabeçalho já está cheio: Personagens fica na landing */
 @media (max-width: 700px) {
-  .tl-nav a[href='/personagens'] {
+  .tl-nav a[href='/personagens'],
+  .tl-nav a[href='/artes'] {
     display: none;
   }
 }
