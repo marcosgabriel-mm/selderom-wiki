@@ -103,6 +103,10 @@
 .lg-capa > p:not(.lg-onde) {
   max-width: 27rem;
 }
+/* o leão de mármore começa logo ali: a linha para antes dele */
+.is-biblioteca .lg-capa > p:not(.lg-onde) {
+  max-width: 22.5rem;
+}
 .lg-desce {
   display: inline-flex;
   align-items: center;
@@ -650,6 +654,108 @@
   transition: opacity 1.8s 2.4s;
 }
 
+/* ============ A última cena da biblioteca: a carta ============ */
+/* a carta é pintura; isto é só onde a mão risca. Ceu.tsx põe em cima dela a cada quadro */
+.lg-carta {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transform-origin: 0 0;
+  visibility: hidden;
+  cursor: crosshair;
+  touch-action: none;
+}
+/* as casas de Lys, cada uma na estrela dela. Quem as leva ao lugar também é Ceu.tsx */
+.lg-pinos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lg-pino {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--bone);
+  text-shadow: 0 0 10px var(--ink), 0 0 3px var(--ink), 0 1px 2px var(--ink);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.lg-pino.is-on {
+  opacity: 1;
+  transition: opacity 1.2s;
+}
+.lg-pino svg {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  fill: #fff1cf;
+  filter: drop-shadow(0 0 5px #f0c88c);
+}
+.lg-pino a,
+.lg-pino b {
+  position: absolute;
+  top: 0;
+  left: 14px;
+  padding: 9px 4px;
+  font-weight: 500;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+.lg-pino a::before,
+.lg-pino b::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -2px -16px;
+  background: radial-gradient(closest-side, rgba(5, 5, 6, 0.72) 35%, transparent);
+}
+.lg-pino.is-on a {
+  pointer-events: auto;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 200, 140, 0.55);
+  text-underline-offset: 5px;
+}
+.lg-pino a:hover,
+.lg-pino a:focus-visible {
+  color: #f0c88c;
+}
+.lg-pino.is-biblioteca b {
+  right: 14px;
+  left: auto;
+}
+/* vizinhos de rua: estes dois sobem por um fio, para o nome não cair em cima do outro */
+.lg-pino.is-taverna::before,
+.lg-pino.is-quartel::before {
+  content: '';
+  position: absolute;
+  bottom: 9px;
+  left: 0;
+  width: 1px;
+  height: 22px;
+  background: rgba(240, 200, 140, 0.7);
+}
+.lg-pino.is-taverna a,
+.lg-pino.is-quartel a {
+  top: -42px;
+  right: -5px;
+  left: auto;
+}
+.lg-pino.is-biblioteca b {
+  color: #f0c88c;
+}
+.lg-tela.is-estrelas .lg-aurora.is-on {
+  transition: opacity 1.8s 6.4s;
+}
+
 .lg-saidas {
   display: flex;
   flex-wrap: wrap;
@@ -770,6 +876,12 @@
     flex-direction: column;
     padding: 28px 5vw 44px;
   }
+  .lg-pino.is-taverna::before {
+    height: 50px;
+  }
+  .lg-pino.is-taverna a {
+    top: -70px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .lg-cena,
@@ -796,7 +908,8 @@
   .lg-duas > .is-on,
   .lg-duas > .lg-aurora.is-on,
   .lg-tela.is-leme .lg-aurora.is-on,
-  .lg-tela.is-grade .lg-aurora.is-on {
+  .lg-tela.is-grade .lg-aurora.is-on,
+  .lg-tela.is-estrelas .lg-aurora.is-on {
     transition: opacity 0.15s;
   }
 }

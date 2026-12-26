@@ -246,6 +246,49 @@
         "depois": { "sessao": 15, "texto": "A igreja fica no fim desta rua." },
         "segue": { "lugar": "igreja", "texto": "Ir até lá" }
       }
+    },
+    {
+      "id": "biblioteca",
+      "nome": "Biblioteca de Serentia",
+      "onde": "Lys, Serentia",
+      "nota": "Historia/Serentia/Biblioteca de Serentia.md",
+      "mapa": "serentia",
+      "abertura": "Todo estudioso que passa por Lys quer ver esta sala. Aqui os livros têm prazo, e alguém confere.",
+      "paredes": ["A torre", "As estrelas", "A porta", "O balcão"],
+      "cenas": [
+        {
+          "evento": "a-melodia-de-weisel",
+          "clima": "balcao",
+          "quando": "Depois da taverna",
+          "titulo": "Falem com Wilhen",
+          "texto": "Weisel quer saber de um símbolo arcano e manda o grupo procurar o bibliotecário-mor. Eles comem na taverna e vêm para cá. O que Wilhen respondeu, ninguém anotou.",
+          "com": ["wilhen", "mike", "annatar"]
+        },
+        {
+          "evento": "a-constelacao-de-lys",
+          "clima": "escada",
+          "titulo": "Ainda está fechada",
+          "texto": "Mike quer devolver um livro, e a porta não abriu. Ele se senta na escada e espera “o velho”. “Quanto tempo mais vai demorar?”",
+          "com": ["mike"]
+        },
+        {
+          "evento": "a-constelacao-de-lys",
+          "clima": "devolve",
+          "titulo": "O livro volta para a estante",
+          "texto": "“O velho” abre. Devia ser Wilhen. Mike entrega o livro e volta para o Cria-Trilhas morto de fome.",
+          "com": ["mike", "wilhen"]
+        }
+      ],
+      "fim": {
+        "clima": "estrelas",
+        "sessao": 13,
+        "rotulo": "Carta",
+        "titulo": "A cidade tem um desenho",
+        "texto": "No mesmo dia, na sala de Weisel, o grupo junta um leão, um morcego, o Sol e a Lua. Os quatro estão no céu desta parede.",
+        "dica": "Ligue as estrelas, a partir da que pisca.",
+        "fecho": "Lys foi construída na forma de uma constelação.",
+        "assina": "Mike anotou assim: “Muita informação, meu cérebro derreteu.”"
+      }
     }
   ]
 }

@@ -1,5 +1,6 @@
 import type { ComponentType, ReactElement } from 'react';
 import type { IUniform } from 'three';
+import { biblioteca } from './biblioteca';
 import { criaTrilhas } from './cria-trilhas';
 import type { FimLugar } from './dados';
 import { igreja } from './igreja';
@@ -17,7 +18,9 @@ export interface Coluna {
   perfil: [number, number][];
   /** poste de madeira em vez de coluna redonda */
   quadrada?: boolean;
-  /** o pedaço da pintura está na sombra: quanto clarear */
+  /** a coluna pintada cabe inteira no pilar, de beira a beira, na cor dela (pedra clara). Sem isto, a pintura entra no tamanho em que está */
+  inteira?: boolean;
+  /** quanto clarear o pedaço da pintura que está na sombra; menos de 1 escurece a pedra clara */
   claro?: number;
   /** cada altura tem o seu pedaço: [altura de, até, y da pintura de, até, x do meio, meia largura], de baixo para cima */
   trechos: [number, number, number, number, number, number][];
@@ -67,7 +70,7 @@ export interface Casa {
   /** o desenho dela na fila de velas */
   icone: ReactElement;
   /** o entalhe da porta */
-  selo: 'sol' | 'nascente' | 'leme' | 'grade';
+  selo: 'sol' | 'nascente' | 'leme' | 'grade' | 'estrela';
 }
 
-export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel };
+export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel, biblioteca };

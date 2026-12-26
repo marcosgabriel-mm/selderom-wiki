@@ -158,7 +158,7 @@ function Sala({ l }: { l: Lugar }) {
   const ir = (i: number) => scrollTo({ top: palco.current!.offsetTop + i * innerHeight * PASSO, behavior: cena.reduzido ? 'auto' : 'smooth' });
 
   return (
-    <div className="lg-page">
+    <div className={`lg-page is-${l.id}`}>
       <Topo elenco />
       <main>
         <section className="lg-palco" ref={palco} style={{ height: `${(total - 1) * PASSO * 100 + 100}vh` }}>
