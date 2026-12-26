@@ -37,7 +37,7 @@ const Relato = memo(function Relato({ c, index, on }: { c: CenaVista; index: Sit
     <article className={`lg-cena${on ? ' is-on' : ''}`} inert={!on}>
       <p className="lg-onde">
         Sessão {c.ev.sessoes?.[1]}
-        <span>{c.ev.quando}</span>
+        <span>{c.quando ?? c.ev.quando}</span>
       </p>
       <h2>{c.titulo}</h2>
       <p>{c.texto}</p>

@@ -3,6 +3,8 @@ import lugaresJson from '../../content/lugares.json';
 export interface CenaLugar {
   /** id em content/linha-do-tempo.json: é a sessão dele que o corte de spoiler lê */
   evento: string;
+  /** a hora desta cena, quando a do evento é outra */
+  quando?: string;
   /** um dos climas da casa (src/lugares/<id>/index.tsx) */
   clima: string;
   titulo: string;
@@ -29,6 +31,8 @@ export interface FimLugar {
   assina?: string;
   /** continuação do fecho, só para quem já passou desta sessão */
   depois?: { sessao: number; texto: string };
+  /** a história continua em outro lugar: aparece junto com o `depois` */
+  segue?: { lugar: string; texto: string };
 }
 export interface Lugar {
   id: string;

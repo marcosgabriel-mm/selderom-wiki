@@ -619,6 +619,37 @@
   transition: opacity 2s 6.6s;
 }
 
+/* ============ A última cena do quartel: a grade ============ */
+/* o ferro é WebGL; isto é só onde a mão pega. Portao.tsx põe em cima do vão a cada quadro */
+.lg-grade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  transform-origin: 0 0;
+  visibility: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.lg-grade:active {
+  cursor: grabbing;
+}
+.lg-cena .lg-aurora .lg-assina {
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 0.92rem;
+  color: var(--bone-dim);
+}
+.lg-cena .lg-aurora .lg-segue {
+  margin-top: 20px;
+  font-size: 1.24rem;
+}
+.lg-tela.is-grade .lg-aurora.is-on {
+  transition: opacity 1.8s 2.4s;
+}
+
 .lg-saidas {
   display: flex;
   flex-wrap: wrap;
@@ -764,7 +795,8 @@
   .lg-duas > div,
   .lg-duas > .is-on,
   .lg-duas > .lg-aurora.is-on,
-  .lg-tela.is-leme .lg-aurora.is-on {
+  .lg-tela.is-leme .lg-aurora.is-on,
+  .lg-tela.is-grade .lg-aurora.is-on {
     transition: opacity 0.15s;
   }
 }

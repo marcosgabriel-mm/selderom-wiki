@@ -6,6 +6,7 @@ import { igreja } from './igreja';
 import type { Chama } from './palco/Brilhos';
 import type { Clima } from './palco/estado';
 import type { Sala } from './palco/sala';
+import { quartel } from './quartel';
 import { taverna } from './taverna';
 
 /** O pilar da roda: a forma dele e de que pedaço das pinturas sai a textura. */
@@ -16,6 +17,8 @@ export interface Coluna {
   perfil: [number, number][];
   /** poste de madeira em vez de coluna redonda */
   quadrada?: boolean;
+  /** o pedaço da pintura está na sombra: quanto clarear */
+  claro?: number;
   /** cada altura tem o seu pedaço: [altura de, até, y da pintura de, até, x do meio, meia largura], de baixo para cima */
   trechos: [number, number, number, number, number, number][];
   /** o que se vê entre os dois pilares de cada quina: um retângulo da pintura (de 0 a 1, y para cima), a que distância e com quantos graus */
@@ -64,7 +67,7 @@ export interface Casa {
   /** o desenho dela na fila de velas */
   icone: ReactElement;
   /** o entalhe da porta */
-  selo: 'sol' | 'nascente' | 'leme';
+  selo: 'sol' | 'nascente' | 'leme' | 'grade';
 }
 
-export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas };
+export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel };

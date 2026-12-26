@@ -18,12 +18,14 @@ export interface Clima {
   /** na tela em pé, onde cabe menos sala: quanto a mais ela vira e quanto a câmera recua */
   emPe: number;
   recua: number;
+  /** quanto a câmera desce do olho em direção ao chão: quem caiu vê a sala de baixo */
+  agacha: number;
   /** nenhuma claridade entra por cima (1) */
   tampa: number;
   /** o que só existe naquela casa: figuras, objetos, olhos. Cada casa parte de um NADA com todos os seus */
   [dela: string]: number;
 }
-export const NADA: Clima = { dia: 0, lua: 0, velas: 0, nevoa: 0, passo: 0, horizonte: 0.27, mao: 0, brilho: 0, vira: 0, emPe: 0, recua: 0, tampa: 0 };
+export const NADA: Clima = { dia: 0, lua: 0, velas: 0, nevoa: 0, passo: 0, horizonte: 0.27, mao: 0, brilho: 0, vira: 0, emPe: 0, recua: 0, agacha: 0, tampa: 0 };
 
 /** O que muda a cada quadro. Fora do React de propósito. */
 export const cena = {
