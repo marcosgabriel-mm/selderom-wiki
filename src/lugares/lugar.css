@@ -686,7 +686,9 @@
   white-space: nowrap;
   color: var(--bone);
   text-shadow: 0 0 10px var(--ink), 0 0 3px var(--ink), 0 1px 2px var(--ink);
-  opacity: 0;
+  /* com zero o navegador só desenha as letras e a sombra na hora de mostrar, e a cidade parava 130 ms */
+  opacity: 0.004;
+  will-change: transform, opacity;
   transition: opacity 0.5s;
 }
 .lg-pino.is-on {
