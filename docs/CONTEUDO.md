@@ -80,7 +80,14 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 - O nome no site é o da nota do vault ("Quartel de Serentia"). Os arquivos de imagem ficaram com `quartel-de-lys`.
 - Criação nossa, ainda sem o sim do usuário: o que há em cada lado do pátio, a mancha no chão, Mariah de pé no pátio (na S003 ela está no centro de operações), Mike nos alvos, Theo no telhado quando Kael acorda, a grade ter descido, os fogos na cidade e a forma da lua.
 
-**Campos que só alguns lugares usam:** `cenas[].quando` troca a hora quando a do evento é outra; `fim.sessao` esconde a última cena de quem ainda não chegou naquela sessão (obrigatório quando o texto dela conta algo que aconteceu); `fim.segue` liga a outro lugar e aparece junto com `fim.depois`. No clima, `agacha` abaixa a câmera (Kael no chão). Na coluna, `claro` levanta o pilar que saiu escuro demais.
+**Biblioteca de Serentia** (`src/lugares/biblioteca/`, 25/12/2026; pinturas `biblioteca-de-serentia-a-torre`, `-as-estrelas`, `-a-porta` e `-o-balcao`):
+- `scripts/lib/biblioteca.mjs` prepara as pinturas: tira os ponteiros do relógio da torre, tira da carta o leão, o morcego, o Sol e a Lua (vão para `figuras.webp`, um por canal) e grava `lys.bin`, que diz para onde vai cada grão da tinta deles na planta da cidade (`public/mapas/serentia.json`). Mudou a planta de Lys, rode `node scripts/lugar.mjs biblioteca` de novo.
+- `tinta.ts` pinta o que muda: a porta que fecha (as folhas são esticadas até o meio do vão), a fresta de luz com a sombra dos pés de quem espera, os ponteiros na hora do relógio de quem visita, o céu de noite na cúpula, os fios e as figuras.
+- Fim: a carta perdeu as figuras. `carta.ts` guarda as estrelas e o estado, `Estrelas.tsx` escuta a mão (arrastar de uma estrela à outra, ou o botão "Ligar"), `Ceu.tsx` faz a tinta virar cidade. O leão traz o Sol, o morcego traz a Lua. As casas em que se entra aparecem como estrelas com link: saem sozinhas dos pinos de `content/mapa.json` que têm `lugar`. Casa nova em Lys pede uma olhada nos nomes, que são vizinhos (`.lg-pino.is-<id>` em `lugar.css`).
+- A muralha de Lys no mapa da mesa é mesmo o desenho de um leão, o que casa com a S013 ("construída em forma de uma constelação"). O site só mostra.
+- Criação nossa, ainda sem o sim do usuário: o que há em cada parede, a carta com as quatro figuras estar aqui (na S013 a conversa é na sala de Weisel), o tamanho da mesa de Wilhen, os pés na fresta da porta, "o velho" ser Wilhen (o texto diz "devia ser") e o morcego virar as ruas. A biblioteca da S023 ficou de fora: naquela sessão o grupo já está no ar.
+
+**Campos que só alguns lugares usam:** `cenas[].quando` troca a hora quando a do evento é outra; `fim.sessao` esconde a última cena de quem ainda não chegou naquela sessão (obrigatório quando o texto dela conta algo que aconteceu); `fim.segue` liga a outro lugar e aparece junto com `fim.depois`. No clima, `agacha` abaixa a câmera (Kael no chão). Na coluna, `claro` levanta o pilar que saiu escuro demais e `inteira` faz a coluna pintada caber de beira a beira no pilar, na cor dela (pedra clara).
 
 **Lugar novo** (passo a passo e armadilhas na skill `criar-lugar`):
 1. A arte precisa ser de dentro, de frente e com um ponto de fuga claro. Peça as quatro em 1536×1024, com o mesmo ponto de fuga.
@@ -88,7 +95,7 @@ Os acontecimentos ficam em `content/linha-do-tempo.json`, editado à mão (não 
 3. Crie `src/lugares/<id>/index.tsx` com a `Casa` dele e registre em `casas.ts`. A taverna é o modelo de sala com luz própria; a igreja, o de sala escura; o quartel, o de lugar aberto.
 4. Cenas em `lugares.json` e `"lugar": "<id>"` no pino de `content/mapa.json` (é o que faz aparecer o "Entrar").
 
-**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa. As salas redondas 02 a 07 já têm as quatro paredes: a taverna, o Cria-Trilhas e o quartel estão montados; biblioteca, palácio e Melissa esperam.
+**Pasta `~/Documentos/local-wik` (25/12/2026):** 23 lugares, cada um com a referência do vault (quando existe) e um `prompt.txt` com dois blocos (a igreja tem cinco: as quatro paredes e o Skrarag). O usuário gera, salva na mesma pasta com o nome do bloco e avisa. As salas redondas 02 a 07 já têm as quatro paredes: a taverna, o Cria-Trilhas, o quartel e a biblioteca estão montados; palácio e Melissa esperam.
 - `img_principal`: a sala vazia vista da porta, de frente. É a `arte` do lugar em `scripts/lugar.mjs`.
 - `img_sec`: uma coisa só, em fundo liso, que o lampião acha lá dentro. Recorte com `scripts/recortar.mjs`.
 - O que está em "Inventado por mim" no prompt não é fato do vault: confirme com o usuário antes de escrever no site.

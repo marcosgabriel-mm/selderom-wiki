@@ -32,7 +32,7 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 
 ## Montar
 1. `LUGARES` em `scripts/lugar.mjs`: ponto de fuga, meia largura e teto do lugar; em cada parede, `chao` (pares `[y, z]`), `fundo`, `pecas` que saltam, `longe` (o que se vê pela porta ou janela) e `fixo` para parede reta que entortou. `node scripts/lugar.mjs <id> --debug /tmp/x.jpg` mostra a profundidade ao lado de cada pintura.
-2. `src/lugares/<id>/index.tsx` com a `Casa` (`casas.ts`): `climas`, `velas`, `coluna` (a que o pilar veste; `quadrada` para poste), `livre`, `Dentro`, `Fim`, `icone` e `selo`. Registre em `casas`. Nada do lugar entra em `palco/`.
+2. `src/lugares/<id>/index.tsx` com a `Casa` (`casas.ts`): `climas`, `velas`, `coluna` (a que o pilar veste; `quadrada` para poste, `inteira` para pedra clara: sem ela a beira da pintura estica pelo pilar), `livre`, `Dentro`, `Fim`, `icone` e `selo`. Registre em `casas`. Nada do lugar entra em `palco/`.
 3. Climas partem de `NADA` (tudo número, a rolagem mistura), som de cada um em `LUGAR.<id>` (`src/lib/audio.ts`). Sala com fogo próprio: `fogos`, `vidros` e `rua` em `LUGARES` geram a máscara, e `lampioes` na casa a liga.
 4. A pintura precisa se mexer (céu que anda, roda que gira, água)? É o campo `tinta` da `Casa`: um GLSL só dela dentro do shader das paredes, com `mover`, `apagar` e `acender`, e o canal azul de `luz-n.webp` como máscara. O modelo é `cria-trilhas/tinta.ts`; as contas por quadro ficam num componente que só escreve uniformes (`Maquina.tsx`).
    Lugar aberto: o modelo é `quartel/` (céu na máscara verde, `CORTE` no shader para a beira das paredes, domo de céu atrás). Pinturas com horizontes diferentes, ou com uma peça que precisa sair do lugar (a grade), passam por um `preparo` antes da malha (`scripts/lib/quartel.mjs`).
@@ -40,6 +40,8 @@ O usuário gera; você entrega os prompts em `~/Documentos/local-wik/<nn-lugar>/
 6. Textos, `paredes` e quem estava lá em `content/lugares.json`. `"lugar": "<id>"` no pino de `content/mapa.json` faz aparecer o "Entrar".
 
 ## Regras que evitam retrabalho
+- Objeto pendurado rente à beira de uma peça perto (o lampião ao lado da estante) entra no polígono da peça. Entre a peça perto e a parede longe sempre estica alguma coisa: que seja parede lisa, nunca a ponta de um móvel.
+- Texto que aparece no meio de uma animação nasce com `opacity: 0.004`, não zero: com zero, o navegador só desenha as letras e a sombra na hora (133 ms na biblioteca).
 - O estado de quadro mora em `cena` (`palco/estado.ts`) e é escrito pelo `Regente`. React só sabe da cena ativa, da parede e da chapa.
 - Tudo é desenhado uma vez atrás da porta fechada (`cena.aquecendo`). Peça nova que nasce invisível precisa entrar nessa conta e levar `frustumCulled={false}`: fora do quadro o three.js não a desenha, e o shader compila na chegada (a chapa parava 130 ms).
 - Halo e feixe não testam profundidade (`depthTest: false`), senão uma coluna os corta com linha reta.

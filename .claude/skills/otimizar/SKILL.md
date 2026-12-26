@@ -47,6 +47,7 @@ node scripts/dev/engasgo.mjs parado http://localhost:4180/mapa --seg 40
 | O 3D só aparece quando a rolagem para | O R3F só mede o canvas depois de 50 ms sem rolar | `resize={{ scroll: false, debounce: 0 }}` no `<Canvas>` |
 | Parada ao subir textura | Imagem de 4000 px indo inteira para a placa | Reduzir no worker (`imagem`, em `oficina.ts`) |
 | Muitos programas novos ao montar algo | Mudou o número de luzes da cena | Clarão por uniforme, nunca `pointLight` a mais |
+| Uma parada de 100 ms ou mais quando um texto com sombra aparece sobre o 3D | `opacity: 0`: o navegador deixa para desenhar as letras na hora | `opacity: 0.004` com `will-change` desde o começo (`.lg-pino`, em `lugar.css`) |
 | Efeito invisível que ainda custa | Peso zero, mas `visible` ligado (o pó do hero) | `visible = false` quando o peso chega a zero |
 | Pico a cada item que aparece na rolagem | `useState` no observador redesenha a lista inteira, e a camada nasce na hora | Classe direto no elemento e `will-change` desde o começo (`Costura.tsx`: de 50 para 60 FPS) |
 | Camada de imagem que não aparece nunca, com o arquivo já baixado | `decoding="async"` em imagem grande dentro de camada com `will-change`: pintada vazia fora da tela, o Chrome não volta para completar | `decoding="sync"` (`src/artes/Quadro.tsx`). Custa um quadro de uns 50 ms na chegada |
