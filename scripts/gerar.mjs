@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Gera uma arte a partir de uma pasta do pers-wik ou do local-wik (GASTA CRÉDITO do OpenRouter a cada chamada).
- * Uso: node scripts/gerar.mjs <pasta> <bloco> [--estilo=<imagem>] [--qualidade=high] [--formato=2:3] [--nome=<bloco>] [--teto=5]
+ * Uso: node scripts/gerar.mjs <pasta> <bloco> [--estilo=<imagem>] [--qualidade=high] [--formato=2:3] [--nome=<bloco>] [--teto=5] [--modelo=<id>]
  * <bloco>: img_principal, img_sec, ou as paredes de um lugar (img_direita...). --estilo: uma arte já aprovada, só pelo traço.
  * Lê o bloco pedido do prompt.txt, anexa a imagem que o bloco manda anexar e salva <nome>.png na mesma pasta.
  * Nunca sobrescreve e nunca tenta de novo sozinho. Para antes de chamar se o gasto da chave já chegou ao --teto (US$).
  * Formato: 2:3 para personagem, 3:2 para lugar. Qualidade `high` custou US$ 0,05 com uma referência (25/12/2026).
- * O OpenRouter reserva uns US$ 0,42 por chamada e só depois cobra o preço certo: em paralelo, ou com menos que isso de saldo, recusa (403, sem custo).
+ * O OpenRouter pode recusar sem custo antes de o crédito zerar: 403 é o limite da chave, 402 é o saldo da conta. Em 25/12/2026, com uns US$ 0,73 de saldo, recusou até o modelo de US$ 0,03: abaixo de US$ 1, conte como acabado.
  * A chave mora fora do repositório: ~/.config/selderom/imagens.env (OPENROUTER_API_KEY=...).
  */
 import fs from 'node:fs';
@@ -14,10 +14,10 @@ import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const MODELO = 'openai/gpt-image-2.6-sunburst';
 const args = process.argv.slice(2);
 const [pasta, bloco] = args.filter((a) => !a.startsWith('--'));
 const op = (n, d) => args.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3) ?? d;
+const MODELO = op('modelo', 'openai/gpt-image-2.6-sunburst');
 const sair = (m) => (console.error(m), process.exit(1));
 if (!pasta || !/^img_\w+$/.test(bloco ?? '')) sair('uso: node scripts/gerar.mjs <pasta> <img_principal|img_sec|...> [--estilo=] [--qualidade=] [--formato=] [--nome=] [--teto=]');
 
@@ -69,7 +69,7 @@ const t0 = Date.now();
 const r = await fetch('https://openrouter.ai/api/v1/images', {
   method: 'POST',
   headers: cabecalho,
-  body: JSON.stringify({ model: MODELO, prompt, input_references: referencias, aspect_ratio: op('formato', '2:3'), quality: op('qualidade', 'high'), output_format: 'png', n: 1 }),
+  body: JSON.stringify({ model: MODELO, prompt, input_references: referencias, aspect_ratio: op('formato', '2:3'), ...(MODELO.startsWith('openai/') && { quality: op('qualidade', 'high') }), output_format: 'png', n: 1 }),
   signal: AbortSignal.timeout(280_000),
 });
 const j = await r.json().catch(() => ({}));
