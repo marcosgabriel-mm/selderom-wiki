@@ -91,8 +91,14 @@ const SALAO_DO_SOL = 655;
 const noOuro = (y) => 331 / (y - SALAO_DO_SOL);
 /** o que está em pé no salão pisa nele */
 const deOuro = (z) => (x, y) => Math.min(typeof z === 'function' ? z(x, y) : z, y > SALAO_DO_SOL + 45 ? noOuro(y) : Infinity);
-/** a coluna e a estátua da beira, que os pilares da roda tapam quase sempre */
-const beiraDoSol = dois(deOuro(1.72), [[-20, -20], [214, -20], [206, 70], [186, 130], [186, 360], [218, 380], [204, 480], [204, 660], [216, 690], [228, 862], [-20, 862]], 8);
+const mix = (a, b, t) => a + (b - a) * t;
+/** a coluna e a estátua da beira, que os pilares da roda tapam quase sempre. O pé está onde pisa, e o alto se encosta na parede: menos degrau atrás dela, menos pintura esticada */
+const beiraDoSol = dois(deOuro((x, y) => mix(2.3, 1.72, smooth(560, 700, y))), [[-20, -20], [214, -20], [206, 70], [190, 130], [190, 340], [222, 372], [222, 452], [206, 490], [206, 660], [218, 690], [228, 862], [-20, 862]], 6);
+/** as mesas do banquete, a meio caminho entre onde estão e a parede de trás; o que está em cima delas sobe até encostar nela. Inteiras na distância certa, a pintura entre a mesa e a parede esticava */
+const banquete = (x, y) => {
+  const parede = Math.abs(x - 768) / 1560;
+  return 1 / mix(mix(Math.min(0.5, 0.5 - 0.00105 * (x - 380)), parede, 0.6), parede, smooth(20, 130, 736 - 0.065 * (x - 240) - y));
+};
 
 const LUGARES = {
   palacio: {
@@ -110,8 +116,7 @@ const LUGARES = {
         pecas: [
           { z: 4.75, borda: 6, pontos: [[620, 668], [620, 530], [690, 470], [768, 402], [846, 470], [916, 530], [916, 668]] },
           ...dois(3.9, [[400, 482], [424, 488], [430, 506], [438, 488], [450, 492], [446, 520], [442, 545], [438, 565], [442, 590], [443, 622], [440, 636], [448, 652], [444, 700], [378, 700], [380, 636], [384, 600], [382, 560], [391, 530], [385, 502], [390, 488]], 4),
-          // as mesas correm para o fundo com o salão
-          ...dois(deOuro((x) => Math.max(2, 1 / (0.5 - 0.00105 * (x - 380)))), [[228, 644], [300, 640], [306, 612], [330, 606], [350, 622], [360, 644], [440, 660], [452, 640], [466, 632], [480, 644], [486, 668], [512, 666], [530, 684], [552, 668], [566, 664], [574, 676], [585, 662], [596, 676], [604, 702], [628, 706], [630, 736], [395, 824], [246, 824]], 6),
+          ...dois(deOuro(banquete), [[226, 600], [628, 600], [630, 736], [395, 824], [246, 824]], 5),
           ...beiraDoSol,
         ],
       },
