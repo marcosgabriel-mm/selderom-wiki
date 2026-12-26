@@ -93,10 +93,11 @@ function Sala({ l }: { l: Lugar }) {
       }),
     [l, corte],
   );
-  const nomes = useMemo(() => ['porta', ...cenas.map((c) => c.clima), l.fim.clima], [cenas, l]);
+  const temFim = !l.fim.sessao || allowed(l.fim.sessao, corte);
+  const nomes = useMemo(() => ['porta', ...cenas.map((c) => c.clima), ...(temFim ? [l.fim.clima] : [])], [cenas, l, temFim]);
   const climas = useMemo(() => nomes.map((n) => casa.climas[n]), [nomes, casa]);
   const total = climas.length;
-  const noFim = ativa === total - 1;
+  const noFim = temFim && ativa === total - 1;
   // a cena pode olhar para outra parede: é a partir dela que se conta o giro
   const [desvio, setDesvio] = useState(0);
   const deFrente = Math.round((climas[ativa]?.vira ?? 0) / QUARTO) + (noFim ? desvio : 0);
@@ -187,7 +188,7 @@ function Sala({ l }: { l: Lugar }) {
               <Relato key={c.clima} c={c} index={index} on={ativa === i + 1 && !virado} />
             ))}
 
-            <casa.Fim c={l.fim} aqui={noFim} virado={virado} corte={corte} aoVirar={setDesvio} />
+            {temFim && <casa.Fim c={l.fim} aqui={noFim} virado={virado} corte={corte} aoVirar={setDesvio} />}
 
             {total > 1 && (
               <nav className="lg-velas" aria-label="As noites deste lugar">
@@ -207,12 +208,14 @@ function Sala({ l }: { l: Lugar }) {
                     </i>
                   </button>
                 ))}
-                <button type="button" className={`is-fim${noFim ? ' is-on' : ''}`} onClick={() => ir(total - 1)} aria-label={l.fim.titulo} aria-current={noFim}>
-                  <span aria-hidden>{l.fim.rotulo}</span>
-                  <svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden>
-                    {casa.icone}
-                  </svg>
-                </button>
+                {temFim && (
+                  <button type="button" className={`is-fim${noFim ? ' is-on' : ''}`} onClick={() => ir(total - 1)} aria-label={l.fim.titulo} aria-current={noFim}>
+                    <span aria-hidden>{l.fim.rotulo}</span>
+                    <svg width="18" height="18" viewBox="-9 -9 18 18" aria-hidden>
+                      {casa.icone}
+                    </svg>
+                  </button>
+                )}
               </nav>
             )}
           </div>

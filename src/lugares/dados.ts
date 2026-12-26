@@ -19,6 +19,8 @@ export interface CenaLugar {
 /** A última cena: a sala vira sozinha para outra parede, e quem visita mexe em alguma coisa. */
 export interface FimLugar {
   clima: string;
+  /** quando ela conta algo que aconteceu: antes desta sessão a sala acaba na cena anterior */
+  sessao?: number;
   /** o nome dela na fila de velas */
   rotulo: string;
   titulo: string;

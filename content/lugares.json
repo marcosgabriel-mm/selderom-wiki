@@ -192,7 +192,7 @@
     },
     {
       "id": "quartel",
-      "nome": "Quartel de Lys",
+      "nome": "Quartel de Serentia",
       "onde": "Lys, Serentia",
       "nota": "Historia/Serentia/Quartel de Serentia.md",
       "mapa": "serentia",
@@ -236,6 +236,7 @@
       ],
       "fim": {
         "clima": "grade",
+        "sessao": 14,
         "rotulo": "Grade",
         "titulo": "Kael vai atrás de Theo",
         "texto": "Os outros correm para a igreja. O pátio ficou vazio, e a grade do portão desceu.",
