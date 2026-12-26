@@ -40,6 +40,15 @@ Escolhido por mim depois do Cria-Trilhas ("pode ser qualquer uma").
 - [x] Docs.
 - Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
 
+## 5. A Biblioteca de Serentia por dentro (`/lugares/biblioteca`)
+Escolhida por mim depois do quartel.
+- [x] Salão, três cenas (S005 e S013), a carta das estrelas, som, textos, ícone, porta e pino no mapa. Código em `src/lugares/biblioteca/`, preparo das pinturas em `scripts/lib/biblioteca.mjs`.
+- [x] Gesto testado com mouse, dedo e teclado, com Enter a mais e saindo e voltando.
+- [x] Conferido em 1440×900, 390×844, 1366×640, 2560×1080, com e sem movimento, paredes viradas, cortes 4, 5, 12 e 13 e pelo pino do mapa.
+- [x] 60 FPS parado, girando, rolando e no gesto; no pior caso, um quadro de 33 ms. As outras quatro salas ficaram idênticas.
+- [x] Docs.
+- Inventado, a confirmar com o usuário: a lista está em `docs/CONTEUDO.md`.
+
 ## Combinado com o usuário em 25/12/2026
 Saiu e pediu para seguir sem parar, escolhendo sempre o mais recomendado; pode gerar imagem se precisar (o saldo atual não cobre a reserva do OpenRouter). Ele autorizou subir o que for ficando pronto, mesmo com algo quebrado, para ver de fora de casa: a cada passo, build, checagem de apelidos, commit, ramo e `main`.
 Ordem: terminar a galeria, validar o Cria-Trilhas, `npm run build` e checagem de apelidos, docs e skills, relato final.

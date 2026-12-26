@@ -52,7 +52,7 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Estrutura, scripts e regras de desempenho em `docs/MAPA.md`.
 
 ## Lugares (`/lugares/:id`)
-- Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existem a **Igreja de Solis**, a **Taverna do Sol Nascente**, o dirigível **O Cria-Trilhas** e o **Quartel de Serentia**.
+- Entrar num lugar, a partir do botão "Entrar" na ficha do pino do mapa: a câmera desce até a porta, a tela escurece, as portas abrem e a sala está lá. Hoje existem a **Igreja de Solis**, a **Taverna do Sol Nascente**, o dirigível **O Cria-Trilhas**, o **Quartel de Serentia** e a **Biblioteca de Serentia**.
 - A sala é a própria pintura do vault em relevo: uma malha de profundidade medida à mão, com a câmera andando por dentro. A rolagem passa pelas noites que o lugar viveu (dia, escuro, luta, a pedra, a queda, as almas), e cada uma tem luz, figuras, texto, rostos de quem estava lá e som próprios.
 - De noite, o mouse (ou o dedo) é o lampião: a coisa de pé só aparece onde a luz bate, e os olhos do lado de fora fogem dela. Sem mouse por 7 s, a luz passeia sozinha.
 - A sala é redonda: arrastar, as setas ou os botões viram para o vitral, a porta e a capela (`Volta.tsx`).
@@ -60,6 +60,7 @@ Voz dos textos: cronista, narrativa, sem cara de IA (`docs/ESTILO.md`).
 - Na taverna, o **alaúde**: a casa está vazia e escura, com sete cordas do lustre ao palco. Passar o mouse ou o dedo por elas toca (os sete nomes das notas são botões, para o teclado), cada nota acende um lampião, e a sétima traz o sol. "Tocar outra" devolve a noite. A taverna tem quatro cenas: a escada e a manhã (S001), as panquecas (S004) e a mesa de Weisel (S005).
 - No Cria-Trilhas, a **roda**: girar acende as dezesseis runas, uma nota cada, e o navio sobe das nuvens até as estrelas, com as duas constelações da S013 na janela. "Pousar" desce. São seis cenas, da S005 à S029, e duas delas se passam em voo.
 - No quartel, a **grade**: o pátio esvaziou e o portão fechou. Puxar para cima (ou o botão "Erguer") levanta a grade dente por dente, dez ao todo, e a Lua Letárgica sobe por trás do templo. "Soltar a grade" derruba tudo de novo, e daqui dá para seguir até a igreja. São quatro cenas, da S003 e da S014.
+- Na biblioteca, a **carta das estrelas**: a mão liga nove estrelas e aparece o leão, com o Sol; liga mais sete e aparece o morcego, com a Lua. A tinta dos quatro se solta e vira a planta de Lys, com as casas em que se entra. "Apagar o céu" recomeça. O relógio da torre marca a hora de quem visita. São três cenas, da S005 e da S013.
 - O corte de spoiler tira as cenas que ainda não aconteceram, e a última também, quando ela conta uma sessão (`fim.sessao`). Código em `src/lugares/`; como criar outro lugar em `docs/CONTEUDO.md`.
 
 ## Galeria (`/artes`)
