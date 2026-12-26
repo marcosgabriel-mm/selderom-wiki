@@ -6,7 +6,7 @@
  * Lê o bloco pedido do prompt.txt, anexa a imagem que o bloco manda anexar e salva <nome>.png na mesma pasta.
  * Nunca sobrescreve e nunca tenta de novo sozinho. Para antes de chamar se o gasto da chave já chegou ao --teto (US$).
  * Formato: 2:3 para personagem, 3:2 para lugar. Qualidade `high` custou US$ 0,05 com uma referência (25/12/2026).
- * O OpenRouter reserva uns US$ 0,72 por chamada e só depois cobra o preço certo: em paralelo, ou com menos que isso de saldo, recusa (403, sem custo).
+ * O OpenRouter reserva uns US$ 0,42 por chamada e só depois cobra o preço certo: em paralelo, ou com menos que isso de saldo, recusa (403, sem custo).
  * A chave mora fora do repositório: ~/.config/selderom/imagens.env (OPENROUTER_API_KEY=...).
  */
 import fs from 'node:fs';
@@ -34,7 +34,7 @@ const anexos = [...instrucoes.matchAll(/\b[\w-]+\.(?:png|jpe?g|webp)\b/gi)].map(
 // "mesmo chat": aqui cada chamada é nova, então a imagem anterior vai junto
 if (/MESMO chat da img_principal/.test(instrucoes)) {
   prompt += anexos.length
-    ? '\n\nThe first attached image is "the image you just made". The second attached image is the rough sketch.'
+    ? `\n\nThe first attached image is "the image you just made". The second attached image is ${anexos[0].startsWith('ref') ? 'only the reference the text mentions' : 'the rough sketch'}.`
     : '\n\nThe attached image is "the image you just made": the wall in front of the viewer. Paint a different wall of the same room, not that wall again.';
   anexos.unshift('img_principal.png');
 }

@@ -56,7 +56,7 @@ const CARTAS = {
   elric: { src: 'elric/figura', rosto: [0.43, 0.14], largura: 0.66 },
   arlena: { src: 'arlena/figura', apaga: [[18, 322, 92]], rosto: [0.59, 0.155], largura: 0.68 },
   arvelt: { src: 'arvelt/figura', rosto: [0.66, 0.155], largura: 0.68 },
-  tivran: { src: 'tivran/figura', rosto: [0.475, 0.125], largura: 0.68 },
+  tivran: { src: 'tivran/figura', rosto: [0.56, 0.12], largura: 0.68 },
   sonata: { src: 'filhas/sonata', rosto: [0.508, 0.165], largura: 0.68 },
   elise: { src: 'elise/figura', rosto: [0.47, 0.105], largura: 0.6 },
   resonance: { src: 'filhas/resonance', rosto: [0.497, 0.155], largura: 0.66 },

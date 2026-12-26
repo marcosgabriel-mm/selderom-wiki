@@ -262,6 +262,7 @@
       "cor": "#2a0a0e",
       "acento": "#a3242c",
       "recorte": { "src": "/recortes/tivran/figura.webp", "altura": 110, "x": 0 },
+      "outra": { "src": "/recortes/tivran/pose.webp", "altura": 110, "x": 0 },
       "abertura": "Ganhou uma chance de se redimir: guiar quem acaba de chegar pelas partes mais perigosas do mercado de Krondur. No fim do serviço está a liberdade dele.",
       "encontros": []
     }
