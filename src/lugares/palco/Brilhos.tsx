@@ -62,7 +62,7 @@ export const naParede = (paredes: Sala[], [lado, x, y]: Chama, perto: number, p:
   const s = paredes[lado];
   return noMundo(x, y, s.fundoEm(x, y) * perto, p, s.arte).applyAxisAngle(EIXO, -lado * QUARTO);
 };
-/** onde há uma chama: [parede, x, y] na arte dela, e o tamanho (1 é uma vela) */
+/** onde há uma chama: [parede, x, y] na arte dela, e o tamanho (1 é uma vela). Tamanho negativo: ilumina a parede, mas o pilar esconde a chama */
 export type Chama = [number, number, number, number?];
 /** Quanto cada ponto da parede recebe dos lampiões dela (x) e do lustre (y). Calculado uma vez, por vértice: no shader não custa nada. */
 export function banhar(paredes: Sala[], chamas: Chama[], lustre: Chama[]) {
@@ -77,7 +77,7 @@ export function banhar(paredes: Sala[], chamas: Chama[], lustre: Chama[]) {
         if (d < 2.6) luzes[i * 2 + canal] += (1 / (1 + d * d * 3.2)) * MathUtils.smoothstep(-d, -2.6, -0.4);
       }
     };
-    for (const [onde, x, y, tam = 1] of chamas) if (onde === lado) somar(x, y, 0.42 * tam, 0);
+    for (const [onde, x, y, tam = 1] of chamas) if (onde === lado) somar(x, y, 0.42 * Math.abs(tam), 0);
     // de longe o lustre é uma luz só, no meio dos sete
     const n = lustre.length;
     somar(lustre.reduce((a, c) => a + c[1], 0) / n, lustre.reduce((a, c) => a + c[2], 0) / n + 40, 1.15, 1);
@@ -92,7 +92,7 @@ export function Velas({ paredes, onde }: { paredes: Sala[]; onde: Chama[] }) {
     () => [
       pontos(onde.length, (i, p) => {
         naParede(paredes, onde[i], 0.96, p);
-        return [Math.random() * 6.28, (0.7 + Math.random() * 0.6) * (onde[i][3] ?? 1), i % 6, 0];
+        return [Math.random() * 6.28, (0.7 + Math.random() * 0.6) * Math.max(0, onde[i][3] ?? 1), i % 6, 0];
       }),
       material(
         /* glsl */ `${cabeca} uniform float uVelas;

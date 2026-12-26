@@ -804,6 +804,116 @@
   transition: opacity 1.8s 5s;
 }
 
+/* ============ A última cena de Melissa: a poção ============ */
+/* o vidro é pintura; isto é só onde a mão pega. Loja.tsx põe em cima de cada bulbo a cada quadro */
+.lg-alvo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  visibility: hidden;
+  cursor: pointer;
+}
+.lg-tela.is-sapo .lg-aurora.is-on {
+  transition: opacity 1.2s 1.1s;
+}
+.lg-cores button {
+  position: relative;
+  padding-left: 17px;
+}
+/* a cor de cada bulbo: cheia enquanto há o que abrir, só o contorno depois */
+.lg-cores button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 1px solid var(--c);
+  background: var(--c);
+}
+.lg-cores button:nth-child(1) {
+  --c: #9c4fbd;
+}
+.lg-cores button:nth-child(2) {
+  --c: #eb9a3e;
+}
+.lg-cores button:nth-child(3) {
+  --c: #74b14b;
+}
+.lg-cores button[aria-pressed='true'] {
+  color: var(--ash);
+  text-decoration: none;
+  cursor: default;
+}
+.lg-cores button[aria-pressed='true']::before {
+  background: none;
+}
+.lg-ultima .btn[aria-disabled='true'] {
+  opacity: 0.38;
+  cursor: default;
+}
+.lg-paga {
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.24rem;
+  color: var(--bone);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  text-shadow: 0 0 14px var(--ink), 0 0 4px var(--ink);
+}
+.lg-paga:hover {
+  color: #f0c88c;
+}
+/* a troca de tamanho acontece de olhos fechados: duas pálpebras que piscam uma vez e meia */
+.lg-palpebra {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.lg-palpebra::before,
+.lg-palpebra::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  height: 62%;
+  background: #050506;
+  animation: lg-pisca 1.15s ease-in-out both;
+}
+.lg-palpebra::before {
+  bottom: 100%;
+  border-radius: 0 0 50% 50% / 0 0 22% 22%;
+}
+.lg-palpebra::after {
+  top: 100%;
+  border-radius: 50% 50% 0 0 / 22% 22% 0 0;
+  --s: -1;
+}
+@keyframes lg-pisca {
+  0%,
+  22% {
+    transform: translateY(calc(100% * var(--s, 1)));
+  }
+  46% {
+    transform: translateY(calc(42% * var(--s, 1)));
+  }
+  62% {
+    transform: translateY(calc(92% * var(--s, 1)));
+  }
+  100% {
+    transform: none;
+  }
+}
+
 .lg-saidas {
   display: flex;
   flex-wrap: wrap;
@@ -952,13 +1062,17 @@
   .lg-lenha.is-queimada {
     animation: none;
   }
+  .lg-palpebra {
+    display: none;
+  }
   .lg-duas > div,
   .lg-duas > .is-on,
   .lg-duas > .lg-aurora.is-on,
   .lg-tela.is-leme .lg-aurora.is-on,
   .lg-tela.is-grade .lg-aurora.is-on,
   .lg-tela.is-estrelas .lg-aurora.is-on,
-  .lg-tela.is-herois .lg-aurora.is-on {
+  .lg-tela.is-herois .lg-aurora.is-on,
+  .lg-tela.is-sapo .lg-aurora.is-on {
     transition: opacity 0.15s;
   }
 }

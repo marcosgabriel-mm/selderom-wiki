@@ -69,3 +69,31 @@ export async function carregarSala(url: string): Promise<Sala> {
   };
   return { geo, toque, fundoEm, arte };
 }
+
+/** O chão que a pintura não mostra, da borda de baixo dela até o meio da sala: o ladrilho continua, espelhado na borda. Um quarto de piso por parede. */
+export function pisoPerto({ w, h, fx, fy }: Sala['arte']) {
+  const [CHAO_REAL, N] = [0.36, 18];
+  const borda = (CHAO_REAL * ARTE.f) / (h - fy);
+  const [pos, uv, luz, normal, indice]: number[][] = [[], [], [], [], []];
+  for (let j = 0; j <= N; j++)
+    for (let i = 0; i <= N; i++) {
+      const z = (j / N) * borda * 1.04;
+      const x = ((i / N) * 2 - 1) * z;
+      const la = 2 * borda - z;
+      pos.push(x, -CHAO_REAL - 0.0004, -z);
+      uv.push((fx + (x / la) * ARTE.f) / w, 1 - (fy + (CHAO_REAL * ARTE.f) / la) / h);
+      luz.push(0, 0);
+      normal.push(0, 1, 0);
+      if (i < N && j < N) {
+        const a = j * (N + 1) + i;
+        indice.push(a, a + 1, a + N + 1, a + 1, a + N + 2, a + N + 1);
+      }
+    }
+  const geo = new BufferGeometry();
+  geo.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3));
+  geo.setAttribute('uv', new BufferAttribute(new Float32Array(uv), 2));
+  geo.setAttribute('normal', new BufferAttribute(new Float32Array(normal), 3));
+  geo.setAttribute('aLuz', new BufferAttribute(new Float32Array(luz), 2));
+  geo.setIndex(indice);
+  return geo;
+}

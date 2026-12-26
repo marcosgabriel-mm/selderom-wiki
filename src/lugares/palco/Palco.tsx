@@ -8,7 +8,7 @@ import { cena, misturar, volta, type Clima } from './estado';
 import { luz } from './luz';
 import { Nave } from './Nave';
 import { PILARES, RAIO_PILAR, Ronda } from './Ronda';
-import { ARTE, carregarSala, QUADRO, QUARTO, type Sala } from './sala';
+import { ARTE, carregarSala, pisoPerto, QUADRO, QUARTO, type Sala } from './sala';
 
 /** Move a câmera e as luzes. É o único lugar que lê a rolagem e o mouse. */
 function Regente({ casa, paredes, climas, aoAprontar }: { casa: Casa; paredes: Sala[]; climas: Clima[]; aoAprontar: () => void }) {
@@ -45,14 +45,14 @@ function Regente({ casa, paredes, climas, aoAprontar }: { casa: Casa; paredes: S
     // a arte cobre a altura da tela; numa tela muito larga, cobre a largura. Em pé, a nave fica no meio
     const escala = Math.max(h / QUADRO.h, w / QUADRO.w) * ARTE.f;
     const cx = MathUtils.lerp(emPe ? 0.5 : 0.62, 0.5, virado);
-    const hy = MathUtils.lerp(c.horizonte, 0.27, virado) + (emPe ? 0.17 * (1 - virado) : 0) + (700 - paredes[0].arte.fy) / QUADRO.h;
+    const hy = MathUtils.lerp(c.horizonte, 0.27, virado) + (emPe ? (0.17 - c.baixa + cena.desce * 0.64) * (1 - virado) : 0) + (700 - paredes[0].arte.fy) / QUADRO.h;
     const perto = 0.05;
     // de frente para a cena, ela anda na direção do que a cena mostra. Virada, volta para o meio e chega um pouco perto do que olha: o pilar passa mais rápido que a parede
     const chega = 0.1 * virado;
     const reto = 1 - virado;
     const [seno, cosseno, passo] = [Math.sin(rumoDaCena), Math.cos(rumoDaCena), (c.passo - (emPe ? c.recua : 0)) * reto * (1 - cena.recuo)];
     const ginga = aux.mx * 0.035 * balanco * reto;
-    camera.position.set(ginga * cosseno + passo * seno + Math.sin(olhar) * chega, aux.my * 0.02 * balanco - c.agacha * reto, ginga * seno - passo * cosseno - Math.cos(olhar) * chega);
+    camera.position.set(ginga * cosseno + passo * seno + Math.sin(olhar) * chega, aux.my * 0.02 * balanco * Math.max(0.1, 1 - cena.desce * 3.2) - c.agacha * reto - cena.desce, ginga * seno - passo * cosseno - Math.cos(olhar) * chega);
     camera.rotation.set(0, -olhar, 0);
     // a projeção é deslocada em vez de a câmera inclinar: as colunas continuam de pé, como na pintura
     const [e, d] = [(-(cx + ginga * 0.5) * w * perto) / escala, ((1 - cx - ginga * 0.5) * w * perto) / escala];
@@ -68,7 +68,7 @@ function Regente({ casa, paredes, climas, aoAprontar }: { casa: Casa; paredes: S
     aux.local.copy(camera.position).applyAxisAngle(aux.eixo, lado * QUARTO);
     aux.alvo.copy(aux.dir).applyAxisAngle(aux.eixo, lado * QUARTO);
     const alem = parede.toque(aux.local, aux.alvo) * 0.88;
-    const nave = casa.livre(c) - c.passo;
+    const nave = casa.livre(c, emPe) - c.passo;
     let limite = MathUtils.lerp(nave, 1.05, virado);
     if (PILARES.some((p) => Math.abs(volta(p - rumo)) < 0.13)) limite = Math.min(limite, MathUtils.lerp(nave, RAIO_PILAR - 0.2, virado));
     aux.alvo.copy(aux.dir).multiplyScalar(Math.min(alem, Math.max(0.35, limite))).add(camera.position);
@@ -101,7 +101,7 @@ function Sala3D({ base, casa, climas, aoAprontar, baixo }: { base: string; casa:
     cena.agora = { ...climas[0] };
     luz.uBrilho.value = luz.uSol.value = 0;
     luz.uLustre.value.fill(0);
-    cena.desvio = cena.recuo = 0;
+    cena.desvio = cena.recuo = cena.desce = 0;
   }, [casa]); // eslint-disable-line react-hooks/exhaustive-deps
   const [paredes, setParedes] = useState<Sala[] | null>(null);
   useEffect(() => {
@@ -118,12 +118,17 @@ function Sala3D({ base, casa, climas, aoAprontar, baixo }: { base: string; casa:
       minhas.forEach((p) => p.geo.dispose());
     };
   }, [base, casa]);
+  const pisos = useMemo(() => (casa.piso && paredes ? paredes.map((p) => ({ geo: pisoPerto(p.arte) })) : []), [casa, paredes]);
+  useEffect(() => () => pisos.forEach((p) => p.geo.dispose()), [pisos]);
   if (!paredes) return null;
   return (
     <>
       <Regente casa={casa} paredes={paredes} climas={climas} aoAprontar={aoAprontar} />
       {LADOS.map((n) => (
         <Nave key={n} sala={paredes[n]} cor={cores[n]} fogos={imagens[4 + n]} giro={n} ceu={casa.ceu[n]} tinta={casa.tinta} />
+      ))}
+      {pisos.map((p, n) => (
+        <Nave key={n} sala={p} cor={cores[n]} fogos={imagens[4 + n]} giro={n} tinta={casa.tinta} rente />
       ))}
       <Ronda cores={cores} coluna={casa.coluna} />
       <casa.Dentro base={base} paredes={paredes} baixo={baixo} />

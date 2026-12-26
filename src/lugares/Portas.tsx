@@ -50,7 +50,7 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             </>
           )}
           {RAIOS.map((a, i) => {
-            if (selo === 'leme' || selo === 'grade' || selo === 'estrela' || selo === 'louro') return null;
+            if (selo === 'leme' || selo === 'grade' || selo === 'estrela' || selo === 'louro' || selo === 'frasco') return null;
             // o sol nascente só tem os raios de cima; embaixo dele, a linha da terra
             if (selo === 'nascente' && Math.sin(a) > -0.05) return null;
             const longe = i % 2 ? 150 : 172;
@@ -80,6 +80,17 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
               <path d="M0 -52L-13 -16H-46L-20 6L-30 44L0 22Z" className="pt-raio" />
             </>
           )}
+          {selo === 'frasco' && (
+            // o balão da alquimista: vidro, rolha e a poção até a metade, com três bolhas
+            <>
+              <path d="M0 -146H-24V-124H0Z" className="pt-ferro" />
+              <path d="M0 -118H-18V-50C-68 -34 -104 6 -104 54A104 104 0 0 0 0 158V144A90 90 0 0 1 -90 54C-90 12 -56 -26 -4 -38V-118Z" className="pt-raio" />
+              <path d="M0 52C-26 40 -52 64 -80 50A80 80 0 0 0 0 134Z" className="pt-ferro" />
+              {[[-34, 26, 9], [-14, -4, 6], [-56, 6, 5]].map(([x, y, r]) => (
+                <circle key={x} cx={x} cy={y} r={r} className="pt-cravo" />
+              ))}
+            </>
+          )}
           {selo === 'grade' ? (
             // a grade do portão: três barras e meia em cada folha, com os dentes para baixo
             <>
@@ -92,7 +103,8 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             </>
           ) : (
             selo !== 'estrela' &&
-            selo !== 'louro' && (
+            selo !== 'louro' &&
+            selo !== 'frasco' && (
               <>
                 <circle r="74" className="pt-ferro" />
                 <circle r="52" className="pt-linha" />
