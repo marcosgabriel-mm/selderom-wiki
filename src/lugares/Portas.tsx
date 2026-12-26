@@ -42,7 +42,7 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             </>
           )}
           {RAIOS.map((a, i) => {
-            if (selo === 'leme') return null;
+            if (selo === 'leme' || selo === 'grade') return null;
             // o sol nascente só tem os raios de cima; embaixo dele, a linha da terra
             if (selo === 'nascente' && Math.sin(a) > -0.05) return null;
             const longe = i % 2 ? 150 : 172;
@@ -50,8 +50,22 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             const p = (r: number, desvio: number) => `${(c * r - s * desvio).toFixed(1)} ${(s * r + c * desvio).toFixed(1)}`;
             return <path key={a} d={`M${p(84, -11)}L${p(longe, 0)}L${p(84, 11)}Z`} className="pt-raio" />;
           })}
-          <circle r="74" className="pt-ferro" />
-          <circle r="52" className="pt-linha" />
+          {selo === 'grade' ? (
+            // a grade do portão: três barras e meia em cada folha, com os dentes para baixo
+            <>
+              {[-44, 26, 96].map((y) => (
+                <path key={y} d={`M${-Math.sqrt(168 ** 2 - y ** 2).toFixed(1)} ${y - 7}H0V${y + 7}H${-Math.sqrt(168 ** 2 - (y + 7) ** 2).toFixed(1)}Z`} className="pt-raio" />
+              ))}
+              {[0, 46, 92, 138].map((x) => (
+                <path key={x} d={`M${-x - 7} ${-Math.sqrt(172 ** 2 - x ** 2).toFixed(1)}V118L${-x} 142L${-x + 7} 118V${-Math.sqrt(172 ** 2 - x ** 2).toFixed(1)}Z`} className="pt-raio" />
+              ))}
+            </>
+          ) : (
+            <>
+              <circle r="74" className="pt-ferro" />
+              <circle r="52" className="pt-linha" />
+            </>
+          )}
           {selo === 'nascente' && (
             <>
               <path d="M-178 2A178 178 0 0 0 0 178V2Z" className="pt-disco" />

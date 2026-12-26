@@ -56,6 +56,9 @@ void main(){
   vec3 s=c*(uDia*mix(.95,.3,uContra)+uLua*.12+vec3(1.,.84,.62)*(uLampioes*.62+lustre()*.4)*alto*(1.-.55*uDia))+(c*1.4+.002)*VELA*k*1.4;
   float beira=smoothstep(.12,.7,1.-texture2D(uTex,vUv+vec2(0.,.004),1.5).a)*t.a;
   s+=uBeira*beira*uContra*uDia*.7;
+  #ifdef BRILHA
+  s+=(c*1.3+.002)*uBrilhoCor*degraus(alcance(uBrilhoEm,vP,.8))*uBrilho;
+  #endif
   if(uSol>.001)s+=c*OURO*degraus(solar(vP))*1.2;
   gl_FragColor=vec4(sqrt(s),a);
 }`;
@@ -75,18 +78,18 @@ void main(){
 const plano = new PlaneGeometry(1, 1);
 const pes = new PlaneGeometry(1, 1).translate(0, 0.5, 0);
 
-/** Quem esteve no lugar, em pé, do tamanho que tem. `beira`: a cor do fio de luz de quem está contra a janela. */
-export function Gente({ base, arte, gente, beira }: { base: string; arte: Sala['arte']; gente: Pessoa[]; beira: Vector3 }) {
+/** Quem esteve no lugar, em pé, do tamanho que tem. `beira`: a cor do fio de luz de quem está contra a janela. `brilha`: a luz que sai das coisas também cai em quem está perto. */
+export function Gente({ base, arte, gente, beira, brilha = false }: { base: string; arte: Sala['arte']; gente: Pessoa[]; beira: Vector3; brilha?: boolean }) {
   const nomes = useMemo(() => [...new Set(gente.map((g) => g.quem))], [gente]);
   const texturas = useLoader(TextureLoader, nomes.map((n) => `${base}/${n}.webp`));
   const materiais = useMemo(() => {
     const fazer = (frag: string, tex: Texture, contra: boolean) =>
-      new ShaderMaterial({ vertexShader: vertice, fragmentShader: frag, uniforms: { ...luz, uTex: { value: tex }, uTem: { value: 0 }, uContra: { value: contra ? 1 : 0 }, uBeira: { value: beira } }, transparent: true, depthWrite: false, side: DoubleSide });
+      new ShaderMaterial({ defines: brilha ? { BRILHA: 1 } : {}, vertexShader: vertice, fragmentShader: frag, uniforms: { ...luz, uTex: { value: tex }, uTem: { value: 0 }, uContra: { value: contra ? 1 : 0 }, uBeira: { value: beira } }, transparent: true, depthWrite: false, side: DoubleSide });
     return gente.map((g) => {
       const tex = texturas[nomes.indexOf(g.quem)];
       return { corpo: fazer(fragPessoa, tex, !!g.contra), sombra: fazer(fragSombra, tex, !!g.contra) };
     });
-  }, [texturas, nomes, gente, beira]);
+  }, [texturas, nomes, gente, beira, brilha]);
   const grupos = useRef<(Group | null)[]>([]);
   useFrame(() => {
     gente.forEach((g, i) => {

@@ -80,7 +80,7 @@ void main(){
   #endif
   vec3 c=texture2D(uCor,vec2(px/uArte.x,1.-pedaco.x/uArte.y)).rgb;
   #ifdef QUADRADA
-  vec3 a=c*c*(.78+.2*snoise(vec3(de*7.,y*5.,vEixo.x*9.))+.14*snoise(vec3(de*26.,y*11.,vEixo.z*9.)));
+  vec3 a=c*c*${n3(coluna.claro ?? 1)}*(.78+.2*snoise(vec3(de*7.,y*5.,vEixo.x*9.))+.14*snoise(vec3(de*26.,y*11.,vEixo.z*9.)));
   // o contorno a nanquim da quina, e o fio de luz do lado de dentro dele
   a*=mix(.16,1.,smoothstep(1.,.955,abs(de)))*(1.+.7*smoothstep(.06,.0,abs(abs(de)-.9)));
   #else

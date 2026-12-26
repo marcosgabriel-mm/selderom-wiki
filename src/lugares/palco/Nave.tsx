@@ -43,9 +43,12 @@ const vec3 L=vec3(.3,.59,.11);
 #define FORCA_DO_SOL 1.
 #endif
 ${tinta?.glsl ?? ''}
+#ifndef CORTE
+#define CORTE .727
+#endif
 void main(){
-  // a parede acaba atrás do pilar (36 graus): dali em diante é o vão entre os dois. E nada dela atravessa o pilar
-  if(vLado>vLonge*.727||(vLado>vLonge*.53&&dot(vP.xz,vP.xz)<.44))discard;
+  // a parede acaba atrás do pilar (36 graus, ou onde a casa disser): dali em diante é o vão entre os dois. E nada dela atravessa o pilar
+  if(vLado>vLonge*CORTE||(vLado>vLonge*.53&&dot(vP.xz,vP.xz)<.44))discard;
   #ifdef TINTA
   vec2 onde=mover(vUv);
   #else

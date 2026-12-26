@@ -52,7 +52,7 @@ function Regente({ casa, paredes, climas, aoAprontar }: { casa: Casa; paredes: S
     const reto = 1 - virado;
     const [seno, cosseno, passo] = [Math.sin(rumoDaCena), Math.cos(rumoDaCena), (c.passo - (emPe ? c.recua : 0)) * reto * (1 - cena.recuo)];
     const ginga = aux.mx * 0.035 * balanco * reto;
-    camera.position.set(ginga * cosseno + passo * seno + Math.sin(olhar) * chega, aux.my * 0.02 * balanco, ginga * seno - passo * cosseno - Math.cos(olhar) * chega);
+    camera.position.set(ginga * cosseno + passo * seno + Math.sin(olhar) * chega, aux.my * 0.02 * balanco - c.agacha * reto, ginga * seno - passo * cosseno - Math.cos(olhar) * chega);
     camera.rotation.set(0, -olhar, 0);
     // a projeção é deslocada em vez de a câmera inclinar: as colunas continuam de pé, como na pintura
     const [e, d] = [(-(cx + ginga * 0.5) * w * perto) / escala, ((1 - cx - ginga * 0.5) * w * perto) / escala];

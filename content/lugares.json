@@ -189,6 +189,62 @@
         "fecho": "Ambição.",
         "assina": "Quem o construiu deixou a frase. O nome se perdeu."
       }
+    },
+    {
+      "id": "quartel",
+      "nome": "Quartel de Lys",
+      "onde": "Lys, Serentia",
+      "nota": "Historia/Serentia/Quartel de Serentia.md",
+      "mapa": "serentia",
+      "abertura": "É aqui que os soldados treinam e vivem.",
+      "aberturaDepois": { "sessao": 14, "texto": "Foi também aqui que começou a noite da Lua Letárgica." },
+      "paredes": ["O alojamento", "Os alvos", "O portão", "A forja"],
+      "cenas": [
+        {
+          "evento": "a-casa-vigiada",
+          "clima": "soldados",
+          "quando": "Antes da vigília",
+          "titulo": "Kael e a parede",
+          "texto": "O campo de treino está cheio de soldados. Kael insulta um deles e sai com o nariz quebrado. Ele conta que bateu numa parede. A parede era um oficial.",
+          "com": ["kael", "mike"],
+          "dica": "Mike está à sua direita, perguntando pela capitã."
+        },
+        {
+          "evento": "a-casa-vigiada",
+          "clima": "capita",
+          "quando": "Antes da vigília",
+          "titulo": "A Dama de Ferro",
+          "texto": "Foi a capitã Mariah quem contratou Elise. Mike conduz a conversa no centro de operações. Ela manda procurar Elise ao norte da cidade, talvez na loja de uma amiga, Melissa.",
+          "com": ["mariah", "mike"]
+        },
+        {
+          "evento": "a-lua-letargica",
+          "clima": "explosao",
+          "quando": "O dia da Lua Letárgica",
+          "titulo": "Alguma coisa explode em Elise",
+          "texto": "É o dia da Lua Letárgica. O grupo mal chega ao quartel, e Theo cai em cima dela. Os dois lutam até que uma pancada apaga Kael.",
+          "com": ["elise", "theo", "kael", "mike"]
+        },
+        {
+          "evento": "a-lua-letargica",
+          "clima": "acorda",
+          "titulo": "Kael acorda no chão",
+          "texto": "Em volta dele discutem se vão à igreja ou atrás de Theo. Weisel chega com Mathew e T-2, ouve o que houve e pede pressa. Há gente na cidade precisando de ajuda.",
+          "com": ["kael", "weisel", "mathew", "t-2", "mike"],
+          "dica": "Olhe para o telhado, atrás de você."
+        }
+      ],
+      "fim": {
+        "clima": "grade",
+        "rotulo": "Grade",
+        "titulo": "Kael vai atrás de Theo",
+        "texto": "Os outros correm para a igreja. O pátio ficou vazio, e a grade do portão desceu.",
+        "dica": "Erga a grade.",
+        "fecho": "“Que começe a grande noite da lua letárgica.”",
+        "assina": "Foi com essa frase que Kael fechou o relato do dia.",
+        "depois": { "sessao": 15, "texto": "A igreja fica no fim desta rua." },
+        "segue": { "lugar": "igreja", "texto": "Ir até lá" }
+      }
     }
   ]
 }

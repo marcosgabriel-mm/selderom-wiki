@@ -69,6 +69,15 @@ const LUGAR: Record<string, Record<string, { root: number; pattern?: Pattern }>>
     vazio: { root: 30, pattern: { steps: [66, null, null, null, null, null, 61, null, null, null, null, null, 64, null, null, null], bpm: 44, voice: 'musicbox', root: 30, gain: 0.45 } },
     leme: { root: 29 },
   },
+  // passo de tropa de dia; de noite sobra o tambor, e depois nem ele
+  quartel: {
+    porta: { root: 38, pattern: { steps: [50, null, 57, 50, null, null, 57, null, 50, null, 57, 50, null, 62, 57, null], bpm: 96, voice: 'marimba', root: 38, gain: 0.55 } },
+    soldados: { root: 38, pattern: { steps: [50, null, 57, 50, null, null, 57, null, 50, null, 57, 50, null, 62, 57, null], bpm: 96, voice: 'marimba', root: 38, gain: 0.6 } },
+    capita: { root: 38, pattern: { steps: [62, null, null, 69, null, null, 67, null, 65, null, null, 62, null, null, null, null], bpm: 76, voice: 'harp', root: 38, gain: 0.55 } },
+    explosao: { root: 26, pattern: { steps: [38, null, 38, 39, null, 38, 45, null], bpm: 116, voice: 'demon', root: 26, gain: 0.5 } },
+    acorda: { root: 31, pattern: { steps: [55, null, null, null, null, 58, null, null, 54, null, null, null, null, null, null, null], bpm: 48, voice: 'musicbox', root: 31, gain: 0.5 } },
+    grade: { root: 28 },
+  },
 };
 
 const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó Ré Mi Fá Sol Lá Si Dó
@@ -336,6 +345,42 @@ class SoundEngine {
     this.note(41, 'pad', t + 0.2, 0.6);
     [53, 60, 65, 68, 72, 77, 80, 84].forEach((m, i) => this.note(m, 'harp', t + 3.4 + i * 0.34, 0.5));
     this.note(53, 'pad', t + 5, 0.45);
+  }
+
+  /** o quartel: o que explode em Elise */
+  pancada() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.16, 'lowpass', 2400, 300, 0.34);
+    this.noise(t + 0.03, 2.8, 'lowpass', 220, 38, 0.36);
+    this.note(26, 'demon', t, 0.8);
+    this.noise(t + 0.5, 3, 'bandpass', 1900, 700, 0.03, 0.8);
+  }
+  /** a grade do portão bate no chão */
+  gradeCai(forca = 1) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.5, 'lowpass', 340, 60, 0.32 * forca);
+    [38, 45, 51].forEach((m, i) => this.note(m, 'metal', t + i * 0.012, 0.6 * forca));
+    for (let i = 0; i < 6; i++) this.noise(t + 0.06 + i * 0.05, 0.04, 'bandpass', 2400 - i * 180, 1500, 0.05 * forca, 8);
+  }
+  /** um dente da catraca: quanto mais alto, mais agudo */
+  catraca(n: number) {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.01;
+    this.noise(t, 0.05, 'bandpass', 1700 + n * 60, 900, 0.12, 6);
+    this.note(38 + n, 'metal', t, 0.16);
+    this.noise(t + 0.03, 0.22, 'lowpass', 260, 110, 0.12);
+  }
+  /** a grade chega em cima e a lua sai de trás do templo */
+  luaSobe() {
+    if (!this.on || !this.ctx) return;
+    const t = this.ctx.currentTime + 0.05;
+    this.gradeCai(0.5);
+    this.note(40, 'pad', t + 0.4, 0.6);
+    [64, 67, 71, 75, 76].forEach((m, i) => this.note(m, 'musicbox', t + 1 + i * 0.55, 0.55));
+    this.note(52, 'pad', t + 2.4, 0.45);
+    this.note(28, 'demon', t + 3.6, 0.35);
   }
 
   /** a porta da igreja: tranca, dobradiça e o ar que sai */
