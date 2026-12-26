@@ -11,6 +11,9 @@ const ESTRELA = Array.from({ length: 9 }, (_, i) => {
   return `${(-Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`;
 });
 
+/** a coroa de louros das portas do palácio: um ramo em cada folha, aberta em cima e amarrada embaixo */
+const LOURO = Array.from({ length: 9 }, (_, i) => 16 + i * 17);
+
 /** Uma folha da porta. O sol entalhado fica metade em cada uma e se parte quando elas abrem. */
 function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
   return (
@@ -47,7 +50,7 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
             </>
           )}
           {RAIOS.map((a, i) => {
-            if (selo === 'leme' || selo === 'grade' || selo === 'estrela') return null;
+            if (selo === 'leme' || selo === 'grade' || selo === 'estrela' || selo === 'louro') return null;
             // o sol nascente só tem os raios de cima; embaixo dele, a linha da terra
             if (selo === 'nascente' && Math.sin(a) > -0.05) return null;
             const longe = i % 2 ? 150 : 172;
@@ -64,6 +67,19 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
               ))}
             </>
           )}
+          {selo === 'louro' && (
+            <>
+              <path d="M0 126A126 126 0 0 1 -72 -103" className="pt-linha" />
+              {LOURO.map((g) => (
+                <g key={g} transform={`rotate(${g}) translate(0 126)`}>
+                  <path d="M0 -4C-14 -22 -34 -30 -50 -22C-40 -6 -20 4 0 -4Z" className="pt-raio" />
+                  <path d="M0 4C-14 24 -32 36 -50 32C-44 14 -24 0 0 4Z" className="pt-raio" />
+                </g>
+              ))}
+              <path d="M0 116L-16 126L0 136Z" className="pt-ferro" />
+              <path d="M0 -52L-13 -16H-46L-20 6L-30 44L0 22Z" className="pt-raio" />
+            </>
+          )}
           {selo === 'grade' ? (
             // a grade do portão: três barras e meia em cada folha, com os dentes para baixo
             <>
@@ -75,7 +91,8 @@ function Folha({ lado, selo }: { lado: 'esq' | 'dir'; selo: Casa['selo'] }) {
               ))}
             </>
           ) : (
-            selo !== 'estrela' && (
+            selo !== 'estrela' &&
+            selo !== 'louro' && (
               <>
                 <circle r="74" className="pt-ferro" />
                 <circle r="52" className="pt-linha" />

@@ -7,6 +7,7 @@ import { igreja } from './igreja';
 import type { Chama } from './palco/Brilhos';
 import type { Clima } from './palco/estado';
 import type { Sala } from './palco/sala';
+import { palacio } from './palacio';
 import { quartel } from './quartel';
 import { taverna } from './taverna';
 
@@ -70,7 +71,7 @@ export interface Casa {
   /** o desenho dela na fila de velas */
   icone: ReactElement;
   /** o entalhe da porta */
-  selo: 'sol' | 'nascente' | 'leme' | 'grade' | 'estrela';
+  selo: 'sol' | 'nascente' | 'leme' | 'grade' | 'estrela' | 'louro';
 }
 
-export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel, biblioteca };
+export const casas: Record<string, Casa> = { igreja, taverna, 'cria-trilhas': criaTrilhas, quartel, biblioteca, palacio };
